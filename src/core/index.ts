@@ -1,0 +1,37 @@
+/** The public face of the core. Modules import from '@/core' only, not from files inside it. */
+export { buildContactCode, parseContactCode, type ContactCode } from './contactCode';
+export { buildExport, deleteEverything, registerModuleData, type ExportFile } from './data';
+export {
+  formatDate,
+  formatNumber,
+  getLanguage,
+  LANGUAGES,
+  registerStrings,
+  t,
+  type Params,
+  type StringTable,
+  type Translate,
+} from './i18n';
+export { noteActivity } from './idleLock';
+export {
+  useAccount,
+  useProfile,
+  useSettings,
+  useStore,
+  useT,
+  useVaultStatus,
+  type StoreState,
+} from './react';
+export {
+  AVATAR_COLOURS,
+  initials,
+  session,
+  type AccountProvider,
+  type AccountState,
+  type AvatarColour,
+  type Profile,
+} from './session';
+export { LOCK_TIMES, settings, TEXT_SIZES, type Settings } from './settings';
+export type { LifeLinkModule, ModuleRoute } from './module';
+export { getStore, type Store, type StoreDeclarations, type StoreEntry, type StorePrivacy } from './storage';
+export { MIN_PASSCODE_LENGTH, vault, VaultError, type VaultStatus } from './vault';

@@ -1,0 +1,45 @@
+.shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.shell__skip { position: fixed; z-index: 60; inset-block-start: var(--s2); inset-inline-start: var(--s2); min-height: var(--target); padding: 0 var(--s4); border: 0; border-radius: var(--r-control); background: var(--accent); color: var(--on-accent); font-weight: 650; }
+.shell__skip:not(:focus) { transform: translateY(-200%); }
+.shell__main { flex: 1; width: 100%; max-width: 1216px; padding: var(--s4); padding-block-end: calc(var(--bar-height) + var(--s6)); }
+/* Only appears when loading is slow enough to notice. */
+.shell-loading { color: var(--ink-2); animation: shell-appear 1ms 500ms both; }
+@keyframes shell-appear { from { opacity: 0; } }
+
+.shell__top { position: sticky; z-index: 10; inset-block-start: 0; display: flex; align-items: center; gap: var(--s2); padding: calc(var(--s1) + env(safe-area-inset-top)) var(--s4) var(--s1); min-height: 60px; background: var(--page); border-block-end: 1px solid var(--line); }
+.shell__brand { display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); margin-inline-end: auto; color: var(--ink); font-size: var(--text-l); font-weight: 750; letter-spacing: -0.01em; text-decoration: none; }
+.shell__avatar { display: grid; place-items: center; width: var(--target); height: var(--target); border-radius: 50%; text-decoration: none; }
+
+/* SOS: a ring of its own colour. Quiet until used, but unlike anything else on the screen. */
+.shell__sos { display: inline-grid; place-items: center; min-width: 60px; min-height: var(--target); padding-inline: var(--s3); border: 3px solid var(--sos); border-radius: 999px; background: var(--surface); color: var(--sos); font-weight: 800; letter-spacing: 0.03em; text-decoration: none; }
+.shell__sos:hover, .shell__sos[aria-current] { background: var(--sos); color: var(--on-sos); }
+.shell__sos:focus-visible { outline-color: var(--sos); }
+
+.shell__bar { position: fixed; z-index: 10; inset-inline: 0; inset-block-end: 0; background: var(--surface); border-block-start: 1px solid var(--line); padding-block-end: env(safe-area-inset-bottom); }
+.shell__items { display: flex; }
+.shell__item { display: flex; align-items: center; color: var(--ink-2); text-decoration: none; font-weight: 600; }
+.shell__item-icon { display: grid; place-items: center; }
+.shell__item[aria-current] { color: var(--ink); font-weight: 750; }
+.shell__bar li { flex: 1; min-width: 0; }
+.shell__bar .shell__item { flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: var(--s1) 1px; font-size: 0.8125rem; line-height: 1.15; text-align: center; }
+.shell__bar .shell__item-icon { width: 56px; height: 30px; border-radius: 15px; }
+.shell__bar .shell__item[aria-current] .shell__item-icon { background: var(--ice); color: var(--on-ice); }
+.shell__bar .shell__item:focus-visible { outline-offset: -3px; }
+:root { --bar-height: calc(68px + env(safe-area-inset-bottom)); }
+
+:root:has(.shell--wide) { --bar-height: 0px; }
+.shell--wide { flex-direction: row; }
+.shell--wide .shell__main { padding: var(--s6) var(--s5) var(--s7); min-width: 0; }
+.shell__side { position: sticky; inset-block-start: 0; flex: none; width: min(14rem, 30vw); height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s5); padding: var(--s5) var(--s3) var(--s4); background: var(--surface); border-inline-end: 1px solid var(--line); }
+.shell__side .shell__brand { padding-inline-start: var(--s2); margin: 0; }
+.shell__side .shell__items { display: grid; gap: var(--s1); }
+.shell__side .shell__item { gap: var(--s3); min-height: var(--target); padding: var(--s1) var(--s3); border-radius: var(--r-control); }
+.shell__side .shell__item:hover { background: var(--surface-2); }
+.shell__side .shell__item[aria-current] { background: var(--ice); color: var(--on-ice); }
+.shell__side-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin-block-start: auto; }
+.shell__me-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell__side .shell__me { padding-inline-start: var(--s2); }
+@media (min-width: 72rem) { .shell--wide .shell__main { padding: var(--s6) var(--s7) var(--s7); } .shell__side { width: min(16rem, 30vw); } }
+
+.shell__offline { display: flex; align-items: center; gap: var(--s2); margin-block-end: var(--s4); padding: var(--s2) var(--s3); border-radius: var(--r-control); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--text-s); }
+.shell__update { margin-block-end: var(--s4); }

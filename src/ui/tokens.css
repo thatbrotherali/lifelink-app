@@ -1,0 +1,93 @@
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+
+/* Steel neutrals, one ice-blue accent, gunmetal plates. SOS has its own colour and nothing else uses it. */
+:root {
+  color-scheme: light;
+  --page: #e6ebee;
+  --surface: #fbfcfd;
+  --surface-2: #eef2f4;
+  --line: #ccd5da;
+  --control-line: #6b7a85;
+  --ink: #17222a;
+  --ink-2: #475660;
+  --accent: #0d5a78;
+  --accent-hover: #0a4760;
+  --on-accent: #ffffff;
+  --ice: #cbe7f2;
+  --on-ice: #0a3f55;
+  --plate: #26323a;
+  --plate-2: #33424c;
+  --plate-line: #51626d;
+  --on-plate: #f1f5f7;
+  --on-plate-2: #bccad2;
+  --plate-ice: #8fd3ee;
+  --plate-steel: #dfe6ea;
+  --sos: #9b2c1a;
+  --sos-soft: #f8e6e1;
+  --on-sos: #ffffff;
+  --danger: #9b2c1a;
+  --ok: #1d6644;
+  --ok-soft: #d9ede2;
+  --warn: #714600;
+  --warn-soft: #f7e8c8;
+  --scrim: rgb(15 24 30 / 55%);
+
+  --avatar-ice: #0d5a78;
+  --avatar-moss: #3c6140;
+  --avatar-clay: #8a4a2f;
+  --avatar-plum: #6f4270;
+  --avatar-sand: #6d5a1e;
+  --avatar-steel: #48586a;
+
+  --font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.625rem;
+
+  /* Spacing stays put when text grows, so that large text gets the room. */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  --r-control: 10px;
+  --r-panel: 14px;
+  --r-plate: 22px;
+  --target: 48px;
+  --quick: 160ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #182026;
+  --surface: #222c33;
+  --surface-2: #2b373f;
+  --line: #3c4a53;
+  --control-line: #8696a1;
+  --ink: #edf2f5;
+  --ink-2: #b4c2cb;
+  --accent: #94d5ee;
+  --accent-hover: #b4e2f4;
+  --on-accent: #0c2733;
+  --ice: #1f4557;
+  --on-ice: #d5eef8;
+  --plate: #2d3a43;
+  --plate-2: #3a4954;
+  --plate-line: #5f717d;
+  --on-plate-2: #c1ced6;
+  --sos: #ffb3a1;
+  --sos-soft: #4a2a24;
+  --on-sos: #3b0f06;
+  --danger: #ffb3a1;
+  --ok: #93d8b2;
+  --ok-soft: #1d4030;
+  --warn: #f1cd86;
+  --warn-soft: #46371a;
+  --scrim: rgb(5 10 13 / 65%);
+}
