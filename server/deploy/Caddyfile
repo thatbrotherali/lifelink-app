@@ -1,5 +1,7 @@
 {
 	admin off
+	# Let's Encrypt only. Otherwise Caddy would also try a second company.
+	cert_issuer acme
 	servers {
 		timeouts {
 			read_header 10s
