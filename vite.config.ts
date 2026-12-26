@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import { serveMedia } from './scripts/serve-media.ts';
 
 export default defineConfig({
   // Relative, so the built app runs from any folder on any static host.
@@ -10,6 +11,7 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '0.0.0') },
   plugins: [
     react(),
+    serveMedia(),
     VitePWA({
       // "prompt": a new version waits until the member chooses to update.
       registerType: 'prompt',
@@ -34,8 +36,8 @@ export default defineConfig({
       workbox: {
         cacheId: 'lifelink',
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,json,wasm}'],
-        // The messaging software is large and only some members use it. It is kept when first used, below.
-        globIgnores: ['sw-notifications.js', '**/messaging-*', '**/*.wasm'],
+        // Music never comes with the app. The messaging software is large and only some members use it. It is kept when first used, below.
+        globIgnores: ['sw-*.js', 'media/**', '**/messaging-*', '**/*.wasm'],
         runtimeCaching: [
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/(messaging-[^/]+|[^/]+\.wasm)$/.test(url.pathname),
@@ -47,7 +49,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
-        importScripts: ['sw-notifications.js'],
+        importScripts: ['sw-notifications.js', 'sw-music.js'],
       },
     }),
   ],
@@ -58,7 +60,7 @@ export default defineConfig({
       output: {
         // The name is how the service worker below tells the messaging software from the rest of the app.
         chunkFileNames: ({ moduleIds }) =>
-          moduleIds.some((id) => /node_modules[\\/](matrix-js-sdk|@matrix-org|jsqr)[\\/]/.test(id)) ? 'assets/messaging-[name]-[hash].js' : 'assets/[name]-[hash].js',
+          moduleIds.some((id) => /node_modules[\\/](matrix-js-sdk|@matrix-org)[\\/]/.test(id)) ? 'assets/messaging-[name]-[hash].js' : 'assets/[name]-[hash].js',
       },
     },
     chunkSizeWarningLimit: 2000,

@@ -16,6 +16,7 @@ export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, co
   (a, b) => a.order - b.order,
 );
 
+export const dockModules = modules.filter((m) => m.Dock);
 export const mainModules = modules.filter((m) => (m.placement ?? 'main') === 'main');
 export const sosModule = modules.find((m) => m.placement === 'sos');
 export const meModule = modules.find((m) => m.placement === 'me');

@@ -62,6 +62,15 @@ export function createWebPlatform(): Platform {
   return {
     share: {
       copy,
+      canShareFile: (file) => typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] }) === true,
+      async shareFile(file) {
+        try {
+          await navigator.share({ files: [file] });
+          return 'shared';
+        } catch (error) {
+          return (error as Error).name === 'AbortError' ? 'cancelled' : 'failed';
+        }
+      },
       async share(content) {
         if (navigator.share) {
           try {

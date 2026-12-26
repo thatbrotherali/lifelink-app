@@ -18,6 +18,10 @@ export interface ShareService {
   /** Opens the device's share sheet, or copies the text where there is none. */
   share(content: { title?: string; text: string; url?: string }): Promise<ShareOutcome>;
   copy(text: string): Promise<boolean>;
+  /** Whether the device's share sheet takes this file. */
+  canShareFile(file: File): boolean;
+  /** Opens the share sheet with a file. It never falls back to anything else. */
+  shareFile(file: File): Promise<Exclude<ShareOutcome, 'copied'>>;
 }
 
 export type PermissionState = 'unsupported' | 'ask' | 'granted' | 'denied';

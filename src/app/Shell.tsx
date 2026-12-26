@@ -1,11 +1,12 @@
 import { ChevronLeft, Ellipsis, House, LockKeyhole, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router';
-import { useProfile, useSettings, useT, useVaultStatus, vault } from '@/core';
+import { interruptSound, useProfile, useSettings, useT, useVaultStatus, vault } from '@/core';
 import { updates, useOnline, useUpdate } from '@/platform';
 import { Avatar, Banner, Button, IconButton, RingsMark, useToast, type IconType } from '@/ui';
+import { ModuleBoundary } from './ErrorBoundary';
 import { barModules } from './nav';
-import { mainModules, meModule, sosModule } from './registry';
+import { dockModules, mainModules, meModule, sosModule } from './registry';
 import './shell.css';
 
 /** Side navigation or bottom bar. Very large text needs more room before a side column fits. */
@@ -32,6 +33,9 @@ export function Shell({ bare, children }: { bare?: boolean; children: ReactNode 
   const first = useRef(true);
   const online = useOnline();
   useNotificationTaps();
+  // Whoever opens SOS needs to be heard and to hear.
+  const onSos = sosModule !== undefined && pathname.startsWith(`/${sosModule.id}`);
+  useEffect(() => (onSos ? interruptSound('sos') : undefined), [onSos]);
 
   // A new page starts at the top, with the screen reader on its heading.
   useEffect(() => {
@@ -69,7 +73,21 @@ export function Shell({ bare, children }: { bare?: boolean; children: ReactNode 
         <UpdatePrompt />
         <div className="ll-page">{children}</div>
       </main>
+      {!bare && <Docks />}
       {!wide && !bare && <BottomBar />}
+    </div>
+  );
+}
+
+/** Strips such as the music player. Takes no room while empty. */
+function Docks() {
+  const t = useT();
+  return (
+    <div className="shell__dock">
+      {dockModules.map((m) => {
+        const Dock = m.Dock!;
+        return <ModuleBoundary key={m.id} name={t(m.nameKey)} compact><Dock /></ModuleBoundary>;
+      })}
     </div>
   );
 }

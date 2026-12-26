@@ -1,0 +1,230 @@
+{
+ "artist": "That Brother Ali",
+ "writer": "Shareef Ali Rashada",
+ "rights": "℗ Shareef Ali Rashada. Free to listen; licence needed for use in anything that earns money.",
+ "albums": [
+  {
+   "id": "anthology-1",
+   "title": "Anthology, Vol. 1: Music, Songs and Experimental Grooves",
+   "year": 2016,
+   "missing": [
+    "Trio"
+   ]
+  },
+  {
+   "id": "ease-your-mind",
+   "title": "Music to Ease Your Mind",
+   "year": 2013,
+   "missing": []
+  }
+ ],
+ "tracks": [
+  {
+   "id": "rejoice",
+   "title": "Rejoice!",
+   "file": "media/music/rejoice.mp3",
+   "seconds": 101,
+   "bytes": 1416607,
+   "anthologyTrack": 1,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "feeling-you",
+   "title": "Feeling You",
+   "file": "media/music/feeling-you.mp3",
+   "seconds": 229,
+   "bytes": 3207148,
+   "anthologyTrack": 2,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "marthas-gone-pt-2",
+   "title": "Martha's Gone Pt. 2",
+   "file": "media/music/marthas-gone-pt-2.mp3",
+   "seconds": 229,
+   "bytes": 3205327,
+   "anthologyTrack": 3,
+   "easeYourMindTrack": 3
+  },
+  {
+   "id": "softly-softly",
+   "title": "Softly, Softly",
+   "file": "media/music/softly-softly.mp3",
+   "seconds": 166,
+   "bytes": 2319928,
+   "anthologyTrack": 4,
+   "easeYourMindTrack": 9
+  },
+  {
+   "id": "pimpin-round-the-clock",
+   "title": "Pimpin Round the Clock",
+   "file": "media/music/pimpin-round-the-clock.mp3",
+   "seconds": 96,
+   "bytes": 1346770,
+   "anthologyTrack": 5,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "a-musical-message-reggae-mix",
+   "title": "A Musical Message (Reggae Mix)",
+   "file": "media/music/a-musical-message-reggae-mix.mp3",
+   "seconds": 223,
+   "bytes": 3122321,
+   "anthologyTrack": 6,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "from-adamus",
+   "title": "From Adamus",
+   "file": "media/music/from-adamus.mp3",
+   "seconds": 194,
+   "bytes": 2718553,
+   "anthologyTrack": 7,
+   "easeYourMindTrack": 1
+  },
+  {
+   "id": "feel-just-like-home",
+   "title": "Feel Just Like Home",
+   "file": "media/music/feel-just-like-home.mp3",
+   "seconds": 127,
+   "bytes": 1778676,
+   "anthologyTrack": 8,
+   "easeYourMindTrack": 5
+  },
+  {
+   "id": "breathe",
+   "title": "Breathe",
+   "file": "media/music/breathe.mp3",
+   "seconds": 264,
+   "bytes": 3700492,
+   "anthologyTrack": 9,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "thru-the-4th-dimension",
+   "title": "Thru the 4th Dimension",
+   "file": "media/music/thru-the-4th-dimension.mp3",
+   "seconds": 286,
+   "bytes": 4002221,
+   "anthologyTrack": 10,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "party-at-my-fathers-house",
+   "title": "Party at My Father's House",
+   "file": "media/music/party-at-my-fathers-house.mp3",
+   "seconds": 244,
+   "bytes": 3413425,
+   "anthologyTrack": 11,
+   "easeYourMindTrack": 8
+  },
+  {
+   "id": "planetary-breakthru",
+   "title": "Planetary Breakthru",
+   "file": "media/music/planetary-breakthru.mp3",
+   "seconds": 136,
+   "bytes": 1907407,
+   "anthologyTrack": 12,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "strange-remix",
+   "title": "Strange (Remix)",
+   "file": "media/music/strange-remix.mp3",
+   "seconds": 165,
+   "bytes": 2306763,
+   "anthologyTrack": 14,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "nows-the-time-to-take-control",
+   "title": "Now's the Time to Take Control",
+   "file": "media/music/nows-the-time-to-take-control.mp3",
+   "seconds": 232,
+   "bytes": 3249589,
+   "anthologyTrack": 15,
+   "easeYourMindTrack": 4
+  },
+  {
+   "id": "attempted-jazzercide",
+   "title": "Attempted Jazzercide",
+   "file": "media/music/attempted-jazzercide.mp3",
+   "seconds": 122,
+   "bytes": 1710654,
+   "anthologyTrack": 16,
+   "easeYourMindTrack": 7
+  },
+  {
+   "id": "a-pleasant-surprise",
+   "title": "A Pleasant Surprise",
+   "file": "media/music/a-pleasant-surprise.mp3",
+   "seconds": 166,
+   "bytes": 2330538,
+   "anthologyTrack": 17,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "the-journey",
+   "title": "The Journey",
+   "file": "media/music/the-journey.mp3",
+   "seconds": 118,
+   "bytes": 1653593,
+   "anthologyTrack": 18,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "ucmf",
+   "title": "UCMF",
+   "file": "media/music/ucmf.mp3",
+   "seconds": 123,
+   "bytes": 1726363,
+   "anthologyTrack": 19,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "sunshines-coming-soon",
+   "title": "Sunshine's Coming Soon",
+   "file": "media/music/sunshines-coming-soon.mp3",
+   "seconds": 152,
+   "bytes": 2125376,
+   "anthologyTrack": 20,
+   "easeYourMindTrack": 6
+  },
+  {
+   "id": "friday-afternoon",
+   "title": "Friday Afternoon",
+   "file": "media/music/friday-afternoon.mp3",
+   "seconds": 310,
+   "bytes": 4336844,
+   "anthologyTrack": 21,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "nowhere-to-go",
+   "title": "Nowhere to Go",
+   "file": "media/music/nowhere-to-go.mp3",
+   "seconds": 106,
+   "bytes": 1486098,
+   "anthologyTrack": 22,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "gyaotf",
+   "title": "GYAOTF",
+   "file": "media/music/gyaotf.mp3",
+   "seconds": 194,
+   "bytes": 2712331,
+   "anthologyTrack": 23,
+   "easeYourMindTrack": null
+  },
+  {
+   "id": "its-a-new-year-its-time-to-get-down",
+   "title": "It's a New Year, It's Time to Get Down",
+   "file": "media/music/its-a-new-year-its-time-to-get-down.mp3",
+   "seconds": 140,
+   "bytes": 1956432,
+   "anthologyTrack": 24,
+   "easeYourMindTrack": 2
+  }
+ ]
+}
