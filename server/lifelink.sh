@@ -342,9 +342,9 @@ programs() { grep '^[A-Z_]*=' | sort; }
 use_version() { # use_version <commit>: everything after this runs that version's own files
   git -C "$APP" checkout -q --detach "$1" && "$APP/server/install.sh" --refresh
 }
-start_version() { "$APP/server/lifelink.sh" start-version; }
-# Called in the version that is to run.
-start_version_here() { dc pull -q --policy missing && start_all && retry 12 5 https_answers; }
+# Both run the lifelink.sh of the version that is in place at that moment.
+fetch_programs() { "$APP/server/lifelink.sh" programs-of-this-version; }
+start_version() { "$APP/server/lifelink.sh" start-this-version; }
 
 update() {
   local old new saved here=$APP/server/versions.env
@@ -374,7 +374,13 @@ update() {
     printf 'OLD=%s\nNEW=%s\nBACKUP=%s\n' "$old" "$new" "$saved" >"$MARK"
   fi
 
-  if use_version "$new" && start_version; then
+  if ! use_version "$new" || ! fetch_programs; then
+    # Nothing was stopped so far.
+    use_version "$old" || die "the old version could not be put back. Ask for help. The backup is $saved"
+    rm -f "$MARK"
+    die 'the new version could not be downloaded. Try again tomorrow. The old version is still running and nothing was lost.'
+  fi
+  if start_version; then
     rm -f "$MARK"
     say "Updated to version $(version_of "$here" LIFELINK_SERVER), and it works."
     docker image prune -af --filter 'until=720h' >/dev/null 2>&1 || true
@@ -435,7 +441,8 @@ case $COMMAND in
     { grep -v '^TRUST_DNS=' "$CONF" && say 'TRUST_DNS=yes'; } >"$CONF.next" && mv "$CONF.next" "$CONF"
     say 'Noted. The setup goes on within a minute or two.'
     ;;
-  start-version) start_version_here ;;
+  programs-of-this-version) dc pull -q --policy missing ;;
+  start-this-version) start_all && retry 12 5 https_answers ;;
   *) help && die "there is no command \"$COMMAND\"." ;;
 esac
 exit

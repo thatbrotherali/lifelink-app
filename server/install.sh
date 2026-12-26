@@ -239,6 +239,7 @@ finish() {
   progress 'Ready. Check it with: lifelink test'
   exec 9>&-
   "$APP/server/lifelink.sh" backup || warn 'the first backup failed. Try: lifelink backup'
+  systemctl start --no-block apt-daily-upgrade.service || true # Today's security updates now, not tomorrow.
 }
 
 [ "$(id -u)" = 0 ] || die 'start this with sudo.'
