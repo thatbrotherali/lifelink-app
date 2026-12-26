@@ -31,7 +31,7 @@ progress() {
   printf '%s\n' "$*" >"$STATE/progress"
 }
 setting() { sed -n "s/^$1=//p" "$CONF" 2>/dev/null | tail -n 1; }
-version_of() { sed -n "s/^$2=//p" "$1" | tail -n 1; }
+version_of() { sed -n "s/^$2=//p" "$1" 2>/dev/null | tail -n 1 || true; }
 # retry <times> <seconds between> command...
 retry() {
   local times=$1 wait=$2 i
