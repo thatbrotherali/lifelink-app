@@ -8,6 +8,9 @@ interface Spy {
 const watch = (m: Member) => m.context.addInitScript(() => {
   const w = window as unknown as Spy;
   w.spy = { configs: [], peers: [] };
+  // Chromium's second pretend camera sends no pictures through a call (tried without LifeLink too). Leave it out.
+  const list = navigator.mediaDevices.enumerateDevices.bind(navigator.mediaDevices);
+  navigator.mediaDevices.enumerateDevices = async () => (await list()).filter((d) => d.label !== 'fake_device_1');
   const Real = window.RTCPeerConnection;
   window.RTCPeerConnection = class extends Real {
     constructor(config?: RTCConfiguration) {

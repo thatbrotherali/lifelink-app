@@ -21,7 +21,7 @@ export default defineConfig({
     launchOptions: {
       executablePath: process.env.LIFELINK_CHROMIUM || undefined,
       args: [
-        '--use-fake-device-for-media-stream=device-count=2',
+        '--use-fake-device-for-media-stream=device-count=3',
         '--use-fake-ui-for-media-stream',
         '--autoplay-policy=no-user-gesture-required',
         // Test machines often have no multicast, which these hidden local names need.

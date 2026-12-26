@@ -367,7 +367,6 @@ test('wrong invitation, taken name, used invitation, sign out, two windows', asy
 
   const other = await device();
   await firstRun(other.page, { name: 'Late', passcode: PASSCODE });
-  await toServer(other.page);
   await expect(signUp(other.page, `late${Date.now()}`, once)).rejects.toThrow();
   await expect(other.page.getByText('That invitation is not valid.')).toBeVisible();
 });

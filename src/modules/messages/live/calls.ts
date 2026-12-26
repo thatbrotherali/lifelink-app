@@ -2,6 +2,7 @@
 import type { MatrixCall, MatrixClient } from 'matrix-js-sdk';
 import { createNewMatrixCall } from 'matrix-js-sdk';
 import { CallErrorCode, CallEvent, CallState } from 'matrix-js-sdk/lib/webrtc/call.js';
+import { CallFeedEvent, type CallFeed } from 'matrix-js-sdk/lib/webrtc/callFeed.js';
 import { CallEventHandlerEvent } from 'matrix-js-sdk/lib/webrtc/callEventHandler.js';
 import { noteActivity, t } from '@/core';
 import { platform } from '@/platform';
@@ -44,6 +45,8 @@ export class Calls {
   private call: MatrixCall | undefined;
   private since: number | undefined;
   private cameras = 0;
+  /** The other side's sound and picture, watched for being switched off and on. */
+  private feed: CallFeed | undefined;
   private accepted = false;
   private refused = false;
   private wasConnected = false;
@@ -121,7 +124,8 @@ export class Calls {
     this.stopTone = undefined;
     clearInterval(this.awake);
     this.call?.removeAllListeners();
-    this.call = undefined;
+    this.feed?.off(CallFeedEvent.MuteStateChanged, this.update);
+    this.call = this.feed = undefined;
     this.since = undefined;
     this.accepted = this.refused = this.wasConnected = false;
     this.problem = undefined;
@@ -143,6 +147,11 @@ export class Calls {
     if (!call) return;
     const { state } = call;
     const ended = state === CallState.Ended;
+    if (this.feed !== call.remoteUsermediaFeed) {
+      this.feed?.off(CallFeedEvent.MuteStateChanged, this.update);
+      this.feed = call.remoteUsermediaFeed;
+      this.feed?.on(CallFeedEvent.MuteStateChanged, this.update);
+    }
     if (state === CallState.Connected && !this.since) {
       this.since = Date.now();
       this.wasConnected = true;
