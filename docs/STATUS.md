@@ -1,7 +1,7 @@
 # Status
 - 1a Specification, shell, design: published
 - 1b Messages and calls, Learn: built, merged and published (26 Dec 2026). Messages has no public server yet
-- 2a SOS, Wellbeing, Create & enjoy, Community, Brain training: built, merged and published (26 Dec 2026). Chat server setup: see server/DEPLOY.md
+- 2a SOS, Wellbeing, Create & enjoy, Community, Brain training: published. Chat server setup: written, tested without a real server (26 Dec 2026)
 - 2b Independent review and packaging: not started
 
 Open points
