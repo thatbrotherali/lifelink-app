@@ -1,4 +1,4 @@
-import { BookMarked, FolderOpen, NotebookPen, Search } from 'lucide-react';
+import { BookMarked, Brain, FolderOpen, NotebookPen, Search } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { formatDate, useStore, useT } from '@/core';
@@ -58,6 +58,12 @@ export default function LearnPage() {
               <ListRow icon={BookMarked} title={t('learn.mine')} detail={t('learn.mine.detail')} to="/learn/mine" />
               <ListRow icon={FolderOpen} title={t('learn.files')} detail={t('learn.files.detail')} to="/learn/files" />
               <ListRow icon={NotebookPen} title={t('learn.notes')} detail={t('learn.notes.detail')} to="/learn/notes" />
+            </ul>
+          </section>
+          <section aria-labelledby="learn-games" className="learn-yours">
+            <h2 id="learn-games">{t('learn.games.name')}</h2>
+            <ul className="ll-list ll-card ll-card--flush">
+              <ListRow icon={Brain} title={t('learn.games.row')} detail={t('learn.games.credit')} to="/learn/games" />
             </ul>
           </section>
         </div>

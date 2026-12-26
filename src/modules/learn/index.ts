@@ -20,13 +20,18 @@ const module: LifeLinkModule = {
     { path: 'course/:course', load: () => import('./pages/CoursePage') },
     { path: 'course/:course/:lesson/done', load: () => import('./pages/LessonDonePage') },
     { path: 'course/:course/:lesson/:step', load: () => import('./pages/LessonPage') },
+    { path: 'games', load: () => import('./games/pages/GamesPage') },
+    { path: 'games/decision', load: () => import('./games/pages/DecisionPage') },
+    { path: 'games/memory', load: () => import('./games/pages/MemoryPage') },
+    { path: 'games/focus', load: () => import('./games/pages/FocusPage') },
+    { path: 'games/results', load: () => import('./games/pages/ResultsPage') },
     { path: 'files', load: () => import('./pages/FilesPage') },
     { path: 'file/:file', load: () => import('./pages/FilePage') },
     { path: 'file/:file/:page', load: () => import('./pages/ReaderPage') },
   ],
   HomeCard: lazy(() => import('./parts/HomeCard')),
   strings,
-  stores: { progress: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
+  stores: { games: 'standard', gamePrefs: 'standard', progress: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
 };
 
 export default module;
