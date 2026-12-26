@@ -1,0 +1,870 @@
+[
+  {
+    "id": "digital-1-1",
+    "subject": "digital",
+    "band": 1,
+    "skill": "opening an app",
+    "prompt": "How do you open an app on a phone?",
+    "options": [
+      {
+        "text": "Press the power button",
+        "right": false
+      },
+      {
+        "text": "Press the volume button",
+        "right": false
+      },
+      {
+        "text": "Turn the phone over",
+        "right": false
+      },
+      {
+        "text": "Tap its picture",
+        "right": true
+      }
+    ],
+    "why": "Each app has a small picture on the screen. Tap it once and the app opens."
+  },
+  {
+    "id": "digital-1-2",
+    "subject": "digital",
+    "band": 1,
+    "skill": "charging",
+    "prompt": "The battery is low. What should you do?",
+    "options": [
+      {
+        "text": "Make the screen brighter",
+        "right": false
+      },
+      {
+        "text": "Plug in the charger",
+        "right": true
+      },
+      {
+        "text": "Open more apps",
+        "right": false
+      },
+      {
+        "text": "Turn up the sound",
+        "right": false
+      }
+    ],
+    "why": "The charger fills the battery. A bright screen, more apps and loud sound all use the battery faster."
+  },
+  {
+    "id": "digital-1-3",
+    "subject": "digital",
+    "band": 1,
+    "skill": "scrolling",
+    "prompt": "You read a page on a phone. How do you see the words lower down?",
+    "options": [
+      {
+        "text": "Tap hard on the last word",
+        "right": false
+      },
+      {
+        "text": "Press the volume button",
+        "right": false
+      },
+      {
+        "text": "Turn the phone off and on",
+        "right": false
+      },
+      {
+        "text": "Slide a finger up the screen",
+        "right": true
+      }
+    ],
+    "why": "When you slide your finger up, the page moves up too. Then you see what is below."
+  },
+  {
+    "id": "digital-1-4",
+    "subject": "digital",
+    "band": 1,
+    "skill": "sound",
+    "prompt": "A video is too quiet. What do you press?",
+    "options": [
+      {
+        "text": "The volume button",
+        "right": true
+      },
+      {
+        "text": "The power button",
+        "right": false
+      },
+      {
+        "text": "The camera button",
+        "right": false
+      },
+      {
+        "text": "The back button",
+        "right": false
+      }
+    ],
+    "why": "The volume button makes the sound louder or softer."
+  },
+  {
+    "id": "digital-1-5",
+    "subject": "digital",
+    "band": 1,
+    "skill": "fixing a typing mistake",
+    "prompt": "On a phone, you type a wrong letter. Which key takes it away?",
+    "options": [
+      {
+        "text": "The space key",
+        "right": false
+      },
+      {
+        "text": "The delete key",
+        "right": true
+      },
+      {
+        "text": "The enter key",
+        "right": false
+      },
+      {
+        "text": "The shift key",
+        "right": false
+      }
+    ],
+    "why": "The delete key takes away the last letter. The space key only adds a gap."
+  },
+  {
+    "id": "digital-2-1",
+    "subject": "digital",
+    "band": 2,
+    "skill": "mobile data and Wi-Fi",
+    "prompt": "You are at home. You want to use less mobile data. What should you use?",
+    "options": [
+      {
+        "text": "Wi-Fi",
+        "right": true
+      },
+      {
+        "text": "Bluetooth",
+        "right": false
+      },
+      {
+        "text": "A hotspot on your phone",
+        "right": false
+      },
+      {
+        "text": "A brighter screen",
+        "right": false
+      }
+    ],
+    "why": "On Wi-Fi, the internet comes through your home connection. A hotspot on your phone uses up your mobile data."
+  },
+  {
+    "id": "digital-2-2",
+    "subject": "digital",
+    "band": 2,
+    "skill": "strong passwords",
+    "prompt": "Which password is the hardest to guess?",
+    "options": [
+      {
+        "text": "Password123",
+        "right": false
+      },
+      {
+        "text": "Maria1990",
+        "right": false
+      },
+      {
+        "text": "kettle-moss-violin-9",
+        "right": true
+      },
+      {
+        "text": "1234567890",
+        "right": false
+      }
+    ],
+    "why": "Long passwords made of words that do not belong together are hard to guess. Names, dates and simple patterns are tried first."
+  },
+  {
+    "id": "digital-2-3",
+    "subject": "digital",
+    "band": 2,
+    "skill": "finding your files",
+    "prompt": "You took a photo last week. Where should you look for it?",
+    "options": [
+      {
+        "text": "In the phone settings",
+        "right": false
+      },
+      {
+        "text": "In the web browser",
+        "right": false
+      },
+      {
+        "text": "In the app store",
+        "right": false
+      },
+      {
+        "text": "In the photos app",
+        "right": true
+      }
+    ],
+    "why": "Photos you take are kept in the photos app, with the newest ones together."
+  },
+  {
+    "id": "digital-2-4",
+    "subject": "digital",
+    "band": 2,
+    "skill": "searching the web",
+    "prompt": "You want to know when a museum is open on Sunday. What is best to type?",
+    "options": [
+      {
+        "text": "the museum in the city I like",
+        "right": false
+      },
+      {
+        "text": "city museum Sunday opening hours",
+        "right": true
+      },
+      {
+        "text": "is it open on Sunday",
+        "right": false
+      },
+      {
+        "text": "museum pictures and history",
+        "right": false
+      }
+    ],
+    "why": "Use the few words that matter most: which place, which day and what you want to know."
+  },
+  {
+    "id": "digital-2-5",
+    "subject": "digital",
+    "band": 2,
+    "skill": "group messages",
+    "prompt": "You reply in a group chat. Who can read it?",
+    "options": [
+      {
+        "text": "Everyone in the group",
+        "right": true
+      },
+      {
+        "text": "Only the last person who wrote",
+        "right": false
+      },
+      {
+        "text": "Only the people you know",
+        "right": false
+      },
+      {
+        "text": "Only the person who made the group",
+        "right": false
+      }
+    ],
+    "why": "A group chat is shared. To write to one person only, open a chat with just that person."
+  },
+  {
+    "id": "digital-3-1",
+    "subject": "digital",
+    "band": 3,
+    "skill": "suspicious messages",
+    "prompt": "A message says: \"Pay a small fee in one hour or lose your parcel. Tap here.\" You do expect a parcel. What is safest?",
+    "options": [
+      {
+        "text": "Tap the link to see if it is real",
+        "right": false
+      },
+      {
+        "text": "Reply to ask who has sent it",
+        "right": false
+      },
+      {
+        "text": "Look on the delivery firm's own site",
+        "right": true
+      },
+      {
+        "text": "Pay it, as the fee is small",
+        "right": false
+      }
+    ],
+    "why": "Hurry and a link are signs of a trick. Find the firm's own site or app yourself, not through the message."
+  },
+  {
+    "id": "digital-3-2",
+    "subject": "digital",
+    "band": 3,
+    "skill": "app permissions",
+    "prompt": "A torch app asks to see your contacts. What is the best choice?",
+    "options": [
+      {
+        "text": "Allow, as the light needs them to work",
+        "right": false
+      },
+      {
+        "text": "Allow, as every app has been checked",
+        "right": false
+      },
+      {
+        "text": "Refuse, then delete all your contacts",
+        "right": false
+      },
+      {
+        "text": "Refuse, as a torch does not need them",
+        "right": true
+      }
+    ],
+    "why": "A torch only needs the light. If an app asks for things it does not need, you can say no."
+  },
+  {
+    "id": "digital-3-3",
+    "subject": "digital",
+    "band": 3,
+    "skill": "sharing a link",
+    "prompt": "You share a link to an online document. Then you fix a mistake in it. What will a friend see on opening the link?",
+    "options": [
+      {
+        "text": "The first version",
+        "right": false
+      },
+      {
+        "text": "The fixed version",
+        "right": true
+      },
+      {
+        "text": "Both versions, side by side",
+        "right": false
+      },
+      {
+        "text": "An empty page",
+        "right": false
+      }
+    ],
+    "why": "A link leads to the one shared document, not to a copy. Your friend sees it as it is now."
+  },
+  {
+    "id": "digital-3-4",
+    "subject": "digital",
+    "band": 3,
+    "skill": "freeing storage",
+    "figure": {
+      "kind": "bars",
+      "caption": "Space used on Tao's phone (GB)",
+      "bars": [
+        {
+          "label": "Videos",
+          "value": 41
+        },
+        {
+          "label": "Apps",
+          "value": 14
+        },
+        {
+          "label": "Music",
+          "value": 6
+        },
+        {
+          "label": "Messages",
+          "value": 2
+        }
+      ]
+    },
+    "prompt": "Tao's phone is nearly full. Which step frees the most space?",
+    "options": [
+      {
+        "text": "Moving videos to a computer",
+        "right": true
+      },
+      {
+        "text": "Deleting all the messages",
+        "right": false
+      },
+      {
+        "text": "Closing all the open apps",
+        "right": false
+      },
+      {
+        "text": "Turning the phone off and on",
+        "right": false
+      }
+    ],
+    "why": "Videos take up the most space here. Closing apps or turning the phone off does not remove what is stored."
+  },
+  {
+    "id": "digital-3-5",
+    "subject": "digital",
+    "band": 3,
+    "skill": "security codes",
+    "prompt": "Someone calls and says, \"I am from your bank.\" They want the code just sent to your phone. What should you do?",
+    "options": [
+      {
+        "text": "Read it out if they know your name",
+        "right": false
+      },
+      {
+        "text": "Give them only half of the code",
+        "right": false
+      },
+      {
+        "text": "Ask them to send a different code",
+        "right": false
+      },
+      {
+        "text": "End the call and keep the code",
+        "right": true
+      }
+    ],
+    "why": "The code is a key to your account. A real bank will not ask you to read it out. Call the bank on a number you trust."
+  },
+  {
+    "id": "digital-4-1",
+    "subject": "digital",
+    "band": 4,
+    "skill": "checking a claim",
+    "prompt": "A post says that a common fruit cures an illness. What is the best way to check?",
+    "options": [
+      {
+        "text": "Count how often it was shared",
+        "right": false
+      },
+      {
+        "text": "See if the photos look real",
+        "right": false
+      },
+      {
+        "text": "See what health services say",
+        "right": true
+      },
+      {
+        "text": "Ask the person who posted it",
+        "right": false
+      }
+    ],
+    "why": "Shares and photos show that a post is popular, not that it is true. Health services look at all the evidence."
+  },
+  {
+    "id": "digital-4-2",
+    "subject": "digital",
+    "band": 4,
+    "skill": "choosing a tool",
+    "prompt": "You list your costs each month. You want the total to update by itself when one cost changes. Which tool is best?",
+    "options": [
+      {
+        "text": "A photo album",
+        "right": false
+      },
+      {
+        "text": "A spreadsheet",
+        "right": true
+      },
+      {
+        "text": "A slide show",
+        "right": false
+      },
+      {
+        "text": "A notes page",
+        "right": false
+      }
+    ],
+    "why": "A spreadsheet can hold a sum that works itself out again each time a number changes."
+  },
+  {
+    "id": "digital-4-3",
+    "subject": "digital",
+    "band": 4,
+    "skill": "backing up",
+    "prompt": "Which of these protects your photos if your phone is lost?",
+    "options": [
+      {
+        "text": "A copy in online storage",
+        "right": true
+      },
+      {
+        "text": "A second folder on the phone",
+        "right": false
+      },
+      {
+        "text": "An album of your favourites",
+        "right": false
+      },
+      {
+        "text": "A lock code on the phone",
+        "right": false
+      }
+    ],
+    "why": "A backup must be kept somewhere else. Folders and albums on the phone are lost with it, and a lock code keeps nothing for you."
+  },
+  {
+    "id": "digital-4-4",
+    "subject": "digital",
+    "band": 4,
+    "skill": "email and privacy",
+    "prompt": "You email 40 people who do not know each other. How do you keep their addresses private?",
+    "options": [
+      {
+        "text": "Put the addresses in Cc",
+        "right": false
+      },
+      {
+        "text": "Put the addresses in To",
+        "right": false
+      },
+      {
+        "text": "Put the addresses in Bcc",
+        "right": true
+      },
+      {
+        "text": "Put them in the subject line",
+        "right": false
+      }
+    ],
+    "why": "People in Bcc get the email, but the others cannot see their addresses. Everyone can see To and Cc."
+  },
+  {
+    "id": "digital-4-5",
+    "subject": "digital",
+    "band": 4,
+    "skill": "adverts in search results",
+    "prompt": "The first result of a web search is marked \"Sponsored\". What does this tell you?",
+    "options": [
+      {
+        "text": "It is the most trusted result",
+        "right": false
+      },
+      {
+        "text": "Experts have checked the page",
+        "right": false
+      },
+      {
+        "text": "Most people choose this result",
+        "right": false
+      },
+      {
+        "text": "Someone paid to have it there",
+        "right": true
+      }
+    ],
+    "why": "It is an advert. It may still be useful, but it is first because of payment, not because it is the best answer."
+  },
+  {
+    "id": "digital-5-1",
+    "subject": "digital",
+    "band": 5,
+    "skill": "narrowing down a fault",
+    "prompt": "A website will not open on your laptop. It opens on your phone, on the same Wi-Fi. Where is the fault most likely to be?",
+    "options": [
+      {
+        "text": "In the Wi-Fi router",
+        "right": false
+      },
+      {
+        "text": "In the laptop",
+        "right": true
+      },
+      {
+        "text": "In the website",
+        "right": false
+      },
+      {
+        "text": "In the internet service",
+        "right": false
+      }
+    ],
+    "why": "The phone uses the same router, service and website, and it works. The one thing that is different is the laptop."
+  },
+  {
+    "id": "digital-5-2",
+    "subject": "digital",
+    "band": 5,
+    "skill": "copying a formula",
+    "figure": {
+      "kind": "table",
+      "caption": "Part of a spreadsheet",
+      "head": [
+        "",
+        "A",
+        "B",
+        "C"
+      ],
+      "rows": [
+        [
+          "1",
+          "Price",
+          "0.2",
+          "Fee"
+        ],
+        [
+          "2",
+          "50",
+          "",
+          "=A2*$B$1"
+        ],
+        [
+          "3",
+          "80",
+          "",
+          "?"
+        ]
+      ]
+    },
+    "prompt": "The formula in C2 is copied down to C3. What will C3 say?",
+    "options": [
+      {
+        "text": "=A3*$B$1",
+        "right": true
+      },
+      {
+        "text": "=A2*$B$1",
+        "right": false
+      },
+      {
+        "text": "=A3*$B$2",
+        "right": false
+      },
+      {
+        "text": "=A3*B2",
+        "right": false
+      }
+    ],
+    "why": "A2 moves down with the formula and becomes A3. The $ signs hold B1 in place, so it stays the same."
+  },
+  {
+    "id": "digital-5-3",
+    "subject": "digital",
+    "band": 5,
+    "skill": "after a leak",
+    "prompt": "A site you use says its passwords have leaked. You use the same password on other sites. What should you do first?",
+    "options": [
+      {
+        "text": "Change it on the leaked site only",
+        "right": false
+      },
+      {
+        "text": "Close the account and do no more",
+        "right": false
+      },
+      {
+        "text": "Change it on every site that uses it",
+        "right": true
+      },
+      {
+        "text": "Wait to see if anything goes wrong",
+        "right": false
+      }
+    ],
+    "why": "People who steal passwords try them on many other sites. Give each site its own new password."
+  },
+  {
+    "id": "digital-5-4",
+    "subject": "digital",
+    "band": 5,
+    "skill": "combining filter rules",
+    "figure": {
+      "kind": "table",
+      "caption": "Four emails",
+      "head": [
+        "Email",
+        "From",
+        "File",
+        "Read yet?"
+      ],
+      "rows": [
+        [
+          "1",
+          "Amir",
+          "Yes",
+          "Read"
+        ],
+        [
+          "2",
+          "Sofia",
+          "No",
+          "Unread"
+        ],
+        [
+          "3",
+          "Luca",
+          "Yes",
+          "Unread"
+        ],
+        [
+          "4",
+          "Amir",
+          "No",
+          "Read"
+        ]
+      ]
+    },
+    "prompt": "A filter shows emails that are unread AND (from Amir OR with a file). Which email does it show?",
+    "options": [
+      {
+        "text": "Email 1",
+        "right": false
+      },
+      {
+        "text": "Email 2",
+        "right": false
+      },
+      {
+        "text": "Email 3",
+        "right": true
+      },
+      {
+        "text": "Email 4",
+        "right": false
+      }
+    ],
+    "why": "Only emails 2 and 3 are unread. Email 2 is not from Amir and has no file. Email 3 has a file, so it is shown."
+  },
+  {
+    "id": "digital-5-5",
+    "subject": "digital",
+    "band": 5,
+    "skill": "what a secure connection means",
+    "prompt": "A web address starts with https. What does this tell you?",
+    "options": [
+      {
+        "text": "The owner of the site is honest",
+        "right": false
+      },
+      {
+        "text": "Data is scrambled on its way",
+        "right": true
+      },
+      {
+        "text": "The site is free from viruses",
+        "right": false
+      },
+      {
+        "text": "The site keeps no data on you",
+        "right": false
+      }
+    ],
+    "why": "It protects what travels between you and the site. A dishonest site can use https too, so still check who runs it."
+  },
+  {
+    "id": "digital-6-1",
+    "subject": "digital",
+    "band": 6,
+    "skill": "tracing a loop",
+    "prompt": "x starts at 3. While x is less than 20: if x is odd, double it; if x is even, add 7. What is x at the end?",
+    "options": [
+      {
+        "text": "13",
+        "right": false
+      },
+      {
+        "text": "20",
+        "right": false
+      },
+      {
+        "text": "26",
+        "right": true
+      },
+      {
+        "text": "52",
+        "right": false
+      }
+    ],
+    "why": "3 is odd, so 6. 6 is even, so 13. 13 is odd, so 26. That is not less than 20, so it stops."
+  },
+  {
+    "id": "digital-6-2",
+    "subject": "digital",
+    "band": 6,
+    "skill": "public-key encryption",
+    "prompt": "Amara wants to send a message that only Bo can read. Which key should Amara use to lock it?",
+    "options": [
+      {
+        "text": "Bo's private key",
+        "right": false
+      },
+      {
+        "text": "Amara's public key",
+        "right": false
+      },
+      {
+        "text": "Amara's private key",
+        "right": false
+      },
+      {
+        "text": "Bo's public key",
+        "right": true
+      }
+    ],
+    "why": "What is locked with Bo's public key can only be opened with Bo's private key, and only Bo has that."
+  },
+  {
+    "id": "digital-6-3",
+    "subject": "digital",
+    "band": 6,
+    "skill": "database design",
+    "prompt": "A shop stores each customer's address again with every order. Why is one separate table of customers better?",
+    "options": [
+      {
+        "text": "Customers can no longer be deleted",
+        "right": false
+      },
+      {
+        "text": "The orders no longer need any keys",
+        "right": false
+      },
+      {
+        "text": "A new address is changed in one place",
+        "right": true
+      },
+      {
+        "text": "Each order can have its own address",
+        "right": false
+      }
+    ],
+    "why": "Repeated data can end up different in different places. Stored once and linked by a key, it only needs changing once."
+  },
+  {
+    "id": "digital-6-4",
+    "subject": "digital",
+    "band": 6,
+    "skill": "how fast a search is",
+    "prompt": "1,000 names are in order. You check the middle one and drop the half that cannot hold your name, again and again. About how many checks at most?",
+    "options": [
+      {
+        "text": "10",
+        "right": true
+      },
+      {
+        "text": "32",
+        "right": false
+      },
+      {
+        "text": "100",
+        "right": false
+      },
+      {
+        "text": "500",
+        "right": false
+      }
+    ],
+    "why": "Each check halves what is left: 1,000, 500, 250 and so on. 2 multiplied by itself 10 times is 1,024, so about 10."
+  },
+  {
+    "id": "digital-6-5",
+    "subject": "digital",
+    "band": 6,
+    "skill": "how names become addresses",
+    "prompt": "You can reach a site by its number (IP) address but not by its name. What is most likely to be failing?",
+    "options": [
+      {
+        "text": "The server with the site",
+        "right": false
+      },
+      {
+        "text": "The name look-up (DNS)",
+        "right": true
+      },
+      {
+        "text": "The cable to your router",
+        "right": false
+      },
+      {
+        "text": "The password of the site",
+        "right": false
+      }
+    ],
+    "why": "The site answers, so the server and your connection work. DNS turns names into number addresses, and that step is failing."
+  }
+]

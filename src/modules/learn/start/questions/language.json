@@ -1,0 +1,800 @@
+[
+  {
+    "id": "language-1-1",
+    "subject": "language",
+    "band": 1,
+    "skill": "finding a detail",
+    "passage": "Amina has a red bag and a blue box. Her keys are in the box.",
+    "prompt": "Where are the keys?",
+    "options": [
+      {
+        "text": "In the box",
+        "right": true
+      },
+      {
+        "text": "In the bag",
+        "right": false
+      },
+      {
+        "text": "On the bus",
+        "right": false
+      },
+      {
+        "text": "On the bed",
+        "right": false
+      }
+    ],
+    "why": "The second sentence says it: \"Her keys are in the box.\""
+  },
+  {
+    "id": "language-1-2",
+    "subject": "language",
+    "band": 1,
+    "skill": "is or are",
+    "prompt": "Which word fits? \"The shop ___ open now.\"",
+    "options": [
+      {
+        "text": "are",
+        "right": false
+      },
+      {
+        "text": "am",
+        "right": false
+      },
+      {
+        "text": "is",
+        "right": true
+      },
+      {
+        "text": "have",
+        "right": false
+      }
+    ],
+    "why": "We are talking about one shop, so we say \"is\": the shop is open."
+  },
+  {
+    "id": "language-1-3",
+    "subject": "language",
+    "band": 1,
+    "skill": "opposites",
+    "prompt": "Which word is the opposite of \"full\"?",
+    "options": [
+      {
+        "text": "fill",
+        "right": false
+      },
+      {
+        "text": "empty",
+        "right": true
+      },
+      {
+        "text": "whole",
+        "right": false
+      },
+      {
+        "text": "fall",
+        "right": false
+      }
+    ],
+    "why": "A full cup has no more room. An empty cup has nothing in it."
+  },
+  {
+    "id": "language-1-4",
+    "subject": "language",
+    "band": 1,
+    "skill": "order of events",
+    "passage": "Jonas eats some food. Then he washes the cups. After that, he goes to work.",
+    "prompt": "What does Jonas do last?",
+    "options": [
+      {
+        "text": "He eats some food",
+        "right": false
+      },
+      {
+        "text": "He washes the cups",
+        "right": false
+      },
+      {
+        "text": "He goes to work",
+        "right": true
+      },
+      {
+        "text": "He goes to bed",
+        "right": false
+      }
+    ],
+    "why": "He eats, then he washes the cups, and after that he goes to work."
+  },
+  {
+    "id": "language-1-5",
+    "subject": "language",
+    "band": 1,
+    "skill": "reading a sign",
+    "passage": "Open: Monday to Friday. Closed: Saturday and Sunday.",
+    "prompt": "On which day is the shop shut?",
+    "options": [
+      {
+        "text": "Monday",
+        "right": false
+      },
+      {
+        "text": "Wednesday",
+        "right": false
+      },
+      {
+        "text": "Friday",
+        "right": false
+      },
+      {
+        "text": "Sunday",
+        "right": true
+      }
+    ],
+    "why": "\"Shut\" means \"closed\". The sign says the shop is closed on Saturday and Sunday."
+  },
+  {
+    "id": "language-2-1",
+    "subject": "language",
+    "band": 2,
+    "skill": "past tense",
+    "prompt": "Which word fits? \"Yesterday Mei ___ a letter to her friend.\"",
+    "options": [
+      {
+        "text": "wrote",
+        "right": true
+      },
+      {
+        "text": "writed",
+        "right": false
+      },
+      {
+        "text": "written",
+        "right": false
+      },
+      {
+        "text": "writes",
+        "right": false
+      }
+    ],
+    "why": "\"Yesterday\" tells us it is in the past. The past of \"write\" is \"wrote\"."
+  },
+  {
+    "id": "language-2-2",
+    "subject": "language",
+    "band": 2,
+    "skill": "simple inference",
+    "passage": "Tariq put on his coat and picked up his umbrella. He looked at the dark sky and began to walk faster.",
+    "prompt": "What did Tariq think was coming?",
+    "options": [
+      {
+        "text": "A bus",
+        "right": false
+      },
+      {
+        "text": "A friend",
+        "right": false
+      },
+      {
+        "text": "Hot sun",
+        "right": false
+      },
+      {
+        "text": "Rain",
+        "right": true
+      }
+    ],
+    "why": "A coat, an umbrella and a dark sky all point to rain."
+  },
+  {
+    "id": "language-2-3",
+    "subject": "language",
+    "band": 2,
+    "skill": "who a word points to",
+    "passage": "Lena gave Omar her map because he was lost.",
+    "prompt": "Who did not know the way?",
+    "options": [
+      {
+        "text": "Lena",
+        "right": false
+      },
+      {
+        "text": "Omar",
+        "right": true
+      },
+      {
+        "text": "Lena and Omar",
+        "right": false
+      },
+      {
+        "text": "Another person",
+        "right": false
+      }
+    ],
+    "why": "\"He\" points to Omar. Omar was lost, so Lena gave him the map."
+  },
+  {
+    "id": "language-2-4",
+    "subject": "language",
+    "band": 2,
+    "skill": "joining words",
+    "prompt": "Which word fits? \"I wanted to walk there, ___ it was too far.\"",
+    "options": [
+      {
+        "text": "but",
+        "right": true
+      },
+      {
+        "text": "because",
+        "right": false
+      },
+      {
+        "text": "so",
+        "right": false
+      },
+      {
+        "text": "or",
+        "right": false
+      }
+    ],
+    "why": "The second part goes against the first part, so we join them with \"but\"."
+  },
+  {
+    "id": "language-2-5",
+    "subject": "language",
+    "band": 2,
+    "skill": "word meaning from context",
+    "passage": "The path was narrow, so we had to walk one behind the other.",
+    "prompt": "What does \"narrow\" mean here?",
+    "options": [
+      {
+        "text": "Not long",
+        "right": false
+      },
+      {
+        "text": "Not safe",
+        "right": false
+      },
+      {
+        "text": "Not flat",
+        "right": false
+      },
+      {
+        "text": "Not wide",
+        "right": true
+      }
+    ],
+    "why": "They had to go one behind the other, so there was no room side by side. The path was not wide."
+  },
+  {
+    "id": "language-3-1",
+    "subject": "language",
+    "band": 3,
+    "skill": "using a notice",
+    "passage": "Swimming lessons. Beginners: Tuesday at 5:00. Improvers: Thursday at 5:00. Please arrive 15 minutes before your lesson and bring a towel.",
+    "prompt": "Noor cannot swim yet and wants to learn. When should Noor arrive?",
+    "options": [
+      {
+        "text": "Tuesday at 5:00",
+        "right": false
+      },
+      {
+        "text": "Tuesday at 4:45",
+        "right": true
+      },
+      {
+        "text": "Thursday at 4:45",
+        "right": false
+      },
+      {
+        "text": "Thursday at 5:00",
+        "right": false
+      }
+    ],
+    "why": "Noor is a beginner, so the lesson is on Tuesday at 5:00. The notice asks people to come 15 minutes early."
+  },
+  {
+    "id": "language-3-2",
+    "subject": "language",
+    "band": 3,
+    "skill": "words that sound alike",
+    "prompt": "Which sentence is written correctly?",
+    "options": [
+      {
+        "text": "They left there bags over their.",
+        "right": false
+      },
+      {
+        "text": "They left they're bags over there.",
+        "right": false
+      },
+      {
+        "text": "They left their bags over there.",
+        "right": true
+      },
+      {
+        "text": "They left their bags over their.",
+        "right": false
+      }
+    ],
+    "why": "\"Their\" means \"belonging to them\". \"There\" is a place. \"They're\" is short for \"they are\"."
+  },
+  {
+    "id": "language-3-3",
+    "subject": "language",
+    "band": 3,
+    "skill": "main idea",
+    "passage": "Many cities are planting trees along their streets. The trees give shade, so paths stay cooler on hot days. Their roots take up rain, so less water runs into the drains. Birds come back, and people say that they enjoy walking more.",
+    "prompt": "What is the main point?",
+    "options": [
+      {
+        "text": "Street trees help a city in many ways",
+        "right": true
+      },
+      {
+        "text": "Trees keep paths cool on hot days",
+        "right": false
+      },
+      {
+        "text": "Birds are coming back to live in cities",
+        "right": false
+      },
+      {
+        "text": "Too much rain runs into city drains",
+        "right": false
+      }
+    ],
+    "why": "Shade, rain and birds are all examples. Together they show one bigger point: street trees help in many ways."
+  },
+  {
+    "id": "language-3-4",
+    "subject": "language",
+    "band": 3,
+    "skill": "inference about a character",
+    "passage": "Chidi read the letter twice. Then he ran to the kitchen, waving it above his head, and hugged his grandmother before he could say a word.",
+    "prompt": "What was the letter most likely about?",
+    "options": [
+      {
+        "text": "A bill he had not yet paid",
+        "right": false
+      },
+      {
+        "text": "A problem at his workplace",
+        "right": false
+      },
+      {
+        "text": "Good news he had hoped for",
+        "right": true
+      },
+      {
+        "text": "A visit he wanted to avoid",
+        "right": false
+      }
+    ],
+    "why": "Running, waving the letter and hugging someone are all signs of joy, so the news was good."
+  },
+  {
+    "id": "language-3-5",
+    "subject": "language",
+    "band": 3,
+    "skill": "subject and verb",
+    "prompt": "Which word fits? \"The box of old photos ___ under the bed.\"",
+    "options": [
+      {
+        "text": "are",
+        "right": false
+      },
+      {
+        "text": "is",
+        "right": true
+      },
+      {
+        "text": "were",
+        "right": false
+      },
+      {
+        "text": "have",
+        "right": false
+      }
+    ],
+    "why": "The sentence is about one box, not about the photos, so the verb is \"is\"."
+  },
+  {
+    "id": "language-4-1",
+    "subject": "language",
+    "band": 4,
+    "skill": "word meaning from context",
+    "passage": "Although Ingrid was reluctant to speak at first, by the end hers was the loudest voice in the room.",
+    "prompt": "What does \"reluctant\" mean?",
+    "options": [
+      {
+        "text": "Unable",
+        "right": false
+      },
+      {
+        "text": "Excited",
+        "right": false
+      },
+      {
+        "text": "Unprepared",
+        "right": false
+      },
+      {
+        "text": "Unwilling",
+        "right": true
+      }
+    ],
+    "why": "\"Reluctant\" means not wanting to do something. \"Although\" shows that this changed when Ingrid began to speak a lot."
+  },
+  {
+    "id": "language-4-2",
+    "subject": "language",
+    "band": 4,
+    "skill": "fact and opinion",
+    "prompt": "Which sentence gives an opinion?",
+    "options": [
+      {
+        "text": "The library was built more than a century ago.",
+        "right": false
+      },
+      {
+        "text": "The library lends more books than it did last year.",
+        "right": false
+      },
+      {
+        "text": "The library is the finest building in town.",
+        "right": true
+      },
+      {
+        "text": "The library has three floors and a small garden.",
+        "right": false
+      }
+    ],
+    "why": "\"Finest\" is a judgement, and people may disagree. The other three can be checked and shown to be true or false."
+  },
+  {
+    "id": "language-4-3",
+    "subject": "language",
+    "band": 4,
+    "skill": "possessive apostrophe",
+    "prompt": "One teacher owns several books. Which is correct?",
+    "options": [
+      {
+        "text": "the teachers' books",
+        "right": false
+      },
+      {
+        "text": "the teacher's books",
+        "right": true
+      },
+      {
+        "text": "the teachers books",
+        "right": false
+      },
+      {
+        "text": "the teacher's book's",
+        "right": false
+      }
+    ],
+    "why": "For one owner, add an apostrophe and s: teacher's. \"Books\" is only a plural, so it has no apostrophe."
+  },
+  {
+    "id": "language-4-4",
+    "subject": "language",
+    "band": 4,
+    "skill": "saying one thing, meaning another",
+    "passage": "\"Another meeting about why we have too many meetings,\" said Farida, closing her laptop with a small smile. \"I can hardly wait.\"",
+    "prompt": "What does Farida really think about the meeting?",
+    "options": [
+      {
+        "text": "It will not be very useful",
+        "right": true
+      },
+      {
+        "text": "It will be very exciting",
+        "right": false
+      },
+      {
+        "text": "It should start much sooner",
+        "right": false
+      },
+      {
+        "text": "It will be hard to understand",
+        "right": false
+      }
+    ],
+    "why": "A meeting about too many meetings is a joke in itself. \"I can hardly wait\" is said with a smile and means the opposite."
+  },
+  {
+    "id": "language-4-5",
+    "subject": "language",
+    "band": 4,
+    "skill": "linking words",
+    "prompt": "Which word fits best? \"The team trained hard all season. ___, they lost the final.\"",
+    "options": [
+      {
+        "text": "Therefore",
+        "right": false
+      },
+      {
+        "text": "Similarly",
+        "right": false
+      },
+      {
+        "text": "Furthermore",
+        "right": false
+      },
+      {
+        "text": "Nevertheless",
+        "right": true
+      }
+    ],
+    "why": "Losing is not what we expect after hard training. \"Nevertheless\" shows that contrast."
+  },
+  {
+    "id": "language-5-1",
+    "subject": "language",
+    "band": 5,
+    "skill": "how a writer creates an effect",
+    "passage": "All night the wind tugged at the tents, and by morning it had stolen two of them.",
+    "prompt": "How does the writer bring the wind to life?",
+    "options": [
+      {
+        "text": "By comparing it to an animal",
+        "right": false
+      },
+      {
+        "text": "By listing the sounds it makes",
+        "right": false
+      },
+      {
+        "text": "By giving it human actions",
+        "right": true
+      },
+      {
+        "text": "By describing how cold it felt",
+        "right": false
+      }
+    ],
+    "why": "\"Tugged\" and \"stolen\" are things a person does. Giving human actions to something that is not human is called personification."
+  },
+  {
+    "id": "language-5-2",
+    "subject": "language",
+    "band": 5,
+    "skill": "clear sentence structure",
+    "prompt": "Which sentence makes it clear that Kenji was the one walking home?",
+    "options": [
+      {
+        "text": "Walking home, Kenji saw a rainbow.",
+        "right": true
+      },
+      {
+        "text": "Walking home, a rainbow surprised Kenji.",
+        "right": false
+      },
+      {
+        "text": "Kenji saw a rainbow walking home.",
+        "right": false
+      },
+      {
+        "text": "A rainbow, walking home, met Kenji.",
+        "right": false
+      }
+    ],
+    "why": "\"Walking home\" describes the nearest noun. In the other three sentences, the rainbow seems to be walking."
+  },
+  {
+    "id": "language-5-3",
+    "subject": "language",
+    "band": 5,
+    "skill": "questioning a claim",
+    "passage": "Advertisement: \"Nine out of ten people who replied to our survey said that our tea helps them to relax.\"",
+    "prompt": "Which question would help you most in judging this claim?",
+    "options": [
+      {
+        "text": "What did the other one in ten say?",
+        "right": false
+      },
+      {
+        "text": "How long has this company made tea?",
+        "right": false
+      },
+      {
+        "text": "Does the tea come in other flavours?",
+        "right": false
+      },
+      {
+        "text": "Who was asked, and how many replied?",
+        "right": true
+      }
+    ],
+    "why": "\"Nine out of ten who replied\" could be nine people, all of them fans. Who answered, and how many, decides what it is worth."
+  },
+  {
+    "id": "language-5-4",
+    "subject": "language",
+    "band": 5,
+    "skill": "precise vocabulary",
+    "passage": "The committee's reply was ambiguous: some of us heard a yes, and others heard a no.",
+    "prompt": "What does \"ambiguous\" mean here?",
+    "options": [
+      {
+        "text": "Given much later than expected",
+        "right": false
+      },
+      {
+        "text": "Open to more than one meaning",
+        "right": true
+      },
+      {
+        "text": "Rude to those who were listening",
+        "right": false
+      },
+      {
+        "text": "Agreed by everyone in the group",
+        "right": false
+      }
+    ],
+    "why": "People heard opposite answers in the same words, so the reply could be understood in more than one way."
+  },
+  {
+    "id": "language-5-5",
+    "subject": "language",
+    "band": 5,
+    "skill": "conditional meaning",
+    "prompt": "\"Had Yusuf left earlier, he would have caught the train.\" What happened?",
+    "options": [
+      {
+        "text": "He left late and missed the train",
+        "right": true
+      },
+      {
+        "text": "He left early and caught the train",
+        "right": false
+      },
+      {
+        "text": "He left early but missed the train",
+        "right": false
+      },
+      {
+        "text": "He left late but caught the train",
+        "right": false
+      }
+    ],
+    "why": "\"Had Yusuf left earlier\" means \"if he had left earlier\", but he did not. So he missed the train."
+  },
+  {
+    "id": "language-6-1",
+    "subject": "language",
+    "band": 6,
+    "skill": "hidden assumption",
+    "passage": "Since our town opened its cycle paths, bicycle sales have risen by a third. Clearly, the paths have persuaded people to leave their cars at home.",
+    "prompt": "What does the writer assume without saying it?",
+    "options": [
+      {
+        "text": "Cycling is healthier than driving a car",
+        "right": false
+      },
+      {
+        "text": "The paths cost less than a new road",
+        "right": false
+      },
+      {
+        "text": "People with new bicycles now drive less",
+        "right": true
+      },
+      {
+        "text": "Bicycle sales will continue to rise",
+        "right": false
+      }
+    ],
+    "why": "Buying a bicycle is not the same as giving up a car. The conclusion only follows if the buyers now drive less."
+  },
+  {
+    "id": "language-6-2",
+    "subject": "language",
+    "band": 6,
+    "skill": "dense sentences",
+    "passage": "Few people, even among its critics, would quarrel with the economy of the scheme; about its likely effects, those critics are rather less sanguine.",
+    "prompt": "What do the critics believe?",
+    "options": [
+      {
+        "text": "It works well but is not cheap",
+        "right": false
+      },
+      {
+        "text": "It is cheap but may not work well",
+        "right": true
+      },
+      {
+        "text": "It is not cheap and may not work",
+        "right": false
+      },
+      {
+        "text": "It is cheap and is sure to work",
+        "right": false
+      }
+    ],
+    "why": "\"Few would quarrel with its economy\" means nearly all agree it is cheap. \"Less sanguine\" means less hopeful, here about its effects."
+  },
+  {
+    "id": "language-6-3",
+    "subject": "language",
+    "band": 6,
+    "skill": "tone",
+    "passage": "The report runs to four hundred pages, weighs every objection with the greatest care, and arrives, at last, at the bold conclusion that further reports are needed.",
+    "prompt": "Which best describes the writer's tone?",
+    "options": [
+      {
+        "text": "Openly furious",
+        "right": false
+      },
+      {
+        "text": "Truly admiring",
+        "right": false
+      },
+      {
+        "text": "Strictly neutral",
+        "right": false
+      },
+      {
+        "text": "Gently mocking",
+        "right": true
+      }
+    ],
+    "why": "The build-up of praise ends in a tiny result, \"further reports\". The slow \"at last\" makes the joke, but there is no anger."
+  },
+  {
+    "id": "language-6-4",
+    "subject": "language",
+    "band": 6,
+    "skill": "punctuation between clauses",
+    "prompt": "Which sentence is punctuated correctly?",
+    "options": [
+      {
+        "text": "The data arrived late; however, we met the deadline.",
+        "right": true
+      },
+      {
+        "text": "The data arrived late, however, we met the deadline.",
+        "right": false
+      },
+      {
+        "text": "The data arrived late; however we met, the deadline.",
+        "right": false
+      },
+      {
+        "text": "The data, arrived late; however, we met the deadline.",
+        "right": false
+      }
+    ],
+    "why": "Each half could stand alone, so a semicolon is needed between them. A comma follows \"however\" when it links two sentences."
+  },
+  {
+    "id": "language-6-5",
+    "subject": "language",
+    "band": 6,
+    "skill": "weakening an argument",
+    "passage": "Students who eat breakfast do better in morning tests than students who do not. Eating breakfast therefore raises scores, and every school should serve it.",
+    "prompt": "Which finding would most weaken this argument?",
+    "options": [
+      {
+        "text": "Some students dislike eating early in the day",
+        "right": false
+      },
+      {
+        "text": "Breakfast eaters did better last year as well",
+        "right": false
+      },
+      {
+        "text": "Many schools already have a large kitchen",
+        "right": false
+      },
+      {
+        "text": "Breakfast eaters also tend to sleep longer",
+        "right": true
+      }
+    ],
+    "why": "If breakfast eaters also sleep longer, sleep may explain the better scores, not the breakfast itself."
+  }
+]

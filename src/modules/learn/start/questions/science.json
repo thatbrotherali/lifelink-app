@@ -1,0 +1,844 @@
+[
+  {
+    "id": "science-1-1",
+    "subject": "science",
+    "band": 1,
+    "skill": "living things",
+    "prompt": "Which one is alive?",
+    "options": [
+      {
+        "text": "A river",
+        "right": false
+      },
+      {
+        "text": "A cloud",
+        "right": false
+      },
+      {
+        "text": "A fire",
+        "right": false
+      },
+      {
+        "text": "A tree",
+        "right": true
+      }
+    ],
+    "why": "A tree grows, needs food and makes new trees. A river, a cloud and a fire can move, but they are not alive."
+  },
+  {
+    "id": "science-1-2",
+    "subject": "science",
+    "band": 1,
+    "skill": "materials and their use",
+    "prompt": "Which one keeps rain out best?",
+    "options": [
+      {
+        "text": "Paper",
+        "right": false
+      },
+      {
+        "text": "Wool",
+        "right": false
+      },
+      {
+        "text": "Plastic",
+        "right": true
+      },
+      {
+        "text": "Cotton",
+        "right": false
+      }
+    ],
+    "why": "Water does not go through plastic. Paper, wool and cotton all let water in."
+  },
+  {
+    "id": "science-1-3",
+    "subject": "science",
+    "band": 1,
+    "skill": "melting",
+    "prompt": "You leave ice in a warm room. What happens?",
+    "options": [
+      {
+        "text": "It turns into glass",
+        "right": false
+      },
+      {
+        "text": "It turns into water",
+        "right": true
+      },
+      {
+        "text": "It gets harder",
+        "right": false
+      },
+      {
+        "text": "It stays the same",
+        "right": false
+      }
+    ],
+    "why": "Ice is frozen water. In a warm room it melts and turns back into water."
+  },
+  {
+    "id": "science-1-4",
+    "subject": "science",
+    "band": 1,
+    "skill": "body parts",
+    "prompt": "What moves blood around your body?",
+    "options": [
+      {
+        "text": "Your lungs",
+        "right": false
+      },
+      {
+        "text": "Your brain",
+        "right": false
+      },
+      {
+        "text": "Your heart",
+        "right": true
+      },
+      {
+        "text": "Your stomach",
+        "right": false
+      }
+    ],
+    "why": "Your heart is a pump. Each beat pushes blood around your body."
+  },
+  {
+    "id": "science-1-5",
+    "subject": "science",
+    "band": 1,
+    "skill": "shadows",
+    "prompt": "The sun is shining. Why do you have a shadow?",
+    "options": [
+      {
+        "text": "You make the light",
+        "right": false
+      },
+      {
+        "text": "The ground is wet",
+        "right": false
+      },
+      {
+        "text": "The air is warm",
+        "right": false
+      },
+      {
+        "text": "You block the light",
+        "right": true
+      }
+    ],
+    "why": "Light cannot go through you. The dark shape on the ground is where the light does not reach."
+  },
+  {
+    "id": "science-2-1",
+    "subject": "science",
+    "band": 2,
+    "skill": "what plants need",
+    "prompt": "You water a green plant but keep it in the dark for weeks. What happens?",
+    "options": [
+      {
+        "text": "It gets weak and pale",
+        "right": true
+      },
+      {
+        "text": "It grows strong and green",
+        "right": false
+      },
+      {
+        "text": "It makes more flowers",
+        "right": false
+      },
+      {
+        "text": "It stays just the same",
+        "right": false
+      }
+    ],
+    "why": "Green plants use light to make their food. With no light, the plant runs out of food and gets weak."
+  },
+  {
+    "id": "science-2-2",
+    "subject": "science",
+    "band": 2,
+    "skill": "food chains",
+    "prompt": "Rabbits eat grass. Foxes eat rabbits. If the grass dies, what happens to the foxes?",
+    "options": [
+      {
+        "text": "They have more to eat",
+        "right": false
+      },
+      {
+        "text": "They eat the dead grass",
+        "right": false
+      },
+      {
+        "text": "They have less to eat",
+        "right": true
+      },
+      {
+        "text": "Nothing changes for them",
+        "right": false
+      }
+    ],
+    "why": "Without grass there are fewer rabbits. Then the foxes find less food."
+  },
+  {
+    "id": "science-2-3",
+    "subject": "science",
+    "band": 2,
+    "skill": "magnets",
+    "prompt": "Which one will a magnet pull?",
+    "options": [
+      {
+        "text": "A gold ring",
+        "right": false
+      },
+      {
+        "text": "An iron nail",
+        "right": true
+      },
+      {
+        "text": "A copper wire",
+        "right": false
+      },
+      {
+        "text": "A glass cup",
+        "right": false
+      }
+    ],
+    "why": "Magnets pull iron. They do not pull every metal: gold and copper are metals too, but a magnet does not pull them."
+  },
+  {
+    "id": "science-2-4",
+    "subject": "science",
+    "band": 2,
+    "skill": "day and night",
+    "prompt": "Why do we have day and night?",
+    "options": [
+      {
+        "text": "The Earth spins",
+        "right": true
+      },
+      {
+        "text": "The Sun goes round us",
+        "right": false
+      },
+      {
+        "text": "The Moon hides the Sun",
+        "right": false
+      },
+      {
+        "text": "Clouds cover the Sun",
+        "right": false
+      }
+    ],
+    "why": "The Earth spins once a day. It is day when our side faces the Sun, and night when it faces away."
+  },
+  {
+    "id": "science-2-5",
+    "subject": "science",
+    "band": 2,
+    "skill": "drying",
+    "prompt": "Damp clothes dry on a line. Where does most of the water go?",
+    "options": [
+      {
+        "text": "Into the ground",
+        "right": false
+      },
+      {
+        "text": "Deep into the cloth",
+        "right": false
+      },
+      {
+        "text": "Nowhere, it is gone",
+        "right": false
+      },
+      {
+        "text": "Into the air",
+        "right": true
+      }
+    ],
+    "why": "The water turns into a gas that we cannot see, and mixes with the air."
+  },
+  {
+    "id": "science-3-1",
+    "subject": "science",
+    "band": 3,
+    "skill": "a fair test",
+    "figure": {
+      "kind": "table",
+      "caption": "Four cups of water with sugar",
+      "head": [
+        "Cup",
+        "Water",
+        "Heat",
+        "Sugar"
+      ],
+      "rows": [
+        [
+          "A",
+          "100 ml",
+          "Hot",
+          "5 g"
+        ],
+        [
+          "B",
+          "100 ml",
+          "Cold",
+          "5 g"
+        ],
+        [
+          "C",
+          "200 ml",
+          "Cold",
+          "5 g"
+        ],
+        [
+          "D",
+          "100 ml",
+          "Cold",
+          "10 g"
+        ]
+      ]
+    },
+    "prompt": "You want to know if hot water makes sugar dissolve faster. Which two cups should you compare?",
+    "options": [
+      {
+        "text": "Cups A and C",
+        "right": false
+      },
+      {
+        "text": "Cups A and D",
+        "right": false
+      },
+      {
+        "text": "Cups A and B",
+        "right": true
+      },
+      {
+        "text": "Cups C and D",
+        "right": false
+      }
+    ],
+    "why": "A and B differ in one thing only: how hot the water is. Every other pair has different amounts of water or sugar."
+  },
+  {
+    "id": "science-3-2",
+    "subject": "science",
+    "band": 3,
+    "skill": "electric circuits",
+    "prompt": "A battery and one lamp are joined in a loop. The lamp is on. You cut one of the two wires. What happens?",
+    "options": [
+      {
+        "text": "The lamp goes out",
+        "right": true
+      },
+      {
+        "text": "The lamp gets a little dimmer",
+        "right": false
+      },
+      {
+        "text": "The lamp stays the same",
+        "right": false
+      },
+      {
+        "text": "The lamp gets brighter",
+        "right": false
+      }
+    ],
+    "why": "Electricity needs a full loop. A cut in either wire breaks the loop, so the lamp goes out."
+  },
+  {
+    "id": "science-3-3",
+    "subject": "science",
+    "band": 3,
+    "skill": "separating mixtures",
+    "prompt": "Salt is dissolved in water. How can you get the salt back?",
+    "options": [
+      {
+        "text": "Pour it through paper",
+        "right": false
+      },
+      {
+        "text": "Pull it out with a magnet",
+        "right": false
+      },
+      {
+        "text": "Wait for the salt to sink",
+        "right": false
+      },
+      {
+        "text": "Let the water dry up",
+        "right": true
+      }
+    ],
+    "why": "The water goes into the air and the salt stays behind. Dissolved salt is too small for paper to catch, and it does not sink."
+  },
+  {
+    "id": "science-3-4",
+    "subject": "science",
+    "band": 3,
+    "skill": "heart and exercise",
+    "prompt": "Why does your heart beat faster when you run?",
+    "options": [
+      {
+        "text": "The body needs new blood",
+        "right": false
+      },
+      {
+        "text": "Muscles need more oxygen",
+        "right": true
+      },
+      {
+        "text": "The lungs need less air",
+        "right": false
+      },
+      {
+        "text": "Bones need to stay warm",
+        "right": false
+      }
+    ],
+    "why": "Working muscles use more oxygen. A faster heart sends more blood, and the blood carries the oxygen."
+  },
+  {
+    "id": "science-3-5",
+    "subject": "science",
+    "band": 3,
+    "skill": "living in a dry place",
+    "prompt": "Many desert plants have thick stems and tiny leaves. How does this help them?",
+    "options": [
+      {
+        "text": "It helps them catch more light",
+        "right": false
+      },
+      {
+        "text": "It helps them make more seeds",
+        "right": false
+      },
+      {
+        "text": "It helps them save water",
+        "right": true
+      },
+      {
+        "text": "It helps them stay warm by day",
+        "right": false
+      }
+    ],
+    "why": "Thick stems store water. Tiny leaves lose less water to the dry air."
+  },
+  {
+    "id": "science-4-1",
+    "subject": "science",
+    "band": 4,
+    "skill": "floating and density",
+    "prompt": "A big log floats in water. A small coin sinks. Why does the log float?",
+    "options": [
+      {
+        "text": "It is lighter than the coin",
+        "right": false
+      },
+      {
+        "text": "It is larger than the coin",
+        "right": false
+      },
+      {
+        "text": "It is made of softer stuff",
+        "right": false
+      },
+      {
+        "text": "It is less dense than water",
+        "right": true
+      }
+    ],
+    "why": "The log weighs more than the coin. What matters is weight for its size: wood weighs less than the same volume of water."
+  },
+  {
+    "id": "science-4-2",
+    "subject": "science",
+    "band": 4,
+    "skill": "seasons",
+    "prompt": "What is the main cause of the seasons?",
+    "options": [
+      {
+        "text": "The tilt of the Earth",
+        "right": true
+      },
+      {
+        "text": "Our distance from the Sun",
+        "right": false
+      },
+      {
+        "text": "Changes in the Sun's heat",
+        "right": false
+      },
+      {
+        "text": "The spinning of the Earth",
+        "right": false
+      }
+    ],
+    "why": "The tilt leans each half of the Earth towards the Sun for part of the year. When it is summer in the north, it is winter in the south."
+  },
+  {
+    "id": "science-4-3",
+    "subject": "science",
+    "band": 4,
+    "skill": "reading results",
+    "figure": {
+      "kind": "table",
+      "caption": "Plant height after 4 weeks (average of 20 plants for each amount)",
+      "head": [
+        "Plant food",
+        "Height"
+      ],
+      "rows": [
+        [
+          "0 g",
+          "12 cm"
+        ],
+        [
+          "5 g",
+          "18 cm"
+        ],
+        [
+          "10 g",
+          "23 cm"
+        ],
+        [
+          "15 g",
+          "17 cm"
+        ]
+      ]
+    },
+    "prompt": "What do these results show?",
+    "options": [
+      {
+        "text": "More plant food is always better",
+        "right": false
+      },
+      {
+        "text": "10 g gave the tallest plants here",
+        "right": true
+      },
+      {
+        "text": "Plant food made no difference",
+        "right": false
+      },
+      {
+        "text": "Plants do best with no plant food",
+        "right": false
+      }
+    ],
+    "why": "Height rises up to 10 g and then falls at 15 g. So more is not always better."
+  },
+  {
+    "id": "science-4-4",
+    "subject": "science",
+    "band": 4,
+    "skill": "particles in a gas",
+    "prompt": "Air is shut in a strong metal can. The can is heated. What happens to the air particles?",
+    "options": [
+      {
+        "text": "They move faster",
+        "right": true
+      },
+      {
+        "text": "They get bigger",
+        "right": false
+      },
+      {
+        "text": "They grow in number",
+        "right": false
+      },
+      {
+        "text": "They stick together",
+        "right": false
+      }
+    ],
+    "why": "Heat makes particles move faster and hit the walls harder. Their size and number stay the same."
+  },
+  {
+    "id": "science-4-5",
+    "subject": "science",
+    "band": 4,
+    "skill": "friction and motion",
+    "prompt": "You push a ball along a flat floor and let go. Why does it slow down?",
+    "options": [
+      {
+        "text": "The force you gave it is used up",
+        "right": false
+      },
+      {
+        "text": "Gravity is pulling it backwards",
+        "right": false
+      },
+      {
+        "text": "The floor and air push back on it",
+        "right": true
+      },
+      {
+        "text": "Moving things slow down on their own",
+        "right": false
+      }
+    ],
+    "why": "Friction and air push against its motion. With no such forces, it would keep moving at the same speed."
+  },
+  {
+    "id": "science-5-1",
+    "subject": "science",
+    "band": 5,
+    "skill": "where plant matter comes from",
+    "prompt": "A seed grows into a large tree. Where does most of its dry matter come from?",
+    "options": [
+      {
+        "text": "Minerals in the soil",
+        "right": false
+      },
+      {
+        "text": "Energy in the sunlight",
+        "right": false
+      },
+      {
+        "text": "Dead leaves in the ground",
+        "right": false
+      },
+      {
+        "text": "Carbon dioxide in the air",
+        "right": true
+      }
+    ],
+    "why": "Plants build sugars and wood using carbon and oxygen from carbon dioxide. Soil gives only a small share, and light gives energy, not matter."
+  },
+  {
+    "id": "science-5-2",
+    "subject": "science",
+    "band": 5,
+    "skill": "mass in reactions",
+    "prompt": "Iron wool is burned in air. All of the solid that is left is weighed. How does its mass compare with the iron at the start?",
+    "options": [
+      {
+        "text": "Lower, as the iron is used up",
+        "right": false
+      },
+      {
+        "text": "Higher, as oxygen has joined it",
+        "right": true
+      },
+      {
+        "text": "Lower, as heat carries mass away",
+        "right": false
+      },
+      {
+        "text": "The same, as mass never changes",
+        "right": false
+      }
+    ],
+    "why": "The iron joins with oxygen from the air to make iron oxide. The solid now holds both, so its mass is higher."
+  },
+  {
+    "id": "science-5-3",
+    "subject": "science",
+    "band": 5,
+    "skill": "forces and acceleration",
+    "prompt": "A 1,000 kg car speeds up at 2 m/s². The engine drives it with 3,000 N. How big are the forces holding it back?",
+    "options": [
+      {
+        "text": "1,000 N",
+        "right": true
+      },
+      {
+        "text": "1,500 N",
+        "right": false
+      },
+      {
+        "text": "2,000 N",
+        "right": false
+      },
+      {
+        "text": "5,000 N",
+        "right": false
+      }
+    ],
+    "why": "Net force is mass times acceleration: 1,000 × 2 = 2,000 N. So 3,000 − 2,000 = 1,000 N holds the car back."
+  },
+  {
+    "id": "science-5-4",
+    "subject": "science",
+    "band": 5,
+    "skill": "inheritance",
+    "prompt": "In peas, the tall gene (T) hides the short gene (t). Two Tt plants are crossed. What share of the young plants should be short?",
+    "options": [
+      {
+        "text": "None",
+        "right": false
+      },
+      {
+        "text": "About 1 in 4",
+        "right": true
+      },
+      {
+        "text": "About 1 in 2",
+        "right": false
+      },
+      {
+        "text": "About 3 in 4",
+        "right": false
+      }
+    ],
+    "why": "The pairs TT, Tt, tT and tt are equally likely. Only tt is short, so about 1 in 4."
+  },
+  {
+    "id": "science-5-5",
+    "subject": "science",
+    "band": 5,
+    "skill": "natural selection",
+    "prompt": "A medicine kills most of one kind of bacteria. Years later it kills far fewer. What best explains this?",
+    "options": [
+      {
+        "text": "Each one learned to resist it",
+        "right": false
+      },
+      {
+        "text": "People's bodies got used to it",
+        "right": false
+      },
+      {
+        "text": "The bacteria chose to change",
+        "right": false
+      },
+      {
+        "text": "Survivors passed on their genes",
+        "right": true
+      }
+    ],
+    "why": "A few bacteria could already survive. They lived, multiplied and passed on the genes that helped them, so that kind became common."
+  },
+  {
+    "id": "science-6-1",
+    "subject": "science",
+    "band": 6,
+    "skill": "chemical equilibrium",
+    "prompt": "Making ammonia from nitrogen and hydrogen gives out heat, and the reaction can go both ways. What does a higher temperature give?",
+    "options": [
+      {
+        "text": "Less ammonia, reached later",
+        "right": false
+      },
+      {
+        "text": "More ammonia, reached sooner",
+        "right": false
+      },
+      {
+        "text": "Less ammonia, reached sooner",
+        "right": true
+      },
+      {
+        "text": "More ammonia, reached later",
+        "right": false
+      }
+    ],
+    "why": "Both directions speed up, so balance comes sooner. Heat favours the direction that takes heat in, which breaks ammonia up."
+  },
+  {
+    "id": "science-6-2",
+    "subject": "science",
+    "band": 6,
+    "skill": "motion under gravity",
+    "prompt": "A ball is thrown straight up. Ignore the air. What is its acceleration at the very top?",
+    "options": [
+      {
+        "text": "9.8 m/s² upwards",
+        "right": false
+      },
+      {
+        "text": "9.8 m/s² downwards",
+        "right": true
+      },
+      {
+        "text": "Zero, for a moment",
+        "right": false
+      },
+      {
+        "text": "Changing from up to down",
+        "right": false
+      }
+    ],
+    "why": "Its velocity is zero for a moment, but gravity never stops acting. The acceleration is 9.8 m/s² downwards all the way."
+  },
+  {
+    "id": "science-6-3",
+    "subject": "science",
+    "band": 6,
+    "skill": "the pH scale",
+    "prompt": "One liquid has pH 3 and another has pH 5. How do their hydrogen ion concentrations compare?",
+    "options": [
+      {
+        "text": "The pH 3 one is 100 times higher",
+        "right": true
+      },
+      {
+        "text": "The pH 3 one is 2 times higher",
+        "right": false
+      },
+      {
+        "text": "The pH 5 one is 100 times higher",
+        "right": false
+      },
+      {
+        "text": "The pH 5 one is 20 times higher",
+        "right": false
+      }
+    ],
+    "why": "Each step down in pH means 10 times more hydrogen ions. Two steps is 10 × 10 = 100 times."
+  },
+  {
+    "id": "science-6-4",
+    "subject": "science",
+    "band": 6,
+    "skill": "genes and proteins",
+    "prompt": "One letter in a gene changes, but the protein made from it stays the same. How is this possible?",
+    "options": [
+      {
+        "text": "Proteins are not made from genes",
+        "right": false
+      },
+      {
+        "text": "DNA letters are read two at a time",
+        "right": false
+      },
+      {
+        "text": "Several codes give one amino acid",
+        "right": true
+      },
+      {
+        "text": "Each amino acid has only one code",
+        "right": false
+      }
+    ],
+    "why": "DNA is read in threes, and most amino acids have more than one three-letter code. The new code can mean the same amino acid."
+  },
+  {
+    "id": "science-6-5",
+    "subject": "science",
+    "band": 6,
+    "skill": "designing a trial",
+    "prompt": "In a trial, doctors and patients knew who got the new medicine. Which change would make the result more reliable?",
+    "options": [
+      {
+        "text": "Let patients pick their own group",
+        "right": false
+      },
+      {
+        "text": "Test only the most ill patients",
+        "right": false
+      },
+      {
+        "text": "Tell patients what result to expect",
+        "right": false
+      },
+      {
+        "text": "Hide who gets a dummy treatment",
+        "right": true
+      }
+    ],
+    "why": "Expecting to feel better can change what people report and what doctors notice. A dummy treatment, with nobody told who has it, removes that effect."
+  }
+]
