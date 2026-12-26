@@ -27,11 +27,14 @@ export function useErrorText() {
   };
 }
 
-/** Shows its children only while messaging runs, and otherwise says why it does not and what to do. */
-export function Gate({ children }: { children: (messaging: Messaging) => ReactNode }) {
+/**
+ * Shows its children only while messaging runs, and otherwise says why it does not and what to do.
+ * `header` is for a page whose own heading comes with its children.
+ */
+export function Gate({ header, children }: { header?: ReactNode; children: (messaging: Messaging) => ReactNode }) {
   const p = useValue(phase);
   if (p.is === 'open') return children(p.messaging);
-  return <NotOpen phase={p} />;
+  return <>{header}<NotOpen phase={p} /></>;
 }
 
 function NotOpen({ phase: p }: { phase: Phase }) {

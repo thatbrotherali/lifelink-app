@@ -16,7 +16,7 @@ export default function MessagesPage() {
   const t = useT();
   const { roomId } = useParams();
   return (
-    <Gate>
+    <Gate header={<PageHeader title={t('messages.name')} intro={t('messages.intro')} />}>
       {(messaging) => (
         <div className="messages-split" data-open={roomId ? true : undefined}>
           <div className="messages-split__list">

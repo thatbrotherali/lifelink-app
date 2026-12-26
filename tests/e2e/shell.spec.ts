@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { expect, firstRun, PASSCODE, test } from './helpers';
 
+/** Areas that work already, with something their front page says to a new member. */
+const BUILT: Record<string, string> = { Messages: 'Not connected to a messaging server' };
 const PLACES = ['Messages', 'Learn', 'Wellbeing', 'Create & enjoy', 'Community'];
 
 test('first run: needs a name, continues after a reload, and is not shown again', async ({ page }) => {
@@ -39,7 +41,7 @@ test('phone: every place is reachable, with five items in the bar', async ({ pag
       await page.getByRole('main').getByRole('link', { name: place }).click();
     }
     await expect(page.getByRole('heading', { level: 1, name: place })).toBeFocused();
-    await expect(page.getByText('This part is being built')).toBeVisible();
+    await expect(page.getByText(BUILT[place] ?? 'This part is being built')).toBeVisible();
     await page.getByRole('banner').getByRole('link', { name: 'SOS' }).click();
     await expect(page.getByText(/call your local emergency number now/)).toBeVisible();
   }
@@ -199,7 +201,7 @@ test('offline: reloads and opens every page after one visit', async ({ page, con
   await page.reload();
   await expect(page.getByText('You are offline.')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: /Amina Osei/ })).toBeVisible();
-  for (const path of ['messages', 'learn', 'wellbeing', 'create', 'community', 'safety', 'more', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy']) {
+  for (const path of ['messages', 'messages/connect', 'learn', 'wellbeing', 'create', 'community', 'safety', 'more', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy']) {
     await page.goto(`./#/${path}`);
     await page.reload();
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();

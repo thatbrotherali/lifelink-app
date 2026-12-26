@@ -47,7 +47,10 @@ export class Outbox {
   ) {}
 
   async load(): Promise<void> {
-    this.items.set((await this.store.list()).map((e) => e.value));
+    const all = await this.store.list();
+    // The server already has these; they come back as part of the conversation.
+    for (const { key, value } of all) if (value.eventId) await this.store.delete(key);
+    this.items.set(all.map((e) => e.value).filter((i) => !i.eventId));
   }
 
   async add(item: Omit<Outgoing, 'id' | 'at'>): Promise<void> {

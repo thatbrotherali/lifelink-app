@@ -5,7 +5,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 
 const SIZES = { phone: [360, 740], tablet: [820, 1180], desktop: [1440, 900] } as const;
 // Add the paths of new pages here.
-const PATHS = ['', 'more', 'messages', 'learn', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy'];
+const PATHS = ['', 'more', 'messages', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy'];
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();
