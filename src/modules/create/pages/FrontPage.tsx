@@ -1,4 +1,4 @@
-import { BookOpen, Clapperboard, HardDriveDownload, PenLine, Play } from 'lucide-react';
+import { BookOpen, Clapperboard, HardDriveDownload, PenLine, Play, Radio } from 'lucide-react';
 import { Link } from 'react-router';
 import { useStore, useT } from '@/core';
 import { ListRow, PageHeader } from '@/ui';
@@ -23,6 +23,7 @@ export default function FrontPage() {
   const TILES = [
     ['read', BookOpen, 'learn', shelf ? t('create.read.count', { count: shelf }) : t('create.read.detail')],
     ['watch', Clapperboard, 'enjoy', t('create.watch.detail')],
+    ['radio', Radio, 'people', t('create.radio.detail')],
     ['make', PenLine, 'news', t('create.make.detail')],
   ] as const;
   return (
