@@ -146,7 +146,11 @@ export function unread(room: Room, me: string, items: Item[]): { unread: number;
   return { unread: count, unreadMore: count > 0 && hasEarlier(room) };
 }
 
-export const hasEarlier = (room: Room): boolean => room.getLiveTimeline().getPaginationToken('b' as never) !== null;
+export function hasEarlier(room: Room): boolean {
+  const timeline = room.getLiveTimeline();
+  // The server may offer more even though the very beginning is already here.
+  return timeline.getPaginationToken('b' as never) !== null && !timeline.getEvents().some((e) => e.getType() === 'm.room.create');
+}
 
 const UNREADABLE: Record<string, Unreadable> = {
   MEGOLM_UNKNOWN_INBOUND_SESSION_ID: 'waiting',
@@ -223,7 +227,9 @@ export function timeline(room: Room, me: string): Item[] {
       items.push({ ...base, is: 'notice', what: 'renamed', detail: text(content.name) });
     } else if (type === 'm.room.member') {
       const what = memberNotice(e);
-      if (what) items.push({ ...base, is: 'notice', what, who: person(room, e.getStateKey() ?? sender) });
+      // Whoever starts a conversation is in it: "started" says enough.
+      const obvious = what === 'joined' && events[index - 1]?.getType() === 'm.room.create';
+      if (what && !obvious) items.push({ ...base, is: 'notice', what, who: person(room, e.getStateKey() ?? sender) });
     }
   });
   return items;

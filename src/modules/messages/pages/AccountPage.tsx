@@ -60,8 +60,8 @@ function Yours({ current }: { current: Account }) {
     <Card title={t('messages.account.yours')}>
       <div className="ll-stack">
         <dl className="messages-facts">
-          <dt>{t('messages.account.id')}</dt><dd>{current.userId}</dd>
-          <dt>{t('messages.account.server')}</dt><dd>{new URL(current.server).host}</dd>
+          <div><dt>{t('messages.account.id')}</dt><dd>{current.userId}</dd></div>
+          <div><dt>{t('messages.account.server')}</dt><dd>{new URL(current.server).host}</dd></div>
         </dl>
         <div><Button icon={Copy} onClick={() => void copy()}>{t('messages.account.copy')}</Button></div>
         <Switch

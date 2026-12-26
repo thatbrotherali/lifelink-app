@@ -104,7 +104,7 @@ export async function introduce(from: Member, to: Member) {
   await expect(to.page.getByRole('heading', { level: 1, name: from.name })).toBeVisible();
 }
 export async function say(page: Page, text: string) {
-  await page.getByRole('textbox', { name: 'Message' }).fill(text);
+  await page.getByRole('textbox', { name: /^(Message|Add some words)$/ }).fill(text);
   await page.getByRole('button', { name: 'Send', exact: true }).click();
 }
 export const log = (page: Page) => page.getByRole('log');

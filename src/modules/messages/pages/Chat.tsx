@@ -347,9 +347,9 @@ function Attachment({ file, messaging, from }: { file: FileInfo; messaging: Mess
   };
   return (
     <>
-      <button type="button" className="messages-file" disabled={busy} onClick={() => void save()} aria-label={t('messages.item.open', { name: file.name })}>
+      <button type="button" className="messages-file" disabled={busy} onClick={() => void save()}>
         <FileText size={24} aria-hidden />
-        <span><strong>{file.name}</strong>{file.size && <span>{sizeText(file.size)}</span>}</span>
+        <span><strong><span className="ll-visually-hidden">{t('messages.item.saveIt')} </span>{file.name}</strong>{file.size && <span>{sizeText(file.size)}</span>}</span>
       </button>
       {error && <p className="messages-warn ll-small" role="alert"><CircleAlert size={16} aria-hidden />{error}</p>}
     </>

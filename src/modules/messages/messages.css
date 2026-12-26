@@ -53,6 +53,7 @@
 .messages-head { display: flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s2); border-block-end: 1px solid var(--line); }
 .messages-head .ll-avatar { margin-inline-end: var(--s2); }
 .messages-head__text { flex: 1; min-width: 0; }
+.messages-head__text { overflow: hidden; }
 .messages-head h1 { font-size: var(--text-l); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .messages-head p { display: flex; align-items: center; gap: var(--s1); font-size: var(--text-s); }
 .messages-head p:not(.messages-warn) { color: var(--ink-2); }
@@ -94,11 +95,19 @@
 .messages-composer__extra { display: flex; justify-content: space-between; align-items: start; gap: var(--s2); padding-inline-start: var(--s2); }
 .messages-composer__name { overflow-wrap: anywhere; }
 
+@container page (max-width: 30rem) {
+  /* A phone needs the whole width, and the name more than the coloured initials. */
+  .messages-split__chat > .messages-panel { margin-inline: calc(-1 * var(--s4)); margin-block-start: calc(-1 * var(--s4)); border-inline: 0; border-block-start: 0; border-radius: 0; }
+  .messages-head .ll-avatar { display: none; }
+  .messages-head .ll-button { width: 44px; }
+}
+
 /* Account, recovery, new */
 .messages-account { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
-.messages-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s1) var(--s4); }
-.messages-facts dt { color: var(--ink-2); }
-.messages-facts dd { font-weight: 650; overflow-wrap: anywhere; }
+.messages-facts { display: grid; gap: var(--s2); }
+.messages-facts div { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.messages-facts dt { color: var(--ink-2); min-width: 5.5rem; }
+.messages-facts dd { font-weight: 650; min-width: 0; overflow-wrap: anywhere; }
 .messages-rows > * + * { border-block-start: 1px solid var(--line); }
 .messages-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s4); }
 .messages-row > div { flex: 1 1 12rem; }
@@ -133,8 +142,14 @@
 .messages-control[data-on] span { background: var(--plate-steel); color: #17222a; }
 .messages-control[data-tone='go'] span { background: var(--plate-ice); border-color: var(--plate-ice); color: #17222a; }
 .messages-control[data-tone='end'] span { background: #9b2c1a; border-color: #9b2c1a; color: #fff; }
+@media (max-width: 30rem) {
+  .messages-call__buttons { gap: var(--s2); padding-inline: var(--s2); }
+  .messages-control { min-width: 0; width: 4.5rem; }
+  .messages-control span { width: 56px; height: 56px; }
+}
 .messages-callbar { position: fixed; z-index: 20; inset-inline: var(--s3); inset-block-end: calc(var(--bar-height) + var(--s2)); max-width: 30rem; margin-inline: auto; display: flex; align-items: center; gap: var(--s2); min-height: 56px; padding: var(--s1) var(--s1) var(--s1) var(--s4); border-radius: var(--r-panel); background: var(--plate); color: var(--on-plate); border: 1px solid var(--plate-line); }
 .messages-callbar > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .messages-callbar .ll-button { color: var(--on-plate); }
-.messages-callbar .ll-button:hover { background: var(--plate-2); }
+.messages-callbar .messages-end { background: #9b2c1a; color: #fff; }
+.messages-callbar .ll-button:not(.messages-end):hover { background: var(--plate-2); }
 :root:has(.messages-callbar) { --messages-callbar: 68px; }
