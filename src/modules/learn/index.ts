@@ -22,6 +22,10 @@ const module: LifeLinkModule = {
     { path: 'course/:course', load: () => import('./pages/CoursePage') },
     { path: 'course/:course/:lesson/done', load: () => import('./pages/LessonDonePage') },
     { path: 'course/:course/:lesson/:step', load: () => import('./pages/LessonPage') },
+    { path: 'start', load: () => import('./start/pages/StartPage') },
+    { path: 'start/question', load: () => import('./start/pages/QuestionPage') },
+    { path: 'start/results', load: () => import('./start/pages/ResultsPage') },
+    { path: 'start/how', load: () => import('./start/pages/HowPage') },
     { path: 'games', load: () => import('./games/pages/GamesPage') },
     { path: 'games/decision', load: () => import('./games/pages/DecisionPage') },
     { path: 'games/memory', load: () => import('./games/pages/MemoryPage') },
@@ -35,6 +39,7 @@ const module: LifeLinkModule = {
   async find() {
     const [{ listCatalogue }, { courses }, { GAMES }] = await Promise.all([import('./adapters'), import('./courses'), import('./games/types')]);
     return [
+      { title: t('learn.place.name'), detail: t('learn.place.detail'), to: '/learn/start', words: t('learn.place.words') },
       ...GAMES.map((g) => ({ title: t(`learn.games.${g}`), detail: t('learn.games.name'), to: `/learn/games/${g}`, words: 'brain game play' })),
       ...(['mine', 'files', 'notes'] as const).map((p) => ({ title: t(`learn.${p}`), detail: t('learn.name'), to: `/learn/${p}` })),
       ...courses.flatMap((c) => c.lessons.map((l) => ({ title: l.title, detail: c.title, to: `/learn/course/${c.id}`, words: 'lesson' }))),
@@ -42,7 +47,7 @@ const module: LifeLinkModule = {
     ];
   },
   strings,
-  stores: { games: 'standard', gamePrefs: 'standard', progress: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
+  stores: { games: 'standard', gamePrefs: 'standard', progress: 'standard', start: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
 };
 
 export default module;

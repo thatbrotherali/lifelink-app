@@ -1,0 +1,188 @@
+{
+ "language": {
+  "1": {
+   "adult": [
+    "ol-everyday-english-1"
+   ],
+   "young": [
+    "african-storybook"
+   ]
+  },
+  "2": {
+   "adult": [
+    "ol-everyday-english-1"
+   ],
+   "young": [
+    "african-storybook"
+   ]
+  },
+  "3": {
+   "adult": [
+    "ol-everyday-english-1",
+    "ol-everyday-english-2"
+   ],
+   "young": [
+    "african-storybook"
+   ]
+  },
+  "4": {
+   "adult": [
+    "ol-everyday-english-2"
+   ],
+   "young": []
+  },
+  "5": {
+   "adult": [
+    "ol-everyday-english-2",
+    "ol-workplace-communication"
+   ],
+   "young": []
+  },
+  "6": {
+   "adult": [
+    "ol-workplace-communication"
+   ],
+   "young": []
+  }
+ },
+ "maths": {
+  "1": {
+   "adult": [
+    "ol-everyday-maths-1"
+   ],
+   "young": []
+  },
+  "2": {
+   "adult": [
+    "ol-everyday-maths-1"
+   ],
+   "young": []
+  },
+  "3": {
+   "adult": [
+    "ol-everyday-maths-1",
+    "ol-everyday-maths-2"
+   ],
+   "young": []
+  },
+  "4": {
+   "adult": [
+    "ol-everyday-maths-2"
+   ],
+   "young": []
+  },
+  "5": {
+   "adult": [
+    "ol-everyday-maths-2",
+    "ol-academy-of-money"
+   ],
+   "young": []
+  },
+  "6": {
+   "adult": [
+    "ol-academy-of-money"
+   ],
+   "young": []
+  }
+ },
+ "science": {
+  "1": {
+   "adult": [],
+   "young": []
+  },
+  "2": {
+   "adult": [],
+   "young": []
+  },
+  "3": {
+   "adult": [],
+   "young": []
+  },
+  "4": {
+   "adult": [],
+   "young": []
+  },
+  "5": {
+   "adult": [],
+   "young": []
+  },
+  "6": {
+   "adult": [],
+   "young": []
+  }
+ },
+ "world": {
+  "1": {
+   "adult": [
+    "qld-government-services"
+   ],
+   "young": []
+  },
+  "2": {
+   "adult": [
+    "qld-government-services"
+   ],
+   "young": []
+  },
+  "3": {
+   "adult": [],
+   "young": []
+  },
+  "4": {
+   "adult": [],
+   "young": []
+  },
+  "5": {
+   "adult": [],
+   "young": []
+  },
+  "6": {
+   "adult": [
+    "ol-succeed-workplace"
+   ],
+   "young": []
+  }
+ },
+ "digital": {
+  "1": {
+   "adult": [
+    "course:digital-basics",
+    "qld-phone-basics"
+   ],
+   "young": []
+  },
+  "2": {
+   "adult": [
+    "course:digital-basics",
+    "qld-using-email"
+   ],
+   "young": []
+  },
+  "3": {
+   "adult": [
+    "es-staying-safer-online",
+    "bc-identifying-and-avoiding-scams"
+   ],
+   "young": []
+  },
+  "4": {
+   "adult": [
+    "ol-digital-skills"
+   ],
+   "young": []
+  },
+  "5": {
+   "adult": [
+    "ol-digital-skills",
+    "ol-cyber-security"
+   ],
+   "young": []
+  },
+  "6": {
+   "adult": [
+    "ol-cyber-security"
+   ],
+   "young": []
+  }
+ }
+}

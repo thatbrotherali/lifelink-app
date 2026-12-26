@@ -1,0 +1,162 @@
+[
+ {
+  "id": "language-1-1",
+  "subject": "language",
+  "band": 1,
+  "skill": "SAMPLE, to be replaced: read a short sentence",
+  "passage": "Sam has a red hat. The hat is on the chair.",
+  "prompt": "Where is the hat?",
+  "options": [
+   {
+    "text": "On Sam",
+    "right": false
+   },
+   {
+    "text": "In a bag",
+    "right": false
+   },
+   {
+    "text": "On the chair",
+    "right": true
+   },
+   {
+    "text": "On the floor",
+    "right": false
+   }
+  ],
+  "why": "The second sentence says the hat is on the chair."
+ },
+ {
+  "id": "language-2-1",
+  "subject": "language",
+  "band": 2,
+  "skill": "SAMPLE, to be replaced: past tense",
+  "prompt": "Which word completes the sentence? “Yesterday we ___ to the market.”",
+  "options": [
+   {
+    "text": "went",
+    "right": true
+   },
+   {
+    "text": "go",
+    "right": false
+   },
+   {
+    "text": "goes",
+    "right": false
+   },
+   {
+    "text": "going",
+    "right": false
+   }
+  ],
+  "why": "“Yesterday” tells us it is over, and the past form of “go” is “went”."
+ },
+ {
+  "id": "language-3-1",
+  "subject": "language",
+  "band": 3,
+  "skill": "SAMPLE, to be replaced: find a reason in a text",
+  "passage": "The library will close at 3 pm on Friday so that the roof can be repaired. Books can still be returned through the box beside the door.",
+  "prompt": "Why is the library closing early?",
+  "options": [
+   {
+    "text": "The door is broken",
+    "right": false
+   },
+   {
+    "text": "There are too many books",
+    "right": false
+   },
+   {
+    "text": "The roof is being repaired",
+    "right": true
+   },
+   {
+    "text": "It is a holiday",
+    "right": false
+   }
+  ],
+  "why": "The words “so that the roof can be repaired” give the reason."
+ },
+ {
+  "id": "language-4-1",
+  "subject": "language",
+  "band": 4,
+  "skill": "SAMPLE, to be replaced: meaning from context",
+  "passage": "Although the path looked gentle, it was treacherous after the rain, and two walkers slipped.",
+  "prompt": "What does “treacherous” mean here?",
+  "options": [
+   {
+    "text": "Dangerous",
+    "right": true
+   },
+   {
+    "text": "Beautiful",
+    "right": false
+   },
+   {
+    "text": "Short",
+    "right": false
+   },
+   {
+    "text": "Crowded",
+    "right": false
+   }
+  ],
+  "why": "Two walkers slipped, so the path was dangerous even though it looked gentle."
+ },
+ {
+  "id": "language-5-1",
+  "subject": "language",
+  "band": 5,
+  "skill": "SAMPLE, to be replaced: writer’s purpose",
+  "passage": "Every year the council promises new buses. Every year we stand in the same rain, at the same stop, waiting for the same old bus.",
+  "prompt": "Why does the writer repeat the word “same”?",
+  "options": [
+   {
+    "text": "To describe the weather",
+    "right": false
+   },
+   {
+    "text": "To praise the council",
+    "right": false
+   },
+   {
+    "text": "To show that nothing has changed",
+    "right": true
+   },
+   {
+    "text": "To explain the timetable",
+    "right": false
+   }
+  ],
+  "why": "Repeating “same” stresses that the promises have led to no change."
+ },
+ {
+  "id": "language-6-1",
+  "subject": "language",
+  "band": 6,
+  "skill": "SAMPLE, to be replaced: judge an argument",
+  "prompt": "“Sales of ice cream and sunburn rise together, so ice cream causes sunburn.” What is wrong with this argument?",
+  "options": [
+   {
+    "text": "Something else, such as sunshine, may cause both",
+    "right": true
+   },
+   {
+    "text": "Ice cream sales never rise",
+    "right": false
+   },
+   {
+    "text": "Sunburn is not harmful",
+    "right": false
+   },
+   {
+    "text": "It uses too few adjectives",
+    "right": false
+   }
+  ],
+  "why": "Two things that rise together need not cause each other. Sunny weather can explain both."
+ }
+]

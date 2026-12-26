@@ -1,0 +1,184 @@
+[
+ {
+  "id": "science-1-1",
+  "subject": "science",
+  "band": 1,
+  "skill": "SAMPLE, to be replaced: needs of plants",
+  "prompt": "What does a plant need to grow?",
+  "options": [
+   {
+    "text": "Only soil",
+    "right": false
+   },
+   {
+    "text": "Water and light",
+    "right": true
+   },
+   {
+    "text": "Milk",
+    "right": false
+   },
+   {
+    "text": "Darkness",
+    "right": false
+   }
+  ],
+  "why": "Plants use light and water to make their food."
+ },
+ {
+  "id": "science-2-1",
+  "subject": "science",
+  "band": 2,
+  "skill": "SAMPLE, to be replaced: changes of state",
+  "prompt": "What happens to ice when it gets warm?",
+  "options": [
+   {
+    "text": "It turns into salt",
+    "right": false
+   },
+   {
+    "text": "It gets harder",
+    "right": false
+   },
+   {
+    "text": "Nothing",
+    "right": false
+   },
+   {
+    "text": "It turns into water",
+    "right": true
+   }
+  ],
+  "why": "Ice is frozen water. Warmth melts it."
+ },
+ {
+  "id": "science-3-1",
+  "subject": "science",
+  "band": 3,
+  "skill": "SAMPLE, to be replaced: read a table of results",
+  "figure": {
+   "kind": "table",
+   "caption": "Temperature of a hot drink after 20 minutes",
+   "head": [
+    "Cup",
+    "Temperature"
+   ],
+   "rows": [
+    [
+     "Metal",
+     "48 °C"
+    ],
+    [
+     "Paper",
+     "60 °C"
+    ],
+    [
+     "Glass",
+     "55 °C"
+    ],
+    [
+     "Foam",
+     "71 °C"
+    ]
+   ]
+  },
+  "prompt": "Which cup kept the drink hottest?",
+  "options": [
+   {
+    "text": "Glass",
+    "right": false
+   },
+   {
+    "text": "Foam",
+    "right": true
+   },
+   {
+    "text": "Paper",
+    "right": false
+   },
+   {
+    "text": "Metal",
+    "right": false
+   }
+  ],
+  "why": "After 20 minutes the drink in the foam cup had the highest temperature, 71 °C."
+ },
+ {
+  "id": "science-4-1",
+  "subject": "science",
+  "band": 4,
+  "skill": "SAMPLE, to be replaced: fair test",
+  "prompt": "You test whether warm water dissolves sugar faster than cold water. What must stay the same?",
+  "options": [
+   {
+    "text": "The temperature",
+    "right": false
+   },
+   {
+    "text": "The time it takes",
+    "right": false
+   },
+   {
+    "text": "Nothing",
+    "right": false
+   },
+   {
+    "text": "The amount of sugar",
+    "right": true
+   }
+  ],
+  "why": "Only the temperature should change. Then a difference must come from it."
+ },
+ {
+  "id": "science-5-1",
+  "subject": "science",
+  "band": 5,
+  "skill": "SAMPLE, to be replaced: balanced equations",
+  "prompt": "How many oxygen molecules (O₂) react with two hydrogen molecules (H₂) to make two water molecules (H₂O)?",
+  "options": [
+   {
+    "text": "2",
+    "right": false
+   },
+   {
+    "text": "1",
+    "right": true
+   },
+   {
+    "text": "3",
+    "right": false
+   },
+   {
+    "text": "4",
+    "right": false
+   }
+  ],
+  "why": "Two H₂O contain two oxygen atoms, which is one O₂ molecule."
+ },
+ {
+  "id": "science-6-1",
+  "subject": "science",
+  "band": 6,
+  "skill": "SAMPLE, to be replaced: genetic cross",
+  "prompt": "Both parents carry one hidden copy of a recessive gene. What is the chance that a child shows the trait?",
+  "options": [
+   {
+    "text": "1 in 2",
+    "right": false
+   },
+   {
+    "text": "3 in 4",
+    "right": false
+   },
+   {
+    "text": "None",
+    "right": false
+   },
+   {
+    "text": "1 in 4",
+    "right": true
+   }
+  ],
+  "why": "The child must receive the hidden copy from both parents: a half times a half is a quarter."
+ }
+]

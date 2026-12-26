@@ -1,0 +1,182 @@
+[
+ {
+  "id": "maths-1-1",
+  "subject": "maths",
+  "band": 1,
+  "skill": "SAMPLE, to be replaced: add within 20",
+  "prompt": "You have 8 apples and buy 5 more. How many do you have?",
+  "options": [
+   {
+    "text": "12",
+    "right": false
+   },
+   {
+    "text": "3",
+    "right": false
+   },
+   {
+    "text": "14",
+    "right": false
+   },
+   {
+    "text": "13",
+    "right": true
+   }
+  ],
+  "why": "8 and 5 more makes 13."
+ },
+ {
+  "id": "maths-2-1",
+  "subject": "maths",
+  "band": 2,
+  "skill": "SAMPLE, to be replaced: read a fraction",
+  "figure": {
+   "kind": "fraction",
+   "caption": "A shape cut into equal parts",
+   "parts": 4,
+   "shaded": 3
+  },
+  "prompt": "What part of the shape is shaded?",
+  "options": [
+   {
+    "text": "One quarter",
+    "right": false
+   },
+   {
+    "text": "Three quarters",
+    "right": true
+   },
+   {
+    "text": "One half",
+    "right": false
+   },
+   {
+    "text": "One third",
+    "right": false
+   }
+  ],
+  "why": "There are 4 equal parts and 3 of them are shaded."
+ },
+ {
+  "id": "maths-3-1",
+  "subject": "maths",
+  "band": 3,
+  "skill": "SAMPLE, to be replaced: compare in a bar chart",
+  "figure": {
+   "kind": "bars",
+   "caption": "People who visited a garden",
+   "bars": [
+    {
+     "label": "Monday",
+     "value": 25
+    },
+    {
+     "label": "Wednesday",
+     "value": 30
+    },
+    {
+     "label": "Saturday",
+     "value": 40
+    }
+   ]
+  },
+  "prompt": "How many more people came on Saturday than on Monday?",
+  "options": [
+   {
+    "text": "40",
+    "right": false
+   },
+   {
+    "text": "25",
+    "right": false
+   },
+   {
+    "text": "65",
+    "right": false
+   },
+   {
+    "text": "15",
+    "right": true
+   }
+  ],
+  "why": "40 people came on Saturday and 25 on Monday. 40 take away 25 is 15."
+ },
+ {
+  "id": "maths-4-1",
+  "subject": "maths",
+  "band": 4,
+  "skill": "SAMPLE, to be replaced: percentage of an amount",
+  "prompt": "A coat costs 80. The price is cut by 15%. What is the new price?",
+  "options": [
+   {
+    "text": "65",
+    "right": false
+   },
+   {
+    "text": "68",
+    "right": true
+   },
+   {
+    "text": "12",
+    "right": false
+   },
+   {
+    "text": "92",
+    "right": false
+   }
+  ],
+  "why": "15% of 80 is 12, and 80 take away 12 is 68."
+ },
+ {
+  "id": "maths-5-1",
+  "subject": "maths",
+  "band": 5,
+  "skill": "SAMPLE, to be replaced: linear equation",
+  "prompt": "If 3x + 7 = 25, what is x?",
+  "options": [
+   {
+    "text": "8",
+    "right": false
+   },
+   {
+    "text": "18",
+    "right": false
+   },
+   {
+    "text": "11",
+    "right": false
+   },
+   {
+    "text": "6",
+    "right": true
+   }
+  ],
+  "why": "Take 7 from both sides to get 3x = 18, then divide by 3."
+ },
+ {
+  "id": "maths-6-1",
+  "subject": "maths",
+  "band": 6,
+  "skill": "SAMPLE, to be replaced: differentiate a quadratic",
+  "prompt": "What is the slope of the curve y = x² + 3x at x = 2?",
+  "options": [
+   {
+    "text": "10",
+    "right": false
+   },
+   {
+    "text": "7",
+    "right": true
+   },
+   {
+    "text": "5",
+    "right": false
+   },
+   {
+    "text": "4",
+    "right": false
+   }
+  ],
+  "why": "The slope is 2x + 3. At x = 2 that is 7."
+ }
+]

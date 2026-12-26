@@ -1,0 +1,158 @@
+[
+ {
+  "id": "digital-1-1",
+  "subject": "digital",
+  "band": 1,
+  "skill": "SAMPLE, to be replaced: tap to open",
+  "prompt": "How do you open an app on a phone?",
+  "options": [
+   {
+    "text": "Shake the phone",
+    "right": false
+   },
+   {
+    "text": "Tap its picture once",
+    "right": true
+   },
+   {
+    "text": "Turn the phone over",
+    "right": false
+   },
+   {
+    "text": "Press very hard on the edge",
+    "right": false
+   }
+  ],
+  "why": "A light tap on the app’s picture opens it."
+ },
+ {
+  "id": "digital-2-1",
+  "subject": "digital",
+  "band": 2,
+  "skill": "SAMPLE, to be replaced: connect to Wi-Fi",
+  "prompt": "You want to use the Wi-Fi at a friend’s home. What do you need?",
+  "options": [
+   {
+    "text": "Your friend’s bank card",
+    "right": false
+   },
+   {
+    "text": "A new phone",
+    "right": false
+   },
+   {
+    "text": "A printer",
+    "right": false
+   },
+   {
+    "text": "The network’s name and password",
+    "right": true
+   }
+  ],
+  "why": "Choose the network by name, then type its password."
+ },
+ {
+  "id": "digital-3-1",
+  "subject": "digital",
+  "band": 3,
+  "skill": "SAMPLE, to be replaced: suspicious messages",
+  "prompt": "A message says you won a prize and must enter your bank details today. What is best?",
+  "options": [
+   {
+    "text": "Enter the details quickly",
+    "right": false
+   },
+   {
+    "text": "Do not reply, and delete it",
+    "right": true
+   },
+   {
+    "text": "Send it to all your friends",
+    "right": false
+   },
+   {
+    "text": "Reply to ask who it is",
+    "right": false
+   }
+  ],
+  "why": "Hurry, a prize and a request for bank details are signs of a scam."
+ },
+ {
+  "id": "digital-4-1",
+  "subject": "digital",
+  "band": 4,
+  "skill": "SAMPLE, to be replaced: judge a source",
+  "prompt": "You read a surprising health claim online. What tells you most about whether it is true?",
+  "options": [
+   {
+    "text": "How many people shared it",
+    "right": false
+   },
+   {
+    "text": "How good the pictures are",
+    "right": false
+   },
+   {
+    "text": "Whether it is near the top of the page",
+    "right": false
+   },
+   {
+    "text": "Whether other trusted sources say the same",
+    "right": true
+   }
+  ],
+  "why": "Shares and looks prove nothing. Independent, trusted sources do help."
+ },
+ {
+  "id": "digital-5-1",
+  "subject": "digital",
+  "band": 5,
+  "skill": "SAMPLE, to be replaced: troubleshoot a connection",
+  "prompt": "One website does not open, but all the others do. What is the most likely cause?",
+  "options": [
+   {
+    "text": "The Wi-Fi is off",
+    "right": false
+   },
+   {
+    "text": "A problem with that website",
+    "right": true
+   },
+   {
+    "text": "The screen is broken",
+    "right": false
+   },
+   {
+    "text": "The battery is low",
+    "right": false
+   }
+  ],
+  "why": "Other sites work, so your connection is fine. The fault is probably at that site."
+ },
+ {
+  "id": "digital-6-1",
+  "subject": "digital",
+  "band": 6,
+  "skill": "SAMPLE, to be replaced: public key idea",
+  "prompt": "With public key encryption, what can safely be given to everyone?",
+  "options": [
+   {
+    "text": "The private key",
+    "right": false
+   },
+   {
+    "text": "Both keys",
+    "right": false
+   },
+   {
+    "text": "Neither key",
+    "right": false
+   },
+   {
+    "text": "The public key",
+    "right": true
+   }
+  ],
+  "why": "The public key only locks messages. Only the private key opens them, so it stays secret."
+ }
+]

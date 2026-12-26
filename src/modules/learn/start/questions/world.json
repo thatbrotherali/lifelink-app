@@ -1,0 +1,158 @@
+[
+ {
+  "id": "world-1-1",
+  "subject": "world",
+  "band": 1,
+  "skill": "SAMPLE, to be replaced: days and calendar",
+  "prompt": "Which day comes after Tuesday?",
+  "options": [
+   {
+    "text": "Monday",
+    "right": false
+   },
+   {
+    "text": "Thursday",
+    "right": false
+   },
+   {
+    "text": "Sunday",
+    "right": false
+   },
+   {
+    "text": "Wednesday",
+    "right": true
+   }
+  ],
+  "why": "The order is Monday, Tuesday, Wednesday."
+ },
+ {
+  "id": "world-2-1",
+  "subject": "world",
+  "band": 2,
+  "skill": "SAMPLE, to be replaced: compass directions",
+  "prompt": "On most maps, which direction is at the top?",
+  "options": [
+   {
+    "text": "South",
+    "right": false
+   },
+   {
+    "text": "North",
+    "right": true
+   },
+   {
+    "text": "East",
+    "right": false
+   },
+   {
+    "text": "West",
+    "right": false
+   }
+  ],
+  "why": "By custom, most maps are drawn with north at the top."
+ },
+ {
+  "id": "world-3-1",
+  "subject": "world",
+  "band": 3,
+  "skill": "SAMPLE, to be replaced: continents",
+  "prompt": "Which of these is a continent?",
+  "options": [
+   {
+    "text": "Brazil",
+    "right": false
+   },
+   {
+    "text": "The Pacific",
+    "right": false
+   },
+   {
+    "text": "Paris",
+    "right": false
+   },
+   {
+    "text": "Africa",
+    "right": true
+   }
+  ],
+  "why": "Africa is a continent. Brazil is a country, the Pacific an ocean and Paris a city."
+ },
+ {
+  "id": "world-4-1",
+  "subject": "world",
+  "band": 4,
+  "skill": "SAMPLE, to be replaced: separation of powers",
+  "prompt": "In many countries, who decides whether a law has been broken?",
+  "options": [
+   {
+    "text": "The newspapers",
+    "right": false
+   },
+   {
+    "text": "The courts",
+    "right": true
+   },
+   {
+    "text": "The army",
+    "right": false
+   },
+   {
+    "text": "The shops",
+    "right": false
+   }
+  ],
+  "why": "Courts apply the law to each case. Parliaments make laws."
+ },
+ {
+  "id": "world-5-1",
+  "subject": "world",
+  "band": 5,
+  "skill": "SAMPLE, to be replaced: inflation",
+  "prompt": "Prices rise by 5% in a year and your pay stays the same. What happens?",
+  "options": [
+   {
+    "text": "You can buy more than before",
+    "right": false
+   },
+   {
+    "text": "Nothing changes",
+    "right": false
+   },
+   {
+    "text": "Your pay rises by itself",
+    "right": false
+   },
+   {
+    "text": "You can buy less than before",
+    "right": true
+   }
+  ],
+  "why": "The same money buys fewer things when prices are higher."
+ },
+ {
+  "id": "world-6-1",
+  "subject": "world",
+  "band": 6,
+  "skill": "SAMPLE, to be replaced: judging historical sources",
+  "prompt": "Why might a historian compare a general’s diary with letters by soldiers from the same battle?",
+  "options": [
+   {
+    "text": "Diaries are always false",
+    "right": false
+   },
+   {
+    "text": "Each writer saw and wanted different things",
+    "right": true
+   },
+   {
+    "text": "Letters are always complete",
+    "right": false
+   },
+   {
+    "text": "To avoid using evidence",
+    "right": false
+   }
+  ],
+  "why": "Every source has a point of view. Comparing them shows what each leaves out."
+ }
+]

@@ -55,7 +55,7 @@ describe('notes and data', () => {
     const { stores } = (await buildExport()).modules.learn!;
     expect(stores.progress).toHaveLength(1);
     expect(stores.notes![0]).toMatchObject({ value: { text: 'secret' } });
-    expect(Object.keys(stores).sort()).toEqual(['files', 'gamePrefs', 'games', 'notes', 'pages', 'pictures', 'progress']);
+    expect(Object.keys(stores).sort()).toEqual(['files', 'gamePrefs', 'games', 'notes', 'pages', 'pictures', 'progress', 'start']);
     // That nothing is left afterwards is checked in a real browser: tests/e2e/learn.spec.ts.
     expect(await deleteEverything()).toEqual({ failed: [] });
   });

@@ -3,10 +3,15 @@ import { formatDate, useStore, useT } from '@/core';
 import { ListRow } from '@/ui';
 import { pathOf } from '../paths';
 import { progress } from '../progress';
+import { StartRow } from '../start/parts/StartRow';
 import type { ItemRef } from '../types';
 
-/** The thing the member last had open and has not finished. Nothing at all when there is none. */
 export default function HomeRow() {
+  return <><LastOpened /><StartRow /></>;
+}
+
+/** The thing the member last had open and has not finished. Nothing at all when there is none. */
+function LastOpened() {
   const t = useT();
   const latest = useStore(progress).entries
     .filter((e) => e.value.startedAt && !e.value.finishedAt)
