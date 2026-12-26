@@ -716,7 +716,7 @@
     "subject": "science",
     "band": 6,
     "skill": "chemical equilibrium",
-    "prompt": "Making ammonia from nitrogen and hydrogen gives out heat, and the reaction can go both ways. At a higher temperature, how much ammonia is there at balance, and when is it reached?",
+    "prompt": "Making ammonia gives out heat, and the reaction can go both ways. How does a higher temperature change the point of balance?",
     "options": [
       {
         "text": "Less ammonia, reached later",
