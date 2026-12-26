@@ -1,6 +1,9 @@
 /* Plain steel and square corners: a shop, and it should feel like stepping into one. */
-.market { --r-panel: 6px; --r-control: 6px; }
-.market-hero { display: grid; gap: var(--s3); margin-block-end: var(--s4); padding: var(--s5); border-radius: 6px; background: var(--market); color: var(--on-market); }
+.market { --r-panel: 10px; --r-control: 10px; --r-button: 10px; --r-track: 14px; }
+.market .ll-page-header--band { border-radius: 0; }
+.shell--wide .market .ll-page-header--band { border-radius: 10px; }
+.market-hero { display: grid; gap: var(--s3); margin-block-end: var(--s4); padding: var(--s5); border-radius: 10px; background: var(--plate); color: var(--on-plate); --focus: #ffffff; }
+.market-hero .ll-button--primary { background: var(--market); color: var(--on-market); }
 .ll-stack > .market-hero { margin: 0; }
 .market-hero h2 { font-size: var(--text-xl); }
 .market-hero p { max-width: 38rem; }

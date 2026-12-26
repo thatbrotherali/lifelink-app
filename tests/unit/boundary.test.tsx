@@ -8,7 +8,7 @@ import type { LifeLinkModule } from '@/core';
 
 afterEach(cleanup);
 const moduleWith = (load: LifeLinkModule['routes'][number]['load']): LifeLinkModule => ({
-  id: 'x', nameKey: 'learn.name', descriptionKey: 'learn.name', icon: House, order: 1, status: 'ready',
+  id: 'x', nameKey: 'learn.name', descriptionKey: 'learn.name', icon: House, order: 1, area: 'home' as const, status: 'ready',
   strings: { en: {} }, routes: [{ path: '', load }],
 });
 const show = (m: LifeLinkModule) =>

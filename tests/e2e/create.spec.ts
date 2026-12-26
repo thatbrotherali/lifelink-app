@@ -25,7 +25,7 @@ test('music plays on through the app, and stops for SOS without starting again',
   await page.goto('./#/create');
   await expect(main(page).getByText('Music by Shareef Ali Rashada')).toBeVisible();
   expect(await sound(page)).toBeUndefined();
-  await page.getByRole('link', { name: /^Music to Ease Your Mind/ }).click();
+  await page.getByRole('link', { name: 'Music to Ease Your Mind 2013, 9 tracks' }).click();
   await h1(page, 'Music to Ease Your Mind');
   await expect(main(page).locator('.create-tracks li')).toHaveCount(9);
   await page.getByRole('button', { name: 'Play album' }).click();

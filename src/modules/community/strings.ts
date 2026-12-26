@@ -2,6 +2,7 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
+    'community.tab': 'Community',
     'community.name': 'Community',
     'community.description': 'Events, volunteering and shared decisions',
     'community.intro': 'Plan something, offer help, or find out what people think.',
@@ -118,7 +119,7 @@ export const strings: StringTable = {
     'community.add.error.not-lifelink': 'This is not a LifeLink event, offer, proposal or poll.',
     'community.add.error.newer': 'This was made by another version of LifeLink. Update LifeLink, then try again.',
     'community.add.error.damaged': 'This is incomplete or was changed, so it was not opened. Ask for it again.',
-    'community.add.error.contact': 'This is a LifeLink card. Scan it in Messages.',
+    'community.add.error.contact': 'This is a LifeLink card. Scan it in People.',
     'community.add.error.answer': 'This is an answer to a poll. Open your poll and add it there.',
     'community.add.error.no-code': 'No code was found in that picture.',
     'community.add.error.unreadable': 'That file could not be read.',

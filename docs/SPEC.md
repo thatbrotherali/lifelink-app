@@ -169,3 +169,15 @@ payment facilities, charity fundraising and receipts, volunteer insurance and ch
 - Comments are for members of 16 and over and stay on the device until the server can carry them. Before they are shared:
   moderators, a complaints route that acts within seven days, an age check, and advice on defamation and on whether
   public comments would make LifeLink an age-restricted platform in Australia.
+
+## 15. Interface: Circle, Instrument and Simple (owner, 26 Dec 2026)
+Approved on the canvas "LifeLink interface directions". Where sections 1 to 12 describe the earlier navigation, this one applies.
+- Home is the member's circle of people, linked in a ring in the logo's colours. "Everyone" is in the middle.
+- Seven places in the bar, and no more: Home, People, News, Enjoy, Learn, Health, then Market behind a line. There is no More page.
+  With text of 130% or larger the bar keeps Home, People, All and Market; All leads to every place.
+- The same on every page: the member's initials (profile and settings), Find anything, SOS in the top corner.
+- Each area has one colour. The front page of an area opens under a band of it, with the main action at the top.
+- Circle is the light theme and Instrument the dark one: one layout, two looks. Simple is a setting, with six large buttons.
+- Module ids and addresses did not change: `messages` is People, `create` is Enjoy, `wellbeing` is Health.
+- Until a server is connected, the circle shows made-up people marked Demo, which the member can hide.
+- Home never shows whether a member wrote in their journal.

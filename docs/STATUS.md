@@ -21,3 +21,9 @@ Publishing (25 Dec 2026)
 - When publishing the app, pull `gh-pages` first and keep its own `news/latest.json`: it is newer than the one in the build.
 - Quiet mode is now saved at once; before, it could be lost if the app restarted immediately.
 - Known: `learn.spec.ts` "private notes need the passcode" failed once in a full run and passed 16 repeats. Look for a race between saving and locking.
+
+## Stage 2c: the Circle interface (branch `stage-2c-circle`)
+- New look, navigation, Home, Find anything, person pages, big-button Home; every area's front page redrawn. See SPEC section 15.
+- Not built yet, so not shown: radio, films, health topic search, member search, group video.
+- `/more` leads to `/find`.
+- Never tried on real phones, Safari, Firefox or real screen readers.

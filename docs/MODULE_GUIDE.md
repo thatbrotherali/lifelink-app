@@ -17,11 +17,15 @@ How to build a LifeLink module without touching the shell. `docs/SPEC.md` is bin
 | Field | Notes |
 |---|---|
 | `id` | Folder name, address `/<id>`, prefix for text keys and stores |
-| `nameKey`, `descriptionKey` | Text keys. The description is one short line, shown on Home and More |
+| `nameKey`, `descriptionKey` | Text keys. The description is one short line, shown in Find |
 | `icon`, `order` | A Lucide icon; unique number, lower comes first |
 | `status` | Change `'building'` to `'ready'` when the module works. Removes the tag and enables `HomeCard` |
 | `routes` | `path` is relative to `/<id>`; `''` is the front page; `'course/:courseId'` works. `load` must be a dynamic `import()` of a default export |
-| `HomeCard` | Optional. Render a `<Card>`, or `null` when there is nothing to say. Use `React.lazy` if it needs heavy code: `index.ts` loads at start-up |
+| `area` | Its colour and place: `people`, `news`, `enjoy`, `learn`, `health`, `market`. CSS gets `--area` and `--on-area` |
+| `placement`, `tabKey` | `'tab'` puts the module beside the main one of its area, as a tab in the header (Community in People) |
+| `HomeRow` | Optional. `<ListRow>`s under "Pick up again" on Home, or `null`. Others may see Home: nothing private. Use `React.lazy` |
+| `HomeCard` | Only for something that cannot wait, such as an open alert. Stands above everything on Home |
+| `find` | Optional. Resolves to what "Find anything" can lead to. Loaded when Find opens; searched on the device only |
 | `Dock` | Optional. A one-line strip above the bottom bar on every page while something runs, such as music. Return `null` otherwise |
 | `strings` | `{ en: { '<id>.key': '…' } }` |
 | `stores` | `{ name: 'standard' \| 'private' }`. Declare every store you use |
@@ -52,6 +56,8 @@ SOS details are the one exception: `src/modules/safety/sealed.ts` explains why t
 hiding. `useEmergencyNumber()` gives the number the member entered. A messaging module can offer itself to SOS with
 `alerts.registerChannel()`; it must report only what it knows (`sent` means that the server has it).
 
+**Circle.** Messaging gives Home its people with `circle.set()`; `useCircle()` reads them. Nothing about them is stored.
+
 **Vault.** `useVaultStatus()` gives `loading | unavailable | unset | locked | unlocked`; `vault.lock()`.
 Call `noteActivity()` during long hands-off use (a call, a video) so that the vault does not lock.
 
@@ -74,7 +80,7 @@ Write literal keys in `t('…')`, or a template such as `` t(`learn.level.${x}`)
 `{ ok: false, reason: 'denied' }` instead of throwing. Need another device feature? Ask the lead to add it there.
 
 ## Interface (`@/ui`)
-`PageHeader` (one per page: holds the `h1`, sets the title; use `back` on sub-pages), `Card`, `ListRow` inside
+`PageHeader` (one per page: holds the `h1`, sets the title; use `back` on sub-pages. Without `back` it is the coloured band of a front page, and `children` stand in it), `Card`, `ListRow` inside
 `<ul className="ll-list">`, `Button`, `ButtonLink`, `IconButton`, `TextField`, `TextArea`, `Select`, `Switch`,
 `Checkbox`, `SegmentedControl`, `Tabs`, `Dialog`, `useToast`, `Banner`, `EmptyState`, `ProgressRing`, `Tag`,
 `DemoTag`, `Avatar`, `VaultGate`, `RingsMark`, `BuildingPage` (delete your use of it once the module is real).

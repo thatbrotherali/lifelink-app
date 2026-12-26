@@ -1,47 +1,65 @@
 @import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 
-/* Steel neutrals, one ice-blue accent, gunmetal plates. SOS has its own colour and nothing else uses it. */
+/* Circle: deep navy on white, and the logo's own colours, one for each area. The dark theme is Instrument: gunmetal and
+   ice blue, with the same layout. SOS has its own colour and nothing else uses it. */
 :root {
   color-scheme: light;
-  --page: #e6ebee;
-  --surface: #fbfcfd;
-  --surface-2: #eef2f4;
-  --line: #ccd5da;
-  --control-line: #6b7a85;
-  --ink: #17222a;
-  --ink-2: #475660;
-  --accent: #0d5a78;
-  --accent-hover: #0a4760;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #edf4f8;
+  --line: #c9d8e3;
+  --control-line: #5b7286;
+  --ink: #0e2a44;
+  --ink-2: #44566a;
+  --accent: #0e2a44;
+  --accent-hover: #1d4263;
   --on-accent: #ffffff;
-  --ice: #cbe7f2;
-  --on-ice: #0a3f55;
-  --plate: #26323a;
-  --plate-2: #33424c;
-  --plate-line: #51626d;
-  --on-plate: #f1f5f7;
-  --on-plate-2: #bccad2;
-  --plate-ice: #8fd3ee;
-  --plate-steel: #dfe6ea;
-  --sos: #9b2c1a;
-  --sos-soft: #f8e6e1;
+  --ice: #e0f0f8;
+  --on-ice: #0e2a44;
+  --plate: #0e2a44;
+  --plate-2: #1d4263;
+  --plate-line: #4a6782;
+  --on-plate: #ffffff;
+  --on-plate-2: #c9dce9;
+  --plate-ice: #7cc8e6;
+  --plate-steel: #dfe9f0;
+  --sos: #a5301c;
+  --sos-soft: #fbe9e4;
   --on-sos: #ffffff;
+  /* One colour for each area, so members know where they are without reading. */
+  --people: #4faed2;
+  --news: #b9a3e3;
+  --enjoy: #e66d52;
+  --learn: #6cc04a;
+  --health: #f0b13c;
   --market: #c3d0da;
+  --people-soft: #d3eaf4;
+  --news-soft: #e6def6;
+  --enjoy-soft: #f9ddd5;
+  --learn-soft: #dbf0d2;
+  --health-soft: #fcebc9;
   --on-market: #0e2a44;
+  --on-colour: #0e2a44;
+  --avatar-ink: #0e2a44;
+  --area: #0e2a44;
+  --on-area: #ffffff;
+  --area-field: #1d4263;
+  --on-area-field: #e3f1f8;
   --news-for: #2f7a4d;
   --news-against: #b4552a;
-  --danger: #9b2c1a;
+  --danger: #a5301c;
   --ok: #1d6644;
   --ok-soft: #d9ede2;
   --warn: #714600;
   --warn-soft: #f7e8c8;
-  --scrim: rgb(15 24 30 / 55%);
+  --scrim: rgb(14 42 68 / 55%);
 
-  --avatar-ice: #0d5a78;
-  --avatar-moss: #3c6140;
-  --avatar-clay: #8a4a2f;
-  --avatar-plum: #6f4270;
-  --avatar-sand: #6d5a1e;
-  --avatar-steel: #48586a;
+  --avatar-ice: #4faed2;
+  --avatar-moss: #6cc04a;
+  --avatar-clay: #e66d52;
+  --avatar-plum: #b9a3e3;
+  --avatar-sand: #f0b13c;
+  --avatar-steel: #c3d0da;
 
   --font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --text-s: 0.875rem;
@@ -60,35 +78,41 @@
   --s6: 32px;
   --s7: 48px;
 
-  --r-control: 10px;
-  --r-panel: 14px;
-  --r-plate: 22px;
+  --r-control: 16px;
+  --r-button: 26px;
+  --r-panel: 24px;
+  --r-plate: 30px;
   --target: 48px;
   --quick: 160ms;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #182026;
-  --surface: #222c33;
-  --surface-2: #2b373f;
-  --line: #3c4a53;
+  --page: #12191e;
+  --surface: #1e272e;
+  --surface-2: #2b3741;
+  --line: #3c4a55;
   --control-line: #8696a1;
-  --ink: #edf2f5;
+  --ink: #edf3f6;
   --ink-2: #b4c2cb;
-  --accent: #94d5ee;
+  --accent: #8fd3ee;
   --accent-hover: #b4e2f4;
-  --on-accent: #0c2733;
+  --on-accent: #12191e;
   --ice: #1f4557;
   --on-ice: #d5eef8;
-  --plate: #2d3a43;
-  --plate-2: #3a4954;
+  --plate: #1e272e;
+  --plate-2: #2b3741;
   --plate-line: #5f717d;
   --on-plate-2: #c1ced6;
   --sos: #ffb3a1;
   --sos-soft: #4a2a24;
   --on-sos: #3b0f06;
-  --market: #435563;
+  --people: #8fd3ee; --news: #8fd3ee; --enjoy: #8fd3ee; --learn: #8fd3ee; --health: #8fd3ee; --market: #435563;
+  --people-soft: #2b3741; --news-soft: #2b3741; --enjoy-soft: #2b3741; --learn-soft: #2b3741; --health-soft: #2b3741;
+  --on-colour: #12191e;
+  --area: #1e272e;
+  --area-field: #2b3741;
+  --on-area-field: #dce6eb;
   --on-market: #f1f6f8;
   --news-for: #93d8b2;
   --news-against: #f0a07c;
@@ -99,3 +123,14 @@
   --warn-soft: #46371a;
   --scrim: rgb(5 10 13 / 65%);
 }
+
+/* Set by the shell on the page, and by each navigation item on itself. */
+:root:not([data-theme='dark']) [data-area] { --area-field: #ffffff; --on-area-field: #0e2a44; --on-area: #0e2a44; }
+:root:not([data-theme='dark']) [data-area='home'] { --area: #0e2a44; --on-area: #ffffff; --area-field: #1d4263; --on-area-field: #e3f1f8; }
+:root:not([data-theme='dark']) [data-area='people'] { --area: var(--people); }
+:root:not([data-theme='dark']) [data-area='news'] { --area: var(--news); }
+:root:not([data-theme='dark']) [data-area='enjoy'] { --area: var(--enjoy); }
+:root:not([data-theme='dark']) [data-area='learn'] { --area: var(--learn); }
+:root:not([data-theme='dark']) [data-area='health'] { --area: var(--health); }
+:root:not([data-theme='dark']) [data-area='market'] { --area: var(--market); }
+:root:not([data-theme='dark']) [data-area='sos'] { --area: var(--sos); --on-area: #ffffff; --area-field: #7e2010; --on-area-field: #ffffff; }

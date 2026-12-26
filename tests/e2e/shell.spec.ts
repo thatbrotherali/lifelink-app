@@ -1,15 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { expect, firstRun, PASSCODE, test } from './helpers';
 
-/** Areas that work already, with something their front page says to a new member. */
-const BUILT: Record<string, string> = {
-  Messages: 'Not connected to a messaging server',
-  Learn: 'Choose by need',
-  'Create & enjoy': 'Music by Shareef Ali Rashada',
-  Community: 'Only what is on this device',
-  Wellbeing: 'LifeLink is not a medical service.',
-};
-const PLACES = ['Messages', 'Learn', 'Wellbeing', 'Create & enjoy', 'Community'];
+/** Each area in the bar, with something its front page says to a new member. */
+const PLACES: [name: string, says: string][] = [
+  ['People', 'Not connected to a messaging server'],
+  ['News', 'That is all the news for now.'],
+  ['Enjoy', 'Music by Shareef Ali Rashada'],
+  ['Learn', 'Choose by need'],
+  ['Health', 'LifeLink is not a medical service.'],
+  ['Market', 'Ads and selling stay in here.'],
+];
 
 test('first run: needs a name, continues after a reload, and is not shown again', async ({ page }) => {
   await page.goto('./');
@@ -34,21 +34,16 @@ test('SOS opens during the welcome without losing what was typed', async ({ page
   await expect(page.getByLabel('Your name')).toHaveValue('Half typed');
 });
 
-test('phone: every place is reachable, with Market apart in the bar', async ({ page }) => {
+test('phone: every place is one tap away, with SOS and Find always there', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await firstRun(page);
   const bar = page.getByRole('navigation', { name: 'Main' });
-  await expect(bar.getByRole('link')).toHaveCount(6);
-  await expect(bar.getByRole('link').last()).toHaveText('Market');
-  for (const place of PLACES) {
-    const direct = bar.getByRole('link', { name: place });
-    if (await direct.count()) await direct.click();
-    else {
-      await bar.getByRole('link', { name: 'More' }).click();
-      await page.getByRole('main').getByRole('link', { name: place }).click();
-    }
+  await expect(bar.getByRole('link')).toHaveText(['Home', ...PLACES.map(([name]) => name)]);
+  for (const [place, says] of PLACES) {
+    await bar.getByRole('link', { name: place }).click();
     await expect(page.getByRole('heading', { level: 1, name: place })).toBeFocused();
-    await expect(page.getByText(BUILT[place] ?? 'This part is being built')).toBeVisible();
+    await expect(page.getByText(says)).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Find anything' })).toBeVisible();
     await page.getByRole('banner').getByRole('link', { name: 'SOS' }).click();
     await expect(page.getByText(/call your local emergency number now/)).toBeVisible();
   }
@@ -59,14 +54,69 @@ test('phone: every place is reachable, with Market apart in the bar', async ({ p
 test('desktop: every place is one click away', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await firstRun(page);
-  for (const place of PLACES) {
+  for (const [place] of PLACES) {
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: place }).click();
     await expect(page.getByRole('heading', { level: 1, name: place })).toBeVisible();
   }
   await page.goBack();
-  await expect(page.getByRole('heading', { level: 1, name: PLACES.at(-2)! })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Health' })).toBeVisible();
   await page.goto('./#/nowhere');
   await expect(page.getByText('There is no page here')).toBeVisible();
+});
+
+test('People has two tabs, and both belong to People', async ({ page }) => {
+  await firstRun(page);
+  await page.goto('./#/messages');
+  await page.getByRole('navigation', { name: 'Parts of People' }).getByRole('link', { name: 'Community' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Community' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'People' })).toHaveAttribute('data-here', 'true');
+});
+
+test('the circle: made-up people say so, lead to a call, and can be hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await firstRun(page);
+  const main = page.getByRole('main');
+  await expect(main.getByText('These people are made up.')).toBeVisible();
+  await main.getByRole('link', { name: 'Ben' }).click();
+  await expect(main.getByRole('heading', { level: 1, name: 'Ben Adeyemi' })).toBeVisible();
+  await main.getByRole('link', { name: 'Video' }).click();
+  await expect(main.getByText('Nobody is on the other end')).toBeVisible();
+  await main.getByRole('link', { name: 'Hang up' }).click();
+  await page.goto('./#/');
+  await main.getByRole('button', { name: 'Hide them' }).click();
+  await expect(main.getByRole('link', { name: 'Ben' })).toHaveCount(0);
+  await main.getByRole('link', { name: 'Everyone' }).click();
+  await expect(main.getByRole('heading', { level: 1, name: 'People' })).toBeVisible();
+});
+
+test('find anything: a song, a lesson, a setting, and nothing', async ({ page }) => {
+  await firstRun(page);
+  await page.getByRole('link', { name: 'Find anything' }).click();
+  const main = page.getByRole('main');
+  const field = main.getByRole('searchbox');
+  await field.fill('breathe');
+  await expect(main.getByRole('link', { name: /^Breathe/ })).toBeVisible();
+  await field.fill('dark theme');
+  await expect(main.getByRole('link', { name: /^Settings/ })).toBeVisible();
+  await field.fill('zzzz');
+  await expect(main.getByText('Nothing matches that.')).toBeVisible();
+  await field.fill('scam');
+  await main.getByRole('link', { name: /Spot a scam/i }).first().click();
+  await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
+  expect(page.url()).not.toContain('scam=');
+});
+
+test('big buttons: chosen on Home, kept, and undone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await firstRun(page);
+  await page.getByRole('button', { name: 'Use big buttons instead' }).click();
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'SOS' }).click();
+  await expect(page.getByText(/call your local emergency number now/)).toBeVisible();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' }).click();
+  await page.getByRole('button', { name: 'Show the full Home' }).click();
+  await expect(page.getByRole('heading', { name: 'Pick up again' })).toBeVisible();
 });
 
 test('keyboard: skip link, then tab order reaches SOS', async ({ page }) => {
@@ -203,7 +253,7 @@ test('offline: reloads and opens every page after one visit', async ({ page, con
   await page.reload();
   await expect(page.getByText('You are offline.')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: /Amina Osei/ })).toBeVisible();
-  for (const path of ['messages', 'messages/connect', 'learn', 'wellbeing', 'create', 'community', 'safety', 'more', 'me', 'me/card', 'market', 'market/credits', 'market/ledger', 'news', 'news/about', 'me/settings', 'me/privacy']) {
+  for (const path of ['messages', 'messages/connect', 'learn', 'wellbeing', 'create', 'community', 'safety', 'find', 'messages/example/ben', 'me', 'me/card', 'market', 'market/credits', 'market/ledger', 'news', 'news/about', 'me/settings', 'me/privacy']) {
     await page.goto(`./#/${path}`);
     await page.reload();
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();

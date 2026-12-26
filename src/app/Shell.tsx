@@ -1,4 +1,4 @@
-import { ChevronLeft, Ellipsis, House, LockKeyhole, WifiOff } from 'lucide-react';
+import { ChevronLeft, House, LayoutGrid, LockKeyhole, Search, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { interruptSound, useProfile, useSettings, useT, useVaultStatus, vault } from '@/core';
@@ -6,7 +6,8 @@ import { updates, useOnline, useUpdate } from '@/platform';
 import { Avatar, Banner, Button, IconButton, RingsMark, useToast, type IconType } from '@/ui';
 import { ModuleBoundary } from './ErrorBoundary';
 import { barModules } from './nav';
-import { dockModules, mainModules, marketModule, meModule, sosModule } from './registry';
+import { areaOf, dockModules, mainModules, marketModule, meModule, sosModule } from './registry';
+import type { AreaName } from '@/core/module';
 import './shell.css';
 
 /** Side navigation or bottom bar. Very large text needs more room before a side column fits. */
@@ -32,6 +33,9 @@ export function Shell({ bare, children }: { bare?: boolean; children: ReactNode 
   const how = useNavigationType();
   const first = useRef(true);
   const online = useOnline();
+  // The simple Home is a page of large buttons and has its own SOS: nothing else belongs on it.
+  const simple = useSettings().home === 'simple' && pathname === '/' && !bare;
+  const area = areaOf(pathname);
   useNotificationTaps();
   // Whoever opens SOS needs to be heard and to hear.
   const onSos = sosModule !== undefined && pathname.startsWith(`/${sosModule.id}`);
@@ -62,10 +66,10 @@ export function Shell({ bare, children }: { bare?: boolean; children: ReactNode 
   }, [pathname, how]);
 
   return (
-    <div className={wide && !bare ? 'shell shell--wide' : 'shell'}>
+    <div className={wide && !bare && !simple ? 'shell shell--wide' : 'shell'} data-area={area}>
       {/* Not a link: "#main" would be read as a page address. */}
       <button type="button" className="shell__skip" onClick={() => main.current?.focus()}>{t('app.skip')}</button>
-      {bare ? <BareBar /> : wide ? <SideNav /> : <TopBar />}
+      {simple ? null : bare ? <BareBar /> : wide ? <SideNav /> : <TopBar />}
       <main ref={main} tabIndex={-1} className="shell__main">
         {!online && (
           <p className="shell__offline" role="status"><WifiOff size={18} aria-hidden />{t('app.offline')}</p>
@@ -73,7 +77,7 @@ export function Shell({ bare, children }: { bare?: boolean; children: ReactNode 
         <UpdatePrompt />
         <div className="ll-page">{children}</div>
       </main>
-      {!bare && <div className="shell__bottom"><Docks />{!wide && <BottomBar />}</div>}
+      {!bare && <div className="shell__bottom"><Docks />{!wide && !simple && <BottomBar />}</div>}
     </div>
   );
 }
@@ -131,26 +135,28 @@ export function SosLink() {
   ) : null;
 }
 
+/** The same on every page: who you are, find anything, SOS. */
 function TopBar() {
   const t = useT();
-  const { textSize } = useSettings();
   const profile = useProfile();
   const { unlocked, lock } = useLock();
   return (
     <header className="shell__top">
-      <Link to="/" className="shell__brand" aria-label={t('common.appName')}>
-        <RingsMark size={40} />
-        {textSize < 150 && <span>{t('common.appName')}</span>}
-      </Link>
-      {unlocked && <IconButton icon={LockKeyhole} label={t('vault.lockNow')} onClick={lock} />}
       {profile && meModule && (
         <Link to={`/${meModule.id}`} className="shell__avatar" aria-label={t('app.me', { name: profile.name })}>
-          <Avatar name={profile.name} colour={profile.colour} size={36} />
+          <Avatar name={profile.name} colour={profile.colour} size={46} />
         </Link>
       )}
+      <FindLink />
+      {unlocked && <IconButton icon={LockKeyhole} label={t('vault.lockNow')} onClick={lock} />}
       <SosLink />
     </header>
   );
+}
+
+function FindLink() {
+  const t = useT();
+  return <Link to="/find" className="shell__find" aria-label={t('app.find')}><Search size={20} strokeWidth={2.4} aria-hidden /><span aria-hidden>{t('app.find')}</span></Link>;
 }
 
 function BareBar() {
@@ -162,10 +168,12 @@ function BareBar() {
   );
 }
 
-function NavItem({ to, icon: Icon, label, end }: { to: string; icon: IconType; label: string; end?: boolean }) {
+function NavItem({ to, icon: Icon, label, end, area }: { to: string; icon: IconType; label: string; end?: boolean; area: AreaName }) {
+  // An area can have more than one address: Community is part of People.
+  const here = areaOf(useLocation().pathname) === area && area !== 'home';
   return (
     <li>
-      <NavLink to={to} end={end} className="shell__item">
+      <NavLink to={to} end={end} className="shell__item" data-area={area} data-here={here || undefined}>
         <span className="shell__item-icon"><Icon size={22} aria-hidden /></span>
         <span>{label}</span>
       </NavLink>
@@ -178,7 +186,7 @@ function MarketItem() {
   const t = useT();
   return marketModule ? (
     <li className="shell__market">
-      <NavLink to={`/${marketModule.id}`} className="shell__item">
+      <NavLink to={`/${marketModule.id}`} className="shell__item" data-area="market">
         <span className="shell__item-icon"><marketModule.icon size={22} aria-hidden /></span>
         <span>{t(marketModule.nameKey)}</span>
       </NavLink>
@@ -192,9 +200,9 @@ function BottomBar() {
   return (
     <nav className="shell__bar" aria-label={t('app.nav')}>
       <ul className="shell__items">
-        <NavItem to="/" end icon={House} label={t('app.home')} />
-        {items.map((m) => <NavItem key={m.id} to={`/${m.id}`} icon={m.icon} label={t(m.nameKey)} />)}
-        <NavItem to="/more" icon={Ellipsis} label={t('app.more')} />
+        <NavItem to="/" end area="home" icon={House} label={t('app.home')} />
+        {items.map((m) => <NavItem key={m.id} area={m.area} to={`/${m.id}`} icon={m.icon} label={t(m.nameKey)} />)}
+        {items.length < mainModules.length && <NavItem to="/find" area="home" icon={LayoutGrid} label={t('app.all')} />}
         <MarketItem />
       </ul>
     </nav>
@@ -211,10 +219,11 @@ function SideNav() {
         <RingsMark size={44} />
         <span>{t('common.appName')}</span>
       </Link>
+      <FindLink />
       <nav aria-label={t('app.nav')}>
         <ul className="shell__items">
-          <NavItem to="/" end icon={House} label={t('app.home')} />
-          {mainModules.map((m) => <NavItem key={m.id} to={`/${m.id}`} icon={m.icon} label={t(m.nameKey)} />)}
+          <NavItem to="/" end area="home" icon={House} label={t('app.home')} />
+          {mainModules.map((m) => <NavItem key={m.id} area={m.area} to={`/${m.id}`} icon={m.icon} label={t(m.nameKey)} />)}
           <MarketItem />
         </ul>
       </nav>

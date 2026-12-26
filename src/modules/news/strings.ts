@@ -2,15 +2,16 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
-    'news.name': 'World news',
+    'news.name': 'News',
     'news.description': 'Headlines from around the world, and room to talk',
-    'news.intro': 'Headlines from around the world. Read them where they were written, then talk them over here.',
+    'news.intro': 'Headlines from around the world, to read and talk over.',
     'news.loading': 'Getting the headlines',
     'news.failed': 'The headlines could not be loaded',
     'news.failed.body': 'Check your connection and try again.',
     'news.retry': 'Try again',
     'news.region': 'Show news from',
     'news.region.all': 'Everywhere',
+    'news.find.about': 'Sources, and more newsrooms by region',
     'news.region.world': 'The whole world',
     'news.region.africa': 'Africa',
     'news.region.americas': 'The Americas',

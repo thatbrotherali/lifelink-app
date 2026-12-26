@@ -7,6 +7,8 @@ export interface Settings {
   /** Minutes without activity before the vault locks. */
   lockAfter: 1 | 5 | 15 | 60;
   language: string;
+  /** "simple": Home is a few large buttons. */
+  home: 'circle' | 'simple';
 }
 
 export const LOCAL_PREFIX = 'lifelink:';
@@ -19,6 +21,7 @@ const defaults: Settings = {
   motion: 'system',
   lockAfter: 5,
   language: 'en',
+  home: 'circle',
 };
 
 function read(): Settings {
@@ -30,6 +33,7 @@ function read(): Settings {
       motion: s.motion === 'reduced' ? 'reduced' : 'system',
       lockAfter: LOCK_TIMES.find((x) => x === s.lockAfter) ?? defaults.lockAfter,
       language: typeof s.language === 'string' ? s.language : defaults.language,
+      home: s.home === 'simple' ? 'simple' : 'circle',
     };
   } catch {
     return defaults;

@@ -1,7 +1,7 @@
-import { LockKeyhole, MessagesSquare, MonitorSmartphone, Phone, UserCheck } from 'lucide-react';
+import { LockKeyhole, MessagesSquare, MonitorSmartphone, Phone, UserCheck, UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useT, useVaultStatus } from '@/core';
-import { Banner, Button, ButtonLink, Card, EmptyState, ListRow, VaultGate } from '@/ui';
+import { Banner, Button, ButtonLink, Card, DemoTag, EmptyState, ListRow, VaultGate } from '@/ui';
 import { connection, phase, type Phase } from './connection';
 import { MAX_FILE_MB } from './lib/limits';
 import { parseServer } from './lib/address';
@@ -99,6 +99,7 @@ function NotConnected({ note }: { note?: 'ended' | 'reset' }) {
       </div>
       <Card flush title={t('messages.none.what')} className="messages-what">
         <ul className="ll-list">
+          <ListRow icon={UserRound} tint="people" title={t('messages.example')} detail={t('messages.example.row')} end={<DemoTag />} to="/messages/example/ben" />
           <ListRow icon={MessagesSquare} title={t('messages.none.chat.title')} detail={t('messages.none.chat.detail')} />
           <ListRow icon={Phone} title={t('messages.none.call.title')} detail={t('messages.none.call.detail')} />
           <ListRow icon={UserCheck} title={t('messages.none.choose.title')} detail={t('messages.none.choose.detail')} />

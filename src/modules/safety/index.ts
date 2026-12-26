@@ -1,6 +1,6 @@
 import { LifeBuoy } from 'lucide-react';
 import { lazy } from 'react';
-import { emergencyNumber, vault, type LifeLinkModule } from '@/core';
+import { emergencyNumber, t, vault, type LifeLinkModule } from '@/core';
 import { platform } from '@/platform';
 import { history } from './alert';
 import { details, readDetails, watchVault } from './details';
@@ -12,6 +12,7 @@ const module: LifeLinkModule = {
   nameKey: 'safety.name',
   descriptionKey: 'safety.description',
   icon: LifeBuoy,
+  area: 'sos',
   order: 90,
   status: 'ready',
   placement: 'sos',
@@ -24,6 +25,7 @@ const module: LifeLinkModule = {
     { path: 'history', load: () => import('./pages/HistoryPage') },
     { path: 'about', load: () => import('./pages/AboutPage') },
   ],
+  find: async () => (['practice', 'setup', 'history', 'about'] as const).map((p) => ({ title: t(`safety.${p}.title`), detail: t('safety.name'), to: `/safety/${p}`, words: 'sos emergency help quiet mode' })),
   HomeCard: lazy(() => import('./parts/HomeCard')),
   strings,
   // Not in the vault, on purpose: see sealed.ts. What they hold is encrypted with "key".

@@ -7,6 +7,7 @@ import { claimSound, onSoundInterruption, soundInterruption } from '@/core';
 import { platform } from '@/platform';
 import { Observable } from '../observable';
 import { addressOf, artist, type Album, type Track } from './catalogue';
+import { recent } from './recent';
 import { saved, savedFile } from './saved';
 import { coverPicture } from './coverShape';
 
@@ -104,6 +105,7 @@ function load(track: Track, play: boolean): void {
   const mine = ++turn;
   playing.set({ album: p.album, track, status: play ? 'loading' : 'paused' });
   place.set({ at: 0, of: track.seconds });
+  if (play) void recent.put('track', { album: p.album.id, track: track.id }).catch(() => undefined);
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = undefined;
   // The service worker plays saved tracks. Where there is none yet, the saved file is used directly.

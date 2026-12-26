@@ -1,5 +1,10 @@
-.news-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); }
-.news-bar .ll-field { flex: 0 1 18rem; min-width: 0; }
+/* Regions, in the band. They wrap rather than scroll, so that none is hidden. */
+.news-regions { display: flex; flex-wrap: wrap; gap: var(--s2); min-width: 0; margin-block-start: var(--s1); padding: 0; border: 0; }
+.news-regions label { position: relative; }
+.news-regions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.news-regions span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--area-field); color: var(--on-area-field); font-weight: 700; }
+.news-regions input:checked + span { background: var(--accent); color: var(--on-accent); }
+.news-regions input:focus-visible + span { outline: 3px solid var(--on-area); outline-offset: 2px; }
 .news-list { display: grid; column-gap: var(--s6); grid-template-columns: minmax(0, 1fr); }
 @container page (min-width: 48rem) { .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .news-list li { border-block-start: 1px solid var(--line); }
@@ -7,9 +12,11 @@
 .news-story:hover .news-story__title { text-decoration: underline; }
 .news-story__title { font-size: var(--text-l); font-weight: 700; line-height: 1.3; }
 .news-story__talk { display: inline-flex; align-items: center; gap: var(--s1); color: var(--accent); font-weight: 650; }
-.news-end { padding-block: var(--s4); border-block: 3px solid var(--ink); text-align: center; font-weight: 650; }
-.news-try { display: grid; gap: var(--s3); }
-.news-try p { max-width: 38rem; }
+.news-end { text-align: center; font-weight: 700; }
+.news-try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); padding: 18px 20px; border-radius: 24px; background: var(--plate); color: var(--on-plate); text-decoration: none; }
+.news-try > span:nth-of-type(1) { flex: 1 1 12rem; display: grid; min-width: 0; }
+.news-try strong { font-size: 1.1875rem; line-height: 1.25; }
+.news-try:hover strong { text-decoration: underline; }
 .news-points { display: grid; gap: var(--s2); padding-inline-start: 1.2rem; list-style: disc; }
 .news-rooms { margin-block-start: var(--s4); }
 .news-rooms h3 { font-size: var(--text-m); }

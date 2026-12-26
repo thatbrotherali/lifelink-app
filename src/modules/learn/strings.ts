@@ -120,7 +120,6 @@ export const strings: StringTable = {
     'learn.mine.emptyDetail': 'What you save or start appears here.',
     'learn.mine.find': 'Find lessons',
     'learn.mine.selfMarked': 'Marked by you',
-    'learn.home.title': 'Continue learning',
     'learn.home.page': 'Page {page} of {total}',
 
     'learn.notes.intro': 'Encrypted with your passcode. Without it, nobody can read them.',

@@ -1,7 +1,23 @@
 .wellbeing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
 .wellbeing__side, .wellbeing-tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .wellbeing-tool { max-width: 44rem; }
-@container page (min-width: 56rem) { .wellbeing { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); } }
+@container page (min-width: 56rem) {
+  .wellbeing { grid-template: auto 1fr / minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); }
+  .wellbeing__side { grid-area: 1 / 2 / span 2; }
+}
+/* Five faces in one row for as long as their words fit. */
+.wellbeing-faces { min-width: 0; padding: 0; border: 0; }
+.wellbeing-faces legend { padding: 0; font-size: 1.1875rem; font-weight: 700; }
+.wellbeing-faces div { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(3.1rem, 16%), 1fr)); gap: 6px; }
+.wellbeing-faces label { position: relative; }
+.wellbeing-faces input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wellbeing-faces label > span { display: grid; justify-items: center; align-content: center; gap: 4px; height: 100%; min-height: 82px; padding: 6px 2px; border-radius: 20px; background: var(--health-soft); color: var(--ink); font-size: max(13px, 0.84rem); font-weight: 700; line-height: 1.1; text-align: center; }
+.wellbeing-faces input:checked + span { background: var(--accent); color: var(--on-accent); }
+.wellbeing-faces input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wellbeing-kept[data-idle] { min-height: 0; margin-block-start: calc(var(--s4) * -1); }
+.wellbeing-more { margin-inline-start: -1.125rem; }
+.wellbeing-choice.wellbeing-choice--mood { padding-block-start: 0; }
+.wellbeing-choice--mood > .ll-button { inset-block-start: 0; }
 
 /* A day */
 /* "Clear" has its place beside the question from the start, so nothing jumps under a finger when it appears. */
@@ -17,7 +33,9 @@
 .wellbeing-tool [role='status']:empty { margin-block-end: calc(var(--s4) * -1); }
 
 /* Talk to someone */
-.wellbeing-support { border-color: var(--accent); }
+.wellbeing-support { background: var(--plate); color: var(--on-plate); border-color: transparent; --focus: #ffffff; }
+.wellbeing-support .ll-muted { color: var(--on-plate-2); }
+.wellbeing-support .ll-button--quiet { color: var(--on-plate); }
 .wellbeing-support__out { display: grid; gap: var(--s2); }
 .wellbeing-people { display: grid; gap: var(--s2); }
 .wellbeing-people li { display: flex; flex-wrap: wrap; gap: var(--s2); }

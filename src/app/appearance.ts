@@ -16,7 +16,7 @@ export function startAppearance(): void {
     root.dir = language.dir;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#182026' : '#e6ebee');
+      ?.setAttribute('content', theme === 'dark' ? '#1e272e' : '#0e2a44');
   };
   apply();
   settings.subscribe(apply);

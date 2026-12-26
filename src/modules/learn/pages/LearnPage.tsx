@@ -1,8 +1,8 @@
-import { BookMarked, Brain, FolderOpen, NotebookPen, Search } from 'lucide-react';
+import { BookMarked, FolderOpen, Layers, NotebookPen, Scale, Search, Target } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { formatDate, useStore, useT } from '@/core';
-import { Button, ButtonLink, ListRow, PageHeader, ProgressRing, TextField } from '@/ui';
+import { Button, ButtonLink, ListRow, PageHeader, ProgressRing, TextField, type IconType } from '@/ui';
 import { listCatalogue } from '../adapters';
 import { providers } from '../adapters/link';
 import { courseMinutes, courses } from '../courses';
@@ -10,10 +10,13 @@ import { useLoaded, useProgressOf } from '../parts/hooks';
 import { timeText } from '../parts/Items';
 import { topicIcons } from '../parts/topics';
 import { progress } from '../progress';
+import { GAMES, type GameId } from '../games/types';
 import { TOPICS, type ItemRef } from '../types';
 import '../learn.css';
 
 const newestCheck = providers.map((p) => p.checked).sort().at(-1)!;
+
+const gameIcons: Record<GameId, IconType> = { decision: Scale, memory: Layers, focus: Target };
 
 export default function LearnPage() {
   const t = useT();
@@ -26,7 +29,7 @@ export default function LearnPage() {
   };
   return (
     <>
-      <PageHeader title={t('learn.name')} intro={t('learn.intro')} />
+      <PageHeader title={t('learn.name')} intro={t('learn.intro')}><OwnCourse /></PageHeader>
       <div className="learn-front">
         <div className="learn-front__find">
           <form role="search" className="learn-search" onSubmit={find}>
@@ -49,21 +52,21 @@ export default function LearnPage() {
               })}
             </ul>
           </section>
+          <section aria-labelledby="learn-games">
+            <h2 id="learn-games">{t('learn.games.name')}</h2>
+            <ul className="learn-games">
+              {GAMES.map((g) => { const Icon = gameIcons[g]; return <li key={g}><Link to={`/learn/games/${g}`}><Icon size={30} aria-hidden /><span>{t(`learn.games.${g}`)}</span></Link></li>; })}
+            </ul>
+            <ButtonLink variant="quiet" to="/learn/games">{t('learn.games.row')}</ButtonLink>
+          </section>
         </div>
         <div className="learn-front__yours">
-          <OwnCourse />
           <section aria-labelledby="learn-yours" className="learn-yours">
             <h2 id="learn-yours">{t('learn.yours')}</h2>
             <ul className="ll-list ll-card ll-card--flush">
               <ListRow icon={BookMarked} title={t('learn.mine')} detail={t('learn.mine.detail')} to="/learn/mine" />
               <ListRow icon={FolderOpen} title={t('learn.files')} detail={t('learn.files.detail')} to="/learn/files" />
               <ListRow icon={NotebookPen} title={t('learn.notes')} detail={t('learn.notes.detail')} to="/learn/notes" />
-            </ul>
-          </section>
-          <section aria-labelledby="learn-games" className="learn-yours">
-            <h2 id="learn-games">{t('learn.games.name')}</h2>
-            <ul className="ll-list ll-card ll-card--flush">
-              <ListRow icon={Brain} title={t('learn.games.row')} detail={t('learn.games.credit')} to="/learn/games" />
             </ul>
           </section>
         </div>

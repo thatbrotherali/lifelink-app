@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Route, Routes, useLocation } from 'react-router';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { useProfile, useT } from '@/core';
 import { ModuleBoundary } from './ErrorBoundary';
 import Home from './home/Home';
 import { ModulePage } from './ModulePage';
-import { More } from './More';
+import { Find } from './Find';
 import { NotFound } from './NotFound';
 import { modules, sosModule } from './registry';
 import { Shell } from './Shell';
@@ -26,7 +26,9 @@ export function App() {
         <Shell bare={welcoming}>
           <Routes>
             <Route index element={<ModuleBoundary name={t('app.home')}><Home /></ModuleBoundary>} />
-            <Route path="more" element={<More />} />
+            <Route path="find" element={<Find />} />
+            {/* The address of an earlier version. */}
+            <Route path="more" element={<Navigate to="/find" replace />} />
             {modules.map((m) => <Route key={m.id} path={`${m.id}/*`} element={<ModulePage module={m} />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>

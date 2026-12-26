@@ -10,6 +10,18 @@ export interface ModuleRoute {
   load: () => Promise<{ default: ComponentType }>;
 }
 
+/** Each area has its own colour. "home" and "sos" are the shell's and SOS's. */
+export type AreaName = 'home' | 'people' | 'news' | 'enjoy' | 'learn' | 'health' | 'market' | 'sos';
+
+/** Something "Find anything" can lead to. */
+export interface Findable {
+  title: string;
+  detail?: string;
+  to: string;
+  /** Other words a member might type. */
+  words?: string;
+}
+
 /** What every folder in src/modules default-exports from its index.ts. See docs/MODULE_GUIDE.md. */
 export interface LifeLinkModule {
   /** Folder name, address ("/<id>") and prefix for text keys and stores. */
@@ -17,14 +29,27 @@ export interface LifeLinkModule {
   nameKey: string;
   descriptionKey: string;
   icon: LucideIcon;
+  area: AreaName;
   /** Lower comes first in navigation. */
   order: number;
   /** "building" shows a "Being built" tag wherever the module is listed. */
   status: 'building' | 'ready';
-  /** "main" (default) is listed in order; "sos", "me" and "market" have their own fixed place in the shell. */
-  placement?: 'main' | 'sos' | 'me' | 'market';
+  /**
+   * "main" (default) is listed in order; "sos", "me" and "market" have their own fixed place in the shell. "tab" stands beside
+   * the main module of the same area, as a tab in its header.
+   */
+  placement?: 'main' | 'tab' | 'sos' | 'me' | 'market';
+  /** The label of the tab, for an area that has more than one module. */
+  tabKey?: string;
   routes: ModuleRoute[];
-  /** Shown on Home. Real state only; return null when there is nothing worth saying. */
+  /**
+   * Rows under "Pick up again" on Home: `<ListRow>`s for what the member was doing. Real state only; return null when there
+   * is nothing worth saying. Others may see Home, so never put anything private there.
+   */
+  HomeRow?: ComponentType;
+  /** For "Find anything". Loaded when the member opens it, and searched on this device only. */
+  find?: () => Promise<Findable[]>;
+  /** Shown above everything on Home. Only for something that cannot wait, such as an open alert. */
   HomeCard?: ComponentType;
   /**
    * A small strip shown above the bottom bar on every page while the module has something running, such as

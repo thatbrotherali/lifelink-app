@@ -1,10 +1,13 @@
 import { ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck, Info, TriangleAlert, X, type LucideIcon } from 'lucide-react';
 import {
+  createContext,
+  useContext,
   useEffect,
   useId,
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type CSSProperties,
   type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -180,22 +183,29 @@ export function EmptyState({
 
 /* ---- Page header ---- */
 
+/** The shell fills this with links between the parts of an area, such as chats and community. */
+export const AreaTabs = createContext<ReactNode>(null);
+
 /** Every page starts with one. It holds the page's only h1 and sets the window title. */
 export function PageHeader({
   title,
   intro,
   back,
   actions,
+  children,
 }: {
   title: string;
   intro?: ReactNode;
   /** Path of the parent page, for pages below a module's front page. */
   back?: { to: string; label: string };
   actions?: ReactNode;
+  /** Front pages only: stands in the coloured band, under the title. */
+  children?: ReactNode;
 }) {
   useDocumentTitle(title);
+  const tabs = useContext(AreaTabs);
   return (
-    <header className="ll-page-header">
+    <header className={cx('ll-page-header', !back && 'll-page-header--band')}>
       {back && (
         <div className="ll-page-header__back">
           <Link to={back.to}><ChevronLeft size={20} aria-hidden className="ll-flip" />{back.label}</Link>
@@ -206,6 +216,7 @@ export function PageHeader({
         {intro && <p>{intro}</p>}
       </div>
       {actions && <div className="ll-row">{actions}</div>}
+      {!back && (tabs || children) && <div className="ll-page-header__tabs ll-stack-s">{tabs}{children}</div>}
     </header>
   );
 }
@@ -220,9 +231,13 @@ export function useDocumentTitle(title: string) {
 
 /* ---- Rows ---- */
 
+type Area = 'people' | 'news' | 'enjoy' | 'learn' | 'health';
+export type Tint = Area | `${Area}-soft` | 'market';
+
 /** A row in a <ul className="ll-list">. Becomes a link with `to`, a button with `onClick`. */
 export function ListRow({
   icon: Icon,
+  tint,
   start,
   title,
   detail,
@@ -231,6 +246,8 @@ export function ListRow({
   onClick,
 }: {
   icon?: IconType;
+  /** The colour behind the icon. */
+  tint?: Tint;
   /** Instead of an icon: an Avatar, for example. */
   start?: ReactNode;
   title: ReactNode;
@@ -241,7 +258,7 @@ export function ListRow({
 }) {
   const inner = (
     <>
-      {start ?? (Icon && <span className="ll-icon-ring"><Icon size={20} aria-hidden /></span>)}
+      {start ?? (Icon && <span className={cx('ll-icon-ring', tint && !tint.endsWith('-soft') && 'll-icon-ring--solid')} style={tint && ({ '--tint': `var(--${tint})` } as CSSProperties)}><Icon size={22} aria-hidden /></span>)}
       <span className="ll-list-row__body">
         <span className="ll-list-row__title">{title}</span>
         {detail && <span className="ll-list-row__detail">{detail}</span>}

@@ -2,7 +2,12 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
-    'wellbeing.name': 'Wellbeing',
+    'wellbeing.name': 'Health',
+    'wellbeing.ask': 'How are you today?',
+    'wellbeing.ask.detail': 'Only you can see your answer',
+    'wellbeing.more': 'Write more about today',
+    'wellbeing.less': 'Show less',
+    'wellbeing.tools': 'Things that can help',
     'wellbeing.description': 'A private journal, and a moment of calm',
     'wellbeing.intro': 'A private place to notice how you are. Write as much or as little as you like.',
     'wellbeing.notMedical': 'LifeLink is not a medical service. It does not diagnose or treat anything, and nobody sees what you write here.',
@@ -22,7 +27,7 @@ export const strings: StringTable = {
     'wellbeing.day.removed': 'Removed.',
     'wellbeing.kept': 'Kept on this device.',
 
-    'wellbeing.mood': 'Mood',
+    'wellbeing.mood': 'How are you?',
     'wellbeing.mood.very-low': 'Very low',
     'wellbeing.mood.low': 'Low',
     'wellbeing.mood.between': 'In between',

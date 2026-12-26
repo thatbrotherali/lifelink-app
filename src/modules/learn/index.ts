@@ -1,6 +1,7 @@
 import { BookOpen } from 'lucide-react';
 import { lazy } from 'react';
-import type { LifeLinkModule } from '@/core';
+import { t, type LifeLinkModule } from '@/core';
+import { pathOf } from './paths';
 import { strings } from './strings';
 
 const module: LifeLinkModule = {
@@ -8,7 +9,8 @@ const module: LifeLinkModule = {
   nameKey: 'learn.name',
   descriptionKey: 'learn.description',
   icon: BookOpen,
-  order: 20,
+  area: 'learn',
+  order: 40,
   status: 'ready',
   routes: [
     { path: '', load: () => import('./pages/LearnPage') },
@@ -29,7 +31,16 @@ const module: LifeLinkModule = {
     { path: 'file/:file', load: () => import('./pages/FilePage') },
     { path: 'file/:file/:page', load: () => import('./pages/ReaderPage') },
   ],
-  HomeCard: lazy(() => import('./parts/HomeCard')),
+  HomeRow: lazy(() => import('./parts/HomeRow')),
+  async find() {
+    const [{ listCatalogue }, { courses }, { GAMES }] = await Promise.all([import('./adapters'), import('./courses'), import('./games/types')]);
+    return [
+      ...GAMES.map((g) => ({ title: t(`learn.games.${g}`), detail: t('learn.games.name'), to: `/learn/games/${g}`, words: 'brain game play' })),
+      ...(['mine', 'files', 'notes'] as const).map((p) => ({ title: t(`learn.${p}`), detail: t('learn.name'), to: `/learn/${p}` })),
+      ...courses.flatMap((c) => c.lessons.map((l) => ({ title: l.title, detail: c.title, to: `/learn/course/${c.id}`, words: 'lesson' }))),
+      ...(await listCatalogue()).map((i) => ({ title: i.title, detail: i.provider, to: pathOf(i.ref), words: `${i.keywords} lesson course ${i.topics.map((x) => t(`learn.topic.${x}`)).join(' ')}` })),
+    ];
+  },
   strings,
   stores: { games: 'standard', gamePrefs: 'standard', progress: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
 };

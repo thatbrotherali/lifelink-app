@@ -1,35 +1,55 @@
-.home, .home__top, .home__plate { grid-template-columns: minmax(0, 1fr); }
-.home { display: grid; gap: var(--s6); }
-.home__top { display: grid; gap: var(--s4); }
-.home__plate { display: grid; gap: var(--s4); align-items: center; padding: var(--s5); }
-.home__plate p { color: var(--on-plate-2); font-size: var(--text-l); margin-block-start: var(--s1); }
-.home__rings { position: relative; width: 100%; max-width: 21rem; justify-self: center; line-height: 1.2; font-size: min(1rem, 5vw); }
-.home__rings > svg { display: block; height: auto; }
-/* Each link fills its ring; the mark's geometry sets the numbers (see RingsMark). */
-.home__ring { position: absolute; inset-block: 14%; width: 42%; display: grid; place-content: center; justify-items: center; gap: var(--s1); border-radius: 50%; color: var(--on-plate); text-decoration: none; }
-.home__initials::before { content: attr(data-initials); }
-.home__ring:hover .home__ring-name { text-decoration: underline; }
-.home__ring--you { left: 10%; padding-right: 7%; }
-.home__ring--card { right: 10%; padding-left: 7%; }
-.home__ring svg, .home__initials { height: 2.25em; width: auto; }
-.home__ring--card svg { width: 2.25em; color: var(--plate-ice); }
-.home__initials { height: auto; font-size: 2em; font-weight: 700; line-height: 1.125; }
+.home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+.home__circle { margin: calc(var(--s4) * -1) calc(var(--s4) * -1) 0; padding: var(--s3) var(--s4) var(--s5); border-radius: 0 0 36px 36px; background: var(--plate); color: var(--on-plate); --focus: #ffffff; }
+.home__circle h1 { padding-inline: var(--s1); font-size: min(1.8rem, 9vw); }
+.home__ring { position: relative; width: min(100%, 21rem); aspect-ratio: 1 / 1.06; margin: var(--s3) auto 0; }
+.home__ring > svg { position: absolute; inset: 0; width: 100%; height: auto; }
+.home__ring > svg path { fill: none; stroke-width: 11; }
+:root[data-theme='dark'] .home__ring > svg path { stroke-width: 4; }
+.home__ring ul { padding: 0; margin: 0; list-style: none; }
+.home__ring li { position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 100%; aspect-ratio: 1; pointer-events: none; }
+/* Physical, not logical: a ring has no reading direction. */
+.home__person, .home__empty { pointer-events: auto; position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -34px); display: grid; justify-items: center; gap: 3px; width: 31%; color: var(--on-plate); text-decoration: none; line-height: 1.2; }
+.home__face { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; outline: 5px solid var(--plate); color: #0e2a44; font-size: 23px; font-weight: 800; }
+.home__face::before { content: attr(data-initials); }
+.home__person[data-group] { width: 42%; }
+.home__person[data-group] .home__face { border-radius: 20px; background: #ffffff; }
+:root[data-theme='dark'] .home__face { border: 3px solid var(--plate-ice); background: var(--plate-2) !important; color: var(--ink); }
+.home__name { max-width: 100%; padding: 0 5px; border-radius: 5px; background: var(--plate); font-size: min(0.95rem, 20px); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home__person:hover .home__name { text-decoration: underline; }
+.home__person:focus-visible { outline-offset: 3px; border-radius: 16px; }
+.home__empty { width: 60px; height: 60px; transform: translate(-50%, -50%); border: 3px dashed var(--plate-line); border-radius: 50%; background: var(--plate); }
+.home__unread { position: absolute; top: -4px; left: calc(50% + 18px); min-width: 26px; height: 26px; padding-inline: 6px; display: grid; place-items: center; border-radius: 13px; background: #ffffff; color: #0e2a44; font-size: 14px; font-weight: 800; }
+.home__everyone { position: absolute; left: 50%; top: calc(50% / 1.06); transform: translate(-50%, -50%); width: min(30%, 98px); aspect-ratio: 1; display: grid; place-content: center; justify-items: center; gap: 2px; border-radius: 50%; background: #ffffff; color: #0e2a44; font-size: min(0.95rem, 17px); font-weight: 700; text-decoration: none; }
+:root[data-theme='dark'] .home__everyone { background: var(--plate-ice); color: #12191e; }
+.home__everyone:hover span { text-decoration: underline; }
+.home__examples { margin-block-start: var(--s3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding-inline: var(--s1); }
+.home__examples p { flex: 1 1 12rem; color: var(--on-plate-2); font-size: var(--text-s); }
+.home__examples .ll-button { color: var(--plate-ice); margin-inline-start: -1.125rem; }
+.home__examples .ll-button:hover { background: var(--plate-2); color: var(--plate-ice); }
+
+.home__rest { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-content: start; }
+.home__heading { font-size: 1.25rem; font-weight: 800; margin-block-end: var(--s1); }
+.home__rows { display: grid; margin-inline: calc(var(--s3) * -1); }
+.home__rows .ll-list-row { padding: 6px var(--s3); border-radius: 18px; }
+.home__rows .ll-icon-ring { width: 52px; height: 52px; }
+.home__rows > section { margin-inline: var(--s3); }
 .home__setup .ll-card__head { padding: var(--s3) var(--s2) var(--s2) var(--s4); margin: 0; }
-/* Every module may have nothing to say. */
-.home__today:has(> .ll-grid:empty) { display: none; }
-.home__heading { margin-block-end: var(--s3); }
-.home__places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 var(--s6); border-block-start: 2px solid var(--control-line); }
-.home__places li { border-block-end: 1px solid var(--line); }
-.home__place { display: flex; gap: var(--s4); height: 100%; padding: var(--s4) var(--s1); color: inherit; text-decoration: none; }
-.home__place:hover strong { text-decoration: underline; }
-.home__place-text { display: grid; gap: var(--s1); align-content: start; flex: 1; min-width: 0; }
-@container page (min-width: 33rem) {
-  .home__plate { grid-template-columns: minmax(0, 1fr) 16rem; }
+.home__rest > div > .ll-button--quiet { margin-inline-start: -1.125rem; }
+@container page (min-width: 54rem) {
+  .home { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s6); align-items: start; }
 }
-@container page (min-width: 62rem) {
-  .home__top { grid-template-columns: 7fr 4fr; }
-  .home__plate:only-child { grid-column: 1 / -1; }
-  .home__plate { padding: var(--s6); }
-  .home__plate { grid-template-columns: minmax(0, 1fr) 18rem; }
-  .home__plate h1 { font-size: 2.25rem; }
-}
+.shell--wide .home__circle { margin: 0; padding: var(--s5); border-radius: 36px; }
+.shell--wide .home__ring { width: min(100%, 26rem); }
+
+/* Simple: five places and SOS, as large as the screen allows. */
+.home-simple { display: grid; gap: var(--s3); max-width: 40rem; margin-inline: auto; min-height: calc(100dvh - var(--s6)); grid-template-rows: auto; align-content: start; }
+.home-simple h1 { font-size: min(2rem, 9vw); padding: var(--s2) var(--s1); }
+.home-simple ul { display: grid; gap: var(--s3); padding: 0; margin: 0; list-style: none; }
+.home-simple li a { display: flex; align-items: center; gap: 20px; min-height: max(92px, 11.5dvh); padding: var(--s3) 22px; border-radius: 26px; background: var(--area); color: var(--on-area); text-decoration: none; }
+:root[data-theme='dark'] .home-simple li a:not(.home-simple__sos) { border: 3px solid var(--plate-ice); color: var(--ink); }
+.home-simple li a > span { display: grid; min-width: 0; font-size: min(1.125rem, 6.5vw); line-height: 1.3; }
+.home-simple li strong { font-size: min(1.65rem, 8vw); font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+.home-simple li .home-simple__sos { justify-content: center; border: 4px solid var(--sos); background: var(--surface); color: var(--sos); font-size: 2.1rem; font-weight: 800; }
+.home-simple__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); padding-inline: var(--s1); }
+.home-simple__end .ll-button { padding-inline: 0; text-decoration: underline; }
+.home-simple__end a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 700; }

@@ -1,6 +1,6 @@
 import { Music } from 'lucide-react';
 import { lazy } from 'react';
-import type { LifeLinkModule } from '@/core';
+import { t, type LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
 const module: LifeLinkModule = {
@@ -8,7 +8,8 @@ const module: LifeLinkModule = {
   nameKey: 'create.name',
   descriptionKey: 'create.description',
   icon: Music,
-  order: 40,
+  area: 'enjoy',
+  order: 30,
   status: 'ready',
   routes: [
     { path: '', load: () => import('./pages/FrontPage') },
@@ -22,9 +23,18 @@ const module: LifeLinkModule = {
     { path: 'make', load: () => import('./pages/MakePage') },
     { path: 'make/:kind/:id', load: () => import('./pages/WorkPage') },
   ],
+  HomeRow: lazy(() => import('./music/HomeRow')),
+  async find() {
+    const { albums, albumPath, trackPath, artist } = await import('./music/catalogue');
+    return [
+      ...(['saved', 'read', 'watch', 'make'] as const).map((p) => ({ title: t(`create.${p}`), detail: t('create.name'), to: `/create/${p}`, words: 'book film video write draw record offline' })),
+      ...albums.map((a) => ({ title: a.title, detail: artist, to: albumPath(a), words: 'album music' })),
+      ...albums.flatMap((a) => a.tracks.map(({ track }) => ({ title: track.title, detail: a.title, to: trackPath(a, track), words: `song music ${artist}` }))),
+    ];
+  },
   Dock: lazy(() => import('./music/Dock')),
   strings,
-  stores: { files: 'standard', pages: 'standard', pictures: 'standard', places: 'standard', works: 'private', media: 'private' },
+  stores: { files: 'standard', pages: 'standard', pictures: 'standard', places: 'standard', works: 'private', media: 'private', recent: 'standard' },
   // Saved music is a copy of the owner's recordings, so the export only names the tracks.
   async exportData() {
     const { readSaved } = await import('./music/saved');

@@ -38,7 +38,7 @@ test('an event: made, exported to a calendar, passed on as a file, and opened by
   await page.getByLabel(/^Include my name/).uncheck();
   expect(JSON.parse((await download(page, 'Save LifeLink file')).text).from).toBe('');
   await page.goto('./#/');
-  await expect(page.getByRole('heading', { name: 'Coming up' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: /^Choir practice/ })).toBeVisible();
 
   const other = await browser.newContext({ baseURL });
   const ben = await other.newPage();
@@ -150,7 +150,7 @@ test('examples are marked Demo everywhere, cannot be shared, and go in one step'
   await expect(page.getByText('This is a made-up example.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Pass it on' })).toHaveCount(0);
   await page.goto('./#/');
-  await expect(page.getByRole('heading', { name: 'Coming up' })).toHaveCount(0);
+  await expect(page.getByRole('main').getByRole('link', { name: /^Choir practice/ })).toHaveCount(0);
   await page.goto('./#/community');
   await page.getByRole('button', { name: 'Remove the examples' }).click();
   await expect(page.getByText('Nothing here yet')).toBeVisible();

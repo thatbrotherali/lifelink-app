@@ -99,7 +99,7 @@ test('with conversations', async ({ member }) => {
   await say(ben.page, 'See you at ten then');
   await expect(page.getByText('Cleo Marsh wants to talk with you')).toBeVisible();
   await expect(page.getByRole('link', { name: /1 unread/ })).toBeVisible();
-  await look(page, '11-list', heading(page, 'Messages'));
+  await look(page, '11-list', heading(page, 'People'));
   await page.goto('./#/');
   await look(page, '12-home', () => expect(page.getByText('1 unread message')).toBeVisible());
   await page.goto('./#/messages/account');
@@ -135,8 +135,8 @@ test('during a video call', async ({ member }) => {
   const amina = await member('Amina Osei');
   const ben = await member('Ben Adeyemi');
   await introduce(amina, ben);
-  await expect(amina.page.getByRole('button', { name: 'Video call' })).toBeVisible();
-  await amina.page.getByRole('button', { name: 'Video call' }).click();
+  await expect(amina.page.getByRole('button', { name: 'Video call', exact: true })).toBeVisible();
+  await amina.page.getByRole('button', { name: 'Video call', exact: true }).click();
   await ben.page.getByRole('button', { name: 'Answer' }).click();
   const picture = ben.page.getByLabel('Picture of Amina Osei');
   await expect.poll(() => picture.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThan(0);

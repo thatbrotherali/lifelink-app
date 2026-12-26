@@ -36,7 +36,7 @@ test('an entry is kept as it is typed, survives a lock, can be changed and remov
   await expect(main(page).getByLabel('Note')).toHaveValue('Walked by the river');
   await expect(main(page).getByRole('textbox', { name: 'Sleep, in hours' })).toHaveValue('6.5');
   await expect(main(page).getByRole('radio', { name: 'Good', exact: true })).toBeChecked();
-  await main(page).getByRole('button', { name: 'Clear Mood' }).click();
+  await main(page).getByRole('button', { name: 'Clear How are you?' }).click();
   await expect(main(page).getByRole('radio', { name: 'Good', exact: true })).not.toBeChecked();
 
   await main(page).getByText('Show as a table').click();

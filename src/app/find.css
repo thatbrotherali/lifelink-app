@@ -1,0 +1,5 @@
+.find-field { position: relative; max-width: 40rem; }
+.find-field .ll-field__hint { color: inherit; order: 3; }
+.find-field .ll-input { padding-inline: 20px; min-height: 56px; border-radius: 28px; border-color: transparent; background: var(--surface); color: var(--ink); font-size: 1.0625rem; }
+:root[data-theme='dark'] .find-field .ll-input { border-color: var(--control-line); }
+.find-count { min-height: 1.5em; font-weight: 700; margin-block-end: var(--s2); }

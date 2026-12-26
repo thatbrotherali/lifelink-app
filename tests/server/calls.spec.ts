@@ -80,7 +80,7 @@ test('voice call: ring, answer, sound both ways, mute, make small, hang up', asy
 
 test('video call: picture both ways, camera off, other camera', async ({ member }) => {
   const { amina, ben } = await pair(member);
-  await amina.page.getByRole('button', { name: 'Video call' }).click();
+  await amina.page.getByRole('button', { name: 'Video call', exact: true }).click();
   await ben.page.getByRole('button', { name: 'Answer' }).click();
   await flows(amina.page, 'video');
   await flows(ben.page, 'video');

@@ -1,14 +1,18 @@
-import { UsersRound } from 'lucide-react';
+import { CalendarHeart } from 'lucide-react';
 import { lazy } from 'react';
-import type { LifeLinkModule } from '@/core';
+import { t, type LifeLinkModule } from '@/core';
+import { KINDS } from './items';
 import { strings } from './strings';
 
 const module: LifeLinkModule = {
   id: 'community',
   nameKey: 'community.name',
   descriptionKey: 'community.description',
-  icon: UsersRound,
-  order: 50,
+  tabKey: 'community.tab',
+  icon: CalendarHeart,
+  area: 'people',
+  order: 60,
+  placement: 'tab',
   status: 'ready',
   routes: [
     { path: '', load: () => import('./pages/FrontPage') },
@@ -18,7 +22,8 @@ const module: LifeLinkModule = {
     { path: 'item/:id/edit', load: () => import('./pages/FormPage') },
     { path: 'item/:id/room', load: () => import('./pages/RoomPage') },
   ],
-  HomeCard: lazy(() => import('./parts/HomeCard')),
+  HomeRow: lazy(() => import('./parts/HomeRow')),
+  find: async () => KINDS.map((k) => ({ title: t(`community.kind.${k}`), detail: t('community.new'), to: `/community/new/${k}`, words: 'community volunteer calendar vote' })),
   strings,
   stores: { items: 'standard', tallies: 'standard', answers: 'standard' },
 };

@@ -5,9 +5,10 @@ test('headlines by region, and nothing leaves until the member chooses', async (
   await firstRun(page);
   await page.goto('./#/news');
   const list = page.locator('.news-list li');
+  await expect(list.first()).toBeVisible();
   const all = await list.count();
   expect(all).toBeGreaterThan(20);
-  await page.getByLabel('Show news from').selectOption('africa');
+  await page.getByRole('radio', { name: 'Africa' }).check({ force: true });
   expect(await list.count()).toBeLessThan(all);
   await page.getByRole('link', { name: /Zambia/ }).click();
   await page.getByRole('button', { name: 'Read it at Mongabay' }).click();

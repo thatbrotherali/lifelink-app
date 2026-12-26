@@ -152,3 +152,45 @@
 .messages-callbar .messages-end { background: #9b2c1a; color: #fff; }
 .messages-callbar .ll-button:not(.messages-end):hover { background: var(--plate-2); }
 :root:has(.messages-callbar) { --messages-callbar: 68px; }
+
+/* A row in the list, with its two call buttons */
+.messages-row { display: flex; align-items: center; }
+.messages-row .messages-item { flex: 1; min-width: 0; }
+.messages-row__call { flex: none; display: flex; gap: var(--s2); padding-inline-end: var(--s3); }
+.messages-row__call .ll-button { background: var(--ice); color: var(--on-ice); border-radius: 50%; }
+
+/* One person */
+.messages-person { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+.messages-person__top { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s3); margin: calc(var(--s4) * -1) calc(var(--s4) * -1) 0; padding: var(--s2) var(--s4) 26px; border-radius: 0 0 36px 36px; background: var(--plate); color: var(--on-plate); --focus: #ffffff; }
+.shell--wide .messages-person__top { margin: 0; padding: var(--s5); border-radius: 36px; }
+.messages-person__top .ll-page-header { display: contents; }
+.messages-person__top .ll-page-header__back { justify-self: start; }
+.messages-person__top .ll-page-header__back a { color: inherit; }
+.messages-person__top .ll-page-header__text { order: 2; text-align: center; }
+.messages-person__top .ll-tag { order: 3; }
+.messages-person__face { order: 1; display: grid; place-items: center; width: 132px; height: 132px; border-radius: 50%; border: 10px solid var(--plate); box-shadow: 0 0 0 8px var(--health); color: #0e2a44; font-size: 42px; font-weight: 800; }
+.messages-person__face[data-group] { border-radius: 38px; }
+.messages-person__face::before { content: attr(data-initials); }
+.messages-person__ways { order: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 32rem; margin-block-start: var(--s2); }
+.messages-person__ways > * { display: grid; justify-items: center; align-content: center; gap: var(--s2); min-height: 100px; padding: var(--s2) 2px; border: 0; border-radius: 24px; background: #ffffff; color: #0e2a44; font-size: min(1.0625rem, 5.4vw); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.messages-person__ways [data-kind='voice'] { background: var(--people); }
+.messages-person__ways [data-kind='video'] { background: var(--learn); }
+.messages-person__ways > :hover span { text-decoration: underline; }
+.messages-person__ways > :disabled { opacity: 0.5; cursor: not-allowed; }
+.messages-person__rest { max-width: 44rem; }
+.messages-person__last { display: grid; gap: 10px; }
+.messages-person__last li { justify-self: start; max-width: 85%; padding: 11px 15px; border-radius: 20px 20px 20px 6px; background: var(--ice); color: var(--on-ice); overflow-wrap: anywhere; }
+.messages-person__last li[data-own] { justify-self: end; border-radius: 20px 20px 6px 20px; background: var(--accent); color: var(--on-accent); }
+
+/* The example of a call */
+.messages-example-call { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s4); border-radius: var(--r-plate); background: var(--plate); color: var(--on-plate); --focus: #ffffff; }
+.messages-example-call .ll-page-header { margin: 0; }
+.messages-example-call .ll-page-header :is(a, p) { color: inherit; }
+.messages-example-call ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.messages-example-call li { position: relative; display: grid; place-items: center; min-height: min(42vh, 20rem); border-radius: 26px; color: #0e2a44; }
+.messages-example-call ul[data-count='4'] li { min-height: min(24vh, 14rem); }
+.messages-example-call__face { font-size: 48px; font-weight: 800; }
+.messages-example-call__face::before { content: attr(data-initials); }
+.messages-example-call__name { position: absolute; inset-inline-start: 12px; inset-block-end: 12px; max-width: calc(100% - 24px); padding: 3px 11px; border-radius: 13px; background: #0e2a44; color: #ffffff; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.messages-example-call__end { justify-self: center; display: flex; align-items: center; gap: var(--s3); min-height: 60px; padding: 0 var(--s5); border-radius: 30px; background: #ffffff; color: #a5301c; font-size: 1.125rem; font-weight: 800; text-decoration: none; }
+:root:not([data-theme='dark']) .shell:has(.messages-person, .messages-example-call) .shell__top { --area: var(--plate); --on-area: #ffffff; --area-field: var(--plate-2); --on-area-field: #e3f1f8; }

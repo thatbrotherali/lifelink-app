@@ -64,7 +64,7 @@ describe('settings', () => {
   it('ignores damaged or unknown saved values', () => {
     localStorage.setItem('lifelink:settings', '{"theme":"neon","textSize":7,"lockAfter":"x"}');
     settings.reload();
-    expect(settings.get()).toEqual({ theme: 'system', textSize: 100, motion: 'system', lockAfter: 5, language: 'en' });
+    expect(settings.get()).toEqual({ theme: 'system', textSize: 100, motion: 'system', lockAfter: 5, language: 'en', home: 'circle' });
     localStorage.setItem('lifelink:settings', 'not json');
     settings.reload();
     expect(settings.get().theme).toBe('system');

@@ -1,10 +1,11 @@
-import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatDate, useT } from '@/core';
 import { Banner, Button, Card, IconButton, SegmentedControl, TextArea, TextField } from '@/ui';
 import { offersSupport } from '../care';
 import { addDays, dateOf, entries, isEmpty, parseSleep } from '../journal';
-import { ACTIVITIES, ENERGIES, MOODS, type Day, type Entry } from '../types';
+import { ACTIVITIES, ENERGIES, type Day, type Entry } from '../types';
+import { MoodFaces } from './MoodFaces';
 import { Support } from './Support';
 
 /**
@@ -16,6 +17,8 @@ export function DayForm({ day, today, saved, onDay }: { day: Day; today: Day; sa
   const [draft, setDraft] = useState<Omit<Entry, 'at'>>(() => ({ ...saved }));
   const [sleep, setSleep] = useState(saved?.sleep === undefined ? '' : String(saved.sleep));
   const [status, setStatus] = useState<'saved' | 'failed' | 'removed'>();
+  // The face is enough. The rest opens when asked for, when it holds something, or when there is plenty of room.
+  const [more, setMore] = useState(() => window.matchMedia('(min-width: 768px)').matches || day !== today || !!(saved && (saved.energy || saved.activity || saved.sleep !== undefined || saved.note)));
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const waiting = useRef<{ timer: ReturnType<typeof setTimeout>; run: () => void }>(undefined);
 
@@ -61,8 +64,13 @@ export function DayForm({ day, today, saved, onDay }: { day: Day; today: Day; sa
         }
       >
         <div className="ll-stack">
+          <div className="wellbeing-choice wellbeing-choice--mood">
+            <MoodFaces value={draft.mood} onChange={(mood) => change({ mood })} />
+            {draft.mood && <Button variant="quiet" onClick={() => change({ mood: undefined })}>{t('wellbeing.clear')}<span className="ll-visually-hidden"> {t('wellbeing.mood')}</span></Button>}
+          </div>
+          <div><Button variant="quiet" className="wellbeing-more" icon={more ? ChevronUp : ChevronDown} aria-expanded={more} onClick={() => setMore(!more)}>{t(more ? 'wellbeing.less' : 'wellbeing.more')}</Button></div>
+          {more && <>
           <p className="ll-muted">{t('wellbeing.day.optional')}</p>
-          <Choice name="mood" options={MOODS} value={draft.mood} onChange={(mood) => change({ mood })} />
           <Choice name="energy" options={ENERGIES} value={draft.energy} onChange={(energy) => change({ energy })} />
           <Choice name="activity" options={ACTIVITIES} value={draft.activity} onChange={(activity) => change({ activity })} />
           <div className="wellbeing-sleep">
@@ -77,7 +85,8 @@ export function DayForm({ day, today, saved, onDay }: { day: Day; today: Day; sa
             />
           </div>
           <TextArea label={t('wellbeing.note')} hint={t('wellbeing.note.hint')} value={draft.note ?? ''} maxLength={4000} onChange={(e) => change({ note: e.target.value }, true)} />
-          <div className="wellbeing-kept">
+          </>}
+          <div className="wellbeing-kept" data-idle={(!more && !status && isEmpty(draft)) || undefined}>
             <p role="status" className="ll-muted">{status === 'saved' ? t('wellbeing.kept') : status === 'removed' ? t('wellbeing.day.removed') : ''}</p>
             {!isEmpty(draft) && <Button variant="quiet" icon={Trash2} onClick={remove}>{t('wellbeing.day.remove')}</Button>}
           </div>

@@ -27,10 +27,9 @@ export default function SosPage() {
 
   return (
     <>
-      <PageHeader title={t('safety.name')} />
+      <PageHeader title={t('safety.name')}><EmergencyCall brief={asking} /></PageHeader>
       <div className="safety">
         <div className="ll-stack">
-          <EmergencyCall brief={asking} />
           {open && !asking && (
             <Banner title={t('safety.open.title', { time: clock(open.value.startedAt) })}>
               <ButtonLink to={`/safety/alert/${encodeURIComponent(open.key)}`}>{t('safety.open.go')}</ButtonLink>

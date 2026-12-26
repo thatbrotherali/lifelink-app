@@ -2,9 +2,12 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
-    'create.name': 'Create & enjoy',
+    'create.name': 'Enjoy',
     'create.description': 'Music, books, video and your own work',
     'create.intro': 'Plays what you choose and stops when it ends. No ads, and nothing to buy.',
+    'create.albums': 'Albums',
+    'create.hero.play': 'Play {title}',
+    'create.home.last': '{artist}, {length}',
     'create.failed': 'That did not work. Free some space on this device, then try again.',
     'create.notHere': 'This is not here',
     'create.notHereDetail': 'It may have been removed from this device, or the address is wrong.',

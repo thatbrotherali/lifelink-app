@@ -3,8 +3,16 @@ import type { StringTable } from '@/core/i18n';
 export const appStrings: StringTable = {
   en: {
     'app.home': 'Home',
-    'app.more': 'More',
-    'app.moreIntro': 'Everything else in LifeLink.',
+    'app.all': 'All',
+    'app.find': 'Find anything',
+    'app.find.label': 'What are you looking for?',
+    'app.find.hint': 'A person, a song, a lesson, a place in LifeLink. It searches on this device only.',
+    'app.find.places': 'Everything in LifeLink',
+    'app.find.none': 'Nothing matches that. Try one word, or look through the list below.',
+    'app.find.found.one': '{count} match',
+    'app.find.found.other': '{count} matches',
+    'app.find.more': 'Type more to see fewer',
+    'app.tabs': 'Parts of {name}',
     'app.sos': 'SOS',
     'app.skip': 'Skip to content',
     'app.nav': 'Main',

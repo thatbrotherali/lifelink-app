@@ -37,16 +37,16 @@ test('invite, accept, both directions, read state, reload; nothing readable on t
   const amina = await member('Amina Osei');
   const ben = await member('Ben Adeyemi');
   await introduce(amina, ben);
-  await say(amina.page, 'Secret plan zanzibar-one');
-  await expect(log(ben.page).getByText('Secret plan zanzibar-one')).toBeVisible();
-  await say(ben.page, 'Agreed zanzibar-two');
-  await expect(log(amina.page).getByText('Agreed zanzibar-two')).toBeVisible();
+  await say(amina.page, 'Secret plan quillwort-one');
+  await expect(log(ben.page).getByText('Secret plan quillwort-one')).toBeVisible();
+  await say(ben.page, 'Agreed quillwort-two');
+  await expect(log(amina.page).getByText('Agreed quillwort-two')).toBeVisible();
   await expect(log(amina.page).getByText(/· Read$/)).toBeVisible();
   await amina.page.reload();
   await expect(amina.page.getByText('Messages and calls do not arrive while your private space is locked.')).toBeVisible();
   await unlock(amina.page);
-  await expect(log(amina.page).getByText('zanzibar-one')).toBeVisible();
-  await expect(log(amina.page).getByText('zanzibar-two')).toBeVisible();
+  await expect(log(amina.page).getByText('quillwort-one')).toBeVisible();
+  await expect(log(amina.page).getByText('quillwort-two')).toBeVisible();
 
   // Unread count, on the list and on Home.
   await amina.page.goto('./#/messages');
@@ -58,14 +58,14 @@ test('invite, accept, both directions, read state, reload; nothing readable on t
   const server = serverDisk();
   expect(server).toContain(ben.id); // The check itself works: the server does know who talks to whom.
   expect(server).toContain('m.megolm.v1.aes-sha2');
-  expect(server).not.toContain('zanzibar');
+  expect(server).not.toContain('quillwort');
 
   // On the device, message texts, names of contacts and the access token are not lying about either.
   await amina.page.waitForTimeout(500);
   const device = await deviceDisk(amina.page);
   expect(device).toContain('matrix-sdk-crypto');
   expect(device).toContain(amina.id);
-  expect(device).not.toContain('zanzibar');
+  expect(device).not.toContain('quillwort');
   expect(device).not.toContain(ben.id);
   expect(device).not.toMatch(/syt_[A-Za-z0-9]/);
 });
@@ -429,4 +429,24 @@ test('lost recovery key: start again, contacts are warned; then delete the accou
   await expect(ben.page.getByText(`${amina.id} has left this conversation.`)).toBeVisible();
   // The other device notices that its session is gone.
   await expect(amina.page.getByText('The server ended your session')).toBeVisible({ timeout: 60_000 });
+});
+
+test('the circle on Home: real people, unread messages, and one tap to their page', async ({ member }) => {
+  const amina = await member('Amina Osei');
+  const ben = await member('Ben Adeyemi');
+  await introduce(amina, ben);
+  await amina.page.goto('./#/');
+  const main = amina.page.getByRole('main');
+  await expect(main.getByText('These people are made up.')).toHaveCount(0);
+  await say(ben.page, 'Are you there?');
+  await main.getByRole('link', { name: /Ben/ }).first().click();
+  await expect(main.getByRole('heading', { level: 1, name: 'Ben Adeyemi' })).toBeVisible();
+  await expect(main.getByText('Are you there?')).toBeVisible();
+  await expect(main.getByRole('button', { name: 'Video' })).toBeEnabled();
+  await main.getByRole('link', { name: 'Message' }).click();
+  await expect(log(amina.page).getByText('Are you there?')).toBeVisible();
+  await amina.page.reload();
+  await amina.page.goto('./#/');
+  await expect(main.getByRole('link', { name: 'Unlock' })).toBeVisible();
+  await expect(main.getByRole('link', { name: /Ben/ })).toHaveCount(0);
 });

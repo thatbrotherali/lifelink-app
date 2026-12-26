@@ -111,7 +111,7 @@ test('a lesson works offline from the first visit, with the keyboard, and resume
   await page.goto('./#/');
   await page.reload();
   await expect(page.getByText('0 of 5 lessons finished')).toBeVisible();
-  await main(page).getByRole('link', { name: 'Continue' }).click();
+  await main(page).getByRole('link', { name: /0 of 5 lessons finished/ }).click();
   await page.getByRole('link', { name: /^Continue: Find your way/ }).click();
   await h1(page, 'Home, apps and going back');
   await page.getByRole('link', { name: 'Next' }).click();
@@ -184,7 +184,7 @@ test('opens an EPUB offline, keeps the place, and removes it', async ({ page }) 
   await page.goto('./#/');
   await page.reload();
   await expect(page.getByText('Page 2 of 2')).toBeVisible();
-  await main(page).getByRole('link', { name: 'Continue' }).click();
+  await main(page).getByRole('link', { name: /^Growing vegetables at home/ }).click();
   await page.getByRole('link', { name: 'Continue on page 2' }).click();
   await expect(page.getByText('Paragraph 12.')).toBeInViewport();
   await expect(page.getByText('Paragraph 2.')).not.toBeInViewport();

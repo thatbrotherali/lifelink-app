@@ -1,5 +1,5 @@
 import { Store } from 'lucide-react';
-import type { LifeLinkModule } from '@/core';
+import { t, type LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
 const module: LifeLinkModule = {
@@ -7,6 +7,7 @@ const module: LifeLinkModule = {
   nameKey: 'market.name',
   descriptionKey: 'market.description',
   icon: Store,
+  area: 'market',
   order: 70,
   status: 'ready',
   // Behind a dividing line, apart from everything else.
@@ -18,6 +19,7 @@ const module: LifeLinkModule = {
     { path: 'join', load: () => import('./pages/JoinPage') },
     { path: 'rules', load: () => import('./pages/RulesPage') },
   ],
+  find: async () => (['credits', 'ledger', 'join', 'rules'] as const).map((p) => ({ title: t(`market.${p}`), detail: t('market.name'), to: `/market/${p}`, words: 'civic credits business sponsor donate volunteer buy sell ads offers' })),
   strings,
   stores: { moves: 'standard', pledges: 'standard', shifts: 'standard', interest: 'standard' },
 };

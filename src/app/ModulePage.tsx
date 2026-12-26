@@ -1,14 +1,22 @@
 import { useEffect, useState, type ComponentType } from 'react';
-import { Route, Routes, useLocation } from 'react-router';
+import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { useT } from '@/core';
 import type { LifeLinkModule, ModuleRoute } from '@/core/module';
 import { ModuleBoundary, PageLoading } from './ErrorBoundary';
+import { AreaTabs } from '@/ui';
 import { NotFound } from './NotFound';
+import { tabsOf } from './registry';
 
 export function ModulePage({ module: m }: { module: LifeLinkModule }) {
   const t = useT();
   const { pathname } = useLocation();
+  const tabs = tabsOf(m);
   return (
+    <AreaTabs value={tabs.length > 0 && (
+      <nav className="ll-area-tabs" aria-label={t('app.tabs', { name: t(tabs[0]!.nameKey) })}>
+        {tabs.map((x) => <NavLink key={x.id} to={`/${x.id}`} end>{t(x.tabKey!)}</NavLink>)}
+      </nav>
+    )}>
     <Routes>
       {m.routes.map((r) => (
         // Keyed by address, so leaving a broken page clears its error.
@@ -16,6 +24,7 @@ export function ModulePage({ module: m }: { module: LifeLinkModule }) {
       ))}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </AreaTabs>
   );
 }
 

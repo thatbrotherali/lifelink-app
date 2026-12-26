@@ -5,7 +5,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 
 const SIZES = { phone: [360, 740], tablet: [820, 1180], desktop: [1440, 900] } as const;
 // Add the paths of new pages here.
-const PATHS = ['', 'more', 'messages', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/games', 'learn/games/decision', 'learn/games/memory', 'learn/games/focus', 'learn/games/results', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'market', 'market/credits', 'market/ledger', 'market/join', 'market/rules', 'news', 'news/about', 'news/story/practice', 'me/settings', 'me/privacy', 'create/music/anthology-1', 'create/music/ease-your-mind/from-adamus', 'create/saved', 'create/read', 'create/watch', 'create/make', 'community/new/event', 'community/new/offer', 'community/new/proposal', 'community/new/poll', 'community/add', 'wellbeing/breathing', 'wellbeing/grounding', 'wellbeing/evening', 'wellbeing/health', 'wellbeing/summary', 'wellbeing/about', 'safety/setup', 'safety/practice', 'safety/history', 'safety/about'];
+const PATHS = ['', 'find', 'messages', 'messages/example/ben', 'messages/example/garden/call',  'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/games', 'learn/games/decision', 'learn/games/memory', 'learn/games/focus', 'learn/games/results', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'market', 'market/credits', 'market/ledger', 'market/join', 'market/rules', 'news', 'news/about', 'news/story/practice', 'me/settings', 'me/privacy', 'create/music/anthology-1', 'create/music/ease-your-mind/from-adamus', 'create/saved', 'create/read', 'create/watch', 'create/make', 'community/new/event', 'community/new/offer', 'community/new/proposal', 'community/new/poll', 'community/add', 'wellbeing/breathing', 'wellbeing/grounding', 'wellbeing/evening', 'wellbeing/health', 'wellbeing/summary', 'wellbeing/about', 'safety/setup', 'safety/practice', 'safety/history', 'safety/about'];
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -66,6 +66,7 @@ for (const [colorScheme, textSize] of [['light', 100], ['dark', 200]] as const)
     await dialog.getByRole('button', { name: 'Save' }).click();
     await expect(dialog).toHaveCount(0);
     await open(page, 'wellbeing');
+    await main.getByRole('button', { name: 'Write more about today' }).click();
     await main.getByRole('textbox', { name: 'Sleep, in hours' }).fill('6');
     await main.getByRole('button', { name: 'Day before' }).click();
     await main.getByLabel('Note').fill('I want to die');
@@ -116,3 +117,14 @@ for (const [width, height, textSize, dir] of [[360, 740, 200, 'ltr'], [820, 1180
     }
   });
 }
+
+for (const colorScheme of ['light', 'dark'] as const) for (const textSize of [100, 200])
+  test(`Home as big buttons, ${colorScheme}, text ${textSize}%`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await firstRun(page);
+    await page.evaluate((size) => localStorage.setItem('lifelink:settings', JSON.stringify({ textSize: size, home: 'simple' })), textSize);
+    await page.reload();
+    await expect(page.getByRole('link', { name: /^Call or message/ })).toBeVisible();
+    await check(page, 'simple Home');
+  });

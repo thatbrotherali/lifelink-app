@@ -1,8 +1,8 @@
-import { MessagesSquare, Plus, UserRoundCog, WifiOff } from 'lucide-react';
+import { MessagesSquare, Phone, Plus, UserRoundCog, Video, WifiOff } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { formatDate, useT } from '@/core';
-import { Avatar, Banner, Button, ButtonLink, Card, EmptyState, PageHeader, useToast } from '@/ui';
+import { Avatar, Banner, Button, ButtonLink, Card, EmptyState, IconButton, PageHeader, useToast } from '@/ui';
 import { Gate, useErrorText } from '../common';
 import { colourOf } from '../lib/colour';
 import { useValue } from '../lib/observable';
@@ -75,7 +75,7 @@ function List({ messaging, selected }: { messaging: Messaging; selected?: string
         <Card flush>
           <h2 className="ll-visually-hidden">{t('messages.list')}</h2>
           <ul className="ll-list">
-            {conversations.map((c) => <ConversationRow key={c.id} c={c} current={c.id === selected} />)}
+            {conversations.map((c) => <ConversationRow key={c.id} messaging={messaging} c={c} current={c.id === selected} />)}
           </ul>
         </Card>
       )}
@@ -91,11 +91,14 @@ function when(at: number): string {
     : formatDate(d, { day: 'numeric', month: 'short' });
 }
 
-function ConversationRow({ c, current }: { c: Conversation; current: boolean }) {
+function ConversationRow({ c, current, messaging }: { c: Conversation; current: boolean; messaging: Messaging }) {
   const t = useT();
+  const toast = useToast();
+  const errorText = useErrorText();
+  const call = (video: boolean) => void messaging.calls.place(c.id, video).catch((e: unknown) => toast(errorText(e)));
   const name = c.name || t('messages.somebody');
   return (
-    <li>
+    <li className="messages-row">
       <Link className="messages-item" to={`/messages/chat/${encodeURIComponent(c.id)}`} aria-current={current ? 'page' : undefined}>
         <Avatar name={name} colour={colourOf(c.other?.id ?? c.id)} />
         <span className="messages-item__text">
@@ -112,6 +115,12 @@ function ConversationRow({ c, current }: { c: Conversation; current: boolean }) 
           )}
         </span>
       </Link>
+      {c.encrypted && c.other?.state === 'here' && (
+        <span className="messages-row__call">
+          <IconButton icon={Phone} label={t('messages.call.label', { name })} onClick={() => call(false)} />
+          <IconButton icon={Video} label={t('messages.video.label', { name })} onClick={() => call(true)} />
+        </span>
+      )}
     </li>
   );
 }

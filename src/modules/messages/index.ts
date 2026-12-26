@@ -1,8 +1,9 @@
-import { MessagesSquare } from 'lucide-react';
+import { UsersRound } from 'lucide-react';
 import { lazy } from 'react';
 import { alerts, session, type LifeLinkModule } from '@/core';
 import { account, accountProvider } from './account';
 import { alertChannel } from './alerts';
+import { provideCircle } from './circle';
 import { connection, phase } from './connection';
 import { strings } from './strings';
 
@@ -10,19 +11,24 @@ const module: LifeLinkModule = {
   id: 'messages',
   nameKey: 'messages.name',
   descriptionKey: 'messages.description',
-  icon: MessagesSquare,
+  tabKey: 'messages.tab',
+  icon: UsersRound,
+  area: 'people',
   order: 10,
   status: 'ready',
   routes: [
     { path: '', load: () => import('./pages/MessagesPage') },
     { path: 'chat/:roomId', load: () => import('./pages/MessagesPage') },
     { path: 'chat/:roomId/details', load: () => import('./pages/DetailsPage') },
+    { path: 'person/:roomId', load: () => import('./pages/PersonPage') },
+    { path: 'example/:id', load: () => import('./pages/ExamplePage') },
+    { path: 'example/:id/call', load: () => import('./pages/ExampleCallPage') },
     { path: 'new', load: () => import('./pages/NewPage') },
     { path: 'connect', load: () => import('./pages/ConnectPage') },
     { path: 'account', load: () => import('./pages/AccountPage') },
     { path: 'recovery', load: () => import('./pages/RecoveryPage') },
   ],
-  HomeCard: lazy(() => import('./HomeCard')),
+  HomeRow: lazy(() => import('./HomeRow')),
   strings,
   stores: { account: 'standard', session: 'private', cache: 'private', outbox: 'private' },
   // The access token and keys must not end up in a file that is not encrypted.
@@ -31,11 +37,13 @@ const module: LifeLinkModule = {
     const provider = accountProvider(async () => void (await connection.signOut(true)));
     const stop = session.registerAccountProvider(provider);
     const stopConnection = connection.start();
+    const stopCircle = provideCircle();
     const stopChannel = alerts.registerChannel(alertChannel);
     return () => {
       stop();
       stopConnection();
       stopChannel();
+      stopCircle();
     };
   },
   async exportData() {

@@ -2,6 +2,6 @@ import type { Settings } from '@/core';
 import type { LifeLinkModule } from '@/core/module';
 import { mainModules } from './registry';
 
-/** Modules in the phone's bottom bar, between Home and More. Fewer when text is very large. */
+/** Areas in the phone's bottom bar. With large text only the first fits, and "All" leads to the rest. */
 export const barModules = (textSize: Settings['textSize']): LifeLinkModule[] =>
-  mainModules.slice(0, textSize >= 150 ? 1 : 3);
+  textSize >= 130 ? mainModules.slice(0, 1) : mainModules;

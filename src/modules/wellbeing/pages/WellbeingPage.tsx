@@ -1,6 +1,6 @@
-import { ClipboardList, Eye, Info, Moon, Printer, Wind } from 'lucide-react';
+import { Eye, Info, Moon, Pill, Printer, Wind } from 'lucide-react';
 import { useRef, useState } from 'react';
-import { useStore, useT } from '@/core';
+import { useStore, useT, useVaultStatus } from '@/core';
 import { Banner, Card, ListRow, PageHeader, VaultGate } from '@/ui';
 import { byDay, entries } from '../journal';
 import { DayForm } from '../parts/DayForm';
@@ -10,50 +10,48 @@ import { useToday } from '../parts/useToday';
 import type { Day } from '../types';
 import '../wellbeing.css';
 
+const TOOLS = [['breathing', Wind, 'people-soft'], ['grounding', Eye, 'learn-soft'], ['evening', Moon, 'news-soft'], ['health', Pill, 'enjoy-soft'], ['summary', Printer, 'health-soft'], ['about', Info, 'people-soft']] as const;
+
 export default function WellbeingPage() {
   const t = useT();
+  const open = useVaultStatus() === 'unlocked';
+  const today = useToday();
+  const [day, setDay] = useState<Day>();
+  const top = useRef<HTMLDivElement>(null);
+  const shown = day ?? today;
+  const go = (d: Day) => {
+    setDay(d === today ? undefined : d);
+    top.current?.scrollIntoView({ block: 'nearest' });
+  };
   return (
     <>
       <PageHeader title={t('wellbeing.name')} intro={t('wellbeing.intro')} />
       <div className="wellbeing">
-        <div className="wellbeing__journal"><VaultGate><Journal /></VaultGate></div>
+        <div className="wellbeing__journal ll-stack" ref={top}><VaultGate><Today day={shown} today={today} onDay={go} /></VaultGate></div>
         <div className="wellbeing__side">
-          <Support />
-          <Card flush title={undefined}>
+          <Card flush>
+            <h2 className="ll-visually-hidden">{t('wellbeing.tools')}</h2>
             <ul className="ll-list">
-              <ListRow icon={Wind} title={t('wellbeing.breathing')} detail={t('wellbeing.breathing.row')} to="/wellbeing/breathing" />
-              <ListRow icon={Eye} title={t('wellbeing.grounding')} detail={t('wellbeing.grounding.row')} to="/wellbeing/grounding" />
-              <ListRow icon={Moon} title={t('wellbeing.evening')} detail={t('wellbeing.evening.row')} to="/wellbeing/evening" />
-              <ListRow icon={ClipboardList} title={t('wellbeing.health')} detail={t('wellbeing.health.row')} to="/wellbeing/health" />
-              <ListRow icon={Printer} title={t('wellbeing.summary')} detail={t('wellbeing.summary.row')} to="/wellbeing/summary" />
-              <ListRow icon={Info} title={t('wellbeing.about')} detail={t('wellbeing.about.row')} to="/wellbeing/about" />
+              {TOOLS.map(([id, icon, tint]) => <ListRow key={id} icon={icon} tint={tint} title={t(`wellbeing.${id}`)} detail={t(`wellbeing.${id}.row`)} to={`/wellbeing/${id}`} />)}
             </ul>
           </Card>
+          <Support />
           <p className="ll-muted">{t('wellbeing.notMedical')}</p>
         </div>
+        {open && <div className="wellbeing__back"><Back today={today} onDay={go} /></div>}
       </div>
     </>
   );
 }
 
-function Journal() {
+function Today({ day, today, onDay }: { day: Day; today: Day; onDay: (d: Day) => void }) {
   const t = useT();
-  const today = useToday();
   const { status, entries: list } = useStore(entries);
-  const [day, setDay] = useState<Day>();
-  const top = useRef<HTMLDivElement>(null);
   if (status === 'loading') return <p>{t('common.loading')}</p>;
   if (status === 'error') return <Banner tone="danger">{t('wellbeing.readFailed')}</Banner>;
-  const all = byDay(list);
-  const shown = day ?? today;
-  const open = (d: Day) => {
-    setDay(d === today ? undefined : d);
-    top.current?.scrollIntoView({ block: 'nearest' });
-  };
-  return (
-    <div className="ll-stack" ref={top}>
-      <DayForm key={shown} day={shown} today={today} saved={all.get(shown)} onDay={open} />
-      <LookBack all={all} today={today} onDay={open} />
-    </div>
-  );
+  return <DayForm key={day} day={day} today={today} saved={byDay(list).get(day)} onDay={onDay} />;
+}
+function Back({ today, onDay }: { today: Day; onDay: (d: Day) => void }) {
+  const { status, entries: list } = useStore(entries);
+  return status === 'ready' ? <LookBack all={byDay(list)} today={today} onDay={onDay} /> : null;
 }

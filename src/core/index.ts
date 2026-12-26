@@ -7,6 +7,7 @@ export {
   type AlertPerson,
   type ChannelState,
 } from './alerts';
+export { circle, useCircle, type Circle, type CirclePerson } from './circle';
 export { buildContactCode, parseContactCode, type ContactCode } from './contactCode';
 export { buildExport, deleteEverything, registerModuleData, type ExportFile } from './data';
 export {
@@ -44,6 +45,6 @@ export {
 } from './session';
 export { claimSound, interruptSound, onSoundInterruption, soundInterruption, type Interruption } from './sound';
 export { LOCK_TIMES, settings, TEXT_SIZES, type Settings } from './settings';
-export type { LifeLinkModule, ModuleRoute } from './module';
+export type { AreaName, Findable, LifeLinkModule, ModuleRoute } from './module';
 export { getStore, type Store, type StoreDeclarations, type StoreEntry, type StorePrivacy } from './storage';
 export { MIN_PASSCODE_LENGTH, vault, VaultError, type VaultStatus } from './vault';

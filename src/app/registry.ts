@@ -1,6 +1,6 @@
 import { registerModuleData } from '@/core/data';
 import { registerStrings } from '@/core/i18n';
-import type { LifeLinkModule } from '@/core/module';
+import type { AreaName, LifeLinkModule } from '@/core/module';
 import community from '@/modules/community';
 import create from '@/modules/create';
 import learn from '@/modules/learn';
@@ -20,6 +20,12 @@ export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, ne
 
 export const dockModules = modules.filter((m) => m.Dock);
 export const mainModules = modules.filter((m) => (m.placement ?? 'main') === 'main');
+/** Modules that share an area, as tabs. Empty when there is only one. */
+export const tabsOf = (m: LifeLinkModule): LifeLinkModule[] => {
+  const same = modules.filter((x) => x.tabKey && x.area === m.area);
+  return same.length > 1 ? same : [];
+};
+export const areaOf = (pathname: string): AreaName => modules.find((m) => m.id === pathname.split('/')[1])?.area ?? 'home';
 export const sosModule = modules.find((m) => m.placement === 'sos');
 export const marketModule = modules.find((m) => m.placement === 'market');
 export const meModule = modules.find((m) => m.placement === 'me');

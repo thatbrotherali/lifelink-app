@@ -110,7 +110,7 @@ export const strings: StringTable = {
     'safety.in.sent': 'The messaging server received it at {time}. That does not mean it was read.',
     'safety.in.waiting': 'Not sent yet at {time}. It goes when there is a connection.',
     'safety.in.failed': 'Not sent. It failed at {time}.',
-    'safety.in.no-conversation': 'Not sent. There is no conversation with this person in Messages any more.',
+    'safety.in.no-conversation': 'Not sent. There is no conversation with this person in People any more.',
     'safety.in.update': 'Send newest position',
     'safety.in.again': 'Send again',
 
@@ -180,7 +180,7 @@ export const strings: StringTable = {
     'safety.contacts.wayError': 'Type a phone number, so that they can be reached.',
     'safety.contacts.messages': 'In LifeLink Messages',
     'safety.contacts.messagesHint': 'Choose only if this is the same person. They then also get the alert there.',
-    'safety.contacts.noMessages': 'Not in Messages',
+    'safety.contacts.noMessages': 'Not in People',
     'safety.contacts.remove': 'Remove',
     'safety.contacts.removed': 'Removed',
     'safety.contacts.group': 'A text to everyone may become a group message. Your contacts can then see each other’s numbers, and some phones need mobile data for it.',

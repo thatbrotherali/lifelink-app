@@ -54,6 +54,12 @@ function Appearance() {
         options={TEXT_SIZES.map((value) => ({ value, label: `${value}%` }))}
       />
       <Switch
+        label={t('me.settings.simple')}
+        hint={t('me.settings.simpleHint')}
+        checked={s.home === 'simple'}
+        onChange={(on) => settings.set({ home: on ? 'simple' : 'circle' })}
+      />
+      <Switch
         label={t('me.settings.motion')}
         hint={t('me.settings.motionHint')}
         checked={s.motion === 'reduced'}
