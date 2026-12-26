@@ -1,4 +1,5 @@
 import { BookOpen } from 'lucide-react';
+import { lazy } from 'react';
 import type { LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
@@ -8,9 +9,24 @@ const module: LifeLinkModule = {
   descriptionKey: 'learn.description',
   icon: BookOpen,
   order: 20,
-  status: 'building',
-  routes: [{ path: '', load: () => import('./LearnPage') }],
+  status: 'ready',
+  routes: [
+    { path: '', load: () => import('./pages/LearnPage') },
+    { path: 'find', load: () => import('./pages/FindPage') },
+    { path: 'item/:id', load: () => import('./pages/ItemPage') },
+    { path: 'mine', load: () => import('./pages/MinePage') },
+    { path: 'notes', load: () => import('./pages/NotesPage') },
+    { path: 'notes/:ref', load: () => import('./pages/NotePage') },
+    { path: 'course/:course', load: () => import('./pages/CoursePage') },
+    { path: 'course/:course/:lesson/done', load: () => import('./pages/LessonDonePage') },
+    { path: 'course/:course/:lesson/:step', load: () => import('./pages/LessonPage') },
+    { path: 'files', load: () => import('./pages/FilesPage') },
+    { path: 'file/:file', load: () => import('./pages/FilePage') },
+    { path: 'file/:file/:page', load: () => import('./pages/ReaderPage') },
+  ],
+  HomeCard: lazy(() => import('./parts/HomeCard')),
   strings,
+  stores: { progress: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
 };
 
 export default module;

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "qld",
+    "name": "Queensland Government",
+    "url": "https://www.qld.gov.au/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Read on the provider's Emails page. The other pages in this set have not been checked one by one."
+    },
+    "attribution": "© The State of Queensland",
+    "country": "Australia",
+    "language": "English",
+    "cost": "free",
+    "signIn": "none-seen",
+    "checked": "2026-12-26",
+    "notices": []
+  },
+  {
+    "id": "be-connected",
+    "name": "Be Connected (Australian eSafety Commissioner)",
+    "url": "https://beconnected.esafety.gov.au/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Covers eSafety's own text. Pictures, logos, videos and some topics are excluded."
+    },
+    "attribution": "© Commonwealth of Australia",
+    "country": "Australia",
+    "language": "English",
+    "cost": "free",
+    "signIn": "unknown",
+    "checked": "2026-12-26",
+    "notices": [
+      {
+        "id": "holiday-closure-2026",
+        "short": "Closed until 4 January 2027",
+        "text": "Be Connected says its lessons are unavailable until 9am on 4 January 2027, Australian time. You can save this one for later.",
+        "until": "2027-01-04T09:00:00+10:00"
+      }
+    ]
+  },
+  {
+    "id": "esafety",
+    "name": "eSafety Commissioner, Australia",
+    "url": "https://www.esafety.gov.au/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Covers text unless the page says otherwise. Pictures and videos are excluded."
+    },
+    "attribution": "© Commonwealth of Australia",
+    "country": "Australia",
+    "language": "English",
+    "cost": "free",
+    "signIn": "unknown",
+    "checked": "2026-12-26",
+    "notices": []
+  },
+  {
+    "id": "openlearn",
+    "name": "OpenLearn (The Open University)",
+    "url": "https://www.open.edu/openlearn/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Not for commercial use. Material from others inside a course may have its own terms."
+    },
+    "attribution": "© The Open University",
+    "country": "United Kingdom",
+    "language": "English",
+    "cost": "free",
+    "signIn": "optional",
+    "checked": "2026-12-26",
+    "notices": []
+  },
+  {
+    "id": "african-storybook",
+    "name": "African Storybook (Saide)",
+    "url": "https://www.africanstorybook.org/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Each story names its own writer, illustrator and translator."
+    },
+    "attribution": "African Storybook, with the writers, illustrators and translators named on each story",
+    "country": null,
+    "language": "262 languages listed, including English",
+    "cost": "free",
+    "signIn": "unknown",
+    "checked": "2026-12-26",
+    "notices": []
+  }
+]

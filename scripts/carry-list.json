@@ -1,0 +1,47 @@
+[
+  {
+    "id": "esafety-online-scams",
+    "status": "candidate",
+    "url": "https://www.esafety.gov.au/seniors/online-scams",
+    "provider": "eSafety Commissioner, Australia",
+    "language": "en",
+    "level": "beginner",
+    "topics": ["safety", "money"],
+    "licence": { "id": "CC-BY-4.0", "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+    "licencePage": "https://www.esafety.gov.au/about-us/corporate-documents/disclaimer-copyright",
+    "attribution": "© Commonwealth of Australia, eSafety Commissioner. Used under CC BY 4.0. Pictures, videos and links were left out.",
+    "exclusions": "All pictures, videos and songs, the logo and Coat of Arms, and the other exclusions on the licence page.",
+    "approvedBy": null,
+    "approvedOn": null
+  },
+  {
+    "id": "esafety-staying-safer-online",
+    "status": "candidate",
+    "url": "https://www.esafety.gov.au/seniors/staying-safer-online",
+    "provider": "eSafety Commissioner, Australia",
+    "language": "en",
+    "level": "beginner",
+    "topics": ["safety"],
+    "licence": { "id": "CC-BY-4.0", "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+    "licencePage": "https://www.esafety.gov.au/about-us/corporate-documents/disclaimer-copyright",
+    "attribution": "© Commonwealth of Australia, eSafety Commissioner. Used under CC BY 4.0. Pictures, videos and links were left out.",
+    "exclusions": "All pictures, videos and songs, the logo and Coat of Arms, and the other exclusions on the licence page.",
+    "approvedBy": null,
+    "approvedOn": null
+  },
+  {
+    "id": "esafety-making-video-calls",
+    "status": "candidate",
+    "url": "https://www.esafety.gov.au/seniors/making-video-calls",
+    "provider": "eSafety Commissioner, Australia",
+    "language": "en",
+    "level": "beginner",
+    "topics": ["devices", "safety"],
+    "licence": { "id": "CC-BY-4.0", "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+    "licencePage": "https://www.esafety.gov.au/about-us/corporate-documents/disclaimer-copyright",
+    "attribution": "© Commonwealth of Australia, eSafety Commissioner. Used under CC BY 4.0. Pictures, videos and links were left out.",
+    "exclusions": "All pictures, videos and songs, the logo and Coat of Arms, and the other exclusions on the licence page.",
+    "approvedBy": null,
+    "approvedOn": null
+  }
+]

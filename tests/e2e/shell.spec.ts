@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { expect, firstRun, PASSCODE, test } from './helpers';
 
 const PLACES = ['Messages', 'Learn', 'Wellbeing', 'Create & enjoy', 'Community'];
+/** No longer show a "being built" page. */
+const BUILT = ['Learn'];
 
 test('first run: needs a name, continues after a reload, and is not shown again', async ({ page }) => {
   await page.goto('./');
@@ -39,7 +41,7 @@ test('phone: every place is reachable, with five items in the bar', async ({ pag
       await page.getByRole('main').getByRole('link', { name: place }).click();
     }
     await expect(page.getByRole('heading', { level: 1, name: place })).toBeFocused();
-    await expect(page.getByText('This part is being built')).toBeVisible();
+    if (!BUILT.includes(place)) await expect(page.getByText('This part is being built')).toBeVisible();
     await page.getByRole('banner').getByRole('link', { name: 'SOS' }).click();
     await expect(page.getByText(/call your local emergency number now/)).toBeVisible();
   }
