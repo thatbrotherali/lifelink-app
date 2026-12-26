@@ -28,7 +28,7 @@ Publishing (25 Dec 2026)
 - `/more` leads to `/find`.
 - Never tried on real phones, Safari, Firefox or real screen readers.
 
-## Stage 3, first part: starting point, radio, films (built 27 Dec 2026, not yet published)
+## Stage 3, first part: starting point, radio, films (published 27 Dec 2026)
 - **Find your starting point** (docs/PLACEMENT.md): 150 questions, five subjects, up to three sessions of seven. Each question
   was answered without the key by a reviewer; all 150 agreed. The difficulty levels are judgements, not measurements.
 - Simulated learners, not real ones: about 19 questions place 47% exactly and 91% within one level per subject. A fixed test of
