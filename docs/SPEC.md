@@ -14,7 +14,9 @@ log their wellbeing, and send a test SOS.
 
 ## 2. Principles (testable; the reviewer checks each)
 1. No ads, purchases, autoplay-next, streaks, infinite feeds, engagement nudges or third-party trackers.
-2. No third-party network requests at runtime. Fonts, icons and libraries are bundled.
+2. No third-party network requests in the background. Fonts, icons and libraries are bundled. The app contacts
+   another organisation only when the member chooses to (opening a partner course, signing in to a messaging
+   server), after saying plainly who will be contacted. No member data goes along except what that needs.
 3. Private by default. Wellbeing data never leaves the device unless the member exports it.
 4. The member can export everything and delete everything, from Settings.
 5. Works offline: the shell, downloaded lessons and wellbeing always open without a connection.
@@ -76,7 +78,7 @@ leaves the rest of the app working.
 | home | Home | 1a | Greeting, module cards, shortcuts, SOS always reachable |
 | me | Me | 1a | Profile, demo LifeLink card with QR contact code, Civic Credits demo, settings |
 | messages | Messages | 1b | Encrypted direct and group chat, rooms, one-to-one voice/video |
-| learn | Learn | 1b | Course player, quizzes, progress, offline, digital literacy course |
+| learn | Learn | 1b | Doorway to existing open learning systems (section 10); open-format course player, progress, offline; digital basics |
 | wellbeing | Wellbeing | 2a | Mood, sleep, activity journal; trends; breathing; support contacts |
 | safety | SOS | 2a | Trusted contacts; member-confirmed message with location |
 | create | Create & enjoy | 2a | Music, video, reading, games, creator pages |
@@ -98,3 +100,17 @@ Until its stage, a module shows an honest "being built" page saying what will be
 Type check, unit tests, production build and browser tests pass; every screen checked at 360x740,
 820x1180 and 1440x900, in light and dark; no console errors; no external requests; axe finds no serious
 or critical issue; the agent reports what is unfinished or untested, plainly.
+
+## 10. Learning: connect first, write last (owner decision, 26 Dec 2026)
+- LifeLink interfaces with existing free and open learning systems instead of starting from scratch. Original
+  lessons only fill gaps.
+- Three levels, used honestly: **Link** (opens the provider's own site; no permission normally needed),
+  **Carry** (openly licensed content shown or stored inside LifeLink, exactly as its licence allows),
+  **Connect** (accounts, progress or enrolment through a standard such as LTI, xAPI, OneRoster or a provider API;
+  usually needs an agreement).
+- Every item shows its provider, licence, attribution, cost, language and level. Content is never changed
+  silently. NonCommercial and NoDerivatives terms are respected and recorded per item.
+- Never say or imply "partner", "endorsed" or "official" about an organisation that has not agreed in writing.
+  No provider logos without permission.
+- Providers are data plus an adapter behind one interface, so one can be added or removed without touching the rest.
+- Outreach is drafted for the owner. Agents never contact anyone.
