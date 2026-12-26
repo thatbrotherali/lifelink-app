@@ -12,6 +12,8 @@
 .safety-emergency__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s3); }
 .safety-emergency__note p { flex: 1 1 14rem; font-size: var(--text-s); color: var(--ink-2); }
 
+.safety-emergency__note .ll-button { margin-inline-start: -1.125rem; }
+
 .safety-ask { display: grid; align-content: center; justify-items: center; gap: var(--s1); width: 100%; min-height: 136px; padding: var(--s4); border: 0; border-radius: var(--r-plate); background: var(--sos); color: var(--on-sos); text-align: center; text-decoration: none; }
 .safety-ask strong { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s2) var(--s3); font-size: var(--text-xl); line-height: 1.2; }
 .safety-ask:hover { box-shadow: inset 0 0 0 4px var(--on-sos); }
@@ -43,3 +45,6 @@
 .safety-home { border-color: var(--sos); border-width: 3px; }
 .safety-about { display: grid; gap: var(--s5) var(--s6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .safety-about p { margin-block-start: var(--s1); max-width: 62ch; }
+/* A status line keeps its place for screen readers without leaving a gap. */
+.safety-alert [role='status']:empty, .safety-setup [role='status']:empty { margin-block-end: calc(var(--s4) * -1); }
+.safety-send [role='status']:empty { margin-block-end: calc(var(--s2) * -1); }

@@ -44,7 +44,6 @@ export function AlertView({ alert, details, purpose }: { alert: AlertRecord; det
 
   return (
     <>
-      {sos && <PositionLine position={position} problem={measured.problem} now={now} />}
       {phones.length > 0 && (
         <section className="safety-send" aria-label={t('safety.text.title')}>
           <a className="safety-ask" data-test={alert.test || undefined} href={textLink(phones, text)} onClick={() => step('text', withPhone)}>
@@ -54,6 +53,8 @@ export function AlertView({ alert, details, purpose }: { alert: AlertRecord; det
           <p role="status" className="safety-known">{texted && t('safety.text.opened', { time: clock(texted.at) })}</p>
         </section>
       )}
+      {sos && <PositionLine position={position} problem={measured.problem} now={now} />}
+      <ConfirmedLine alert={alert} purpose={purpose} />
       <InMessages {...{ alert, details, purpose, text }} position={sos && !!position} settled={!!position || !!measured.problem} />
 
       <Card title={t('safety.each.title')}>
@@ -174,7 +175,7 @@ function Delivery({ alert, contact, purpose, ready, onAgain }: { alert: AlertRec
 }
 
 /** Says plainly, and without waiting to be asked, whether the people reading can rely on who sent this. */
-export function ConfirmedLine({ alert, purpose }: { alert: AlertRecord; purpose: Purpose }) {
+function ConfirmedLine({ alert, purpose }: { alert: AlertRecord; purpose: Purpose }) {
   const t = useT();
   const c = purpose === 'safe' ? alert.safe : alert.confirmation;
   if (!c) return null;

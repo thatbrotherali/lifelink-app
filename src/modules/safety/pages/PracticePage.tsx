@@ -18,7 +18,7 @@ export default function PracticePage() {
       <PageHeader title={t('safety.practice.title')} intro={t('safety.practice.intro')} back={{ to: '/safety', label: t('safety.name') }} />
       <div className="safety-alert">
         <TestBanner />
-        <EmergencyCall />
+        <EmergencyCall brief test />
         <ul className="safety-points">
           <li>{t('safety.practice.1')}</li>
           <li>{t('safety.practice.2')}</li>

@@ -4,8 +4,11 @@ import { emergencyNumber, useEmergencyNumber, useT } from '@/core';
 import { Button, TextField } from '@/ui';
 import { callLink, cleanEmergency } from '../message';
 
-/** Always the first thing on every SOS page. Needs no set-up, passcode or connection. */
-export function EmergencyCall({ onCall }: { onCall?: () => void }) {
+/**
+ * Always the first thing on every SOS page. Needs no set-up, passcode or connection.
+ * `brief`: the button alone, while the member is in the middle of something. `test`: says that this one is real.
+ */
+export function EmergencyCall({ onCall, brief, test }: { onCall?: () => void; brief?: boolean; test?: boolean }) {
   const t = useT();
   const number = useEmergencyNumber();
   const [changing, setChanging] = useState(false);
@@ -14,12 +17,12 @@ export function EmergencyCall({ onCall }: { onCall?: () => void }) {
       {number ? (
         <>
           <a className="safety-emergency__call" href={callLink(number)} onClick={onCall}>
-            <Phone size={30} aria-hidden /><span>{t('safety.emergency.call', { number })}</span>
+            <Phone size={30} aria-hidden /><span>{t(test ? 'safety.emergency.real' : 'safety.emergency.call', { number })}</span>
           </a>
-          <div className="safety-emergency__note">
+          {!brief && <div className="safety-emergency__note">
             <p>{t('safety.emergency.note')}</p>
             {!changing && <Button variant="quiet" onClick={() => setChanging(true)}>{t('safety.emergency.change')}</Button>}
-          </div>
+          </div>}
         </>
       ) : (
         <>
@@ -29,7 +32,7 @@ export function EmergencyCall({ onCall }: { onCall?: () => void }) {
           </a>
         </>
       )}
-      {(changing || !number) && <NumberForm key={number} now={number} onDone={() => setChanging(false)} />}
+      {(changing || !number) && !brief && <NumberForm key={number} now={number} onDone={() => setChanging(false)} />}
     </section>
   );
 }

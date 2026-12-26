@@ -35,6 +35,23 @@ function getState(): ChannelState {
 const direct = (m: Messaging) =>
   m.overview.get().conversations.filter((c) => !c.group && c.encrypted && c.other?.state === 'here');
 
+/** Just after unlocking, the connection is there a moment before the list of conversations is. */
+const SETTLE = 5_000;
+function findRoom(m: Messaging, address: string): Promise<string | undefined> {
+  const look = () => direct(m).find((c) => c.other!.id === address)?.id;
+  return new Promise((resolve) => {
+    const now = look();
+    if (now) return resolve(now);
+    const finish = (id?: string) => {
+      clearTimeout(timer);
+      stop();
+      resolve(id);
+    };
+    const timer = setTimeout(finish, SETTLE);
+    const stop = m.overview.subscribe(() => { const id = look(); if (id) finish(id); });
+  });
+}
+
 export const alertChannel: AlertChannel = {
   getState,
   subscribe(listener) {
@@ -60,10 +77,10 @@ export const alertChannel: AlertChannel = {
   async send(address, text): Promise<AlertDelivery> {
     const m = messaging();
     if (!m) return 'failed';
-    const room = direct(m).find((c) => c.other!.id === address);
-    if (!room) return 'no-conversation';
+    const roomId = await findRoom(m, address);
+    if (!roomId) return 'no-conversation';
     try {
-      const id = await m.outbox.add({ roomId: room.id, text });
+      const id = await m.outbox.add({ roomId, text });
       return await new Promise<AlertDelivery>((resolve) => {
         const finish = (r: AlertDelivery) => {
           clearTimeout(timer);

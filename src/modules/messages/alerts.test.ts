@@ -15,8 +15,9 @@ async function open(send: Send) {
   const link = new Observable('online');
   const outbox = new Outbox(send, () => link.get() === 'online');
   const conversations = [ben, { ...ben, id: '!g:x', group: true }, { ...ben, id: '!p:x', encrypted: false, other: { ...ben.other, id: '@open:x' } }, { ...ben, id: '!i:x', other: { ...ben.other, id: '@new:x', state: 'invited' } }];
-  phase.set({ is: 'open', messaging: { me: '@me:x', link, outbox, overview: new Observable({ conversations, requests: [] }) } as never });
-  return { link, outbox };
+  const overview = new Observable({ conversations, requests: [] });
+  phase.set({ is: 'open', messaging: { me: '@me:x', link, outbox, overview } as never });
+  return { link, outbox, overview };
 }
 
 it('offers only people in an encrypted conversation for two, and only while online', async () => {
@@ -38,7 +39,18 @@ it('says "sent" only when the server has it', async () => {
   await open(send);
   expect(await alertChannel.send('@ben:x', 'help')).toBe('sent');
   expect(send).toHaveBeenCalledWith(expect.objectContaining({ roomId: '!r:x', text: 'help' }), expect.anything());
-  expect(await alertChannel.send('@open:x', 'help')).toBe('no-conversation');
+});
+it('waits a moment for the conversations to appear after unlocking, but not for ever', async () => {
+  const { overview } = await open(async () => '$1');
+  const all = overview.get();
+  overview.set({ conversations: [], requests: [] });
+  const early = alertChannel.send('@ben:x', 'help');
+  overview.set({ ...all });
+  expect(await early).toBe('sent');
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const never = alertChannel.send('@open:x', 'help');
+  await vi.advanceTimersByTimeAsync(5_000);
+  expect(await never).toBe('no-conversation');
 });
 it('says "failed" and "waiting" when that is what happened', async () => {
   const { link } = await open(async () => { throw new Error('refused'); });

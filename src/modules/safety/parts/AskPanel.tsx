@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAccount, useQuiet, useT } from '@/core';
 import { Switch } from '@/ui';
@@ -14,7 +14,7 @@ import { useConfirm } from './useConfirm';
 const onPhone = () => /Android|iPhone/.test(navigator.userAgent);
 
 /** The one big button. Used for the real thing and, marked TEST, for practice. */
-export function AskPanel({ details, test }: { details: Details; test: boolean }) {
+export function AskPanel({ details, test, onAsking }: { details: Details; test: boolean; onAsking?: (asking: boolean) => void }) {
   const t = useT();
   const navigate = useNavigate();
   const quiet = useQuiet();
@@ -42,6 +42,7 @@ export function AskPanel({ details, test }: { details: Details; test: boolean })
     else start();
   };
 
+  useEffect(() => onAsking?.(asking), [asking, onAsking]);
   if (asking) return panel;
   return (
     <div className="ll-stack">

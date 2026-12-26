@@ -58,7 +58,7 @@ test('observations appear only when the entries support them, with the counts', 
   await expect(main(page).getByText('You slept less on days marked tired: 5 hours on average on 3 tired days, 8 on 3 other days.')).toBeVisible();
   await expect(main(page).getByText('It does not show why something happened')).toBeVisible();
   await main(page).getByRole('radio', { name: 'Month' }).check({ force: true });
-  await expect(main(page).getByRole('img', { name: /^Mood: chart/ })).toBeVisible();
+  await expect(main(page).getByRole('img', { name: /^Energy: chart/ })).toBeVisible();
 });
 
 test('words about self-harm show the support card, and send and keep nothing about it', async ({ page }) => {
@@ -72,7 +72,7 @@ test('words about self-harm show the support card, and send and keep nothing abo
   await page.waitForTimeout(800);
   await main(page).getByLabel('Note').fill('A quiet day');
   await expect(main(page).getByRole('heading', { name: 'Talk to someone' })).toHaveCount(1);
-  expect(requests).toEqual([]);
+  expect(requests.filter((u) => !/\/assets\/[^/?]+$/.test(u))).toEqual([]); // Only LifeLink's own pages, fetched ahead.
 });
 
 test('people, medicines, appointments, and a summary without notes unless chosen', async ({ page }) => {

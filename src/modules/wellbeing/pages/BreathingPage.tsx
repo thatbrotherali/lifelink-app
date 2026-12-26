@@ -18,6 +18,8 @@ export default function BreathingPage() {
   const [minutes, setMinutes] = useState<number>(1);
   const [tone, setTone] = useState(false);
   const [state, setState] = useState<'ready' | 'running' | 'over'>('ready');
+  // Back from the exercise, the keyboard and screen reader go on from where they started it.
+  const [been, setBeen] = useState(false);
   return (
     <>
       <PageHeader title={t('wellbeing.breathing')} intro={t('wellbeing.breathing.intro')} back={{ to: '/wellbeing', label: t('wellbeing.name') }} />
@@ -30,7 +32,7 @@ export default function BreathingPage() {
               <SegmentedControl label={t('wellbeing.breathing.pace')} value={pace} options={(Object.keys(PACES) as Pace[]).map((p) => ({ value: p, label: t('wellbeing.breathing.of', PACES[p]) }))} onChange={setPace} />
               <SegmentedControl label={t('wellbeing.breathing.length')} value={minutes} options={MINUTES.map((m) => ({ value: m as number, label: t('wellbeing.breathing.minutes', { count: m }) }))} onChange={setMinutes} />
               {quiet ? <p className="ll-muted">{t('wellbeing.breathing.quiet')}</p> : <Switch label={t('wellbeing.breathing.tone')} hint={t('wellbeing.breathing.toneHint')} checked={tone} onChange={setTone} />}
-              <Button variant="primary" onClick={() => setState('running')}>{t('wellbeing.breathing.start')}</Button>
+              <Button variant="primary" autoFocus={been} onClick={() => { setBeen(true); setState('running'); }}>{t('wellbeing.breathing.start')}</Button>
             </div>
           </Card>
         )}
@@ -45,6 +47,11 @@ function Exercise({ pace, minutes, tone, onEnd }: { pace: Pace; minutes: number;
   const still = useStill();
   const [began] = useState(() => performance.now());
   const [seconds, setSeconds] = useState(0);
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: 'center' });
+    box.current?.querySelector('button')?.focus({ preventScroll: true });
+  }, []);
   const now = momentAt(seconds, pace, minutes);
   useEffect(() => {
     const timer = setInterval(() => setSeconds((performance.now() - began) / 1000), 200);
@@ -66,7 +73,7 @@ function Exercise({ pace, minutes, tone, onEnd }: { pace: Pace; minutes: number;
   if (!now) return null;
   const length = PACES[pace][now.phase];
   return (
-    <section className="wellbeing-breath" aria-label={t('wellbeing.breathing')}>
+    <section ref={box} className="wellbeing-breath" aria-label={t('wellbeing.breathing')}>
       <div className="wellbeing-breath__space" data-still={still || undefined}>
         {!still && <span className="wellbeing-breath__ring" aria-hidden style={{ transform: `scale(${grown ? 1 : 0.55})`, transitionDuration: `${length}s` }} />}
         <div className="wellbeing-breath__words">

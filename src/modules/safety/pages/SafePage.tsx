@@ -3,7 +3,7 @@ import { useT } from '@/core';
 import { ButtonLink, PageHeader } from '@/ui';
 import { useAlert } from '../alert';
 import { useDetails } from '../details';
-import { AlertView, ConfirmedLine, TestBanner } from '../parts/AlertView';
+import { AlertView, TestBanner } from '../parts/AlertView';
 import { EmergencyCall } from '../parts/EmergencyCall';
 import '../safety.css';
 
@@ -19,8 +19,7 @@ export default function SafePage() {
       {alert && state.status === 'ready' && (
         <div className="safety-alert">
           {alert.test && <TestBanner />}
-          <EmergencyCall />
-          <ConfirmedLine alert={alert} purpose="safe" />
+          <EmergencyCall brief test={alert.test} />
           <AlertView alert={alert} details={state.details} purpose="safe" />
           <div><ButtonLink to="/safety">{t('safety.safe.done')}</ButtonLink></div>
         </div>

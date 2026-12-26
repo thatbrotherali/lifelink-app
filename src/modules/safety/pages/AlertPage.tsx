@@ -3,7 +3,7 @@ import { alerts, useQuiet, useT } from '@/core';
 import { Banner, Button, ButtonLink, PageHeader } from '@/ui';
 import { addStep, changeAlert, useAlert } from '../alert';
 import { useDetails } from '../details';
-import { AlertView, ConfirmedLine, TestBanner } from '../parts/AlertView';
+import { AlertView, TestBanner } from '../parts/AlertView';
 import { EmergencyCall } from '../parts/EmergencyCall';
 import { useConfirm } from '../parts/useConfirm';
 import { setQuiet } from '../quiet';
@@ -35,12 +35,11 @@ export default function AlertPage() {
       <PageHeader title={t(alert.test ? 'safety.alert.testTitle' : 'safety.alert.title')} back={{ to: '/safety', label: t('safety.name') }} />
       <div className="safety-alert">
         {alert.test && <TestBanner />}
-        <EmergencyCall onCall={() => addStep(key, { what: 'call', purpose: 'sos', to: [t('safety.emergency.title')] })} />
+        <EmergencyCall brief test={alert.test} onCall={() => addStep(key, { what: 'call', purpose: 'sos', to: [t('safety.emergency.title')] })} />
         {alert.endedAt ? (
           <Banner title={t('safety.alert.ended')}><ButtonLink to="/safety">{t('safety.alert.back')}</ButtonLink></Banner>
         ) : (
           <>
-            <ConfirmedLine alert={alert} purpose="sos" />
             {quiet && <Banner>{t('safety.quiet.on')}</Banner>}
             <AlertView alert={alert} details={details} purpose="sos" />
             <section className="safety-end" aria-labelledby="safety-end">

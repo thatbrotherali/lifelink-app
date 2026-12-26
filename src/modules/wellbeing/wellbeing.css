@@ -4,12 +4,17 @@
 @container page (min-width: 56rem) { .wellbeing { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); } }
 
 /* A day */
-.wellbeing-choice { display: grid; justify-items: start; grid-template-columns: minmax(0, 1fr); }
-.wellbeing-choice > .ll-segments { width: 100%; }
-.wellbeing-choice > .ll-button { justify-self: end; min-height: 44px; }
+/* "Clear" has its place beside the question from the start, so nothing jumps under a finger when it appears. */
+.wellbeing-choice { position: relative; padding-block-start: var(--s2); }
+.wellbeing-choice legend { min-height: 44px; display: flex; align-items: center; }
+.wellbeing-choice > .ll-button { position: absolute; inset-block-start: var(--s2); inset-inline-end: 0; min-height: 44px; }
 .wellbeing-sleep { max-width: 22rem; }
 .wellbeing-sleep input { max-width: 8rem; }
 .wellbeing-kept { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); min-height: var(--target); }
+
+@container page (max-width: 30rem) { .wellbeing-choice:has(label:nth-child(5)) label { flex-basis: 30%; } }
+.wellbeing .ll-stack, .wellbeing-tool .ll-stack { grid-template-columns: minmax(0, 1fr); }
+.wellbeing-tool [role='status']:empty { margin-block-end: calc(var(--s4) * -1); }
 
 /* Talk to someone */
 .wellbeing-support { border-color: var(--accent); }
@@ -28,19 +33,18 @@
 .wellbeing-chart__scale span { position: absolute; inset-inline: 0; transform: translateY(50%); font-size: var(--text-s); line-height: 1.1; color: var(--ink-2); text-align: end; }
 .wellbeing-chart__plot { position: relative; block-size: 6.5rem; display: flex; }
 .wellbeing-chart__plot > i { position: absolute; inset-inline: 0; border-block-end: 1px solid var(--line); pointer-events: none; }
-.wellbeing-chart__plot > div { position: relative; flex: 1; min-width: 0; margin-block: -8px; padding-block: 8px; cursor: pointer; display: flex; align-items: end; justify-content: center; }
+.wellbeing-chart__plot > div { position: relative; flex: 1; min-width: 0; cursor: pointer; display: flex; align-items: end; justify-content: center; }
 .wellbeing-chart__plot > div[data-picked] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .wellbeing-chart__plot b { background: var(--accent); }
 .wellbeing-chart__plot b[data-bar] { inline-size: min(24px, calc(100% - 2px)); border-radius: 4px 4px 0 0; }
-.wellbeing-chart__plot b:not([data-bar]) { position: absolute; margin-block-end: 8px; inline-size: 10px; block-size: 10px; border-radius: 50%; }
+.wellbeing-chart__plot b:not([data-bar]) { position: absolute; inline-size: 10px; block-size: 10px; border-radius: 50%; }
 .wellbeing-chart__days { grid-column: 2; display: flex; padding-block-start: var(--s2); }
 .wellbeing-chart__days span { flex: 1 1 0; min-width: 0; text-align: center; font-size: var(--text-s); color: var(--ink-2); white-space: nowrap; }
-:root:has(.wellbeing-chart) .wellbeing-chart__days[data-many] span { overflow: visible; }
 .wellbeing-picked { display: grid; gap: var(--s1); padding: var(--s3); border-radius: var(--r-control); background: var(--surface-2); }
 .wellbeing-picked__note { white-space: pre-wrap; overflow-wrap: anywhere; }
 .wellbeing-table summary, .wellbeing-tool summary { min-height: 44px; display: flex; align-items: center; font-weight: 650; color: var(--accent); cursor: pointer; }
 .wellbeing-table summary::before, .wellbeing-tool summary::before { content: ''; inline-size: 0.5em; block-size: 0.5em; margin-inline: 0.25em 0.75em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.wellbeing-table details[open] summary::before { transform: rotate(225deg); }
+.wellbeing-table[open] summary::before { transform: rotate(225deg); }
 .wellbeing-table > div, .wellbeing-print__table { overflow-x: auto; }
 .wellbeing-table table, .wellbeing-print table { border-collapse: collapse; inline-size: 100%; font-variant-numeric: tabular-nums; }
 .wellbeing-table :is(th, td), .wellbeing-print :is(th, td) { padding: var(--s2) var(--s3) var(--s2) 0; text-align: start; border-block-end: 1px solid var(--line); vertical-align: middle; }
@@ -72,6 +76,7 @@
 .wellbeing-print h3 { margin-block: var(--s4) var(--s1); }
 .wellbeing-print :is(th, td) { border-color: #999; font-size: var(--text-s); }
 .wellbeing-print :focus-visible { outline-color: #0d5a78; }
+.wellbeing-print td:first-child { white-space: nowrap; }
 .wellbeing-print__line { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media print {
   body:has(.wellbeing-print) :is(.shell__top, .shell__bar, .shell__side, .shell__skip, .shell__offline, .shell__update, .ll-page-header, .ll-toasts, .wellbeing-noprint, .wellbeing-support) { display: none; }

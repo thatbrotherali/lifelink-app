@@ -1,4 +1,5 @@
-import { useStore, useProfile, useT } from '@/core';
+import { useState } from 'react';
+import { useProfile, useStore, useT } from '@/core';
 import { Banner, ButtonLink, Card, ListRow, PageHeader } from '@/ui';
 import { History, Info, Settings, ShieldCheck } from 'lucide-react';
 import { history, isOpen } from '../alert';
@@ -20,6 +21,8 @@ export default function SosPage() {
   const ready = !!mine && isReady(mine);
   // Measured now if location was allowed before, so that it is ready when asked for. It stays here until sent.
   usePosition({ on: ready, ask: false });
+  // The rest makes room for the passcode, above the keyboard.
+  const [asking, setAsking] = useState(false);
   const open = useStore(history).entries.filter((e) => isOpen(e.value)).at(-1);
 
   return (
@@ -27,13 +30,13 @@ export default function SosPage() {
       <PageHeader title={t('safety.name')} />
       <div className="safety">
         <div className="ll-stack">
-          <EmergencyCall />
-          {open && (
+          <EmergencyCall brief={asking} />
+          {open && !asking && (
             <Banner title={t('safety.open.title', { time: clock(open.value.startedAt) })}>
               <ButtonLink to={`/safety/alert/${encodeURIComponent(open.key)}`}>{t('safety.open.go')}</ButtonLink>
             </Banner>
           )}
-          {ready && <AskPanel details={mine} test={false} />}
+          {ready && <AskPanel details={mine} test={false} onAsking={setAsking} />}
           {state.status === 'unreadable' && <Banner tone="danger" title={t('safety.unreadable.title')}>{t('safety.unreadable.body')}</Banner>}
         </div>
         <div className="ll-stack">
