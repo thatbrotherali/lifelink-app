@@ -15,6 +15,7 @@ if [ ! -e "$app/server/install.sh" ]; then
   [[ $commit =~ ^[0-9a-f]{40}$ ]]
   mkdir -p /opt/lifelink
   new=$(mktemp -d /opt/lifelink/new.XXXXXX)
+  trap 'rm -rf "${new:?}"' EXIT
   chmod 755 "$new"
   git init -q "$new"
   git -C "$new" remote add origin "$(setting REPO)"
@@ -22,5 +23,6 @@ if [ ! -e "$app/server/install.sh" ]; then
   git -C "$new" fetch -q --depth 1 origin "$commit"
   git -C "$new" checkout -q --detach "$commit"
   mv -T "$new" "$app"
+  trap - EXIT
 fi
 exec "$app/server/install.sh"
