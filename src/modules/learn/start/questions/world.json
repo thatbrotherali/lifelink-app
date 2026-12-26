@@ -4,7 +4,7 @@
     "subject": "world",
     "band": 1,
     "skill": "size of places",
-    "prompt": "Which is the biggest?",
+    "prompt": "Which is usually the biggest?",
     "options": [
       {
         "text": "A street",

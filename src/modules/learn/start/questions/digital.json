@@ -134,7 +134,7 @@
     "subject": "digital",
     "band": 2,
     "skill": "mobile data and Wi-Fi",
-    "prompt": "You are at home. You want to use less mobile data. What should you use?",
+    "prompt": "Your home has Wi-Fi. You want to use less mobile data. What should you use?",
     "options": [
       {
         "text": "Wi-Fi",
@@ -602,7 +602,7 @@
         ]
       ]
     },
-    "prompt": "The formula in C2 is copied down to C3. What will C3 say?",
+    "prompt": "The formula in C2 is copied down to C3. Which formula will C3 hold?",
     "options": [
       {
         "text": "=A3*$B$1",

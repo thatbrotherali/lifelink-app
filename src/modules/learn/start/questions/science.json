@@ -771,19 +771,19 @@
     "prompt": "One liquid has pH 3 and another has pH 5. How do their hydrogen ion concentrations compare?",
     "options": [
       {
-        "text": "The pH 3 one is 100 times higher",
+        "text": "The pH 3 one is 100 times as high",
         "right": true
       },
       {
-        "text": "The pH 3 one is 2 times higher",
+        "text": "The pH 3 one is 2 times as high",
         "right": false
       },
       {
-        "text": "The pH 5 one is 100 times higher",
+        "text": "The pH 5 one is 100 times as high",
         "right": false
       },
       {
-        "text": "The pH 5 one is 20 times higher",
+        "text": "The pH 5 one is 20 times as high",
         "right": false
       }
     ],
@@ -835,10 +835,10 @@
         "right": false
       },
       {
-        "text": "Hide who gets a dummy treatment",
+        "text": "Hide from everyone who gets which treatment",
         "right": true
       }
     ],
-    "why": "Expecting to feel better can change what people report and what doctors notice. A dummy treatment, with nobody told who has it, removes that effect."
+    "why": "Expecting to feel better can change what people report and what doctors notice. When neither side knows who got what, that effect falls away."
   }
 ]
