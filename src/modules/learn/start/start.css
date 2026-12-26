@@ -1,6 +1,6 @@
 /* Find your starting point */
-.learn-start-card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-block-end: var(--s6); padding: var(--s4) var(--s5); border: 2px solid var(--learn); border-radius: var(--r-panel); background: var(--surface); }
-.learn-start-card__text { flex: 1 1 14rem; min-width: 0; display: grid; gap: var(--s1); max-width: 62ch; }
+.learn-start-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3) var(--s5); margin-block-end: var(--s6); padding: var(--s4) var(--s5); border: 2px solid var(--learn); border-radius: var(--r-panel); background: var(--surface); }
+.learn-start-card__text { flex: 0 1 62ch; min-width: 0; display: grid; gap: var(--s1); max-width: 62ch; }
 .learn-start-card__points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s2) var(--s5); margin-block-start: var(--s2); }
 .learn-start-card__points dt { color: var(--ink-2); font-size: var(--text-s); }
 .learn-start-card__points dd { font-weight: 700; line-height: 1.3; }
@@ -64,3 +64,4 @@
 .learn-start-look dt { color: var(--ink-2); font-size: var(--text-s); }
 .learn-start-how { display: grid; gap: var(--s5); max-width: 62ch; }
 .learn-start-how section { display: grid; gap: var(--s2); }
+:is(.learn-start, .learn-start-results) .learn-plain { list-style: disc; }
