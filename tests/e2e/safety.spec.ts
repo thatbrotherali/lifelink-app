@@ -141,11 +141,14 @@ test.describe('with a fingerprint, on Android', () => {
     expect(url).toMatch(/^sms:\+15555550101,\+15555550102\?body=/);
     expect(decodeURIComponent(url.split('body=')[1]!)).toMatch(/^Not confirmed: sent from Amina Osei's phone\./);
     await expect(main(page).getByText('Not confirmed. The message says so.')).toBeVisible();
-    // The browser drops taps while it hands over to the other app. After that the link works again.
-    await expect(async () => {
-      await main(page).getByRole('link', { name: /Text all 2 people/ }).click();
-      expect(await lastText(page)).toMatch(/^Not confirmed: sent from Amina Osei's phone\./);
-    }).toPass({ timeout: 5_000 });
+    // After a page opens another app, this browser waits for an answer to a question nobody sees here, and ignores
+    // every tap on that page (also on a page without LifeLink). So the second tap is made in a new window.
+    const again = await page.context().newPage();
+    await watchApps(again);
+    await again.goto('./#/safety');
+    await main(again).getByRole('link', { name: 'Continue, or say you are safe' }).click();
+    await main(again).getByRole('link', { name: /Text all 2 people/ }).click();
+    expect(await lastText(again)).toMatch(/^Not confirmed: sent from Amina Osei's phone\./);
   });
 });
 
