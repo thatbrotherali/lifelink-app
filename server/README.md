@@ -39,6 +39,8 @@ LIFELINK_SYNAPSE=$PWD/synapse/bin/python npm run test:server
 ```
 They make their own temporary server on port 8008 and delete it afterwards, so stop yours first.
 
+`npm run test:server-scripts` tests the scripts of the real server, with pretend programs (Linux or WSL, no root).
+
 ## Secrets
 `setup.mjs` makes new secrets each time and writes them to `server/data`, which git ignores. Never commit, send or
 publish that folder. Whoever has it can make accounts, including an administrator's.

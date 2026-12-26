@@ -1,95 +1,63 @@
-# Running the messaging server for real
-For a small group of testers at **chat.peopleoftheworld.net**. Allow an afternoon. Everything below runs on one rented
-Linux server. These files have been checked as far as possible, but **not yet run on a real server**: do a trial with
-made-up accounts before inviting anybody.
+# Your own messaging server, step by step
+For 5 to 20 invited testers at **chat.peopleoftheworld.net**. You do about half an hour of work, and the server sets
+itself up in between. The details behind every step are in [REFERENCE.md](REFERENCE.md).
 
-## What you need
-- A server with a public IPv4 address, Ubuntu 24.04 or Debian 13, 2 CPU cores, 4 GB memory, 40 GB disk. Choose a
-  country whose privacy law you are content with.
-- Access to the DNS settings of peopleoftheworld.net.
-- Someone who will install updates every month and answer when it breaks. An abandoned server is a danger to members.
-
-**Decide the name first.** Member IDs end in it (`@amina:chat.peopleoftheworld.net`) and it can never be changed.
+**It has been tried on a pretend server only, never on a rented one.** Go through all six steps with two test accounts
+before you invite anybody. The address is final: member IDs end in it (`@amina:chat.peopleoftheworld.net`).
 
 ## Set up
-1. In DNS, add an `A` record: `chat` to the server's IPv4 address. Add no `AAAA` record unless you also set up and test
-   IPv6 for the call relay. Wait until `ping chat.peopleoftheworld.net` shows the address.
-2. On the server, install Docker Engine with the Compose plugin (docs.docker.com/engine/install), Node.js 20 or later, and git.
-3. Open the firewall, both in the rental company's control panel and on the server itself:
-
-   | Port | For |
-   |---|---|
-   | 22 TCP | You, with an SSH key. Turn off password login |
-   | 80 and 443 TCP, 443 UDP | The app |
-   | 3478 TCP and UDP | Call relay |
-   | 49160 to 49260 UDP | Sound and picture of relayed calls |
-
-4. Get the LifeLink source and write the configuration:
+1. **Rent a server.** Choose **Ubuntu 24.04**, 2 CPU cores, 4 GB memory, 40 GB disk or more, a public IPv4 address, in a
+   country whose privacy law suits you. Before you press Create, find the box called "user data" or "cloud-init" (at
+   BinaryLane, for example, tick "Enable Cloud-init User Data") and **paste the whole of
+   [cloud-init.yaml](cloud-init.yaml)**, unchanged. It holds no secrets. Add an SSH public key if you have one. If not,
+   keep the root password that the company gives you. Both work.
+2. **Point the name at it.** Copy the server's IPv4 address. In Wix open Domains, your domain, Manage DNS Records, and under
+   **A (Host)** add host name `chat` with that address as the value. Add no AAAA record.
+3. **Open the company's own firewall**, if its control panel has one: TCP 22, 80, 443, 3478 and UDP 443, 3478, 49160-49260.
+4. **Wait about 15 minutes, then log in.** Open PowerShell on Windows and type `ssh root@chat.peopleoftheworld.net` (or
+   `root@` and the IPv4 address while the name does not work yet). Say `yes` to the first question. Then type the
+   password, which stays invisible, unless you use a key. If you cannot get in, use the console in the company's control panel. Now type:
    ```
-   git clone <address of the LifeLink repository> lifelink && cd lifelink
-   node server/setup.mjs --deploy chat.peopleoftheworld.net
+   lifelink status      how far it is. Repeat until it says "It is running"
+   lifelink test        checks everything that can be checked from there
    ```
-5. Start it. Caddy fetches the https certificate by itself:
-   ```
-   cd server/deploy
-   docker compose --env-file ../data/.env up -d
-   ```
-   If the server is behind NAT (its own address is a private one), add `external-ip=<public address>` to
-   `server/data/turnserver.conf` and run `docker compose --env-file ../data/.env restart coturn`.
-6. Check from another computer:
-   - `https://chat.peopleoftheworld.net/_matrix/client/versions` shows a list of versions.
-   - `https://chat.peopleoftheworld.net/_synapse/admin/v1/register` shows nothing (404).
-   - Two made-up accounts, one phone on mobile data and one on Wi-Fi, can call each other **with "Hide my network
-     address in calls" switched on**. That proves that the relay works.
+5. **Save the backup key.** Type `lifelink backup-key` and put what it shows in your password manager.
+6. **Try it with two test accounts.** Type `lifelink invite` twice. Use each invitation on a different phone: Messages,
+   "Connect to a server". Send messages both ways. Then call, one phone on mobile data and one on Wi-Fi, with
+   **"Hide my network address in calls"** switched on. Only this proves that calls get through. After that, invite people the same way.
 
-## Invite people
-In the `lifelink` folder on the server: `node server/admin.mjs invite`. One invitation makes one account and lasts a week.
-Send it privately, together with the server address. The other commands are listed at the top of `server/admin.mjs`,
-among them `reset-password` and `close-account`. There is no "forgotten password" email: you do it with that command,
-so agree on how you make sure who is asking.
-
-To offer the address in the app, build it with `VITE_LIFELINK_SERVER=chat.peopleoftheworld.net npm run build`.
-
-## Backups
-Every night, and copied to another place, encrypted:
-```
-cd ~/lifelink/server/deploy
-docker compose --env-file ../data/.env exec -T postgres pg_dump -U synapse -Fc synapse > synapse.dump
-docker run --rm -v lifelink-chat_synapse:/data:ro -v "$PWD":/out alpine tar czf /out/files.tgz -C /data media
-tar czf config.tgz -C .. data
-```
-`config.tgz` holds every secret. Without `signing.key` and the rest of it a restored server does not work. Keep backups
-no longer than 30 days, since deleted accounts live on in them, and practise restoring once before you invite anyone.
-
-## Updates
-Once a month, and at once when Synapse announces a security release (github.com/element-hq/synapse/releases): make a
-backup, read the notes, change the version of **both** `matrixdotorg/synapse` lines in `compose.yaml`, then
-```
-docker compose --env-file ../data/.env pull
-docker compose --env-file ../data/.env up -d
-sudo apt update && sudo apt upgrade
-```
-Never move `postgres` to a new main version (17 to 18) this way; that needs an export and import.
-
-## What the operator can and cannot see
-| Can see | Cannot see |
+## If it fails
+| What you see | What to do |
 |---|---|
-| Member IDs, display names and password hashes | Passwords as typed, and passcodes |
-| Who talks to whom, when, how often, and how big each message is | What messages say |
-| Names and purposes of groups, who is in them, which message answers which | Photos and files, or their names |
-| That a call took place, when, and roughly how long | What was said or shown |
-| Network addresses of members, for 7 days in the database | Recovery keys |
-| Which messages were read, if the member shares that | |
-
-An operator, or someone who breaks in, could also **add a false device or false keys to an account** and so try to be
-included in later messages. Comparing emoji (Details in a conversation) is what protects against that. The app itself is
-delivered from app.peopleoftheworld.net: whoever controls that address could deliver a changed app. Guard both logins
-with two-step verification.
-
-Deleted messages stay in the database in encrypted form for a day, and uploaded files, also encrypted, until you remove
-them. Closing an account does not remove copies that other members have.
+| "waiting for the DNS record" | It says what is wrong with the record. It goes on by itself; a new record can take an hour or more |
+| "no https certificate yet" | Ports 80 and 443 are closed in step 3. Open them and wait. Do not restart things: too many tries can lock the name out for a week |
+| Calls do not connect | Ports 3478 and 49160-49260 in step 3 |
+| `lifelink` is not found | The text was not pasted. Delete the server and start again at step 1 |
+| Anything else | `lifelink logs`, or `journalctl -u lifelink-bootstrap -u lifelink-install`. If nothing helps before anyone uses it, delete the server and start again |
 
 ## Your duties
-As operator you hold personal data (the left column above). Before inviting people outside your own circle, write down who
-runs the server, where it is, what it keeps and for how long, how members can complain about abuse, and how you answer
-requests from authorities. Get legal advice for your country.
+- **Every week:** copy the newest backup to your computer. They are made every night and encrypted, but lie on the same
+  server, so they are lost with it. `lifelink backup` prints the command to type in PowerShell. Delete copies older than 30 days.
+- **Every month:** log in, read the greeting, then `lifelink update` and `lifelink test`. Ubuntu's security updates install
+  themselves, with a restart at half past four at night when needed. The server cannot tell you when it is down; you notice, or a tester does.
+- **Guard three logins with two-step verification:** the hosting company, Wix and **GitHub**. `lifelink update` installs
+  whatever is on the main branch of thatbrotherali/lifelink-app, with full power over the server.
+- Forgotten password: `lifelink reset-password ben`, once you are sure who asks. Leaving: `lifelink close-account ben`.
+- Before inviting people outside your circle, write down who runs the server, where, what it keeps and how to complain. Get
+  legal advice for your country.
+
+## Switch it off, or delete everything
+`lifelink stop` switches it off and keeps everything; `lifelink start` brings it back. To end it for good, tell the
+members, delete the server **and its snapshots or backups** in the company's control panel, the `chat` record in Wix, and the backup
+copies and key on your computer. That cannot be undone. What members have on their own devices stays there.
+
+## What you, as operator, can see
+| You can see | You cannot see |
+|---|---|
+| Member IDs, display names, who talks to whom, when, how much | What messages say |
+| Names, purposes and members of groups | Photos and files, or their names |
+| That a call began or ended, and when | What was said or shown |
+| Network addresses, for about 7 days (in backups up to 30) | Passwords, passcodes, recovery keys |
+
+You, or someone who breaks in, could still add a false device to an account and be included in later messages. Members
+protect themselves by comparing emoji (Details in a conversation).

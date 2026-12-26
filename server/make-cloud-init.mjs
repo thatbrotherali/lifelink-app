@@ -6,7 +6,7 @@
  *
  * The file names one exact commit, so a new server installs that and nothing else. That commit must be on GitHub, and it
  * cannot be the one that contains the file itself. So: commit the changes in server/, run this, commit cloud-init.yaml.
- * Without --commit it takes the last commit that changed what the server installs.
+ * Without --commit it takes the present one (HEAD).
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -16,8 +16,14 @@ import { parseArgs } from 'node:util';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { values: options } = parseArgs({ options: { domain: { type: 'string', default: 'chat.peopleoftheworld.net' }, commit: { type: 'string' }, out: { type: 'string' } } });
-const commit = options.commit ?? execFileSync('git', ['log', '-1', '--format=%H', '--', '.', ':!cloud-init.yaml', ':!*.md'], { cwd: here, encoding: 'utf8' }).trim();
+const git = (...args) => execFileSync('git', args, { cwd: here, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+const commit = options.commit ?? git('rev-parse', 'HEAD');
 if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('--commit needs the full name of a commit, 40 characters.');
+try {
+  git('cat-file', '-e', `${commit}:server/install.sh`);
+} catch {
+  throw new Error(`Commit ${commit} is not in this folder or has no server/install.sh, so a server could not install it.`);
+}
 if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(options.domain)) throw new Error('--domain needs a name such as chat.example.org.');
 
 const inside = (file) => readFileSync(join(here, 'deploy', file), 'utf8').trimEnd().replace(/^(?=.)/gm, '      ');

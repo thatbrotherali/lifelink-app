@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:server": "playwright test --config playwright.server.config.ts",
+    "test:server-scripts": "bash tests/server/scripts/run.sh",
     "icons": "node scripts/make-icons.mjs",
     "carry": "node scripts/carry.mjs"
   },
