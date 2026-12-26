@@ -160,6 +160,7 @@ Before real use, take advice on: tax and GST on exchanges, benefit payments to v
 payment facilities, charity fundraising and receipts, volunteer insurance and checks.
 
 ## 14. World news (owner, 26 Dec 2026)
+- News is a place of its own in the main navigation, not part of Create & enjoy.
 - `scripts/collect-news.mjs` collects headline, link, writer and date from sources whose licence allows it
   (`scripts/news-sources.json`). No article text or pictures. Members get the file from LifeLink, not from the newsroom.
 - UN News is switched off until the owner has told the UN, as its terms ask. Other newsrooms are links only.
