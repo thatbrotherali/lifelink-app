@@ -1,4 +1,12 @@
 /** The public face of the core. Modules import from '@/core' only, not from files inside it. */
+export {
+  alerts,
+  emergencyNumber,
+  type AlertChannel,
+  type AlertDelivery,
+  type AlertPerson,
+  type ChannelState,
+} from './alerts';
 export { buildContactCode, parseContactCode, type ContactCode } from './contactCode';
 export { buildExport, deleteEverything, registerModuleData, type ExportFile } from './data';
 export {
@@ -15,7 +23,10 @@ export {
 export { noteActivity } from './idleLock';
 export {
   useAccount,
+  useChannelState,
+  useEmergencyNumber,
   useProfile,
+  useQuiet,
   useSettings,
   useStore,
   useT,

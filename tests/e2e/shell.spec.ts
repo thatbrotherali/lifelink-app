@@ -7,6 +7,7 @@ const BUILT: Record<string, string> = {
   Learn: 'Choose by need',
   'Create & enjoy': 'Music by Shareef Ali Rashada',
   Community: 'Only what is on this device',
+  Wellbeing: 'LifeLink is not a medical service.',
 };
 const PLACES = ['Messages', 'Learn', 'Wellbeing', 'Create & enjoy', 'Community'];
 
@@ -28,7 +29,7 @@ test('SOS opens during the welcome without losing what was typed', async ({ page
   await page.getByRole('button', { name: 'Get started' }).click();
   await page.getByLabel('Your name').fill('Half typed');
   await page.getByRole('link', { name: 'SOS' }).click();
-  await expect(page.getByText('LifeLink cannot send an alert yet')).toBeVisible();
+  await expect(page.getByText('SOS is not set up yet')).toBeVisible();
   await page.getByRole('link', { name: 'Back to setting up' }).click();
   await expect(page.getByLabel('Your name')).toHaveValue('Half typed');
 });

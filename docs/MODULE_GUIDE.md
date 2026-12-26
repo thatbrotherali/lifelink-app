@@ -46,8 +46,11 @@ which handles "no passcode yet", "locked" and "not on https". Otherwise calls th
 The vault can lock at any moment, so catch errors on save and keep what the member typed.
 `list()` decrypts everything: fine for thousands of small records, not for large media.
 The store name and number of records are visible at rest; keys and contents are not.
-*Safety:* contacts in a private store cannot be read while locked, so an SOS would first need the passcode.
-Decide this deliberately and tell the member which it is.
+SOS details are the one exception: `src/modules/safety/sealed.ts` explains why they are outside the vault.
+
+**SOS.** Before any sound, vibration or notification, check `alerts.isQuiet()` (or `useQuiet()`): the member may be
+hiding. `useEmergencyNumber()` gives the number the member entered. A messaging module can offer itself to SOS with
+`alerts.registerChannel()`; it must report only what it knows (`sent` means that the server has it).
 
 **Vault.** `useVaultStatus()` gives `loading | unavailable | unset | locked | unlocked`; `vault.lock()`.
 Call `noteActivity()` during long hands-off use (a call, a video) so that the vault does not lock.
@@ -66,7 +69,8 @@ Write literal keys in `t('…')`, or a template such as `` t(`learn.level.${x}`)
 
 ## Device features (`@/platform`)
 `platform.share`, `.notifications` (while the app runs; not push), `.geolocation`, `.install`, `.network`,
-`.storage`, `.files.save(name, blob)`; hooks `useOnline()` and `useInstallState()`. They return outcomes such as
+`.storage`, `.files.save(name, blob)`, `.deviceCheck`
+(fingerprint, face or device PIN); hooks `useOnline()` and `useInstallState()`. They return outcomes such as
 `{ ok: false, reason: 'denied' }` instead of throwing. Need another device feature? Ask the lead to add it there.
 
 ## Interface (`@/ui`)

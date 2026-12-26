@@ -1,8 +1,11 @@
+import { soundInterruption } from '@/core';
+
 /** Short tones made on the device. Nothing plays unless the member switched sound on or chose sound signs. */
 let context: AudioContext | undefined;
 
 /** Call from a tap or key press: browsers allow sound only then. False when there is no sound here. */
 export async function startSound(): Promise<boolean> {
+  if (soundInterruption()) return false;
   try {
     context ??= new AudioContext();
     if (context.state !== 'running') {
@@ -16,7 +19,8 @@ export async function startSound(): Promise<boolean> {
 }
 
 function tone(frequency: number, seconds: number, volume: number, type: OscillatorType = 'sine', delay = 0): void {
-  if (context?.state !== 'running') return;
+  // Silent during a call, an SOS and SOS quiet mode.
+  if (context?.state !== 'running' || soundInterruption()) return;
   const from = context.currentTime + 0.01 + delay;
   const oscillator = context.createOscillator();
   const gain = context.createGain();
@@ -47,7 +51,7 @@ export const effects = {
  * Returns when it can be heard, on the performance.now() clock, as far as the browser knows the delay.
  */
 export function playSign(circled: boolean): number | undefined {
-  if (context?.state !== 'running') return undefined;
+  if (context?.state !== 'running' || soundInterruption()) return undefined;
   if (circled) tone(150, 0.3, 0.2, 'sawtooth');
   else tone(1000, 0.3, 0.25);
   return performance.now() + 10 + (context.outputLatency || context.baseLatency || 0) * 1000;

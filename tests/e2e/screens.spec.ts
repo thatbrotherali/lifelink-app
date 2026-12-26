@@ -5,7 +5,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 
 const SIZES = { phone: [360, 740], tablet: [820, 1180], desktop: [1440, 900] } as const;
 // Add the paths of new pages here.
-const PATHS = ['', 'more', 'messages', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/games', 'learn/games/decision', 'learn/games/memory', 'learn/games/focus', 'learn/games/results', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy', 'create/music/anthology-1', 'create/music/ease-your-mind/from-adamus', 'create/saved', 'create/read', 'create/watch', 'create/make', 'community/new/event', 'community/new/offer', 'community/new/proposal', 'community/new/poll', 'community/add'];
+const PATHS = ['', 'more', 'messages', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/games', 'learn/games/decision', 'learn/games/memory', 'learn/games/focus', 'learn/games/results', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy', 'create/music/anthology-1', 'create/music/ease-your-mind/from-adamus', 'create/saved', 'create/read', 'create/watch', 'create/make', 'community/new/event', 'community/new/offer', 'community/new/proposal', 'community/new/poll', 'community/add', 'wellbeing/breathing', 'wellbeing/grounding', 'wellbeing/evening', 'wellbeing/health', 'wellbeing/summary', 'wellbeing/about', 'safety/setup', 'safety/practice', 'safety/history', 'safety/about'];
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -45,6 +45,51 @@ for (const [name, [width, height]] of Object.entries(SIZES)) {
     });
   }
 }
+
+for (const [colorScheme, textSize] of [['light', 100], ['dark', 200]] as const)
+  test(`SOS and Wellbeing in use, ${colorScheme}, text ${textSize}%`, async ({ page, context }) => {
+    test.setTimeout(90_000);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await context.grantPermissions(['geolocation']);
+    await context.setGeolocation({ latitude: 1.23456, longitude: -2.5, accuracy: 18 });
+    await firstRun(page, { passcode: PASSCODE });
+    const main = page.getByRole('main');
+    await open(page, 'safety/setup');
+    await main.getByRole('button', { name: 'Save', exact: true }).click();
+    await main.getByRole('button', { name: 'Add a person' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await check(page, 'SOS contact, errors');
+    await dialog.getByLabel('Name').fill('Ben Adeyemi');
+    await dialog.getByLabel('Phone number').fill('+15555550101');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await expect(dialog).toHaveCount(0);
+    await open(page, 'wellbeing');
+    await main.getByRole('textbox', { name: 'Sleep, in hours' }).fill('6');
+    await main.getByRole('button', { name: 'Day before' }).click();
+    await main.getByLabel('Note').fill('I want to die');
+    await main.getByText('Show as a table').click();
+    await expect(main.getByRole('heading', { name: 'Talk to someone' })).toHaveCount(2);
+    await check(page, 'journal in use');
+    // Locks the private space, and sets the size of text.
+    await page.evaluate((size) => localStorage.setItem('lifelink:settings', JSON.stringify({ textSize: size })), textSize);
+    await page.reload();
+    await check(page, 'journal, locked');
+    await open(page, 'safety');
+    await check(page, 'SOS, ready');
+    await main.getByRole('button', { name: /^Ask for help/ }).click();
+    await main.getByLabel('LifeLink passcode', { exact: true }).fill('wrong');
+    await page.keyboard.press('Enter');
+    await expect(main.getByText(/That passcode is not right/)).toBeVisible();
+    await check(page, 'SOS, confirming');
+    await main.getByRole('button', { name: 'Go on without confirming' }).click();
+    await expect(main.getByRole('link', { name: /^Text Ben Adeyemi Opens/ })).toBeVisible();
+    await check(page, 'SOS, alert');
+    await open(page, 'wellbeing/breathing');
+    await main.getByRole('button', { name: 'Start' }).click();
+    await check(page, 'breathing');
+  });
 
 test('dialogs, with errors shown', async ({ page }) => {
   await firstRun(page, { passcode: PASSCODE });

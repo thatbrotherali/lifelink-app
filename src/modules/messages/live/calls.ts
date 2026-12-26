@@ -4,7 +4,7 @@ import { createNewMatrixCall } from 'matrix-js-sdk';
 import { CallErrorCode, CallEvent, CallState } from 'matrix-js-sdk/lib/webrtc/call.js';
 import { CallFeedEvent, type CallFeed } from 'matrix-js-sdk/lib/webrtc/callFeed.js';
 import { CallEventHandlerEvent } from 'matrix-js-sdk/lib/webrtc/callEventHandler.js';
-import { interruptSound, noteActivity, t } from '@/core';
+import { alerts, interruptSound, noteActivity, t } from '@/core';
 import { platform } from '@/platform';
 import { MessagingError } from '../lib/errors';
 import { Observable } from '../lib/observable';
@@ -82,7 +82,7 @@ export class Calls {
     }
     this.attach(call);
     this.stopTone = startTone('incoming');
-    void platform.notifications.show({ title: t('messages.notify.call', { name: info.name }), path: `/messages/chat/${encodeURIComponent(room.roomId)}`, tag: 'call' });
+    if (!alerts.isQuiet()) void platform.notifications.show({ title: t('messages.notify.call', { name: info.name }), path: `/messages/chat/${encodeURIComponent(room.roomId)}`, tag: 'call' });
   };
 
   async place(roomId: string, video: boolean): Promise<void> {

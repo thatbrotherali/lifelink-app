@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { alerts, emergencyNumber, type ChannelState } from './alerts';
 import { t, type Translate } from './i18n';
 import { session, type AccountState, type Profile } from './session';
 import { settings, type Settings } from './settings';
@@ -25,6 +26,19 @@ export function useAccount(): AccountState {
     session.subscribe,
     () => session.getAccountProvider()?.getState() ?? signedOut,
   );
+}
+
+/** Whether SOS can send through a messaging module right now. */
+export function useChannelState(): ChannelState {
+  return useSyncExternalStore(alerts.subscribe, alerts.getChannelState);
+}
+/** True while SOS quiet mode is on: make no sound and do not vibrate. */
+export function useQuiet(): boolean {
+  return useSyncExternalStore(alerts.subscribe, alerts.isQuiet);
+}
+export function useEmergencyNumber(): string | undefined {
+  useEffect(() => void emergencyNumber.load(), []);
+  return useSyncExternalStore(emergencyNumber.subscribe, emergencyNumber.get);
 }
 
 export function useVaultStatus(): VaultStatus {

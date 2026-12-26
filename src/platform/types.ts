@@ -11,6 +11,7 @@ export interface Platform {
   network: NetworkService;
   storage: PersistentStorageService;
   files: FileService;
+  deviceCheck: DeviceCheckService;
 }
 
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
@@ -48,7 +49,34 @@ export type PositionResult =
   | { ok: true; position: Position }
   | { ok: false; reason: 'unsupported' | 'denied' | 'unavailable' | 'timeout' };
 export interface GeolocationService {
+  /** Without asking. "ask" also where the browser does not say. */
+  getPermission(): Promise<PermissionState>;
+  /** Reports a recent reading at once if there is one, then each new one, until the returned function is called. */
+  watch(listener: (result: PositionResult) => void, options?: { maxAgeMs?: number }): () => void;
   getCurrent(options?: { timeoutMs?: number; highAccuracy?: boolean }): Promise<PositionResult>;
+}
+
+/** What the device gave when the check was set up. Nothing in it is secret. */
+export interface DeviceCheckKey {
+  id: Uint8Array<ArrayBuffer>;
+  /** SPKI. */
+  publicKey: Uint8Array<ArrayBuffer>;
+  algorithm: number;
+}
+/** cancelled: dismissed, failed or timed out. The browser does not say which. */
+export type DeviceCheckOutcome = 'confirmed' | 'cancelled' | 'failed';
+/**
+ * The device's own unlock: fingerprint, face or device PIN. It shows that someone who can unlock this
+ * device was there. It does not show who that person is.
+ */
+export interface DeviceCheckService {
+  isAvailable(): Promise<boolean>;
+  /** Must be called from a tap. undefined if the member stopped or the device refused. */
+  setUp(name: string): Promise<DeviceCheckKey | undefined>;
+  /** Must be called from a tap. Works offline. The answer is checked here, against the kept public key. */
+  confirm(key: DeviceCheckKey, signal?: AbortSignal): Promise<DeviceCheckOutcome>;
+  /** Asks the device to remove its side. Not every browser can; the member may have to do it. */
+  forget(key: DeviceCheckKey): Promise<void>;
 }
 
 export type InstallState =
