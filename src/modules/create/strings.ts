@@ -131,7 +131,7 @@ export const strings: StringTable = {
     'create.make.intro': 'A private place for your own work.',
     'create.make.write': 'Write',
     'create.make.draw': 'Draw',
-    'create.make.record': 'Record sound',
+    'create.make.record': 'Record',
     'create.make.yours': 'Your work',
     'create.make.empty': 'Nothing yet.',
     'create.make.honest': 'Your work is encrypted and stays on this device. Publishing it to other members is not built. To show it to someone, save it as a file or use your device’s share menu.',

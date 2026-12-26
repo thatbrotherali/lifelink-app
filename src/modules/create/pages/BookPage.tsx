@@ -45,8 +45,8 @@ export default function BookPage() {
         </div>
         <Card title={t('create.book.about')}>
           <div className="ll-stack-s">
-            <p>{book.rights ?? t('create.book.noRights')}</p>
-            {book.licenceUrl && <p className="ll-address ll-small">{book.licenceUrl}</p>}
+            <p className="ll-address">{book.rights ?? t('create.book.noRights')}</p>
+            {book.licenceUrl && !book.rights?.includes(book.licenceUrl) && <p className="ll-address ll-small">{book.licenceUrl}</p>}
             <p className="ll-muted ll-small">{t('create.book.unchecked')}</p>
             {left > 0 && <p className="ll-muted ll-small">{t('create.book.omitted', { count: left })}</p>}
             <div><Button variant="quiet" icon={Trash2} onClick={() => setRemoving(true)}>{t('create.book.remove')}</Button></div>

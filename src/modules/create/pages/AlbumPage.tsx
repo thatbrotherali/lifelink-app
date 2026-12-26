@@ -52,12 +52,12 @@ function AlbumView({ album }: { album: Album }) {
               const sounding = current && on;
               return (
                 <li key={track.id} data-current={current || undefined}>
+                  <span aria-hidden className="create-tracks__number">{number}</span>
                   <button
                     type="button" className="create-tracks__play" disabled={!playable(track)}
                     aria-label={t(sounding ? 'create.track.pause' : 'create.track.play', { title: track.title })}
                     onClick={() => (sounding ? pause() : playFrom(album, track))}
                   >
-                    <span aria-hidden className="create-tracks__number">{number}</span>
                     {sounding ? <Pause size={20} aria-hidden /> : <Play size={20} aria-hidden />}
                   </button>
                   <Link to={trackPath(album, track)} aria-current={current || undefined}>

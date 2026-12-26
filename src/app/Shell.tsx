@@ -73,8 +73,7 @@ export function Shell({ bare, children }: { bare?: boolean; children: ReactNode 
         <UpdatePrompt />
         <div className="ll-page">{children}</div>
       </main>
-      {!bare && <Docks />}
-      {!wide && !bare && <BottomBar />}
+      {!bare && <div className="shell__bottom"><Docks />{!wide && <BottomBar />}</div>}
     </div>
   );
 }

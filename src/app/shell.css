@@ -15,7 +15,8 @@
 .shell__sos:hover, .shell__sos[aria-current] { background: var(--sos); color: var(--on-sos); }
 .shell__sos:focus-visible { outline-color: var(--sos); }
 
-.shell__bar { position: fixed; z-index: 10; inset-inline: 0; inset-block-end: 0; background: var(--surface); border-block-start: 1px solid var(--line); padding-block-end: env(safe-area-inset-bottom); }
+.shell__bottom { position: fixed; z-index: 10; inset-inline: var(--side-width) 0; inset-block-end: 0; }
+.shell__bar { background: var(--surface); border-block-start: 1px solid var(--line); padding-block-end: env(safe-area-inset-bottom); }
 .shell__items { display: flex; }
 .shell__item { display: flex; align-items: center; color: var(--ink-2); text-decoration: none; font-weight: 600; }
 .shell__item-icon { display: grid; place-items: center; }
@@ -31,7 +32,7 @@
 
 /* A strip above the bottom bar, or beside the side navigation, so that it never covers either. */
 .shell__dock:empty { display: none; }
-.shell__dock { position: fixed; z-index: 9; inset-block-end: var(--nav-height); inset-inline: var(--side-width) 0; height: var(--dock-height); display: grid; }
+.shell__dock { height: var(--dock-height); display: grid; }
 :root { --dock-height: calc(32px + 2rem); }
 :root:has(.shell__dock:not(:empty)) { --bar-height: calc(var(--nav-height) + var(--dock-height)); }
 
