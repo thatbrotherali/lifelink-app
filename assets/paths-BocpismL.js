@@ -1,0 +1,1 @@
+function e(e){let t=e.indexOf(`:`),n=encodeURIComponent(e.slice(t+1)),r=e.slice(0,t);return r===`carried`?`/learn/course/${n}`:r===`imported`?`/learn/file/${n}`:`/learn/item/${n}`}var t=e=>`/learn/notes/${encodeURIComponent(e)}`,n=(e,t,n)=>`/learn/course/${e}/${t}/${n+1}`;export{e as n,n as r,t};
