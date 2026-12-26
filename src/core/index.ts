@@ -31,6 +31,7 @@ export {
   type AvatarColour,
   type Profile,
 } from './session';
+export { claimSound, interruptSound, onSoundInterruption, soundInterruption, type Interruption } from './sound';
 export { LOCK_TIMES, settings, TEXT_SIZES, type Settings } from './settings';
 export type { LifeLinkModule, ModuleRoute } from './module';
 export { getStore, type Store, type StoreDeclarations, type StoreEntry, type StorePrivacy } from './storage';

@@ -5,6 +5,8 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 const BUILT: Record<string, string> = {
   Messages: 'Not connected to a messaging server',
   Learn: 'Choose by need',
+  'Create & enjoy': 'Music by Shareef Ali Rashada',
+  Community: 'Only what is on this device',
 };
 const PLACES = ['Messages', 'Learn', 'Wellbeing', 'Create & enjoy', 'Community'];
 

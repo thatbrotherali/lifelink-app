@@ -22,6 +22,7 @@ How to build a LifeLink module without touching the shell. `docs/SPEC.md` is bin
 | `status` | Change `'building'` to `'ready'` when the module works. Removes the tag and enables `HomeCard` |
 | `routes` | `path` is relative to `/<id>`; `''` is the front page; `'course/:courseId'` works. `load` must be a dynamic `import()` of a default export |
 | `HomeCard` | Optional. Render a `<Card>`, or `null` when there is nothing to say. Use `React.lazy` if it needs heavy code: `index.ts` loads at start-up |
+| `Dock` | Optional. A one-line strip above the bottom bar on every page while something runs, such as music. Return `null` otherwise |
 | `strings` | `{ en: { '<id>.key': '…' } }` |
 | `stores` | `{ name: 'standard' \| 'private' }`. Declare every store you use |
 | `notExported` | Names of declared stores that hold keys, passwords or caches. The export names them but leaves them out |
@@ -83,6 +84,14 @@ Styling: your own CSS file, class names starting with `<id>-`, colours and sizes
 - `--sos` belongs to SOS. The rings belong to identity and connection; do not use them as decoration.
 - One primary button per view. Targets 44px or more. No emoji as icons, no all-capitals labels.
 - Copy: plain words, short, sentence case. Errors say what happened and what to do.
+
+## Shared pieces
+- Sound: before playing or recording, `claimSound(stop)` from `@/core`. It stops whatever else was playing, and returns
+  `undefined` during a call or an SOS. Calls and SOS use `interruptSound(reason)`. Opening the SOS page does it already.
+- A link out of LifeLink: `LeaveDialog` from `@/ui`. Keep addresses in a `.json` file.
+- A member's own EPUB or course file: `createLibrary`, `FileOpener` and `Reader` in `@/ui/reader/`.
+- QR codes: `QrCode`, `Scanner` and `readPicture` in `@/ui/qr/`.
+- Files for the share sheet: `platform.share.canShareFile` and `shareFile`.
 
 ## Tests
 - Logic: `something.test.ts` beside the code. Storage and WebCrypto work in tests and start empty each time.

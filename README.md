@@ -58,6 +58,12 @@ apart from Safari, so install first and set up afterwards. Changing the address 
 Browser tests need Chromium once: `npx playwright install chromium`. To use a Chromium that is already on the
 machine, set `LIFELINK_CHROMIUM` to its full path. `E2E_PORT` changes the port.
 
+## The owner's recordings
+The music files are not in this source. To hear them while developing, set `LIFELINK_MEDIA` to the folder that holds
+the `.mp3` files and `tracks.json` before `npm run dev` or `npm run preview`. When publishing, put that same folder at
+`media/music/` beside `index.html`, **after** the build. Without it LifeLink says that music is not available there.
+Browser tests make their own short tones and never use the recordings.
+
 ## Where things are
     src/app/        shell, navigation, welcome, Home, module registry
     src/ui/         design tokens and shared components

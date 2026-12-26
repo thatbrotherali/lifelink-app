@@ -26,6 +26,11 @@ export interface LifeLinkModule {
   routes: ModuleRoute[];
   /** Shown on Home. Real state only; return null when there is nothing worth saying. */
   HomeCard?: ComponentType;
+  /**
+   * A small strip shown above the bottom bar on every page while the module has something running, such as
+   * music. One line high. The shell keeps it clear of navigation and SOS. Return null when nothing runs.
+   */
+  Dock?: ComponentType;
   strings: StringTable;
   stores?: StoreDeclarations;
   /** Names of declared stores that hold keys, passwords or caches. The export file names them but leaves them out. */

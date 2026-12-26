@@ -4,7 +4,7 @@ import { createNewMatrixCall } from 'matrix-js-sdk';
 import { CallErrorCode, CallEvent, CallState } from 'matrix-js-sdk/lib/webrtc/call.js';
 import { CallFeedEvent, type CallFeed } from 'matrix-js-sdk/lib/webrtc/callFeed.js';
 import { CallEventHandlerEvent } from 'matrix-js-sdk/lib/webrtc/callEventHandler.js';
-import { noteActivity, t } from '@/core';
+import { interruptSound, noteActivity, t } from '@/core';
 import { platform } from '@/platform';
 import { MessagingError } from '../lib/errors';
 import { Observable } from '../lib/observable';
@@ -52,6 +52,8 @@ export class Calls {
   private wasConnected = false;
   private problem: CallErrorCode | undefined;
   private stopTone: (() => void) | undefined;
+  /** Music and videos stay off until this is called. */
+  private soundOver: (() => void) | undefined;
   private awake: ReturnType<typeof setInterval> | undefined;
 
   constructor(private readonly client: MatrixClient, private relay: boolean) {
@@ -104,6 +106,7 @@ export class Calls {
   private attach(call: MatrixCall): void {
     this.reset();
     this.call = call;
+    this.soundOver = interruptSound('call');
     call.on(CallEvent.State, this.update);
     call.on(CallEvent.FeedsChanged, this.update);
     call.on(CallEvent.Hangup, this.update);
@@ -123,6 +126,7 @@ export class Calls {
     this.stopTone?.();
     this.stopTone = undefined;
     clearInterval(this.awake);
+    this.soundOver?.();
     this.call?.removeAllListeners();
     this.feed?.off(CallFeedEvent.MuteStateChanged, this.update);
     this.call = this.feed = undefined;
@@ -161,7 +165,10 @@ export class Calls {
       this.stopTone?.();
       this.stopTone = undefined;
     }
-    if (ended) clearInterval(this.awake);
+    if (ended) {
+      clearInterval(this.awake);
+      this.soundOver?.();
+    }
     const incoming = call.direction === 'inbound';
     const waiting = incoming ? state === CallState.Ringing && !this.accepted : ![CallState.Connecting, CallState.Connected, CallState.Ended].includes(state);
     const room = this.client.getRoom(call.roomId);

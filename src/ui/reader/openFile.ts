@@ -1,5 +1,5 @@
-/** Reads one learning file, cleans every page and saves it for offline use. */
-import { books, libraryBytes, nothingOmitted, pageKey, pages, pictures, removeBook, removeUnfinished, type Book } from '../library';
+/** Reads one book or learning file, cleans every page and saves it for offline use. */
+import { nothingOmitted, pageKey, type Book, type Library } from './library';
 import { cleanPage, hasContent } from './clean';
 import { ImportError, LIMITS } from './errors';
 import { pageDetails, planFile } from './formats';
@@ -15,19 +15,20 @@ export interface ImportOptions {
 const breathe = () => new Promise((done) => setTimeout(done, 0));
 
 /** Resolves with the id of the new book. Throws ImportError, and then leaves nothing behind. */
-export async function openFile(file: File, { signal, onProgress }: ImportOptions = {}): Promise<string> {
+export async function openFile(library: Library, file: File, { signal, onProgress }: ImportOptions = {}): Promise<string> {
   const id = crypto.randomUUID();
   try {
-    return await run(id, file, signal, onProgress);
+    return await run(library, id, file, signal, onProgress);
   } catch (error) {
-    await removeBook(id).catch(() => undefined);
+    await library.removeBook(id).catch(() => undefined);
     if (error instanceof ImportError) throw error;
     if ((error as Error)?.name === 'QuotaExceededError') throw new ImportError('no-space');
     throw new ImportError('damaged', String(error));
   }
 }
 
-async function run(id: string, file: File, signal: AbortSignal | undefined, onProgress: ImportOptions['onProgress']): Promise<string> {
+async function run(library: Library, id: string, file: File, signal: AbortSignal | undefined, onProgress: ImportOptions['onProgress']): Promise<string> {
+  const { books, pages, pictures } = library;
   const stopIfAsked = () => {
     if (signal?.aborted) throw new ImportError('cancelled');
   };
@@ -35,8 +36,8 @@ async function run(id: string, file: File, signal: AbortSignal | undefined, onPr
   if (String.fromCharCode(...start) === '%PDF') throw new ImportError('pdf');
   if (start[0] !== 0x50 || start[1] !== 0x4b) throw new ImportError('not-supported');
   if (file.size > LIMITS.fileBytes) throw new ImportError('too-big');
-  await removeUnfinished();
-  if ((await libraryBytes()) + file.size > LIMITS.libraryBytes) throw new ImportError('library-full');
+  await library.removeUnfinished();
+  if ((await library.bytes()) + file.size > LIMITS.libraryBytes) throw new ImportError('library-full');
 
   const zip = await openZip(file);
   let textLeft = LIMITS.totalTextBytes;
@@ -93,7 +94,7 @@ async function run(id: string, file: File, signal: AbortSignal | undefined, onPr
     const doc = parsePage(source);
     const title = planned.title ?? line(doc.querySelector('h1, h2')?.textContent) ?? line(doc.title) ?? '';
     book.pages[i] = { title };
-    const page = await cleanPage(doc, planned.path, { book: id, pageAt: (p) => numbers.get(p), pictureAt, omitted: book.omitted, title });
+    const page = await cleanPage(doc, planned.path, { book: id, base: library.base, pageAt: (p) => numbers.get(p), pictureAt, omitted: book.omitted, title });
     hasText ||= hasContent(page.html);
     await pages.put(pageKey(id, i), page);
     // Many books state their licence only on their first or last pages.

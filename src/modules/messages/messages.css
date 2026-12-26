@@ -113,7 +113,6 @@
 .messages-row > div { flex: 1 1 12rem; }
 .messages-key { font-size: var(--text-l); font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
 .messages-key--shown { padding: var(--s4); border-radius: var(--r-panel); background: var(--surface-2); border: 1px solid var(--line); word-spacing: 0.35em; line-height: 1.8; user-select: all; }
-.messages-scan { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-panel); background: var(--plate); }
 .messages-emoji { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--s3); text-align: center; }
 .messages-emoji li { display: grid; font-size: var(--text-s); }
 .messages-emoji span { font-size: 2.25rem; line-height: 1.3; }

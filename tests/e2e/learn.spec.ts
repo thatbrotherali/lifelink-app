@@ -206,7 +206,7 @@ test('a hostile file can neither act, load nor imitate LifeLink', async ({ page 
   await expect(page.getByText('Inside the form')).toBeVisible();
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => (window as { pwned?: number }).pwned)).toBeUndefined();
-  const doc = page.locator('.learn-doc');
+  const doc = page.locator('.ll-doc');
   await expect(doc.locator('script, style, svg, math, iframe, object, embed, form, input, button, video, audio, link, meta, base, [style], [class], [onclick], [src]')).toHaveCount(0);
   await expect(page.locator('#root')).toHaveCount(1);
   // Every link in it stays inside this file. The shared `test` also fails on any request elsewhere.

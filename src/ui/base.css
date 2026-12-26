@@ -24,6 +24,7 @@ h1:focus, main:focus { outline: none; }
 .ll-stack { display: grid; gap: var(--s4); align-content: start; }
 .ll-stack-s { display: grid; gap: var(--s2); align-content: start; }
 .ll-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.ll-address { overflow-wrap: anywhere; }
 .ll-measure { max-width: 62ch; }
 /* Cards side by side as soon as there is room, one column otherwise. */
 .ll-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }

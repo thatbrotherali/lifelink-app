@@ -3,6 +3,7 @@ export type CoreEvent =
   | { type: 'vault-lock' }
   | { type: 'vault-changed' }
   | { type: 'store-changed'; store: string }
+  | { type: 'sound-interrupted' }
   | { type: 'wiped' };
 
 type Listener = (event: CoreEvent, remote: boolean) => void;

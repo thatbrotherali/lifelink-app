@@ -15,7 +15,8 @@
 .shell__sos:hover, .shell__sos[aria-current] { background: var(--sos); color: var(--on-sos); }
 .shell__sos:focus-visible { outline-color: var(--sos); }
 
-.shell__bar { position: fixed; z-index: 10; inset-inline: 0; inset-block-end: 0; background: var(--surface); border-block-start: 1px solid var(--line); padding-block-end: env(safe-area-inset-bottom); }
+.shell__bottom { position: fixed; z-index: 10; inset-inline: var(--side-width) 0; inset-block-end: 0; }
+.shell__bar { background: var(--surface); border-block-start: 1px solid var(--line); padding-block-end: env(safe-area-inset-bottom); }
 .shell__items { display: flex; }
 .shell__item { display: flex; align-items: center; color: var(--ink-2); text-decoration: none; font-weight: 600; }
 .shell__item-icon { display: grid; place-items: center; }
@@ -25,12 +26,19 @@
 .shell__bar .shell__item-icon { width: 56px; height: 30px; border-radius: 15px; }
 .shell__bar .shell__item[aria-current] .shell__item-icon { background: var(--ice); color: var(--on-ice); }
 .shell__bar .shell__item:focus-visible { outline-offset: -3px; }
-:root { --bar-height: calc(68px + env(safe-area-inset-bottom)); }
+/* --nav-height is the bottom bar. --bar-height is everything fixed at the bottom: pages, toasts and chat keep clear of it. */
+:root { --nav-height: calc(68px + env(safe-area-inset-bottom)); --bar-height: var(--nav-height); --side-width: 0px; scroll-padding-block-end: calc(var(--bar-height) + var(--s2)); }
+:root:has(.shell--wide) { --nav-height: 0px; --side-width: min(14rem, 30vw); }
 
-:root:has(.shell--wide) { --bar-height: 0px; }
+/* A strip above the bottom bar, or beside the side navigation, so that it never covers either. */
+.shell__dock:empty { display: none; }
+.shell__dock { height: var(--dock-height); display: grid; }
+:root { --dock-height: calc(32px + 2rem); }
+:root:has(.shell__dock:not(:empty)) { --bar-height: calc(var(--nav-height) + var(--dock-height)); }
+
 .shell--wide { flex-direction: row; }
-.shell--wide .shell__main { padding: var(--s6) var(--s5) var(--s7); min-width: 0; }
-.shell__side { position: sticky; inset-block-start: 0; flex: none; width: min(14rem, 30vw); height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s5); padding: var(--s5) var(--s3) var(--s4); background: var(--surface); border-inline-end: 1px solid var(--line); }
+.shell--wide .shell__main { padding: var(--s6) var(--s5) calc(var(--bar-height) + var(--s7)); min-width: 0; }
+.shell__side { position: sticky; inset-block-start: 0; flex: none; width: var(--side-width); height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s5); padding: var(--s5) var(--s3) var(--s4); background: var(--surface); border-inline-end: 1px solid var(--line); }
 .shell__side .shell__brand { padding-inline-start: var(--s2); margin: 0; }
 .shell__side .shell__items { display: grid; gap: var(--s1); }
 .shell__side .shell__item { gap: var(--s3); min-height: var(--target); padding: var(--s1) var(--s3); border-radius: var(--r-control); }
@@ -39,7 +47,7 @@
 .shell__side-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin-block-start: auto; }
 .shell__me-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .shell__side .shell__me { padding-inline-start: var(--s2); }
-@media (min-width: 72rem) { .shell--wide .shell__main { padding: var(--s6) var(--s7) var(--s7); } .shell__side { width: min(16rem, 30vw); } }
+@media (min-width: 72rem) { .shell--wide .shell__main { padding-inline: var(--s7); } :root:has(.shell--wide) { --side-width: min(16rem, 30vw); } }
 
 .shell__offline { display: flex; align-items: center; gap: var(--s2); margin-block-end: var(--s4); padding: var(--s2) var(--s3); border-radius: var(--r-control); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--text-s); }
 .shell__update { margin-block-end: var(--s4); }

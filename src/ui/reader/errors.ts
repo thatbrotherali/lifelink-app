@@ -1,4 +1,4 @@
-/** Every way an import can be refused. Each has plain words under learn.import.error.<code>. */
+/** Every way an import can be refused. Each has plain words under reader.error.<code>. */
 export type ImportProblem =
   | 'not-supported'
   | 'pdf'
