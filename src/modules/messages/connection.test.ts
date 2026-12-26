@@ -4,9 +4,12 @@ import { openVaultInTests, useModuleInTests } from '@/test';
 import { account, forgetAccount, secrets } from './account';
 import { connection, phase, summary } from './connection';
 import messages from './index';
+import { Observable } from './lib/observable';
 
 const close = vi.fn(async () => undefined);
-const open = vi.fn(async (..._args: unknown[]) => ({ close, exportText: () => ({ note: 'texts' }) }));
+const open = vi.fn(async (..._args: unknown[]) => ({
+  close, exportText: () => ({ note: 'texts' }), link: new Observable('online'), overview: new Observable({ conversations: [], requests: [] }),
+}));
 vi.mock('./live/messaging', () => ({ Messaging: { open: (...args: unknown[]) => open(...args) } }));
 
 useModuleInTests(messages);

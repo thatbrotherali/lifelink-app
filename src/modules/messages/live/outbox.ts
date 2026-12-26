@@ -53,7 +53,8 @@ export class Outbox {
     this.items.set(all.map((e) => e.value).filter((i) => !i.eventId));
   }
 
-  async add(item: Omit<Outgoing, 'id' | 'at'>): Promise<void> {
+  /** Resolves with the ID once it is kept, which is before it is sent. */
+  async add(item: Omit<Outgoing, 'id' | 'at'>): Promise<string> {
     // Later than everything already waiting, even if the device clock was set back.
     const last = this.items.get().at(-1)?.at ?? '';
     let at = new Date().toISOString();
@@ -62,6 +63,7 @@ export class Outbox {
     await this.store.put(keyOf(next), next);
     this.items.set([...this.items.get(), next]);
     void this.flush();
+    return next.id;
   }
 
   async retry(id: string): Promise<void> {

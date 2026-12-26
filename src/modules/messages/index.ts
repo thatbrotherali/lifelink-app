@@ -1,7 +1,8 @@
 import { MessagesSquare } from 'lucide-react';
 import { lazy } from 'react';
-import { session, type LifeLinkModule } from '@/core';
+import { alerts, session, type LifeLinkModule } from '@/core';
 import { account, accountProvider } from './account';
+import { alertChannel } from './alerts';
 import { connection, phase } from './connection';
 import { strings } from './strings';
 
@@ -30,9 +31,11 @@ const module: LifeLinkModule = {
     const provider = accountProvider(async () => void (await connection.signOut(true)));
     const stop = session.registerAccountProvider(provider);
     const stopConnection = connection.start();
+    const stopChannel = alerts.registerChannel(alertChannel);
     return () => {
       stop();
       stopConnection();
+      stopChannel();
     };
   },
   async exportData() {

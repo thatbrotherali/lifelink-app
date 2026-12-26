@@ -5,7 +5,7 @@ import {
   type MatrixEvent, type Room, type TimelineEvents,
 } from 'matrix-js-sdk';
 import { CryptoEvent } from 'matrix-js-sdk/lib/crypto-api/index.js';
-import { formatDate, session, t } from '@/core';
+import { alerts, formatDate, session, t } from '@/core';
 import { platform } from '@/platform';
 import { updateAccount, type Account, type Secrets } from '../account';
 import { cryptoPrefix } from '../connection';
@@ -226,7 +226,9 @@ export class Messaging {
     // The text stays out of it: notifications show on a locked screen.
     await this.notify(t('messages.notify.message', { name: conversation(room, this.me).name }), `/messages/chat/${encodeURIComponent(room.roomId)}`, room.roomId);
   }
-  private notify = (title: string, path: string, tag: string) => platform.notifications.show({ title, path, tag });
+  private notify = async (title: string, path: string, tag: string) => {
+    if (!alerts.isQuiet()) await platform.notifications.show({ title, path, tag });
+  };
 
   /* ---- Writing ---- */
 

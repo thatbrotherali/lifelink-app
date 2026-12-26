@@ -1,3 +1,4 @@
+import { createDeviceCheck } from './deviceCheck';
 import type { InstallState, PermissionState, Platform, PositionResult } from './types';
 
 interface InstallPromptEvent extends Event {
@@ -15,6 +16,14 @@ function createEmitter() {
     },
   };
 }
+
+const toPosition = ({ coords, timestamp }: GeolocationPosition) => ({
+  latitude: coords.latitude,
+  longitude: coords.longitude,
+  accuracy: coords.accuracy,
+  at: new Date(timestamp).toISOString(),
+});
+const reasonOf = (e: GeolocationPositionError) => (e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable');
 
 /** The browser and installed web app version of the platform. */
 export function createWebPlatform(): Platform {
@@ -102,7 +111,35 @@ export function createWebPlatform(): Platform {
         }
       },
     },
+    deviceCheck: createDeviceCheck(),
     geolocation: {
+      async getPermission() {
+        if (!navigator.geolocation || !window.isSecureContext) return 'unsupported';
+        try {
+          const { state } = await navigator.permissions.query({ name: 'geolocation' });
+          return state === 'prompt' ? 'ask' : state;
+        } catch {
+          return 'ask';
+        }
+      },
+      watch(listener, { maxAgeMs = 600_000 } = {}) {
+        if (!navigator.geolocation || !window.isSecureContext) {
+          listener({ ok: false, reason: 'unsupported' });
+          return () => undefined;
+        }
+        const good = (p: GeolocationPosition) => listener({ ok: true, position: toPosition(p) });
+        const bad = (e: GeolocationPositionError) => listener({ ok: false, reason: reasonOf(e) });
+        let stopped = false;
+        // A rough or earlier reading comes at once; the satellites may need half a minute or never answer.
+        navigator.geolocation.getCurrentPosition((p) => { if (!stopped) good(p); }, () => undefined, {
+          enableHighAccuracy: false, maximumAge: maxAgeMs, timeout: 10_000,
+        });
+        const id = navigator.geolocation.watchPosition(good, bad, { enableHighAccuracy: true, maximumAge: 0, timeout: 30_000 });
+        return () => {
+          stopped = true;
+          navigator.geolocation.clearWatch(id);
+        };
+      },
       getCurrent({ timeoutMs = 15_000, highAccuracy = true } = {}) {
         if (!navigator.geolocation || !window.isSecureContext)
           return Promise.resolve<PositionResult>({ ok: false, reason: 'unsupported' });
@@ -114,18 +151,8 @@ export function createWebPlatform(): Platform {
             resolve(r);
           };
           navigator.geolocation.getCurrentPosition(
-            ({ coords, timestamp }) =>
-              finish({
-                ok: true,
-                position: {
-                  latitude: coords.latitude,
-                  longitude: coords.longitude,
-                  accuracy: coords.accuracy,
-                  at: new Date(timestamp).toISOString(),
-                },
-              }),
-            (e) =>
-              finish({ ok: false, reason: e.code === 1 ? 'denied' : e.code === 3 ? 'timeout' : 'unavailable' }),
+            (p) => finish({ ok: true, position: toPosition(p) }),
+            (e) => finish({ ok: false, reason: reasonOf(e) }),
             { enableHighAccuracy: highAccuracy, timeout: timeoutMs, maximumAge: 60_000 },
           );
         });

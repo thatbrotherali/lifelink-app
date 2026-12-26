@@ -5,7 +5,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 
 const SIZES = { phone: [360, 740], tablet: [820, 1180], desktop: [1440, 900] } as const;
 // Add the paths of new pages here.
-const PATHS = ['', 'more', 'messages', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'community', 'safety', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy'];
+const PATHS = ['', 'more', 'messages', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'wellbeing/breathing', 'wellbeing/grounding', 'wellbeing/evening', 'wellbeing/health', 'wellbeing/summary', 'wellbeing/about', 'create', 'community', 'safety', 'safety/setup', 'safety/practice', 'safety/history', 'safety/about', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy'];
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();

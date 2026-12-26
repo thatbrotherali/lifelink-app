@@ -1,3 +1,5 @@
+import { alerts } from '@/core';
+
 /** A soft two-note ring, made on the device. Browsers may keep it silent until the page has been touched. */
 export function startTone(kind: 'incoming' | 'outgoing'): () => void {
   let context: AudioContext;
@@ -9,6 +11,7 @@ export function startTone(kind: 'incoming' | 'outgoing'): () => void {
   const notes = kind === 'incoming' ? [523, 659] : [392];
   const loudness = kind === 'incoming' ? 0.12 : 0.04;
   const ring = () => {
+    if (alerts.isQuiet()) return navigator.vibrate?.(0); // SOS quiet mode: the member may be hiding.
     notes.forEach((frequency, i) => {
       const at = context.currentTime + i * 0.28;
       const note = context.createOscillator();
