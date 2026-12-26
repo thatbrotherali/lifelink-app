@@ -1,6 +1,6 @@
 # Status
-- 1a Specification, shell, design: built, awaiting owner review (25 Dec 2026)
-- 1b Messages: built on branch stage-1b-messages, awaiting merge. Needs a server for real use: server/DEPLOY.md
+- 1a Specification, shell, design: published
+- 1b Messages and calls, Learn: built, merged and published (26 Dec 2026). Messages has no public server yet
 - 1b Learn: in progress in its own worktree
 - 2a Wellbeing, Safety, Create, Community: not started
 - 2b Independent review and packaging: not started
