@@ -8,7 +8,7 @@ write_files:
     content: |
       DOMAIN=chat.peopleoftheworld.net
       REPO=https://github.com/thatbrotherali/lifelink-app
-      COMMIT=878a33e723de3f2b92f8bb5ee8db32e52020d42e
+      COMMIT=31a29399c0155010ab6cf5495d9a9e9ad2b5a47c
   - path: /usr/local/sbin/lifelink-bootstrap
     permissions: '0755'
     content: |
