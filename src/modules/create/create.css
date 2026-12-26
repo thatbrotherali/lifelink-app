@@ -112,6 +112,7 @@
 .create-contents a[aria-current] { font-weight: 700; color: var(--accent); }
 .create-watch video, .create-screen { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-panel); background: var(--plate); }
 .create-screen { display: grid; place-items: center; color: var(--on-plate-2); }
+.create-screen .create-play { background: var(--plate-ice); color: #0c2733; }
 
 /* Make */
 .create-make { max-width: 46rem; }
@@ -138,3 +139,15 @@
 .create-record { display: grid; justify-items: center; gap: var(--s4); padding: var(--s6) var(--s4); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); text-align: center; }
 .create-record__time { font-size: var(--text-3xl); font-weight: 700; font-variant-numeric: tabular-nums; }
 .create-record[data-on] { border: 2px solid var(--accent); }
+
+/* Radio */
+.create-stations { list-style: none; padding: 0; border-block-start: 2px solid var(--control-line); }
+.create-stations li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s1); border-block-end: 1px solid var(--line); }
+.create-stations li[data-on] { background: var(--ice); color: var(--on-ice); }
+.create-stations li > div { flex: 1; min-width: 0; display: grid; line-height: 1.35; }
+.create-stations strong { font-size: 1.15rem; }
+.create-stations__state { font-weight: 650; }
+.create-stations__state:empty { display: none; }
+.create-stations .create-play { background: var(--accent); color: var(--on-accent); }
+.create-stations .create-play:hover { background: var(--accent-hover); }
+.create-dock__icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; background: var(--plate-2); }

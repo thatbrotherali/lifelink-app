@@ -1,9 +1,9 @@
 /** The shapes of learning data. docs/LEARN_CONTENT.md explains them for people who add content. */
 
-export const TOPICS = ['devices', 'safety', 'english', 'maths', 'money', 'work', 'health', 'services'] as const;
+export const TOPICS = ['devices', 'safety', 'english', 'maths', 'science', 'world', 'money', 'work', 'health', 'services'] as const;
 export type TopicId = (typeof TOPICS)[number];
 
-export const LEVELS = ['beginner', 'introductory', 'children', 'not-stated'] as const;
+export const LEVELS = ['beginner', 'introductory', 'intermediate', 'advanced', 'children', 'not-stated'] as const;
 export type Level = (typeof LEVELS)[number];
 
 export const SIGN_INS = ['not-needed', 'none-seen', 'optional', 'unknown'] as const;
@@ -57,6 +57,8 @@ export interface CatalogueEntry {
   summary: string;
   outcomes: string[];
   keywords: string;
+  /** Set when it was made for adults. Starting paths never give it to young people. */
+  audience?: 'adults';
   /** opened: a person or agent read the page. listing: its address is in the provider's own listing. */
   evidence: 'opened' | 'listing';
 }

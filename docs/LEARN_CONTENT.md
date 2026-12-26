@@ -31,14 +31,23 @@ Add an entry to `providers.json`:
 ## Add an item
 Add an entry to `catalogue.json`. Open the address yourself first.
 - `url` must be https and on the provider's own host.
-- `topics`: one or more of `devices`, `safety`, `english`, `maths`, `money`, `work`, `health`, `services`.
+- `topics`: one or more of `devices`, `safety`, `english`, `maths`, `science`, `world`, `money`, `work`, `health`, `services`.
 - `kind`: `lesson`, `article`, `links` (a page of links to elsewhere), `course`, `collection`.
 - `summary` and `outcomes`: your own plain words, never copied. Say it if it is for children or one country only.
 - `evidence`: `opened` if somebody read the page, `listing` if only its address was seen in the provider's own list.
   With `listing`, the page tells members that the description comes from the title.
 - `keywords`: other words people may type.
+- `level`: `beginner`, `introductory`, `intermediate`, `advanced` (up to first-year college), `children` or `not-stated`.
+  Use the provider's own word where it gives one; OpenLearn's levels 1 and 2 are `introductory` and `intermediate`.
+- `audience`: `"adults"` if it was made for adults. Leave it out otherwise.
 
 To remove an item, delete it. Members who saved it keep the title in My learning.
+
+## Starting paths
+`src/modules/learn/start/paths.json` gives the first lessons after "Find your starting point" (`docs/PLACEMENT.md`).
+Each subject and band has one to three ids for `adult` and for `young`, best first: catalogue ids or `course:<id>`.
+Before deleting an item, replace it there. `start/paths.test.ts` finds missing ids, adult items offered to young people,
+and first digital lessons that may need an account. Which band an item suits is our judgement, not the provider's.
 
 ## Add or change a course
 One JSON file per course, format `lifelink-course` version 1, typed as `Course` in `types.ts`. Import it in `courses.ts`.
