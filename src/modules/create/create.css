@@ -112,6 +112,7 @@
 .create-contents a[aria-current] { font-weight: 700; color: var(--accent); }
 .create-watch video, .create-screen { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-panel); background: var(--plate); }
 .create-screen { display: grid; place-items: center; color: var(--on-plate-2); }
+.create-screen .create-play { background: var(--plate-ice); color: #0c2733; }
 
 /* Make */
 .create-make { max-width: 46rem; }

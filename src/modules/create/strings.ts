@@ -137,7 +137,7 @@ export const strings: StringTable = {
     'create.ask.no': 'Not now',
 
     'create.radio': 'Radio',
-    'create.radio.detail': 'Live stations without adverts',
+    'create.radio.detail': 'Live stations from three countries',
     'create.radio.intro': 'Live public and listener-supported stations. They play until you stop them.',
     'create.radio.loading': 'Connecting',
     'create.radio.playing': 'Playing live',
