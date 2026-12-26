@@ -24,6 +24,17 @@ Publishing (25 Dec 2026)
 
 ## Stage 2c: the Circle interface (published 26 Dec 2026)
 - New look, navigation, Home, Find anything, person pages, big-button Home; every area's front page redrawn. See SPEC section 15.
-- Not built yet, so not shown: radio, films, health topic search, member search, group video.
+- Not built yet, so not shown: health topic search, member search, group video.
 - `/more` leads to `/find`.
 - Never tried on real phones, Safari, Firefox or real screen readers.
+
+## Stage 3, first part: starting point, radio, films (built 27 Dec 2026, not yet published)
+- **Find your starting point** (docs/PLACEMENT.md): 150 questions, five subjects, up to three sessions of seven. Each question
+  was answered without the key by a reviewer; all 150 agreed. The difficulty levels are judgements, not measurements.
+- Simulated learners, not real ones: about 19 questions place 47% exactly and 91% within one level per subject. A fixed test of
+  the same length, marked by counting, manages 34% and 76%. People at levels 5 and 6 are placed 0.7 to 0.9 of a level too low.
+- Next for it: real learners, to measure how hard each question really is. Some digital questions at levels 5 and 6 look too easy.
+- The camera is not built and nothing in the app uses it.
+- Learn has 97 linked lessons (12 seen only in a listing). The owner should read the Oak National Academy terms and the MDN licence page.
+- **Radio** (7 stations) and **films** (8) in Enjoy. All played in a real browser on 27 Dec 2026. No subtitles yet.
+- Health topic search waits for the MedlinePlus topic file.
