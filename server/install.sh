@@ -51,7 +51,7 @@ save_name() {
   [ ! -e "$CONF.next" ] || mv -f "$CONF.next" "$CONF"
 }
 
-apt_get() { apt-get -q -y -o DPkg::Lock::Timeout=900 -o Dpkg::Options::=--force-confold "$@"; }
+apt_get() { apt-get -qq -y -o Dpkg::Use-Pty=0 -o DPkg::Lock::Timeout=900 -o Dpkg::Options::=--force-confold "$@"; }
 install_packages() {
   local list=(age bind9-dnsutils ca-certificates curl git iproute2 nodejs openssl python3 ufw unattended-upgrades)
   # Docker as Ubuntu itself packages and signs it, so that Ubuntu's automatic security updates cover it too.

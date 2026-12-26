@@ -8,8 +8,8 @@ setting() { sed -n "s/^$1=//p" "$conf" | tail -n 1; }
 export DEBIAN_FRONTEND=noninteractive
 if [ ! -e "$app/server/install.sh" ]; then
   if ! command -v git >/dev/null; then
-    apt-get -q -y -o DPkg::Lock::Timeout=900 update
-    apt-get -q -y -o DPkg::Lock::Timeout=900 install --no-install-recommends git ca-certificates
+    apt-get -qq -y -o Dpkg::Use-Pty=0 -o DPkg::Lock::Timeout=900 update
+    apt-get -qq -y -o Dpkg::Use-Pty=0 -o DPkg::Lock::Timeout=900 install --no-install-recommends git ca-certificates
   fi
   commit=$(setting COMMIT)
   [[ $commit =~ ^[0-9a-f]{40}$ ]]
