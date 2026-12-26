@@ -1,0 +1,1 @@
+import{Xn as e,tr as t}from"./index-BPgzR8rb.js";var n=t(e(),1),r=class{value;listeners=new Set;constructor(e){this.value=e}get=()=>this.value;set(e){if(!Object.is(e,this.value)){this.value=e;for(let e of[...this.listeners])e()}}subscribe=e=>(this.listeners.add(e),()=>void this.listeners.delete(e))},i=e=>n.useSyncExternalStore(e.subscribe,e.get);export{i as n,r as t};
