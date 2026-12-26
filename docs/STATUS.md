@@ -14,10 +14,10 @@ Publishing (25 Dec 2026)
 - Address: https://app.peopleoftheworld.net (GitHub Pages, branch gh-pages, folder /). Search engines asked not to list it.
 - To publish: `npm run build`, then replace the contents of `gh-pages` with `dist` plus CNAME, .nojekyll and the music folder at `media/music/` (not in the source branch).
 
-## Stage 2b, first part: Market and World news (branch `stage-2b-market-news`)
+## Stage 2b, first part: Market and World news (published 26 Dec 2026)
 - Civic Credits trial seen as a member, program or business; open ledger; interest note for organisations. The old demo in Me is gone.
 - World news with real headlines from three sources, comments and debates kept on the device, and a practice debate.
-- `.github/workflows/news.yml` starts refreshing headlines every three hours once it is on `main`. It has not been run.
-- Publishing the app must keep `news/latest.json` on `gh-pages` once the refresh is on.
+- `.github/workflows/news.yml` refreshes headlines every three hours. First run 26 Dec 2026: all five feeds answered. Turn it off under Actions on GitHub.
+- When publishing the app, pull `gh-pages` first and keep its own `news/latest.json`: it is newer than the one in the build.
 - Quiet mode is now saved at once; before, it could be lost if the app restarted immediately.
 - Known: `learn.spec.ts` "private notes need the passcode" failed once in a full run and passed 16 repeats. Look for a race between saving and locking.
