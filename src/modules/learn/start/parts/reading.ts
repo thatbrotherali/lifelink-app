@@ -1,7 +1,8 @@
 /** "Read it to me", only with a voice that works on the device itself: other voices send the text to a company. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { claimSound, formatNumber, useT } from '@/core';
+import { claimSound, formatNumber, useT, type Translate } from '@/core';
 import type { Question } from '../types';
+import { spoken } from './spoken';
 
 /** The questions are in English, whatever the language of the app. */
 const LANGUAGE = 'en';
@@ -31,15 +32,20 @@ export function useSpokenParts(): (q: Question, options: string[]) => string[] {
   const t = useT();
   return (q, options) => [
     ...(q.passage ? (q.passage.match(/[^.!?\n]+[.!?]*/g) ?? [q.passage]) : []),
-    ...(q.figure ? [q.figure.caption, ...figureParts(q.figure, t('learn.place.fraction', q.figure.kind === 'fraction' ? { shaded: q.figure.shaded, parts: q.figure.parts } : {}))] : []),
+    ...(q.figure ? [q.figure.caption, ...figureParts(q.figure, t)] : []),
     q.prompt,
     ...options.map((text, i) => t('learn.place.listen.option', { number: i + 1, text })),
-  ].map((x) => x.trim()).filter(Boolean);
+  ].map(spoken).filter(Boolean);
 }
-function figureParts(f: NonNullable<Question['figure']>, fraction: string): string[] {
-  if (f.kind === 'fraction') return [fraction];
+function figureParts(f: NonNullable<Question['figure']>, t: Translate): string[] {
+  if (f.kind === 'fraction') return [t('learn.place.fraction', { shaded: f.shaded, parts: f.parts })];
   if (f.kind === 'bars') return f.bars.map((b) => `${b.label}: ${formatNumber(b.value)}.`);
-  return f.rows.map((row) => row.map((cell, i) => (f.head[i] ? `${f.head[i]}: ${cell}` : cell)).join(', '));
+  // Each cell is turned into words by itself, so that a lone "?" is not taken for the end of a sentence.
+  return f.rows.map((row) => row.map((cell, i) => {
+    const value = cell ? spoken(cell) : t('learn.place.table.empty');
+    const head = f.head[i] || (i === 0 ? t('learn.place.table.row') : '');
+    return head ? `${head}: ${value}` : value;
+  }).join('. '));
 }
 
 /** `read` answers false when sound must wait for a call, an SOS or quiet mode. Reading stops when the page changes. */

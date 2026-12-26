@@ -2,9 +2,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
+import { spoken } from '../../src/modules/learn/start/parts/spoken';
 import { expect, firstRun, test } from './helpers';
 
-interface Question { id: string; subject: string; band: number; prompt: string; passage?: string; options: { text: string; right: boolean }[] }
+interface Question { id: string; subject: string; band: number; skill: string; prompt: string; passage?: string; figure?: unknown; options: { text: string; right: boolean }[] }
 const folder = new URL('../../src/modules/learn/start/questions/', import.meta.url);
 const questions = readdirSync(folder).flatMap((f) => JSON.parse(readFileSync(new URL(f, folder), 'utf8')) as Question[]);
 const UNKNOWN = 'I don’t know this yet';
@@ -25,6 +26,8 @@ async function shown(page: Page): Promise<Question> {
   const texts = await group.locator('label').allTextContents();
   const q = questions.find((x) => x.prompt === prompt && x.options.every((o) => texts.includes(o.text)));
   expect(q, `a question with the prompt “${prompt}”`).toBeDefined();
+  // Some say what the answer is, so they are for writers only.
+  if (![q!.prompt, q!.passage].some((x) => x?.includes(q!.skill))) await expect(main(page)).not.toContainText(q!.skill);
   return q!;
 }
 const pick = (page: Page, text: string) => main(page).getByRole('radio', { name: text, exact: true }).check();
@@ -129,6 +132,9 @@ test('a whole session: stop, reload, go back, results, own choice, look back', a
   await maths.getByRole('button', { name: 'Harder: Maths' }).click();
   await expect(maths.getByRole('listitem').getByRole('link').first()).toBeVisible();
 
+  // A starting point closes nothing.
+  await expect(main(page).getByRole('link', { name: 'Look at all lessons' })).toHaveAttribute('href', '#/learn/find');
+
   await main(page).locator('summary').nth(1).click();
   await expect(main(page).getByText('The right answer', { exact: true }).first()).toBeVisible();
   await expect(main(page).getByText(second.options.find((o) => o.right)!.text, { exact: true }).first()).toBeVisible();
@@ -192,7 +198,7 @@ test('reads aloud only with a voice of the device itself', async ({ page }) => {
   const q = await shown(page);
   await page.getByRole('button', { name: 'Read it to me' }).click();
   const said = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
-  expect(await said()).toContain(`Near: ${q.prompt}`);
+  expect(await said()).toContain(`Near: ${spoken(q.prompt)}`);
   expect((await said()).at(-1)).toBe(`Near: Answer 5: ${UNKNOWN}`);
   await expect(page.getByRole('button', { name: 'Stop reading' })).toBeVisible();
   await pick(page, UNKNOWN);
@@ -219,7 +225,6 @@ for (const [colorScheme, dir] of [['light', 'ltr'], ['dark', 'rtl']] as const)
     await fits(page, 'invitation');
     await noSeriousProblems(page, 'invitation');
     await begin(page);
-    // Every kind of figure turns up over the sessions only by chance; the look back below shows those that did.
     await answerAll(page, 1, () => true, async (n) => {
       await fits(page, `question ${n}`);
       if (n < 3) await noSeriousProblems(page, `question ${n}`);
@@ -235,4 +240,53 @@ for (const [colorScheme, dir] of [['light', 'ltr'], ['dark', 'rtl']] as const)
     await expect(h1(page, 'How this works')).toBeVisible();
     await fits(page, 'how');
     await noSeriousProblems(page, 'how');
+  });
+
+/** Writes a record as the app would, to see questions that otherwise turn up only by chance. */
+async function keep(page: Page, asked: Question[], finished: boolean) {
+  const at = '2026-12-27T10:00:00.000Z';
+  const value = {
+    version: 1, seed: 'test', learner: 'adult', goal: 'maths', chosen: {}, sessions: [finished ? { startedAt: at, finishedAt: at } : { startedAt: at }],
+    answers: asked.map((q) => ({ id: q.id, subject: q.subject, band: q.band, session: 1, choice: -1, right: false, seconds: 5, changed: 0, listened: false })),
+  };
+  await page.evaluate(async (v) => {
+    const db = await new Promise<IDBDatabase>((done, fail) => {
+      const r = indexedDB.open('lifelink');
+      r.onsuccess = () => done(r.result);
+      r.onerror = () => fail(r.error);
+    });
+    await new Promise((done) => {
+      const t = db.transaction('standard', 'readwrite');
+      t.objectStore('standard').put({ store: 'learn/start', key: 'mine', value: v });
+      t.oncomplete = done;
+    });
+    db.close();
+  }, value);
+}
+
+for (const colorScheme of ['light', 'dark'] as const)
+  test(`every question fits at 320px with text at 200%, ${colorScheme}`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await firstRun(page);
+    await page.evaluate(() => localStorage.setItem('lifelink:settings', JSON.stringify({ textSize: 200 })));
+    await keep(page, questions, true);
+    await page.goto('./#/learn/start/results');
+    await page.reload();
+    await expect(main(page).locator('summary')).toHaveCount(questions.length);
+    await page.evaluate(() => document.querySelectorAll('main details').forEach((d) => { (d as HTMLDetailsElement).open = true; }));
+    await fits(page, 'all questions');
+    await noSeriousProblems(page, 'all questions');
+    // And as a question, where the words are larger.
+    for (const q of questions.filter((x) => x.figure)) {
+      await keep(page, [q], false);
+      await page.goto('./#/learn/start/question');
+      await page.reload();
+      await main(page).getByRole('button', { name: 'Back' }).click();
+      await at(page, 1);
+      expect((await shown(page)).id).toBe(q.id);
+      await fits(page, q.id);
+      await noSeriousProblems(page, q.id);
+    }
   });

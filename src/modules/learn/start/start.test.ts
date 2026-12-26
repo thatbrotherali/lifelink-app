@@ -4,6 +4,7 @@ import { listCatalogue } from '../adapters';
 import learn from '../index';
 import { lessonsFor, loadPaths, loadQuestions, optionOrder, poolFor, refOf, usable } from './content';
 import { before, estimate, gain, learn as after, nextQuestion, placementOf, SESSION_LENGTH, sureOfAll, stepBand, type Candidate } from './engine';
+import { spoken } from './parts/spoken';
 import { answer, begin, choose, complete, finishSession, forget, nextSession, start, startingPoints, unfinished } from './state';
 import { BANDS, LEARNERS, SUBJECTS, type Band, type Question, type Subject } from './types';
 
@@ -179,5 +180,33 @@ describe('what is kept', () => {
     await forget();
     await answer(questions[0]!, 0, 1, false);
     expect(await start.count()).toBe(0);
+  });
+});
+
+describe('reading aloud', () => {
+  it.each([
+    ['x² + 2x − 15', 'x squared plus 2 x minus 15'],
+    ['Which is equal to (x + 3)(x − 5)?', 'Which is equal to open bracket x plus 3 close bracket times open bracket x minus 5 close bracket?'],
+    ['For y = x³ − 6x², where is it zero?', 'For y equals x cubed minus 6 x squared, where is it zero?'],
+    ['What is log(a²b)?', 'What is log of(a squared b)?'],
+    ['Why does the log float?', 'Why does the log float?'],
+    ['log a = 2', 'log of a equals 2'],
+    ['sin θ = 0.6, and θ is between 90° and 180°.', 'sine theta equals 0.6, and theta is between 90 degrees and 180 degrees.'],
+    ['−0.8', 'minus 0.8'],
+    ['A 1,000 kg car speeds up at 2 m/s². The engine drives it with 3,000 N.', 'A 1,000 kilograms car speeds up at 2 metres per second squared. The engine drives it with 3,000 newtons.'],
+    ['9.8 m/s² upwards', '9.8 metres per second squared upwards'],
+    ['=A3*$B$1', 'equals A 3 times dollar B dollar 1'],
+    ['The delete key (⌫)', 'The delete key, marked with a cross in an arrow'],
+    ['The shop ___ open now.', 'The shop blank open now.'],
+    ['3/4 of them', '3 over 4 of them'],
+    ['15%', '15 percent'],
+    ['?', 'question mark'],
+    ['A well-known man (from Peru) paid 5 more.', 'A well-known man (from Peru) paid 5 more.'],
+  ])('says %s', (sign, words) => expect(spoken(sign)).toBe(words));
+
+  it('leaves no sign in any question that a voice would skip', async () => {
+    for (const q of await loadQuestions())
+      for (const text of [q.passage ?? '', q.prompt, ...q.options.map((o) => o.text), ...(q.figure?.kind === 'table' ? [...q.figure.head, ...q.figure.rows.flat()] : [])])
+        expect(spoken(text), q.id).not.toMatch(/[²³θ−⌫×÷=+*$%°_/]/);
   });
 });

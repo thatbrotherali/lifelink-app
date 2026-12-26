@@ -1,16 +1,20 @@
 import { formatNumber, useT } from '@/core';
 import type { Figure } from '../types';
 
+/** For a blank cell, which a screen reader would otherwise pass over or call "blank" without its place. */
+const Unseen = ({ children }: { children: string }) => <span className="ll-visually-hidden">{children}</span>;
+
 /** Drawn with plain elements, so it grows with the text and says the same to a screen reader as to the eye. */
 export function FigureView({ figure: f }: { figure: Figure }) {
   const t = useT();
+  const empty = <Unseen>{t('learn.place.table.empty')}</Unseen>;
   if (f.kind === 'table')
     return (
       <div className="learn-start-figure learn-start-figure--table" tabIndex={0} role="group" aria-label={f.caption}>
         <table>
           <caption>{f.caption}</caption>
-          <thead><tr>{f.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
-          <tbody>{f.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>))}</tr>)}</tbody>
+          <thead><tr>{f.head.map((h, i) => <th key={i} scope="col">{h || <Unseen>{t(i === 0 ? 'learn.place.table.row' : 'learn.place.table.empty')}</Unseen>}</th>)}</tr></thead>
+          <tbody>{f.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => (j === 0 ? <th key={j} scope="row">{cell || empty}</th> : <td key={j}>{cell || empty}</td>))}</tr>)}</tbody>
         </table>
       </div>
     );

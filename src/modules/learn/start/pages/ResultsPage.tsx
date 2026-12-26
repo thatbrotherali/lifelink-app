@@ -34,6 +34,7 @@ export default function ResultsPage() {
         <Noticed answers={answers} />
         <LookBack answers={answers} />
         <div className="learn-actions learn-actions--quiet">
+          <ButtonLink variant="quiet" to="/learn/find">{t('learn.place.find')}</ButtonLink>
           <ButtonLink variant="quiet" to="/learn/start/how">{t('learn.place.how')}</ButtonLink>
           <DeleteStart />
         </div>
@@ -106,10 +107,7 @@ function Point({ point: p, learner, paths, items }: { point: StartingPoint; lear
               {lessons.map((i) => <ListRow key={i.ref} icon={BookOpen} tint="learn-soft" title={i.title} detail={i.provider} to={pathOf(i.ref)} />)}
             </ul>
           ) : (
-            <>
-              <p>{t(`learn.place.noLessons.${learner}`)}</p>
-              <div><ButtonLink to="/learn/find">{t('learn.place.find')}</ButtonLink></div>
-            </>
+            <p>{t(`learn.place.noLessons.${learner}`)}</p>
           )}
         </div>
       )}

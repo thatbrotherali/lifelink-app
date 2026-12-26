@@ -7,7 +7,7 @@ import {
   difficulty, estimate, MAX_SESSIONS, nearestBand, nextQuestion, placementOf, SESSION_LENGTH, sureOfAll,
   type Candidate, type Evidence,
 } from './engine';
-import { BANDS, SUBJECTS, type Band, type Subject } from './types';
+import { SUBJECTS, type Band, type Subject } from './types';
 
 export interface Person {
   /** Real level in each subject, on the engine's scale. */
@@ -23,7 +23,7 @@ export interface Person {
   /** How far, in bands, the writers misjudged questions. */
   misjudged: number;
 }
-export const GROUPS = ['typical', 'lopsided', 'spiky', 'beginners', 'advanced', 'guessers', 'lucky', 'careless', 'roughQuestions'] as const;
+export const GROUPS = ['typical', 'lopsided', 'spiky', 'beginners', 'advanced', 'guessers', 'lucky', 'blind', 'careless', 'roughQuestions'] as const;
 export type Group = (typeof GROUPS)[number];
 
 /**
@@ -49,33 +49,37 @@ export function person(group: Group, r: Random): Person {
   const p: Person = { level, honest: 0.5, luck: 0.25, slip: 0.03, slope: 1.5, misjudged: 0.3 };
   if (group === 'guessers') p.honest = 0;
   if (group === 'lucky') Object.assign(p, { honest: 0, luck: 0.45 });
+  // Knows none of it and still picks an answer every time.
+  if (group === 'blind') Object.assign(p, { level: SUBJECTS.map(() => -6), honest: 0 });
   if (group === 'careless') p.slip = 0.12;
   if (group === 'roughQuestions') Object.assign(p, { slope: 1, misjudged: 0.6 });
   return p;
 }
 
-const pool: Candidate[] = SUBJECTS.flatMap((subject) =>
-  BANDS.flatMap((band) => [1, 2, 3, 4, 5].map((n) => ({ id: `${subject}-${band}-${n}`, subject, band }))),
-);
+/** The real questions, but only their subject and band: nothing is known yet about how people answer them. */
+const files = import.meta.glob<Candidate[]>('./questions/*.json', { eager: true, import: 'default' });
+const pool: Candidate[] = Object.values(files).flat().map(({ id, subject, band }) => ({ id, subject, band }));
+/** Bands by which a question is really harder (or, below zero, easier) than its writer thought. */
+export type Shift = (q: Candidate) => number;
 
 /** One true difficulty for each question and simulated run, so a misjudged question is misjudged for everybody. */
 export const questionErrors = (r: Random): Map<string, number> => new Map(pool.map((q) => [q.id, normal(r)]));
 
-function answer(p: Person, q: Candidate, errors: Map<string, number>, r: Random): Evidence & { id: string } {
-  const b = difficulty(q.band) + p.misjudged * errors.get(q.id)!;
+function answer(p: Person, q: Candidate, errors: Map<string, number>, r: Random, shift: Shift): Evidence & { id: string } {
+  const b = difficulty(q.band) + p.misjudged * errors.get(q.id)! + shift(q);
   const known = r() < 1 / (1 + Math.exp(-p.slope * (p.level[SUBJECTS.indexOf(q.subject)]! - b)));
   const right = known ? r() >= p.slip : r() >= p.honest && r() < p.luck;
   return { ...q, right };
 }
 
 type Answers = (Evidence & { id: string })[];
-export function adaptive(p: Person, errors: Map<string, number>, r: Random, sessions = MAX_SESSIONS): Answers {
+export function adaptive(p: Person, errors: Map<string, number>, r: Random, sessions = MAX_SESSIONS, shift: Shift = () => 0): Answers {
   const answers: Answers = [];
   for (let s = 0; s < sessions && !(answers.length > 0 && sureOfAll(estimate(answers))); s++) {
     for (let n = 0; n < SESSION_LENGTH; n++) {
       const q = nextQuestion(pool, answers, n);
       if (!q) break;
-      answers.push(answer(p, q, errors, r));
+      answers.push(answer(p, q, errors, r, shift));
     }
   }
   return answers;
@@ -106,6 +110,8 @@ const marked = (answers: Answers, subject: Subject): Band => {
 export interface Score {
   exact: number;
   near: number;
+  /** How far estimates are too high (or, below zero, too low) on average, in bands. */
+  off: number;
 }
 export interface Report {
   questions: number;
@@ -114,39 +120,43 @@ export interface Report {
   fixed: Score;
   /** Equal length, the same questions for everybody, but read with this engine. */
   fixedModel: Score;
+  subjects: Record<Subject, Score>;
   /** For each way of saying how sure: how many estimates, and how good they were. */
   sure: Record<'first' | 'fair' | 'good', Score & { count: number }>;
 }
 
-export function simulate(group: Group, learners: number, sessions = MAX_SESSIONS, seed = 'lifelink'): Report {
+export function simulate(group: Group, learners: number, sessions = MAX_SESSIONS, seed = 'lifelink', shift: Shift = () => 0): Report {
   const r = seeded(`${seed}-${group}`);
-  const tally = () => ({ exact: 0, near: 0, count: 0 });
+  const tally = () => ({ exact: 0, near: 0, off: 0, count: 0 });
   const add = (t: ReturnType<typeof tally>, got: Band, real: Band) => {
     t.count++;
+    t.off += got - real;
     if (got === real) t.exact++;
     if (Math.abs(got - real) <= 1) t.near++;
   };
   const method = tally(), fixed = tally(), fixedModel = tally();
   const sure = { first: tally(), fair: tally(), good: tally() };
+  const subjects = Object.fromEntries(SUBJECTS.map((s) => [s, tally()])) as Record<Subject, ReturnType<typeof tally>>;
   let questions = 0;
   let errors = questionErrors(r);
   const people = Array.from({ length: learners }, (_, i) => {
     if (i % 100 === 0) errors = questionErrors(r);
     const who = person(group, r);
-    const answers = adaptive(who, errors, r, sessions);
+    const answers = adaptive(who, errors, r, sessions, shift);
     questions += answers.length;
     const e = estimate(answers);
     SUBJECTS.forEach((s, k) => {
       const got = placementOf(e, s);
       const real = nearestBand(who.level[k]!);
       add(method, got.band, real);
+      add(subjects[s], got.band, real);
       add(sure[got.sure], got.band, real);
     });
     return { who, errors };
   });
   const form = fixedForm(Math.round(questions / learners));
   for (const { who, errors: err } of people) {
-    const answers = form.map((q) => answer(who, q, err, r));
+    const answers = form.map((q) => answer(who, q, err, r, shift));
     const e = estimate(answers);
     SUBJECTS.forEach((s, k) => {
       const real = nearestBand(who.level[k]!);
@@ -154,12 +164,13 @@ export function simulate(group: Group, learners: number, sessions = MAX_SESSIONS
       add(fixedModel, placementOf(e, s).band, real);
     });
   }
-  const score = (t: ReturnType<typeof tally>) => ({ exact: t.exact / t.count, near: t.near / t.count, count: t.count });
+  const score = (t: ReturnType<typeof tally>) => ({ exact: t.exact / t.count, near: t.near / t.count, off: t.off / t.count, count: t.count });
   return {
     questions: questions / learners,
     method: score(method),
     fixed: score(fixed),
     fixedModel: score(fixedModel),
+    subjects: Object.fromEntries(SUBJECTS.map((s) => [s, score(subjects[s])])) as unknown as Record<Subject, Score>,
     sure: { first: score(sure.first), fair: score(sure.fair), good: score(sure.good) },
   };
 }

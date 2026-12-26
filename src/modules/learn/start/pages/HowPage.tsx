@@ -18,7 +18,7 @@ export default function HowPage() {
         </section>
         <section>
           <h2>{t('learn.place.how.trust')}</h2>
-          {([1, 2, 3] as const).map((n) => <p key={n}>{t(`learn.place.how.trust.${n}`)}</p>)}
+          {([1, 2, 3, 4] as const).map((n) => <p key={n}>{t(`learn.place.how.trust.${n}`)}</p>)}
         </section>
         <section>
           <h2>{t('learn.place.how.kept')}</h2>
