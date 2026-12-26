@@ -134,10 +134,18 @@ test.describe('with a fingerprint, on Android', () => {
     await main(page).getByLabel('LifeLink passcode', { exact: true }).fill('not the passcode');
     await main(page).getByRole('button', { name: 'Confirm', exact: true }).click();
     await expect(main(page).getByText(/That passcode is not right/)).toBeVisible();
+    // This one opens the messaging app by itself, inside the tap.
+    const handedOver = page.waitForRequest(/^sms:/);
     await main(page).getByRole('button', { name: 'Go on without confirming' }).click();
+    const url = (await handedOver).url();
+    expect(url).toMatch(/^sms:\+15555550101,\+15555550102\?body=/);
+    expect(decodeURIComponent(url.split('body=')[1]!)).toMatch(/^Not confirmed: sent from Amina Osei's phone\./);
     await expect(main(page).getByText('Not confirmed. The message says so.')).toBeVisible();
-    await main(page).getByRole('link', { name: /Text all 2 people/ }).click();
-    expect(await lastText(page)).toMatch(/^Not confirmed: sent from Amina Osei's phone\./);
+    // The browser drops taps while it hands over to the other app. After that the link works again.
+    await expect(async () => {
+      await main(page).getByRole('link', { name: /Text all 2 people/ }).click();
+      expect(await lastText(page)).toMatch(/^Not confirmed: sent from Amina Osei's phone\./);
+    }).toPass({ timeout: 5_000 });
   });
 });
 
