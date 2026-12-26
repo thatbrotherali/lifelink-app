@@ -2,7 +2,10 @@ node_modules/
 dist/
 dev-dist/
 coverage/
-test-results/
+test-results*/
 playwright-report/
 *.local
 .DS_Store
+
+# Messaging server configuration and secrets
+server/data*/

@@ -11,6 +11,7 @@ export interface ModuleData {
   id: string;
   nameKey: string;
   stores?: StoreDeclarations;
+  notExported?: string[];
   exportData?: () => Promise<unknown>;
   deleteData?: () => Promise<void>;
 }
@@ -30,6 +31,8 @@ export interface ExportFile {
   /** False when the vault was locked or could not be read; `omitted` then lists what is missing. */
   complete: boolean;
   omitted: { store: string; reason: 'locked' | 'unreadable' }[];
+  /** Stores left out on purpose because they hold keys or caches, whether or not the vault is open. */
+  neverExported: string[];
   settings: unknown;
   modules: Record<string, { stores: Record<string, { key: string; value: unknown }[]>; extra?: unknown }>;
 }
@@ -46,6 +49,7 @@ export async function buildExport(): Promise<ExportFile> {
     exportedAt: new Date().toISOString(),
     complete: true,
     omitted: [],
+    neverExported: [],
     settings: settings.get(),
     modules: {},
   };
@@ -53,6 +57,10 @@ export async function buildExport(): Promise<ExportFile> {
     const out: ExportFile['modules'][string] = { stores: {} };
     for (const name of declaredStores(id)) {
       const store = getStore<unknown>(id, name);
+      if (modules.get(id)?.notExported?.includes(name)) {
+        file.neverExported.push(store.id);
+        continue;
+      }
       if (store.privacy === 'private' && vault.getStatus() !== 'unlocked') {
         // An empty private store is not worth a warning.
         if ((await store.count()) > 0) file.omitted.push({ store: store.id, reason: 'locked' });

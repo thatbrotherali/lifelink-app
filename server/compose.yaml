@@ -1,0 +1,19 @@
+# Messaging server for trying LifeLink on this computer. Run `node server/setup.mjs` first.
+# Only this computer can reach it. Not for real members: see DEPLOY.md.
+name: lifelink-dev
+services:
+  # The server runs as its own user (991). This copies the configuration to where that user can read it.
+  prepare:
+    image: matrixdotorg/synapse:v1.167.1
+    network_mode: none
+    entrypoint: ['/bin/sh', '-c', 'cp /setup/homeserver.yaml /setup/log.yaml /setup/signing.key /data/ && chown -R 991:991 /data && chmod 600 /data/homeserver.yaml /data/signing.key']
+    volumes: ['./data:/setup:ro', 'synapse:/data']
+  synapse:
+    image: matrixdotorg/synapse:v1.167.1
+    depends_on: {prepare: {condition: service_completed_successfully}}
+    restart: unless-stopped
+    environment: {SYNAPSE_CONFIG_PATH: /data/homeserver.yaml}
+    ports: ['127.0.0.1:8008:8008']
+    volumes: ['synapse:/data']
+volumes:
+  synapse:

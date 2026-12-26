@@ -34,7 +34,16 @@ export default defineConfig({
       workbox: {
         cacheId: 'lifelink',
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,json,wasm}'],
-        globIgnores: ['sw-notifications.js'],
+        // The messaging software is large and only some members use it. It is kept when first used, below.
+        globIgnores: ['sw-notifications.js', '**/messaging-*', '**/*.wasm'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/(messaging-[^/]+|[^/]+\.wasm)$/.test(url.pathname),
+            handler: 'CacheFirst',
+            // File names change with their contents, so a kept copy is never out of date. Old versions make room.
+            options: { cacheName: 'lifelink-messaging', expiration: { maxEntries: 8 }, cacheableResponse: { statuses: [200] } },
+          },
+        ],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
@@ -42,6 +51,18 @@ export default defineConfig({
       },
     }),
   ],
+  // Vite would otherwise move the library away from the .wasm file it looks for beside itself.
+  optimizeDeps: { exclude: ['@matrix-org/matrix-sdk-crypto-wasm'] },
+  build: {
+    rolldownOptions: {
+      output: {
+        // The name is how the service worker below tells the messaging software from the rest of the app.
+        chunkFileNames: ({ moduleIds }) =>
+          moduleIds.some((id) => /node_modules[\\/](matrix-js-sdk|@matrix-org|jsqr)[\\/]/.test(id)) ? 'assets/messaging-[name]-[hash].js' : 'assets/[name]-[hash].js',
+      },
+    },
+    chunkSizeWarningLimit: 2000,
+  },
   server: { port: 5173 },
   preview: { port: 4173 },
   test: {

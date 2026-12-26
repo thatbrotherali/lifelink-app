@@ -2,7 +2,7 @@ import { useT } from '@/core';
 import { PageHeader } from '@/ui';
 import './me.css';
 
-const SECTIONS = ['where', 'network', 'locked', 'open', 'never', 'control', 'licence'];
+const SECTIONS = ['where', 'network', 'messages', 'calls', 'locked', 'open', 'never', 'control', 'licence'];
 
 export default function PrivacyPage() {
   const t = useT();

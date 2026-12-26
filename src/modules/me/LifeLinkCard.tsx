@@ -9,7 +9,7 @@ export function useContactCode(): string {
   return buildContactCode({
     name: profile.name,
     code: profile.contactCode,
-    address: account.status === 'signed-in' ? account.address : undefined,
+    address: account.status === 'signed-in' && !account.hidden ? account.address : undefined,
   });
 }
 
