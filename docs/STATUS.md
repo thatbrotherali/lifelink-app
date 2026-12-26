@@ -1,7 +1,7 @@
 # Status
 - 1a Specification, shell, design: published
 - 1b Messages and calls, Learn: built, merged and published (26 Dec 2026). Messages has no public server yet
-- 2a Wellbeing, SOS, Create & enjoy, Community, Brain training, one-step chat server: in progress
+- 2a SOS, Wellbeing, Create & enjoy, Community, Brain training: built, merged and published (26 Dec 2026). Chat server setup: see server/DEPLOY.md
 - 2b Independent review and packaging: not started
 
 Open points
@@ -12,4 +12,4 @@ Open points
 Publishing (25 Dec 2026)
 - Repository: thatbrotherali/lifelink-app. `main` holds the source; `gh-pages` holds only the built app.
 - Address: https://app.peopleoftheworld.net (GitHub Pages, branch gh-pages, folder /). Search engines asked not to list it.
-- To publish: `npm run build`, then replace the contents of `gh-pages` with `dist` plus CNAME and .nojekyll.
+- To publish: `npm run build`, then replace the contents of `gh-pages` with `dist` plus CNAME, .nojekyll and the music folder at `media/music/` (not in the source branch).
