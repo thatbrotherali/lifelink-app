@@ -1,0 +1,1 @@
+import{mn as e}from"./index-CIyh89Ur.js";var t=e(`learn`,`notes`);async function n(e,n,r){r.trim()?await t.put(e,{title:n,text:r,at:new Date().toISOString()}):await t.delete(e)}export{n,t};
