@@ -140,6 +140,13 @@ The people who receive an SOS must be able to tell **who** is asking for help an
 - Audio files are not in the source branch. They sit in `media/music/` on the published site, with `tracks.json`.
   They are never downloaded at install; a member may save chosen tracks for offline use and see the space used.
 - No autoplay, no endless queue, no recommendations engine, no play counts sent anywhere.
+- **Radio** (27 Dec 2026): a short, hand-picked list (`radio/stations.json`), not an open directory. Only public or
+  listener-supported stations that publish a stream address for listeners, over https. Stopping really disconnects.
+- **Films** (27 Dec 2026): only films under Creative Commons Attribution, or whose copyright has ended in most of the
+  world (`films/films.json`), with their credit and licence shown. They play from the Internet Archive.
+- Both name who will see the member's internet address before anything is contacted. A yes can be kept per sender.
+- Left out: SomaFM (its streams would not play in LifeLink) and Radio Paradise (terms not confirmed); Chaplin and Keaton
+  films (still protected in some countries); music added later to silent films.
 - **Games belong in Learn**, as "Brain training": the owner's Decision, Memory and Focus games, rebuilt to work offline.
   Own bests stay on the device. No streaks, no leaderboard and no player ID in LifeLink. No claim that they improve
   intelligence or prevent illness.
