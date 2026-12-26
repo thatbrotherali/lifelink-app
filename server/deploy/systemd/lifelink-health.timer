@@ -1,0 +1,10 @@
+[Unit]
+Description=LifeLink: health check every week
+
+[Timer]
+OnCalendar=Mon *-*-* 06:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

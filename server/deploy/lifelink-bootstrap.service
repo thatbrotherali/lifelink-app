@@ -1,0 +1,15 @@
+[Unit]
+Description=LifeLink: first part of the setup
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/lifelink/state/prepared
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lifelink-bootstrap
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=2min
+
+[Install]
+WantedBy=multi-user.target

@@ -1,3 +1,12 @@
+{
+	admin off
+	servers {
+		timeouts {
+			read_header 10s
+			idle 5m
+		}
+	}
+}
 {$DOMAIN} {
 	# Only what the app needs. Everything else, including /_synapse/admin, does not exist from outside.
 	@app path /_matrix/client/* /_matrix/media/*
@@ -8,7 +17,7 @@
 		respond 404
 	}
 	request_body {
-		max_size 25MB
+		max_size 25MiB
 	}
 	header {
 		Strict-Transport-Security "max-age=31536000"

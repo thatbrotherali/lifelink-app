@@ -1,0 +1,15 @@
+[Unit]
+Description=LifeLink: second part of the setup (DNS, certificate, start)
+Wants=network-online.target
+After=network-online.target docker.service
+ConditionPathExists=!/var/lib/lifelink/state/installed
+
+[Service]
+Type=oneshot
+ExecStart=/opt/lifelink/app/server/install.sh --finish
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=3min
+
+[Install]
+WantedBy=multi-user.target

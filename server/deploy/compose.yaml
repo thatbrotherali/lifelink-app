@@ -1,45 +1,76 @@
-# LifeLink messaging server for real members. Read ../DEPLOY.md first.
-# Uses ../data, written by: node server/setup.mjs --deploy chat.example.org
+# LifeLink messaging server for real members. Set up by ../install.sh and run by ../lifelink.sh; see ../DEPLOY.md.
+# By hand, from this folder:
+#   docker compose --env-file <data>/.env --env-file ../versions.env up -d      with LIFELINK_DATA=<data> set
 name: lifelink-chat
+
+# The system journal keeps these for 7 days at most (../install.sh sets that).
+x-log: &log {driver: journald, options: {tag: 'lifelink-{{.Name}}'}}
+x-closed: &closed
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging: *log
+
 services:
+  # Synapse runs as user 991. This copies the configuration to where that user, and nobody else, can read it.
   prepare:
-    image: matrixdotorg/synapse:v1.167.1
+    <<: *closed
+    image: ${SYNAPSE_IMAGE:?add --env-file ../versions.env}
     network_mode: none
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
     entrypoint: ['/bin/sh', '-c', 'cp /setup/homeserver.yaml /setup/log.yaml /setup/signing.key /data/ && chown -R 991:991 /data && chmod 600 /data/homeserver.yaml /data/signing.key']
-    volumes: ['../data:/setup:ro', 'synapse:/data']
+    volumes: ['${LIFELINK_DATA:-../data}:/setup:ro', 'synapse:/data']
   postgres:
-    image: postgres:17-alpine
+    <<: *closed
+    image: ${POSTGRES_IMAGE:?add --env-file ../versions.env}
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
     restart: unless-stopped
+    networks: [database]
     environment:
       POSTGRES_USER: synapse
       POSTGRES_DB: synapse
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run docker compose with --env-file ../data/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?add --env-file <data>/.env}
       POSTGRES_INITDB_ARGS: '--encoding=UTF8 --lc-collate=C --lc-ctype=C'
     volumes: ['postgres:/var/lib/postgresql/data']
+    stop_grace_period: 1m
     healthcheck: {test: ['CMD-SHELL', 'pg_isready -U synapse'], interval: 5s, timeout: 5s, retries: 20}
   synapse:
-    image: matrixdotorg/synapse:v1.167.1
+    <<: *closed
+    image: ${SYNAPSE_IMAGE}
+    user: '991:991'
     depends_on:
       prepare: {condition: service_completed_successfully}
       postgres: {condition: service_healthy}
     restart: unless-stopped
+    networks: [database, web]
     environment: {SYNAPSE_CONFIG_PATH: /data/homeserver.yaml}
+    labels: {org.peopleoftheworld.config: '${SYNAPSE_CONFIG_SUM:-}'} # A changed configuration makes a new container.
     # Reached from outside only through Caddy. This port is for admin.mjs on the server itself.
     ports: ['127.0.0.1:8008:8008']
     volumes: ['synapse:/data']
+    stop_grace_period: 1m
   caddy:
-    image: caddy:2-alpine
+    <<: *closed
+    image: ${CADDY_IMAGE:?add --env-file ../versions.env}
+    cap_add: [NET_BIND_SERVICE]
     restart: unless-stopped
-    environment: {DOMAIN: '${DOMAIN:?run docker compose with --env-file ../data/.env}'}
+    networks: [web]
+    environment: {DOMAIN: '${DOMAIN:?add --env-file <data>/.env}'}
+    labels: {org.peopleoftheworld.config: '${CADDY_CONFIG_SUM:-}'}
     ports: ['80:80', '443:443', '443:443/udp']
     volumes: ['./Caddyfile:/etc/caddy/Caddyfile:ro', 'caddy:/data']
   coturn:
-    image: coturn/coturn:4-alpine
+    <<: *closed
+    image: ${COTURN_IMAGE:?add --env-file ../versions.env}
+    cap_add: [NET_BIND_SERVICE] # Its program file does not start without, though it uses no low port.
     restart: unless-stopped
     # The relay needs a range of ports, which Docker handles badly one by one.
     network_mode: host
+    labels: {org.peopleoftheworld.config: '${COTURN_CONFIG_SUM:-}'}
     command: ['-c', '/etc/coturn/turnserver.conf']
-    volumes: ['../data/turnserver.conf:/etc/coturn/turnserver.conf:ro']
+    volumes: ['${LIFELINK_DATA:-../data}/turnserver.conf:/etc/coturn/turnserver.conf:ro']
+networks:
+  database: {internal: true} # No way out to the internet, and Caddy cannot reach the database.
+  web:
 volumes:
   synapse:
   postgres:

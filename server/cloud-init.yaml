@@ -1,0 +1,69 @@
+#cloud-config
+# LifeLink messaging server. Paste this whole text, unchanged, into the box "user data" or "cloud-init" when you create a
+# server with Ubuntu 24.04. It contains nothing secret: the server makes its own secrets. The guide is server/DEPLOY.md.
+# Made by server/make-cloud-init.mjs. Change that, not this.
+write_files:
+  - path: /etc/lifelink/server.conf
+    permissions: '0644'
+    content: |
+      DOMAIN=chat.peopleoftheworld.net
+      REPO=https://github.com/thatbrotherali/lifelink-app
+      COMMIT=ad80d7b2d0ae51a9f559c82e1764163e0f14511e
+  - path: /usr/local/sbin/lifelink-bootstrap
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      # Fetches the LifeLink source at exactly the version named in server.conf, then hands over to its install.sh.
+      # Runs as lifelink-bootstrap.service, which starts it again after a problem, for example when the network is not up yet.
+      set -euo pipefail
+      conf=/etc/lifelink/server.conf
+      app=/opt/lifelink/app
+      setting() { sed -n "s/^$1=//p" "$conf" | tail -n 1; }
+      export DEBIAN_FRONTEND=noninteractive
+      if [ ! -e "$app/server/install.sh" ]; then
+        if ! command -v git >/dev/null; then
+          apt-get -q -y -o DPkg::Lock::Timeout=900 update
+          apt-get -q -y -o DPkg::Lock::Timeout=900 install --no-install-recommends git ca-certificates
+        fi
+        commit=$(setting COMMIT)
+        [[ $commit =~ ^[0-9a-f]{40}$ ]]
+        mkdir -p /opt/lifelink
+        new=$(mktemp -d /opt/lifelink/new.XXXXXX)
+        chmod 755 "$new"
+        git init -q "$new"
+        git -C "$new" remote add origin "$(setting REPO)"
+        # Asking for a commit by its full name also proves that what arrives is that commit.
+        git -C "$new" fetch -q --depth 1 origin "$commit"
+        git -C "$new" checkout -q --detach "$commit"
+        mv -T "$new" "$app"
+      fi
+      exec "$app/server/install.sh"
+  - path: /etc/systemd/system/lifelink-bootstrap.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=LifeLink: first part of the setup
+      Wants=network-online.target
+      After=network-online.target
+      ConditionPathExists=!/var/lib/lifelink/state/prepared
+
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/sbin/lifelink-bootstrap
+      TimeoutStartSec=infinity
+      Restart=on-failure
+      RestartSec=2min
+
+      [Install]
+      WantedBy=multi-user.target
+  # Until the real command is there.
+  - path: /usr/local/bin/lifelink
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      echo 'Setting up: the first part is still at work. It takes about ten minutes. The last lines it wrote:'
+      exec sudo journalctl -u lifelink-bootstrap -n 8 --no-pager -o cat
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, lifelink-bootstrap.service]
+  - [systemctl, start, --no-block, lifelink-bootstrap.service]

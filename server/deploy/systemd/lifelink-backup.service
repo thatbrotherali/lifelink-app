@@ -1,0 +1,9 @@
+[Unit]
+Description=LifeLink: nightly encrypted backup
+ConditionPathExists=/var/lib/lifelink/state/installed
+
+[Service]
+Type=oneshot
+ExecStart=/opt/lifelink/app/server/lifelink.sh backup
+Nice=10
+IOSchedulingClass=idle
