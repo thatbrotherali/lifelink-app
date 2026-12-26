@@ -80,8 +80,8 @@ leaves the rest of the app working.
 | messages | Messages | 1b | Encrypted direct and group chat, rooms, one-to-one voice/video |
 | learn | Learn | 1b | Doorway to existing open learning systems (section 10); open-format course player, progress, offline; digital basics |
 | wellbeing | Wellbeing | 2a | Mood, sleep, activity journal; trends; breathing; support contacts |
-| safety | SOS | 2a | Trusted contacts; member-confirmed message with location |
-| create | Create & enjoy | 2a | Music, video, reading, games, creator pages |
+| safety | SOS | 2a | Authenticated SOS to trusted contacts: who, where, when (section 11) |
+| create | Create & enjoy | 2a | The owner's music first, then video, reading, creator pages (section 12) |
 | community | Community | 2a | Events, volunteering, proposals, non-binding polls |
 Until its stage, a module shows an honest "being built" page saying what will be there.
 
@@ -114,3 +114,32 @@ or critical issue; the agent reports what is unfinished or untested, plainly.
   No provider logos without permission.
 - Providers are data plus an adapter behind one interface, so one can be added or removed without touching the rest.
 - Outreach is drafted for the owner. Agents never contact anyone.
+
+## 11. SOS is authenticated (owner decision, 26 Dec 2026)
+The people who receive an SOS must be able to tell **who** is asking for help and **where** they are.
+- Setting up SOS requires the passcode. The member confirms the name, phone number and short facts to send, chooses
+  trusted contacts, enters the local emergency number, and grants location while calm.
+- Pressing SOS asks the member to confirm it is them: fingerprint, face or device PIN through WebAuthn where the
+  device offers it, or the LifeLink passcode. An unlocked private space counts only if it was confirmed in the last minutes.
+- The message states name, member ID if any, position with accuracy and the time it was measured, time of sending,
+  a short reference, and that identity was confirmed on the device.
+- If the person cannot confirm (injured, panicking, a helper is holding the phone), after a failed try or on request the
+  alert may still go, marked clearly "Not confirmed: sent from <name>'s phone". Help is never blocked by a passcode.
+  The false-alarm cost is lower than the cost of silence. This escape route is the lead's safety choice; it can be
+  switched off by the member in SOS settings.
+- So that this works while locked, SOS details are kept apart from the vault, encrypted with a non-extractable device key,
+  and the settings page says plainly that this is weaker than the passcode.
+- Delivery: LifeLink Messages (signed by the member's account, encrypted) when connected and unlocked, and always the
+  phone's own text message and call, prefilled, which the member sends. Show only what is known: "Your messaging app
+  opened" is not "sent". Record every alert on the device. Offer "I am safe now" and a practice mode marked TEST.
+- LifeLink does not contact emergency services. The local emergency number is always one tap away, first on the page.
+
+## 12. Entertainment and games (owner decision, 26 Dec 2026)
+- **Create & enjoy** leads with the owner's own music: That Brother Ali (Shareef Ali Rashada), 23 recordings from two
+  released albums. Free to listen; use in anything that earns money needs a licence.
+- Audio files are not in the source branch. They sit in `media/music/` on the published site, with `tracks.json`.
+  They are never downloaded at install; a member may save chosen tracks for offline use and see the space used.
+- No autoplay, no endless queue, no recommendations engine, no play counts sent anywhere.
+- **Games belong in Learn**, as "Brain training": the owner's Decision, Memory and Focus games, rebuilt to work offline.
+  Own bests stay on the device. No streaks, no leaderboard and no player ID in LifeLink. No claim that they improve
+  intelligence or prevent illness.
