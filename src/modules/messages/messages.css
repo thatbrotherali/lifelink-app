@@ -40,15 +40,15 @@
 .messages-item__side { flex: none; display: grid; justify-items: end; gap: var(--s1); }
 .messages-count { min-width: 1.6rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-align: center; }
 
-.messages-requests { display: grid; gap: var(--s4); }
-.messages-requests li { display: grid; gap: var(--s3); }
+.messages-requests { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.messages-requests li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .messages-requests li + li { border-block-start: 1px solid var(--line); padding-block-start: var(--s4); }
 .messages-request { display: flex; gap: var(--s3); align-items: center; }
-.messages-request > div { min-width: 0; }
+.messages-request > div { min-width: 0; overflow-wrap: anywhere; }
 .messages-warn { display: flex; gap: var(--s1); color: var(--danger); font-weight: 650; }
 
 /* Conversation: header, scrolling log and writing field share one panel */
-.messages-panel { display: flex; flex-direction: column; min-height: 24rem; height: calc(100dvh - var(--top, 8rem) - var(--bar-height) - var(--messages-callbar, 0px) - var(--s2)); margin-block-end: calc(-1 * var(--s6)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
+.messages-panel { display: flex; flex-direction: column; min-height: 340px; height: calc(100dvh - var(--top, 8rem) - var(--bar-height) - var(--messages-callbar, 0px) - var(--s2)); margin-block-end: calc(-1 * var(--s6)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
 .messages-panel > .ll-banner { border-radius: 0; flex: none; max-height: 50%; overflow-y: auto; }
 .messages-head { display: flex; align-items: center; gap: var(--s1); padding: var(--s1) var(--s2); border-block-end: 1px solid var(--line); }
 .messages-head .ll-avatar { margin-inline-end: var(--s2); }
@@ -57,7 +57,7 @@
 .messages-head h1 { font-size: var(--text-l); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .messages-head p { display: flex; align-items: center; gap: var(--s1); font-size: var(--text-s); }
 .messages-head p:not(.messages-warn) { color: var(--ink-2); }
-.messages-logbox { position: relative; flex: 1; min-height: 6rem; }
+.messages-logbox { position: relative; flex: 1; min-height: 96px; }
 .messages-log { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--surface-2); }
 .messages-log:focus-visible { outline-offset: -3px; }
 .messages-log__inner { display: flex; flex-direction: column; gap: var(--s2); min-height: 100%; justify-content: flex-end; padding: var(--s3) var(--s3) var(--s4); }

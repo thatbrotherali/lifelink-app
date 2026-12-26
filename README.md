@@ -2,7 +2,7 @@
 
 One app for phones, tablets and computers: messages, learning, wellbeing, entertainment and community, with no
 ads and nothing to buy. This stage has the shell, Home, Me, settings, the encrypted private space, export and
-delete. The other areas open an honest "being built" page. Everything is stored on the device; there is no server.
+delete. The other areas open an honest "being built" page. Everything is stored on the device, except messages, which need a messaging server (see `server/`).
 
 ## Run it on Windows
 1. Install [Node.js](https://nodejs.org) version 22 or later (the LTS installer, default options).
@@ -52,6 +52,7 @@ apart from Safari, so install first and set up afterwards. Changing the address 
 | `npm run typecheck` | Checks types |
 | `npm test` | Unit tests: storage, encryption, export, delete, module rules |
 | `npm run test:e2e` | Browser tests against the production build. Run `npm run build` first |
+| `npm run test:server` | Messaging tests against a temporary server, see `server/README.md` |
 | `npm run icons` | Redraws the app icons after changing the mark |
 
 Browser tests need Chromium once: `npx playwright install chromium`. To use a Chromium that is already on the
@@ -63,6 +64,7 @@ machine, set `LIFELINK_CHROMIUM` to its full path. `E2E_PORT` changes the port.
     src/core/       storage, vault, session, text, export, delete
     src/platform/   device features behind replaceable interfaces
     src/modules/    one folder per area
+    server/         development messaging server, and how to run a real one
     docs/           SPEC.md, DESIGN_BRIEF.md, MODULE_GUIDE.md
 
 New to the code? Start with `docs/MODULE_GUIDE.md`.

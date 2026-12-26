@@ -1,12 +1,13 @@
 # Status
 - 1a Specification, shell, design: built, awaiting owner review (25 Dec 2026)
-- 1b Messages, Learn: not started. Messaging check passed, see handoff/NOTES.md
+- 1b Messages: built on branch stage-1b-messages, awaiting merge. Needs a server for real use: server/DEPLOY.md
+- 1b Learn: in progress in its own worktree
 - 2a Wellbeing, Safety, Create, Community: not started
 - 2b Independent review and packaging: not started
 
 Open points
 - Safety: contacts in a private store cannot be read while locked. Decide how SOS works when locked.
-- Communication: update the privacy page and card wording once messages leave the device.
+- Communication: nothing arrives while LifeLink is closed (no push). TURN relay and Docker files not yet run for real.
 - Tested only in Chromium on Linux. Safari, Firefox, Windows, phones and screen readers still to do.
 - 4 moderate npm advisories in build-time tools behind vite-plugin-pwa; revisit when fixed upstream.
 

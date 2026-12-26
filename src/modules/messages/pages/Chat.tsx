@@ -74,7 +74,7 @@ export function Chat({ messaging, roomId }: { messaging: Messaging; roomId: stri
       {c.other && (trust?.changed || trust?.wasVerified) && (
         <Banner tone="danger" title={t('messages.chat.changed.title', { name })} live>
           <p>{t('messages.chat.changed.body')}</p>
-          <Button onClick={() => void messaging.keys.acceptChange(c.other!.id)}>{t('messages.chat.changed.accept')}</Button>
+          <Button onClick={() => void messaging.keys.acceptChange(c.other!.id).then(() => messaging.changed(), () => undefined)}>{t('messages.chat.changed.accept')}</Button>
         </Banner>
       )}
       <Log messaging={messaging} roomId={roomId} name={name} items={items} waiting={waiting} firstUnread={firstUnread} onReply={setReplyTo} group={c.group} />

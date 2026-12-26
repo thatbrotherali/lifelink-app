@@ -115,11 +115,11 @@ test('with conversations', async ({ member }) => {
     await page.reload();
     await unlock(page);
     await page.goto('./#/messages');
-    await expect(page.getByRole('link', { name: /Ben Adeyemi/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Ben Adeyemi/ })).toBeVisible();
     for (const path of ['messages', 'messages/account', 'messages/new', 'chat']) {
       if (path === 'chat') {
         await page.goto('./#/messages');
-        await page.getByRole('link', { name: /Ben Adeyemi/ }).click();
+        await page.getByRole('link', { name: /^Ben Adeyemi/ }).click();
         await expect(log(page).getByText('See you at ten then')).toBeVisible();
       } else await page.goto(`./#/${path}`);
       await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();

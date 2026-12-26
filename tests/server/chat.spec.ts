@@ -370,3 +370,63 @@ test('wrong invitation, taken name, used invitation, sign out, two windows', asy
   await expect(signUp(other.page, `late${Date.now()}`, once)).rejects.toThrow();
   await expect(other.page.getByText('That invitation is not valid.')).toBeVisible();
 });
+
+test('earlier messages load on request', async ({ member, device }) => {
+  const amina = await member('Amina Osei', { recovery: true });
+  const key = await makeRecoveryKey(amina.page);
+  const ben = await member('Ben Adeyemi');
+  await introduce(amina, ben);
+  for (let i = 1; i <= 45; i++) await say(amina.page, `Line number ${i}.`);
+  await expect(log(ben.page).getByText('Line number 45.')).toBeVisible();
+  await amina.page.waitForTimeout(12_000); // Time for the key backup.
+  const { page } = await device();
+  await firstRun(page, { name: 'Amina Osei', passcode: PASSCODE });
+  await signIn(page, amina.id.slice(1).split(':')[0]!);
+  await page.getByLabel('Recovery key', { exact: true }).fill(key);
+  await page.getByRole('button', { name: 'Restore messages' }).click();
+  await expect(page.getByText(/^Done\./)).toBeVisible();
+  await page.goto('./#/messages');
+  await page.getByRole('link', { name: /^Ben Adeyemi/ }).click();
+  await expect(log(page).getByText('Line number 45.')).toBeVisible();
+  await expect(log(page).getByText('Line number 1.', { exact: true })).toHaveCount(0);
+  const more = page.getByRole('button', { name: 'Show earlier messages' });
+  while (await more.count()) {
+    await more.click();
+    await expect(page.getByRole('button', { name: 'Loading' })).toHaveCount(0);
+    await page.waitForTimeout(300);
+  }
+  await expect(log(page).getByText('Line number 1.', { exact: true })).toBeAttached();
+  await expect(page.getByText('This is the beginning of the conversation.')).toBeAttached();
+});
+
+test('lost recovery key: start again, contacts are warned; then delete the account', async ({ member, device }) => {
+  const amina = await member('Amina Osei', { recovery: true });
+  await makeRecoveryKey(amina.page);
+  const ben = await member('Ben Adeyemi');
+  await introduce(amina, ben);
+  await say(amina.page, 'Before');
+  await expect(log(ben.page).getByText('Before')).toBeVisible();
+  const { page } = await device();
+  await firstRun(page, { name: 'Amina Osei', passcode: PASSCODE });
+  await signIn(page, amina.id.slice(1).split(':')[0]!);
+  await page.getByRole('button', { name: 'I have lost my recovery key' }).click();
+  await page.getByRole('dialog').getByLabel('Account password').fill('wrong password');
+  await page.getByRole('dialog').getByRole('button', { name: 'Start again with new keys' }).click();
+  await expect(page.getByText('The member name or password is not right.')).toBeVisible();
+  await page.getByRole('dialog').getByLabel('Account password').fill(PASSWORD);
+  await page.getByRole('dialog').getByRole('button', { name: 'Start again with new keys' }).click();
+  await expect(page.getByRole('heading', { name: 'Your recovery key' })).toBeVisible();
+  await expect(ben.page.getByText('The keys of Amina Osei have changed')).toBeVisible();
+  await ben.page.getByRole('button', { name: 'I have checked, go on' }).click();
+  await expect(ben.page.getByText('The keys of Amina Osei have changed')).toHaveCount(0);
+
+  await page.goto('./#/messages/account');
+  await page.getByRole('button', { name: 'Delete account' }).click();
+  await page.getByRole('dialog').getByLabel('Account password').fill(PASSWORD);
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete account' }).click();
+  await expect(page.getByText('Not connected to a messaging server')).toBeVisible();
+  // The name was erased with the account, so only the member ID is left.
+  await expect(ben.page.getByText(`${amina.id} has left this conversation.`)).toBeVisible();
+  // The other device notices that its session is gone.
+  await expect(amina.page.getByText('The server ended your session')).toBeVisible({ timeout: 60_000 });
+});
