@@ -7,7 +7,8 @@
  *   node server/admin.mjs withdraw <invitation>           makes one useless
  *   node server/admin.mjs test-accounts amina ben         made-up accounts with random passwords
  *   node server/admin.mjs reset-password ben              new password, signs ben out everywhere
- *   node server/admin.mjs close-account ben               closes the account for good
+ *   node server/admin.mjs close-account ben               closes the account for good, and deletes the files it sent
+ *   node server/admin.mjs members                         lists the accounts
  *
  *   --dir <folder>   the folder written by setup.mjs (default server/data)
  */
@@ -118,8 +119,23 @@ const commands = {
     console.log(`New password: ${secret}\nThey are signed out everywhere, and need their recovery key to read earlier messages.`);
   },
   async 'close-account'() {
-    await asAdmin((api) => api('POST', `/v1/deactivate/${memberId(names[0])}`, { erase: true }));
-    console.log('Closed.');
+    const id = memberId(names[0]);
+    if (decodeURIComponent(id) === `@${settings.admin?.user}:${settings.name}`) stop('That is the account these commands work with. It has to stay.');
+    let files = 0;
+    await asAdmin(async (api) => {
+      await api('POST', `/v1/deactivate/${id}`, { erase: true });
+      for (let deleted = 1; deleted; files += deleted) deleted = (await api('DELETE', `/v1/users/${id}/media?limit=100`)).total;
+    });
+    console.log(`Closed. Files deleted: ${files}.`);
+  },
+  async members() {
+    await asAdmin(async (api) => {
+      for (let from = '0'; from;) {
+        const { users, next_token } = await api('GET', `/v2/users?limit=100&from=${from}&deactivated=true`);
+        for (const u of users) console.log(`${u.name}${u.admin ? '  (used by these commands)' : ''}${u.deactivated ? '  closed' : ''}`);
+        from = next_token;
+      }
+    });
   },
 };
 if (!Object.hasOwn(commands, command ?? '')) stop(`Use one of: ${Object.keys(commands).join(', ')}`);
