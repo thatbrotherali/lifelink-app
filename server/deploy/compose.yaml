@@ -1,0 +1,46 @@
+# LifeLink messaging server for real members. Read ../DEPLOY.md first.
+# Uses ../data, written by: node server/setup.mjs --deploy chat.example.org
+name: lifelink-chat
+services:
+  prepare:
+    image: matrixdotorg/synapse:v1.167.1
+    network_mode: none
+    entrypoint: ['/bin/sh', '-c', 'cp /setup/homeserver.yaml /setup/log.yaml /setup/signing.key /data/ && chown -R 991:991 /data && chmod 600 /data/homeserver.yaml /data/signing.key']
+    volumes: ['../data:/setup:ro', 'synapse:/data']
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: synapse
+      POSTGRES_DB: synapse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run docker compose with --env-file ../data/.env}
+      POSTGRES_INITDB_ARGS: '--encoding=UTF8 --lc-collate=C --lc-ctype=C'
+    volumes: ['postgres:/var/lib/postgresql/data']
+    healthcheck: {test: ['CMD-SHELL', 'pg_isready -U synapse'], interval: 5s, timeout: 5s, retries: 20}
+  synapse:
+    image: matrixdotorg/synapse:v1.167.1
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+    environment: {SYNAPSE_CONFIG_PATH: /data/homeserver.yaml}
+    # Reached from outside only through Caddy. This port is for admin.mjs on the server itself.
+    ports: ['127.0.0.1:8008:8008']
+    volumes: ['synapse:/data']
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: {DOMAIN: '${DOMAIN:?run docker compose with --env-file ../data/.env}'}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes: ['./Caddyfile:/etc/caddy/Caddyfile:ro', 'caddy:/data']
+  coturn:
+    image: coturn/coturn:4-alpine
+    restart: unless-stopped
+    # The relay needs a range of ports, which Docker handles badly one by one.
+    network_mode: host
+    command: ['-c', '/etc/coturn/turnserver.conf']
+    volumes: ['../data/turnserver.conf:/etc/coturn/turnserver.conf:ro']
+volumes:
+  synapse:
+  postgres:
+  caddy:

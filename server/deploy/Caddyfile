@@ -1,0 +1,19 @@
+{$DOMAIN} {
+	# Only what the app needs. Everything else, including /_synapse/admin, does not exist from outside.
+	@app path /_matrix/client/* /_matrix/media/*
+	handle @app {
+		reverse_proxy synapse:8008
+	}
+	handle {
+		respond 404
+	}
+	request_body {
+		max_size 25MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	# No access log: it would be a record of who connected when and from where.
+}

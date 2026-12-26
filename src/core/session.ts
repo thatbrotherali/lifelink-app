@@ -32,7 +32,8 @@ export interface AccountProvider {
 export type AccountState =
   | { status: 'signed-out' }
   | { status: 'connecting' }
-  | { status: 'signed-in'; address: string }
+  /** `hidden`: the member has not agreed to put the address on their LifeLink card. */
+  | { status: 'signed-in'; address: string; hidden?: boolean }
   | { status: 'error'; messageKey: string };
 
 declareStores('core', { profile: 'standard' });

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { deleteEverything, useT } from '@/core';
+import { deleteEverything, useAccount, useT } from '@/core';
 import { Banner, Button, Dialog } from '@/ui';
 import { Setting } from './Setting';
 
@@ -11,6 +11,7 @@ const restart = () => {
 /** Two separate confirmations. The safe choice is the prominent one at the last step. */
 export function DeleteEverything() {
   const t = useT();
+  const signedIn = useAccount().status === 'signed-in';
   const [step, setStep] = useState<'first' | 'last' | 'busy' | 'failed' | 'partial'>();
   const [parts, setParts] = useState<string[]>([]);
   const close = () => {
@@ -47,6 +48,7 @@ export function DeleteEverything() {
           }
         >
           <p>{t('me.settings.delete.first')}</p>
+          {signedIn && <p>{t('me.settings.delete.account')}</p>}
           <p>{t('me.settings.delete.exportHint')}</p>
         </Dialog>
       )}

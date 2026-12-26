@@ -28,6 +28,8 @@ export interface LifeLinkModule {
   HomeCard?: ComponentType;
   strings: StringTable;
   stores?: StoreDeclarations;
+  /** Names of declared stores that hold keys, passwords or caches. The export file names them but leaves them out. */
+  notExported?: string[];
   /** Runs once after start-up, whether or not the module is opened. May return a clean-up function. */
   start?: () => void | (() => void);
   /** Only for data kept outside declared stores; those are exported automatically. */

@@ -24,6 +24,7 @@ How to build a LifeLink module without touching the shell. `docs/SPEC.md` is bin
 | `HomeCard` | Optional. Render a `<Card>`, or `null` when there is nothing to say. Use `React.lazy` if it needs heavy code: `index.ts` loads at start-up |
 | `strings` | `{ en: { '<id>.key': '…' } }` |
 | `stores` | `{ name: 'standard' \| 'private' }`. Declare every store you use |
+| `notExported` | Names of declared stores that hold keys, passwords or caches. The export names them but leaves them out |
 | `start` | Runs once at start-up, opened or not. For accounts, reminders and similar. Must be quick |
 | `exportData`, `deleteData` | Only for data **outside** declared stores (your own IndexedDB, a server). Declared stores are exported and deleted for you. `deleteData` also runs while the vault is locked |
 
