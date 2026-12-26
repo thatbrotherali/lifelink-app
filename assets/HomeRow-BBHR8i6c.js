@@ -1,0 +1,1 @@
+import{Dt as e,Yt as t,zt as n}from"./index-R2xoyio2.js";import{a}from"./stories-C4teWU-3.js";var i=n();function r(){let n=a(),r=n.status===`ready`?n.news.stories[0]:void 0;return r?i.jsx(e,{icon:t,tint:`news`,title:r.title,detail:r.source,to:`/news/story/${r.id}`}):null}export{r as default};

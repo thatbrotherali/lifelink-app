@@ -1,0 +1,1 @@
+var e={ben:{colour:`moss`},mum:{colour:`sand`},chidi:{colour:`clay`},garden:{colour:`steel`,group:!0},lena:{colour:`ice`},joseph:{colour:`plum`}};export{e as t};
