@@ -45,7 +45,7 @@ export default function Home() {
       </div>
 
       {cards.length > 0 && (
-        <section aria-labelledby="home-today">
+        <section aria-labelledby="home-today" className="home__today">
           <h2 id="home-today" className="home__heading">{t('home.today')}</h2>
           <div className="ll-grid">
             {cards.map((m) => {
