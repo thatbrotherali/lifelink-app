@@ -1,8 +1,10 @@
 /** One signed-in messaging session. Everything that touches matrix-js-sdk starts here. */
+import './polyfill';
 import {
   ClientEvent, EventType, HttpApiEvent, MatrixClient, MatrixEventEvent, MsgType, PendingEventOrdering, ReceiptType, RoomEvent, RoomStateEvent,
   type MatrixEvent, type Room, type TimelineEvents,
 } from 'matrix-js-sdk';
+import { CryptoEvent } from 'matrix-js-sdk/lib/crypto-api/index.js';
 import { formatDate, session, t } from '@/core';
 import { platform } from '@/platform';
 import { updateAccount, type Account, type Secrets } from '../account';
@@ -126,6 +128,7 @@ export class Messaging {
     client.on(MatrixEventEvent.Decrypted, changed);
     client.on(ClientEvent.AccountData, changed);
     client.on(ClientEvent.DeleteRoom, changed);
+    client.on(CryptoEvent.UserTrustStatusChanged, changed);
     client.on(HttpApiEvent.SessionLoggedOut, () => this.hooks.onSessionEnded());
     const stopName = session.subscribe(() => void this.publishName());
     const stopNet = platform.network.subscribe(() => {
@@ -137,7 +140,7 @@ export class Messaging {
   }
 
   /** Many events arrive at once; the screens are told once per moment. */
-  private changed(): void {
+  changed(): void {
     if (this.pending || this.closed) return;
     this.pending = true;
     setTimeout(() => {

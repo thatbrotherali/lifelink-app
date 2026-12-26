@@ -46,6 +46,8 @@ export function Composer({ messaging, roomId, plainAllowed, replyTo, onReplied }
     if (busy || (!words && !file)) return;
     setBusy(true);
     setError(undefined);
+    // Emptied at once: the member may already be typing the next message while this one is saved.
+    write('');
     try {
       let ready: OutgoingFile | undefined;
       if (file) {
@@ -61,12 +63,12 @@ export function Composer({ messaging, roomId, plainAllowed, replyTo, onReplied }
       await messaging.outbox.add({
         roomId, ...(words ? { text: words } : {}), ...(ready ? { file: ready } : {}), ...(replyTo ? { replyTo: replyTo.id } : {}), ...(plainAllowed ? { plainAllowed } : {}),
       });
-      write('');
       setFile(undefined);
       setOriginal(false);
       onReplied();
     } catch (e) {
-      setError(errorText(e)); // What was written stays in the field.
+      setError(errorText(e));
+      write([words, drafts.get(roomId)].filter(Boolean).join('\n')); // Nothing that was written is lost.
     }
     setBusy(false);
     field.current?.focus();
