@@ -1,6 +1,6 @@
 import { buildContactCode, useAccount, useProfile, useT } from '@/core';
 import { RingsMark } from '@/ui';
-import { ContactQr } from './ContactQr';
+import { QrCode } from '@/ui/qr/QrCode';
 import './me.css';
 
 export function useContactCode(): string {
@@ -25,7 +25,7 @@ export function LifeLinkCard({ large }: { large?: boolean }) {
         <p className="me-card__code"><span>{t('me.card.code')}</span><strong>{profile.contactCode}</strong></p>
         <p className="me-card__declared"><strong>{t('me.card.selfDeclared')}.</strong> {t('me.card.selfDeclaredDetail')}</p>
       </div>
-      <ContactQr text={text} label={t('me.card.qr', { name: profile.name, code: profile.contactCode })} />
+      <QrCode className="me-qr" text={text} label={t('me.card.qr', { name: profile.name, code: profile.contactCode })} />
     </div>
   );
 }

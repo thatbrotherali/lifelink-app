@@ -132,32 +132,9 @@
 .learn-lesson__nav > * { flex: 1 1 8rem; max-width: 20rem; }
 
 /* Files */
-.learn-drop { display: grid; gap: var(--s3); justify-items: start; padding: var(--s5); border: 2px dashed var(--control-line); border-radius: var(--r-panel); }
 .learn-files.ll-card--flush .ll-card__head { padding: var(--s4) var(--s4) 0; }
 .learn-contents { padding-inline-start: 0; list-style: none; border-block-start: 2px solid var(--control-line); }
 .learn-contents li { border-block-end: 1px solid var(--line); }
 .learn-contents a { display: flex; align-items: center; min-height: var(--target); padding: var(--s2) var(--s1); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .learn-contents a:hover { text-decoration: underline; }
 .learn-contents a[aria-current] { font-weight: 700; color: var(--accent); }
-
-/* Text from a member's own file. Only plain elements arrive here, never the file's own styles. */
-.learn-reader { max-width: 46rem; }
-.learn-doc { font-size: 1.0625rem; line-height: 1.65; overflow-wrap: break-word; }
-.learn-doc :where(p, ul, ol, dl, table, pre, figure, blockquote, details, hr) { margin-block: 0 var(--s4); }
-.learn-doc :where(h2, h3, h4, h5, h6) { margin-block: var(--s5) var(--s2); }
-.learn-doc h2 { font-size: var(--text-xl); }
-.learn-doc h3 { font-size: var(--text-l); }
-.learn-doc [id], .learn-doc [tabindex] { scroll-margin-block-start: 76px; }
-.learn-doc [tabindex='-1']:focus { outline: none; }
-.learn-doc img { max-width: 100%; height: auto; border-radius: 4px; }
-/* Transparent drawings are nearly always made for white paper. */
-:root[data-theme='dark'] .learn-doc img { background: #fff; }
-.learn-doc img:not([src]) { display: none; }
-.learn-doc table, .learn-doc pre { display: block; max-width: 100%; overflow-x: auto; }
-.learn-doc table { border-collapse: collapse; }
-.learn-doc :where(th, td) { padding: var(--s2) var(--s3); border: 1px solid var(--line); text-align: start; vertical-align: top; }
-.learn-doc pre { padding: var(--s3); border-radius: var(--r-control); background: var(--surface-2); }
-.learn-doc blockquote { margin-inline: 0; padding-inline-start: var(--s4); border-inline-start: 3px solid var(--control-line); }
-.learn-doc figcaption { color: var(--ink-2); font-size: var(--text-s); }
-.learn-doc summary { min-height: 44px; font-weight: 650; }
-.learn-doc a:not([href]) { color: inherit; text-decoration: none; }

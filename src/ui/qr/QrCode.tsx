@@ -2,7 +2,7 @@ import { create } from 'qrcode';
 import { useMemo } from 'react';
 
 /** Always dark on white, with a quiet border, because many scanners fail on inverted codes. */
-export function ContactQr({ text, label }: { text: string; label: string }) {
+export function QrCode({ text, label, className }: { text: string; label: string; className?: string }) {
   const { size, path } = useMemo(() => {
     const { modules } = create(text, { errorCorrectionLevel: 'M' });
     let d = '';
@@ -12,7 +12,7 @@ export function ContactQr({ text, label }: { text: string; label: string }) {
   }, [text]);
   return (
     <svg
-      className="me-qr"
+      className={className}
       role="img"
       aria-label={label}
       viewBox={`-4 -4 ${size + 8} ${size + 8}`}

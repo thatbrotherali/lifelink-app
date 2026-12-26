@@ -1,16 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { LifeLinkModule } from '@/core';
 import { useModuleInTests } from '@/test';
-import { cartridge, epub, honestBook, hostileBook, png } from '../../../../tests/fixtures/books';
-import { makeZip, type ZipInput } from '../../../../tests/fixtures/zip';
-import learn from '../index';
-import { books, pageKey, pages, pictures, removeBook, removeUnfinished } from '../library';
+import { cartridge, epub, honestBook, hostileBook, png } from '../../../tests/fixtures/books';
+import { makeZip, type ZipInput } from '../../../tests/fixtures/zip';
 import { cleanStored, resolvePath } from './clean';
 import { ImportError, LIMITS } from './errors';
-import { openFile } from './openFile';
+import { createLibrary, pageKey } from './library';
+import { openFile as openInto, type ImportOptions } from './openFile';
 import { readPicture } from './picture';
 import { openZip } from './zip';
 
-useModuleInTests(learn);
+// The reader must not know the modules, so this one exists only here.
+useModuleInTests({ id: 'learn', nameKey: 'learn.x', strings: { en: {} }, stores: { files: 'standard', pages: 'standard', pictures: 'standard' } } as unknown as LifeLinkModule);
+const library = createLibrary('learn', '/learn/file');
+const { books, pages, pictures, removeBook, removeUnfinished } = library;
+const openFile = (file: File, options?: ImportOptions) => openInto(library, file, options);
 
 const fileOf = (files: ZipInput[], name = 'test.epub') => new File([makeZip(files)], name);
 const problemOf = (work: Promise<unknown>) => work.then(() => 'opened', (e: unknown) => (e instanceof ImportError ? e.code : `other: ${String(e)}`));

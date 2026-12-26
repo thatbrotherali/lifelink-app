@@ -1,10 +1,11 @@
 import { ImageUp, QrCode } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useT } from '@/core';
-import { Banner, Button, Dialog, TextField } from '@/ui';
+import { Button, TextField } from '@/ui';
+import { readPicture } from '@/ui/qr/read';
+import { Scanner } from '@/ui/qr/Scanner';
 import { useErrorText } from '../common';
 import { domainOf, parsePerson } from '../lib/address';
-import { createReader, readPicture } from '../lib/qr';
 import type { Messaging } from '../live/messaging';
 
 export interface Found {
@@ -65,52 +66,11 @@ export function PersonField({ messaging, action, primary, onFound }: { messaging
       </div>
       {scanning && (
         <Scanner
+          title={t('messages.new.scanTitle')} body={t('messages.new.scanBody')} denied={errorText('camera-denied')} picture={t('messages.call.yourPicture')}
           onClose={() => setScanning(false)}
           onCode={(code) => { setScanning(false); setText(code); void find(code); }}
         />
       )}
     </div>
-  );
-}
-
-function Scanner({ onCode, onClose }: { onCode: (code: string) => void; onClose: () => void }) {
-  const t = useT();
-  const errorText = useErrorText();
-  const video = useRef<HTMLVideoElement>(null);
-  const [failed, setFailed] = useState(false);
-  const report = useRef(onCode);
-  useEffect(() => { report.current = onCode; });
-  useEffect(() => {
-    let live = true;
-    let stream: MediaStream | undefined;
-    const run = async () => {
-      const found = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-      stream = found;
-      if (!live) return found.getTracks().forEach((x) => x.stop());
-      const el = video.current!;
-      el.srcObject = found;
-      await el.play();
-      const read = await createReader();
-      while (live) {
-        const code = await read(el);
-        if (code?.toLowerCase().startsWith('lifelink:') && live) return report.current(code);
-        await new Promise((next) => setTimeout(next, 200));
-      }
-    };
-    run().catch(() => live && setFailed(true));
-    return () => {
-      live = false;
-      stream?.getTracks().forEach((x) => x.stop());
-    };
-  }, []);
-  return (
-    <Dialog title={t('messages.new.scanTitle')} onClose={onClose} actions={<Button onClick={onClose}>{t('common.cancel')}</Button>}>
-      {failed ? <Banner tone="warn" live>{errorText('camera-denied')}</Banner> : (
-        <>
-          <p>{t('messages.new.scanBody')}</p>
-          <video ref={video} className="messages-scan" muted playsInline aria-label={t('messages.call.yourPicture')} />
-        </>
-      )}
-    </Dialog>
   );
 }

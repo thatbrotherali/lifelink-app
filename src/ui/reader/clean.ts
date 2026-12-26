@@ -7,7 +7,7 @@
  * "?go=<number>" links inside LifeLink, which show who the member is going to first.
  */
 import DOMPurify, { type Config } from 'dompurify';
-import type { Omitted, Page } from '../library';
+import type { Omitted, Page } from './library';
 import { webAddress } from './parse';
 
 const CONFIG: Config = {
@@ -22,7 +22,7 @@ const CONFIG: Config = {
   ADD_URI_SAFE_ATTR: ['colspan', 'rowspan', 'scope', 'lang', 'dir', 'start', 'reversed', 'data-picture'],
   ALLOW_DATA_ATTR: false,
   ALLOW_ARIA_ATTR: false,
-  ALLOWED_URI_REGEXP: /^#\/learn\/file\/[\w-]+\/\d+(?:\?(?:at=p-[\w-]+|go=\d+))?$/,
+  ALLOWED_URI_REGEXP: /^#\/(?:learn\/file|create\/book)\/[\w-]+\/\d+(?:\?(?:at=p-[\w-]+|go=\d+))?$/,
   // Contents of these are dropped, not kept as loose text.
   ADD_FORBID_CONTENTS: ['object', 'select', 'textarea', 'button'],
   SANITIZE_DOM: true,
@@ -32,6 +32,8 @@ export const cleanStored = (html: string): string => DOMPurify.sanitize(html, CO
 
 export interface PageContext {
   book: string;
+  /** The library's address, such as "/learn/file". */
+  base: string;
   /** Finds a page of this file by its full path inside the zip. */
   pageAt(path: string): number | undefined;
   /** Number of a picture that can be shown, or undefined. */
@@ -72,7 +74,7 @@ export async function cleanPage(source: Document, from: string, context: PageCon
   const body = doc.body;
   for (const child of [...(source.body?.childNodes ?? [])]) body.append(doc.importNode(child, true));
   const links: string[] = [];
-  const page = (n: number, query = '') => `#/learn/file/${context.book}/${n + 1}${query}`;
+  const page = (n: number, query = '') => `#${context.base}/${context.book}/${n + 1}${query}`;
 
   for (const e of body.querySelectorAll('script, style, noscript, template, link, meta, base, head, title')) e.remove();
   for (const e of body.querySelectorAll('math')) {

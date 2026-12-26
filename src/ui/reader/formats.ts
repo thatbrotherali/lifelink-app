@@ -1,5 +1,5 @@
 /** Finds the pages, their order and the file's own details in each supported kind of file. */
-import type { FileDetails, FileFormat } from '../library';
+import type { FileDetails, FileFormat } from './library';
 import { resolvePath } from './clean';
 import { ImportError, LIMITS } from './errors';
 import { all, childrenOf, licenceIn, line, parsePage, parseXml, webAddress } from './parse';
