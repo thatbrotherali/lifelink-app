@@ -95,5 +95,148 @@
     "signIn": "unknown",
     "checked": "2026-12-26",
     "notices": []
+  },
+  {
+    "id": "oak",
+    "name": "Oak National Academy",
+    "url": "https://www.thenational.academy/",
+    "adapter": "link",
+    "licence": {
+      "name": "Open Government Licence v3.0",
+      "url": "https://support.thenational.academy/a-guide-to-our-website-licensing",
+      "note": "For lessons published since September 2022. Material from others has its own terms, and a lesson that uses it may ask for a free sign-in and open only in the United Kingdom."
+    },
+    "attribution": "Oak National Academy, licensed under Open Government Licence v3.0",
+    "country": "United Kingdom",
+    "language": "English",
+    "cost": "free",
+    "signIn": "none-seen",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "bccampus",
+    "name": "BCcampus Open Textbooks",
+    "url": "https://opentextbc.ca/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Read on the books in this list. A few pictures have their own terms."
+    },
+    "attribution": "The authors named on each book, published by BCcampus",
+    "country": "Canada",
+    "language": "English",
+    "cost": "free",
+    "signIn": "not-needed",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "openstax",
+    "name": "OpenStax (Rice University)",
+    "url": "https://openstax.org/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY-NC-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "note": "Not for commercial use. The books may not be used to train or feed AI without permission."
+    },
+    "attribution": "OpenStax, Rice University. Access for free at openstax.org",
+    "country": "United States",
+    "language": "English",
+    "cost": "free",
+    "signIn": "not-needed",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "nasa-space-place",
+    "name": "NASA Space Place",
+    "url": "https://spaceplace.nasa.gov/",
+    "adapter": "link",
+    "licence": {
+      "name": "Mostly free of copyright in the United States",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "note": "Material from others is marked. NASA's logos are protected."
+    },
+    "attribution": "NASA Space Place",
+    "country": "United States",
+    "language": "English",
+    "cost": "free",
+    "signIn": "not-needed",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "storybooks-canada",
+    "name": "Storybooks Canada",
+    "url": "https://storybookscanada.ca/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "The stories come from African Storybook. Each names its own writer and illustrator."
+    },
+    "attribution": "Storybooks Canada and African Storybook, with the writers and illustrators named on each story",
+    "country": null,
+    "language": "English",
+    "cost": "free",
+    "signIn": "none-seen",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "mdn",
+    "name": "MDN Web Docs (Mozilla)",
+    "url": "https://developer.mozilla.org/",
+    "adapter": "link",
+    "licence": {
+      "name": "Creative Commons",
+      "url": "https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "note": "The page says Creative Commons without naming which licence. We have not read the licence page."
+    },
+    "attribution": "Mozilla contributors",
+    "country": null,
+    "language": "English",
+    "cost": "free",
+    "signIn": "not-needed",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "cs-field-guide",
+    "name": "Computer Science Field Guide (University of Canterbury)",
+    "url": "https://www.csfieldguide.org.nz/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "attribution": "Computer Science Field Guide, University of Canterbury",
+    "country": "New Zealand",
+    "language": "English",
+    "cost": "free",
+    "signIn": "not-needed",
+    "checked": "2026-12-27",
+    "notices": []
+  },
+  {
+    "id": "our-world-in-data",
+    "name": "Our World in Data",
+    "url": "https://ourworldindata.org/",
+    "adapter": "link",
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Covers their own articles and charts. Data from others keeps its own terms."
+    },
+    "attribution": "Our World in Data, with the writers named on each article",
+    "country": null,
+    "language": "English",
+    "cost": "free",
+    "signIn": "not-needed",
+    "checked": "2026-12-27",
+    "notices": []
   }
 ]
