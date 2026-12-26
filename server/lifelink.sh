@@ -123,7 +123,7 @@ sys.exit(not (flows and all("m.login.registration_token" in f["stages"] for f in
 
   # Only these ports may listen to the world.
   extra=$(ss -Hltnu | awk '{print $5}' | grep -vE '^(127\.|\[::1\]|\[::ffff:127\.|169\.254\.|\[?fe80:)|%(lo|docker|br-)' | sed 's/.*://' | sort -un |
-    grep -vxE "80|443|3478|68|546|$(sshd -T 2>/dev/null | awk '$1 == "port" {print $2}' | paste -sd'|')" | awk '$1 < 49160 || $1 > 49260' | paste -sd' ') || true
+    grep -vxE "80|443|3478|68|546|$(sshd_rules | awk '$1 == "port" {print $2}' | paste -sd'|')" | awk '$1 < 49160 || $1 > 49260' | paste -sd' ') || true
   if [ -z "$extra" ]; then ok 'No other program on this server listens to the internet.'; else
     say "--    Other programs listen on port $extra. The firewall blocks them, unless Docker runs them. Did you install something?"
   fi

@@ -96,7 +96,7 @@ key_works_for() {
   [ -z "$(find "$home" "$home/.ssh" "$file" -maxdepth 0 -perm /022 2>/dev/null)" ] || return 1
   grep -E '^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp(256|384|521)|sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com) ' "$file" |
     ssh-keygen -l -f - >/dev/null 2>&1 || return 1
-  rules=$(sshd -T -C "user=$user,host=localhost,addr=127.0.0.1" 2>/dev/null) || return 1
+  rules=$(sshd_rules -C "user=$user,host=localhost,addr=127.0.0.1") || return 1
   grep -qx 'pubkeyauthentication yes' <<<"$rules" || return 1
   grep -q '^authorizedkeysfile .*\.ssh/authorized_keys' <<<"$rules" || return 1
   [ "$user" != root ] || ! grep -qx 'permitrootlogin no' <<<"$rules"
@@ -136,7 +136,7 @@ firewall() {
   local port rule=allow
   [ -e "$R/etc/ssh/sshd_config.d/00-lifelink.conf" ] || rule=limit # Passwords possible: slow down guessing.
   # Whatever port SSH really uses, and the one of this very connection, must stay open.
-  for port in 22 $(sshd -T 2>/dev/null | awk '$1 == "port" {print $2}') $(awk '{print $4}' <<<"${SSH_CONNECTION:-}"); do
+  for port in 22 $(sshd_rules | awk '$1 == "port" {print $2}') $(awk '{print $4}' <<<"${SSH_CONNECTION:-}"); do
     ufw $rule "$port/tcp" >/dev/null
   done
   for port in 80/tcp 443/tcp 443/udp 3478/tcp 3478/udp $RELAY_PORTS/udp; do ufw allow "$port" >/dev/null; done

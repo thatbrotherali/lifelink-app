@@ -62,15 +62,15 @@ admin() { as_service node "$APP/server/admin.mjs" "$@" --dir "$DATA"; }
 
 is_private() { [[ $1 =~ ^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2[0-9]|3[01])\.|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.) ]]; }
 own_addresses() { ip -"$1" -o addr show scope global 2>/dev/null | awk '$2 !~ /^(docker|br-|veth)/ {sub("/.*", "", $4); print $4}'; }
-own_route() { ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -n 1; }
+own_route() { ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -n 1 || true; }
 # Asks the real name server, because /etc/hosts and remembered answers often say something else on the server itself.
 lookup() {
   local upstream
-  upstream=$(awk '/^nameserver/ {print $2; exit}' "$R/run/systemd/resolve/resolv.conf" 2>/dev/null)
-  dig ${upstream:+@"$upstream"} +short +time=3 +tries=2 "$1" "$(setting DOMAIN)" 2>/dev/null
+  upstream=$(awk '/^nameserver/ {print $2; exit}' "$R/run/systemd/resolve/resolv.conf" 2>/dev/null) || true
+  dig ${upstream:+@"$upstream"} +short +time=3 +tries=2 "$1" "$(setting DOMAIN)" 2>/dev/null || true
 }
-dns_ipv4() { lookup A | grep -E '^[0-9]+(\.[0-9]+){3}$' | sort -u; }
-dns_ipv6() { lookup AAAA | grep -E '^[0-9a-fA-F:]+$' | grep : | sort -u; }
+dns_ipv4() { lookup A | { grep -E '^[0-9]+(\.[0-9]+){3}$' || true; } | sort -u; }
+dns_ipv6() { lookup AAAA | { grep -E '^[0-9a-fA-F:]*:[0-9a-fA-F:]*$' || true; } | sort -u; }
 
 # Finds out whether the name leads here, by itself and without asking any other company. Sets DNS_STATE:
 #   here | nat | none | elsewhere | ipv6 | unproven      and DNS_ADDRESS
@@ -137,5 +137,7 @@ all_running() {
   for s in postgres synapse caddy coturn; do running "$s" || return 1; done
 }
 healthy() { all_running && api_answers; }
+# The SSH settings that really apply. The folder is missing until the first login since the last start, and sshd wants it.
+sshd_rules() { mkdir -p "$R/run/sshd" && sshd -T "$@" 2>/dev/null; }
 installed() { [ -e "$STATE/installed" ]; }
 need_installed() { installed || die "the server is not finished yet. See how far it is: lifelink status"; }
