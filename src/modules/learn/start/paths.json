@@ -1,0 +1,313 @@
+{
+  "language": {
+    "1": {
+      "adult": [
+        "bcc-reads-1",
+        "sbc-level-1"
+      ],
+      "young": [
+        "sbc-level-1",
+        "african-storybook"
+      ]
+    },
+    "2": {
+      "adult": [
+        "bcc-reads-3",
+        "sbc-level-3"
+      ],
+      "young": [
+        "sbc-level-3",
+        "oak-sentences"
+      ]
+    },
+    "3": {
+      "adult": [
+        "bcc-reads-5",
+        "ol-everyday-english-1"
+      ],
+      "young": [
+        "oak-word-origins"
+      ]
+    },
+    "4": {
+      "adult": [
+        "ol-everyday-english-2",
+        "oak-history-of-language"
+      ],
+      "young": [
+        "oak-history-of-language"
+      ]
+    },
+    "5": {
+      "adult": [
+        "ol-english-skills-learning",
+        "ol-start-writing-fiction"
+      ],
+      "young": [
+        "oak-reading-viewpoints",
+        "ol-start-writing-fiction"
+      ]
+    },
+    "6": {
+      "adult": [
+        "os-writing-guide",
+        "ol-approaching-poetry"
+      ],
+      "young": [
+        "os-writing-guide",
+        "ol-approaching-poetry"
+      ]
+    }
+  },
+  "maths": {
+    "1": {
+      "adult": [
+        "bcc-counting"
+      ],
+      "young": [
+        "oak-counting-to-100"
+      ]
+    },
+    "2": {
+      "adult": [
+        "bcc-multiplication",
+        "bcc-maths-book-3"
+      ],
+      "young": [
+        "oak-column-addition",
+        "oak-unit-fractions"
+      ]
+    },
+    "3": {
+      "adult": [
+        "bcc-fractions",
+        "ol-succeed-maths-1",
+        "ol-everyday-maths-1"
+      ],
+      "young": [
+        "oak-tenths"
+      ]
+    },
+    "4": {
+      "adult": [
+        "os-prealgebra",
+        "ol-everyday-maths-2",
+        "oak-percentages"
+      ],
+      "young": [
+        "oak-percentages",
+        "os-prealgebra"
+      ]
+    },
+    "5": {
+      "adult": [
+        "ol-introduction-algebra",
+        "os-elementary-algebra"
+      ],
+      "young": [
+        "oak-expressions-formulae",
+        "ol-introduction-algebra"
+      ]
+    },
+    "6": {
+      "adult": [
+        "os-college-algebra"
+      ],
+      "young": [
+        "os-college-algebra"
+      ]
+    }
+  },
+  "science": {
+    "1": {
+      "adult": [
+        "oak-body-parts",
+        "nasa-all-about-earth"
+      ],
+      "young": [
+        "oak-body-parts",
+        "oak-grouping-animals"
+      ]
+    },
+    "2": {
+      "adult": [
+        "nasa-all-about-earth",
+        "oak-plants"
+      ],
+      "young": [
+        "oak-plants",
+        "oak-forces-magnets"
+      ]
+    },
+    "3": {
+      "adult": [
+        "nasa-blue-sky",
+        "nasa-what-is-a-planet",
+        "oak-materials"
+      ],
+      "young": [
+        "oak-materials",
+        "nasa-blue-sky",
+        "nasa-what-is-a-planet"
+      ]
+    },
+    "4": {
+      "adult": [
+        "ol-understanding-experiments",
+        "oak-atoms"
+      ],
+      "young": [
+        "oak-atoms",
+        "ol-understanding-experiments"
+      ]
+    },
+    "5": {
+      "adult": [
+        "ol-discovering-chemistry",
+        "ol-galaxies-stars-planets"
+      ],
+      "young": [
+        "oak-evolution",
+        "ol-galaxies-stars-planets"
+      ]
+    },
+    "6": {
+      "adult": [
+        "os-concepts-biology",
+        "ol-restless-universe"
+      ],
+      "young": [
+        "os-concepts-biology",
+        "ol-restless-universe"
+      ]
+    }
+  },
+  "world": {
+    "1": {
+      "adult": [
+        "oak-continents-oceans",
+        "oak-read-maps"
+      ],
+      "young": [
+        "oak-continents-oceans",
+        "oak-read-maps"
+      ]
+    },
+    "2": {
+      "adult": [
+        "oak-ancient-egypt",
+        "oak-settlements"
+      ],
+      "young": [
+        "oak-ancient-egypt",
+        "oak-settlements"
+      ]
+    },
+    "3": {
+      "adult": [
+        "oak-baghdad",
+        "ol-you-and-your-world"
+      ],
+      "young": [
+        "oak-baghdad"
+      ]
+    },
+    "4": {
+      "adult": [
+        "ol-you-and-your-world",
+        "oak-life-around-the-world"
+      ],
+      "young": [
+        "oak-life-around-the-world",
+        "ol-you-and-your-world"
+      ]
+    },
+    "5": {
+      "adult": [
+        "owid-population",
+        "ol-herodotus",
+        "oak-industrial-revolution"
+      ],
+      "young": [
+        "oak-industrial-revolution",
+        "owid-population"
+      ]
+    },
+    "6": {
+      "adult": [
+        "os-world-history-2",
+        "ol-what-is-politics",
+        "ol-early-modern-europe"
+      ],
+      "young": [
+        "os-world-history-2",
+        "ol-what-is-politics",
+        "ol-early-modern-europe"
+      ]
+    }
+  },
+  "digital": {
+    "1": {
+      "adult": [
+        "course:digital-basics",
+        "qld-phone-basics"
+      ],
+      "young": [
+        "course:digital-basics",
+        "oak-digital-writing"
+      ]
+    },
+    "2": {
+      "adult": [
+        "course:digital-basics",
+        "qld-using-email"
+      ],
+      "young": [
+        "course:digital-basics",
+        "oak-computer-networks"
+      ]
+    },
+    "3": {
+      "adult": [
+        "ol-digital-skills",
+        "oak-web-search"
+      ],
+      "young": [
+        "oak-web-search"
+      ]
+    },
+    "4": {
+      "adult": [
+        "ol-cyber-security",
+        "oak-ai-tools"
+      ],
+      "young": [
+        "oak-ai-tools",
+        "ol-cyber-security"
+      ]
+    },
+    "5": {
+      "adult": [
+        "ol-computer-systems",
+        "mdn-how-the-web-works"
+      ],
+      "young": [
+        "oak-cybersecurity",
+        "oak-web-pages",
+        "mdn-how-the-web-works"
+      ]
+    },
+    "6": {
+      "adult": [
+        "os-computer-science",
+        "csfg-images-colours",
+        "mdn-first-website"
+      ],
+      "young": [
+        "csfg-images-colours",
+        "os-computer-science",
+        "mdn-first-website"
+      ]
+    }
+  }
+}

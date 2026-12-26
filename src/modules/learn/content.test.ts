@@ -49,6 +49,7 @@ describe('catalogue', () => {
       expect(['opened', 'listing']).toContain(e.evidence);
       expect(e.topics.length > 0 && e.topics.every((x) => TOPICS.includes(x)), `${e.id}: topics`).toBe(true);
       expect(e.title && e.summary && e.outcomes.length > 0, e.id).toBeTruthy();
+      expect([undefined, 'adults'], e.id).toContain(e.audience);
       expect(e.minutes === null || e.minutes > 0, e.id).toBe(true);
     }
   });
@@ -85,7 +86,9 @@ describe('search', () => {
     expect(find({ text: 'SCAM' })).toContain('link:es-online-scams');
     expect(find({ text: 'scam' })).toContain('carried:digital-basics');
     expect(find({ text: 'wifi' })).toContain('link:bc-wi-fi-and-mobile-networks');
-    expect(find({ text: 'maths' })).toEqual(['link:ol-everyday-maths-1', 'link:ol-everyday-maths-2']);
+    expect(find({ text: 'everyday maths' }).slice(0, 2)).toEqual(['link:ol-everyday-maths-1', 'link:ol-everyday-maths-2']);
+    expect(find({ text: 'chemistry' })).toContain('link:ol-discovering-chemistry');
+    expect(find({ topic: 'world' })).toContain('link:os-world-history-2');
     expect(find({ text: 'zzz' })).toEqual([]);
     expect(find({ offline: true })).toEqual(['carried:digital-basics']);
     expect(find({ noSignIn: true })).not.toContain('link:es-online-scams');

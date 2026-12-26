@@ -180,7 +180,8 @@
       "Make video calls more safely"
     ],
     "keywords": "zoom whatsapp facetime family",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "ol-digital-skills",
@@ -219,7 +220,8 @@
       "Know what to do about one"
     ],
     "keywords": "fraud cheat phishing money",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "es-staying-safer-online",
@@ -237,7 +239,8 @@
       "Take simple steps to be safer online"
     ],
     "keywords": "privacy password security",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "bc-identifying-and-avoiding-scams",
@@ -312,7 +315,8 @@
       "Read, write and speak with more confidence"
     ],
     "keywords": "literacy spelling grammar writing speaking",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "ol-everyday-english-2",
@@ -330,7 +334,8 @@
       "Take your everyday English further"
     ],
     "keywords": "literacy spelling grammar writing speaking",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "african-storybook",
@@ -366,7 +371,8 @@
       "Use numbers with more confidence in daily life"
     ],
     "keywords": "numbers arithmetic mathematics fractions",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "ol-everyday-maths-2",
@@ -384,7 +390,8 @@
       "Take your everyday maths further"
     ],
     "keywords": "numbers arithmetic mathematics fractions",
-    "evidence": "listing"
+    "evidence": "listing",
+    "audience": "adults"
   },
   {
     "id": "ol-academy-of-money",
@@ -549,5 +556,1290 @@
     ],
     "keywords": "government forms",
     "evidence": "listing"
+  },
+  {
+    "id": "bcc-counting",
+    "provider": "bccampus",
+    "title": "Counting",
+    "url": "https://opentextbc.ca/alfm1/chapter/counting/",
+    "topics": [
+      "maths"
+    ],
+    "kind": "lesson",
+    "level": "beginner",
+    "minutes": null,
+    "summary": "The first lesson of a maths book for adults who are starting again. It has practice and answers.",
+    "outcomes": [
+      "Read and write the numbers from zero to ten",
+      "Count a group of things"
+    ],
+    "keywords": "numbers numerals basic start",
+    "evidence": "opened",
+    "audience": "adults"
+  },
+  {
+    "id": "bcc-multiplication",
+    "provider": "bccampus",
+    "title": "Introduction and multiplication facts",
+    "url": "https://opentextbc.ca/alfm2/chapter/introduction-and-multiplication-facts/",
+    "topics": [
+      "maths"
+    ],
+    "kind": "lesson",
+    "level": "beginner",
+    "minutes": null,
+    "summary": "The start of multiplying, from the second book in a maths series for adults.",
+    "outcomes": [
+      "See what multiplying means",
+      "Begin learning the times tables"
+    ],
+    "keywords": "times tables multiply numbers",
+    "evidence": "listing",
+    "audience": "adults"
+  },
+  {
+    "id": "bcc-maths-book-3",
+    "provider": "bccampus",
+    "title": "Adult Literacy Fundamental Mathematics: Book 3",
+    "url": "https://opentextbc.ca/alfm3/",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "A free book for adults on multiplying, dividing, giving change and measuring. It was made in Canada.",
+    "outcomes": [
+      "Multiply and divide larger numbers",
+      "Work out change and compare prices",
+      "Use metric measures"
+    ],
+    "keywords": "times tables division money measuring area",
+    "evidence": "opened",
+    "audience": "adults"
+  },
+  {
+    "id": "bcc-fractions",
+    "provider": "bccampus",
+    "title": "Introducing common fractions",
+    "url": "https://opentextbc.ca/alfm5/chapter/introduction-to-common-fractions/",
+    "topics": [
+      "maths"
+    ],
+    "kind": "lesson",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "What the two numbers in a fraction mean, with everyday uses and a test you mark yourself.",
+    "outcomes": [
+      "Read and write fractions",
+      "Say which of two fractions is bigger"
+    ],
+    "keywords": "half quarter numerator denominator",
+    "evidence": "opened",
+    "audience": "adults"
+  },
+  {
+    "id": "oak-counting-to-100",
+    "provider": "oak",
+    "title": "Pattern in counting from 20 to 100",
+    "url": "https://www.thenational.academy/pupils/programmes/maths-primary-year-1/units/pattern-in-counting-from-20-to-100/lessons",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Five short lessons on counting past 20, forwards and backwards.",
+    "outcomes": [
+      "Count to 100 and back",
+      "Find missing numbers"
+    ],
+    "keywords": "numbers tens count",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-column-addition",
+    "provider": "oak",
+    "title": "Column addition",
+    "url": "https://www.thenational.academy/pupils/programmes/maths-primary-year-3/units/column-addition/lessons",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Ten lessons on adding numbers by writing them one under the other.",
+    "outcomes": [
+      "Set out an addition in columns",
+      "Carry over when a column passes nine"
+    ],
+    "keywords": "adding sums plus carrying regrouping",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-unit-fractions",
+    "provider": "oak",
+    "title": "Unit fractions as part of a whole",
+    "url": "https://www.thenational.academy/pupils/programmes/maths-primary-year-3/units/unit-fractions-as-part-of-a-whole/lessons",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "First lessons on fractions with a one on top, such as a half or a third.",
+    "outcomes": [
+      "See a fraction as one equal part of something"
+    ],
+    "keywords": "half third quarter parts",
+    "evidence": "listing"
+  },
+  {
+    "id": "oak-tenths",
+    "provider": "oak",
+    "title": "Tenths and decimal numbers",
+    "url": "https://www.thenational.academy/pupils/programmes/maths-primary-year-5/units/understand-tenths-as-part-of-a-whole-represent-and-calculate-mentally/lessons",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Five lessons that link tenths of a whole with the first place after the decimal point.",
+    "outcomes": [
+      "Write tenths as a decimal",
+      "Put decimal numbers in order"
+    ],
+    "keywords": "decimals point fractions",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-percentages",
+    "provider": "oak",
+    "title": "Percentages and proportion",
+    "url": "https://www.thenational.academy/pupils/programmes/maths-secondary-year-8/units/understanding-multiplicative-relationships-percentages-and-proportionality/lessons",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "Sixteen lessons for school pupils on percentages and on amounts that grow or shrink together.",
+    "outcomes": [
+      "Raise or lower an amount by a percentage",
+      "Find the amount you started with",
+      "Solve problems about proportion"
+    ],
+    "keywords": "percent discount increase ratio",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-expressions-formulae",
+    "provider": "oak",
+    "title": "Expressions and formulae",
+    "url": "https://www.thenational.academy/pupils/programmes/maths-secondary-year-9/units/expressions-and-formulae/lessons",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Twelve lessons for school pupils on working with letters in place of numbers.",
+    "outcomes": [
+      "Multiply out brackets",
+      "Rearrange a formula"
+    ],
+    "keywords": "algebra equations brackets",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-succeed-maths-1",
+    "provider": "openlearn",
+    "title": "Succeed with maths: part 1",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/succeed-maths-part-1/content-section-0",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 1440,
+    "summary": "For people who find maths confusing. It builds up slowly with examples from daily life.",
+    "outcomes": [
+      "Use percentages and fractions in daily life",
+      "Work with negative numbers",
+      "Get more from a calculator"
+    ],
+    "keywords": "numbers confidence percent fractions negative",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-introduction-algebra",
+    "provider": "openlearn",
+    "title": "Introduction to algebra",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/introduction-algebra/content-section-0",
+    "topics": [
+      "maths"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 960,
+    "summary": "How letters stand for numbers, and how to use and tidy up formulas.",
+    "outcomes": [
+      "Collect like terms",
+      "Multiply out brackets",
+      "Solve simple equations"
+    ],
+    "keywords": "equations formula letters brackets",
+    "evidence": "opened"
+  },
+  {
+    "id": "os-prealgebra",
+    "provider": "openstax",
+    "title": "Prealgebra: whole numbers",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/1-introduction",
+    "topics": [
+      "maths"
+    ],
+    "kind": "lesson",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "The opening chapter of a free textbook that leads from whole numbers towards algebra.",
+    "outcomes": [
+      "Be sure of the four operations",
+      "Learn the words that algebra uses"
+    ],
+    "keywords": "arithmetic textbook algebra numbers",
+    "evidence": "opened"
+  },
+  {
+    "id": "os-elementary-algebra",
+    "provider": "openstax",
+    "title": "Elementary algebra",
+    "url": "https://openstax.org/books/elementary-algebra-2e/pages/1-introduction",
+    "topics": [
+      "maths"
+    ],
+    "kind": "lesson",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "The opening chapter of a free textbook for a first full course in algebra.",
+    "outcomes": [
+      "Start a complete algebra course at your own speed"
+    ],
+    "keywords": "equations textbook",
+    "evidence": "listing"
+  },
+  {
+    "id": "os-college-algebra",
+    "provider": "openstax",
+    "title": "College algebra",
+    "url": "https://openstax.org/details/books/college-algebra-2e",
+    "topics": [
+      "maths"
+    ],
+    "kind": "collection",
+    "level": "advanced",
+    "minutes": null,
+    "summary": "A free textbook of college-level algebra, with study materials online.",
+    "outcomes": [
+      "Study algebra at the level colleges expect"
+    ],
+    "keywords": "functions equations textbook university",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-body-parts",
+    "provider": "oak",
+    "title": "Human body parts",
+    "url": "https://www.thenational.academy/pupils/programmes/science-primary-year-1/units/human-body-parts/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six first lessons about the body, inside and out, and the five senses.",
+    "outcomes": [
+      "Name parts of the body",
+      "Say which part each sense uses"
+    ],
+    "keywords": "senses biology body",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-grouping-animals",
+    "provider": "oak",
+    "title": "Naming and grouping animals",
+    "url": "https://www.thenational.academy/pupils/programmes/science-primary-year-1/units/naming-and-grouping-animals/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "First lessons on telling animals apart and sorting them into groups.",
+    "outcomes": [
+      "Name common animals",
+      "Sort animals into groups"
+    ],
+    "keywords": "biology nature wildlife",
+    "evidence": "listing"
+  },
+  {
+    "id": "oak-plants",
+    "provider": "oak",
+    "title": "What plants do and what they need",
+    "url": "https://www.thenational.academy/pupils/programmes/science-primary-year-3/units/what-plants-do-and-what-they-need/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Fifteen lessons on how plants live, with a growing experiment to try.",
+    "outcomes": [
+      "Say what roots, leaves and flowers do",
+      "Describe the life of a flowering plant"
+    ],
+    "keywords": "biology nature garden seeds flowers",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-forces-magnets",
+    "provider": "oak",
+    "title": "Simple forces including magnets",
+    "url": "https://www.thenational.academy/pupils/programmes/science-primary-year-3/units/simple-forces-including-magnets/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "First lessons on pushes, pulls and magnets.",
+    "outcomes": [
+      "Describe simple forces",
+      "See how magnets behave"
+    ],
+    "keywords": "physics push pull magnetic",
+    "evidence": "listing"
+  },
+  {
+    "id": "oak-materials",
+    "provider": "oak",
+    "title": "Changing and separating materials",
+    "url": "https://www.thenational.academy/pupils/programmes/science-primary-year-5/units/properties-changes-and-separating-materials/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Twenty lessons on what things are made of, dissolving and filtering, and changes that cannot be undone.",
+    "outcomes": [
+      "Choose a material for a job",
+      "Separate a mixture",
+      "Tell which changes can be reversed"
+    ],
+    "keywords": "chemistry dissolve rust burning insulation",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-atoms",
+    "provider": "oak",
+    "title": "Atoms, elements and compounds",
+    "url": "https://www.thenational.academy/pupils/programmes/science-secondary-year-8/units/atoms-elements-and-compounds/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "Nine lessons for school pupils on the tiny parts that everything is made of.",
+    "outcomes": [
+      "Tell an element from a compound",
+      "Read a simple chemical formula"
+    ],
+    "keywords": "chemistry molecules particles",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-evolution",
+    "provider": "oak",
+    "title": "Natural selection and evolution",
+    "url": "https://www.thenational.academy/pupils/programmes/science-secondary-year-9/units/adaptations-competition-natural-selection-and-evolution/lessons",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Eight lessons for school pupils on fossils, competition and how living things change over time.",
+    "outcomes": [
+      "Explain natural selection",
+      "Use fossils as evidence"
+    ],
+    "keywords": "biology species darwin adaptation",
+    "evidence": "opened"
+  },
+  {
+    "id": "nasa-all-about-earth",
+    "provider": "nasa-space-place",
+    "title": "All about Earth",
+    "url": "https://spaceplace.nasa.gov/all-about-earth/en/",
+    "topics": [
+      "science"
+    ],
+    "kind": "article",
+    "level": "children",
+    "minutes": null,
+    "summary": "A short page about our planet: its water, air, days and years. It is written for children and suits any beginner.",
+    "outcomes": [
+      "Say what makes Earth different",
+      "Know why there are leap years"
+    ],
+    "keywords": "space planet ocean atmosphere",
+    "evidence": "opened"
+  },
+  {
+    "id": "nasa-what-is-a-planet",
+    "provider": "nasa-space-place",
+    "title": "What is a planet?",
+    "url": "https://spaceplace.nasa.gov/planet-what-is/en/",
+    "topics": [
+      "science"
+    ],
+    "kind": "article",
+    "level": "children",
+    "minutes": null,
+    "summary": "What scientists mean by a planet, and why they do not all agree. It is written for children.",
+    "outcomes": [
+      "Give the three tests for a planet",
+      "See how scientists change a definition"
+    ],
+    "keywords": "space solar system pluto astronomy",
+    "evidence": "opened"
+  },
+  {
+    "id": "nasa-blue-sky",
+    "provider": "nasa-space-place",
+    "title": "Why is the sky blue?",
+    "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+    "topics": [
+      "science"
+    ],
+    "kind": "article",
+    "level": "children",
+    "minutes": null,
+    "summary": "How sunlight and air give the sky its colours. It is written for children.",
+    "outcomes": [
+      "Explain why the sky looks blue",
+      "Explain red sunsets"
+    ],
+    "keywords": "light colour sunset space physics",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-understanding-experiments",
+    "provider": "openlearn",
+    "title": "Basic science: understanding experiments",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/basic-science-understanding-experiments/content-section-overview",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 720,
+    "summary": "Simple experiments to do in your own kitchen, and what they show.",
+    "outcomes": [
+      "Plan a fair experiment",
+      "Think about results as a scientist does"
+    ],
+    "keywords": "home kitchen dna osmosis practical",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-discovering-chemistry",
+    "provider": "openlearn",
+    "title": "Discovering chemistry",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/chemistry/discovering-chemistry/content-section-overview",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 1440,
+    "summary": "From atoms and the periodic table to why reactions happen. It moves quite fast.",
+    "outcomes": [
+      "Balance a chemical equation",
+      "Link the shape of a molecule to how it behaves"
+    ],
+    "keywords": "atoms molecules reactions periodic table",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-galaxies-stars-planets",
+    "provider": "openlearn",
+    "title": "Galaxies, stars and planets",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/galaxies-stars-and-planets/content-section-0",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 480,
+    "summary": "An introduction to what is out there in space.",
+    "outcomes": [
+      "Learn how planets, stars and galaxies fit together"
+    ],
+    "keywords": "astronomy space universe",
+    "evidence": "listing"
+  },
+  {
+    "id": "ol-restless-universe",
+    "provider": "openlearn",
+    "title": "The restless Universe",
+    "url": "https://www.open.edu/openlearn/science-maths-technology/the-restless-universe/content-section-0",
+    "topics": [
+      "science"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": 720,
+    "summary": "A course about the Universe, one step up from an introduction.",
+    "outcomes": [
+      "Meet the big ideas used to describe the Universe"
+    ],
+    "keywords": "physics astronomy space",
+    "evidence": "listing"
+  },
+  {
+    "id": "os-concepts-biology",
+    "provider": "openstax",
+    "title": "Concepts of biology",
+    "url": "https://openstax.org/books/concepts-biology/pages/preface",
+    "topics": [
+      "science"
+    ],
+    "kind": "collection",
+    "level": "advanced",
+    "minutes": null,
+    "summary": "A free textbook for a first college course in biology, made for people who are not studying science. The link opens its introduction.",
+    "outcomes": [
+      "Study biology at the level of a first college course"
+    ],
+    "keywords": "cells genetics evolution textbook university",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-continents-oceans",
+    "provider": "oak",
+    "title": "Continents and oceans",
+    "url": "https://www.thenational.academy/pupils/programmes/geography-primary-year-1/units/continents-and-oceans-what-can-we-find-out-about-the-world/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six first lessons on the map of the world. The last is about the United Kingdom.",
+    "outcomes": [
+      "Find the continents and oceans on a map",
+      "Know some great rivers and mountains"
+    ],
+    "keywords": "geography map globe countries",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-read-maps",
+    "provider": "oak",
+    "title": "Read maps and plan routes",
+    "url": "https://www.thenational.academy/pupils/programmes/geography-primary-year-1/units/local-area-how-do-we-read-maps-and-plan-routes/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "First lessons on using a map of the place around you.",
+    "outcomes": [
+      "Read a simple map",
+      "Plan a route"
+    ],
+    "keywords": "geography directions local",
+    "evidence": "listing"
+  },
+  {
+    "id": "oak-ancient-egypt",
+    "provider": "oak",
+    "title": "Ancient Egypt",
+    "url": "https://www.thenational.academy/pupils/programmes/history-primary-year-3/units/ancient-egypt-what-stayed-the-same-across-3-000-years/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six lessons on three thousand years of life beside the Nile.",
+    "outcomes": [
+      "Say why the Nile mattered",
+      "See what changed and what stayed the same"
+    ],
+    "keywords": "history pharaoh pyramid tomb nile africa",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-settlements",
+    "provider": "oak",
+    "title": "Where people live and why",
+    "url": "https://www.thenational.academy/pupils/programmes/geography-primary-year-3/units/settlements-where-do-people-live-and-why/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six lessons on villages, towns and cities. Most examples are from the United Kingdom.",
+    "outcomes": [
+      "Tell a village, town and city apart",
+      "Say why people settled in a place"
+    ],
+    "keywords": "geography towns cities villages",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-baghdad",
+    "provider": "oak",
+    "title": "Early Islamic civilisation and Baghdad",
+    "url": "https://www.thenational.academy/pupils/programmes/history-primary-year-5/units/early-islamic-civilisation-how-did-baghdad-become-the-city-of-peace/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six lessons on the rise of Islam and the founding of a great city.",
+    "outcomes": [
+      "Follow the growth of the early caliphates",
+      "Say why Baghdad became important"
+    ],
+    "keywords": "history islam muslim caliphate iraq middle east",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-life-around-the-world",
+    "provider": "oak",
+    "title": "How life varies around the world",
+    "url": "https://www.thenational.academy/pupils/programmes/geography-secondary-year-8/units/global-inequalities-and-development-how-does-life-vary-around-the-world/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "Twelve lessons for school pupils on why some places have more than others, and what helps.",
+    "outcomes": [
+      "Compare how countries are doing",
+      "Discuss causes of inequality"
+    ],
+    "keywords": "geography development poverty wealth migration gender",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-industrial-revolution",
+    "provider": "oak",
+    "title": "The Industrial Revolution",
+    "url": "https://www.thenational.academy/pupils/programmes/history-secondary-year-9/units/the-industrial-revolution-did-industrialisation-revolutionise-peoples-lives/lessons",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Six lessons for school pupils on how machines, towns and politics changed in Britain.",
+    "outcomes": [
+      "Explain why people moved to towns",
+      "Weigh up how much daily life changed"
+    ],
+    "keywords": "history factories britain reform inventions",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-you-and-your-world",
+    "provider": "openlearn",
+    "title": "You and your world: introducing the social sciences",
+    "url": "https://www.open.edu/openlearn/society-politics-law/you-and-your-world-introducing-the-social-sciences/content-section-0",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 300,
+    "summary": "A short way in to asking good questions about society.",
+    "outcomes": [
+      "Say what the social sciences study",
+      "Use them to look at real examples"
+    ],
+    "keywords": "society sociology people community",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-herodotus",
+    "provider": "openlearn",
+    "title": "Herodotus and the invention of history",
+    "url": "https://www.open.edu/openlearn/history-the-arts/herodotus-and-the-invention-history/content-section-0",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 360,
+    "summary": "A short course on an ancient Greek writer and how the writing of history began.",
+    "outcomes": [
+      "Think about what history is and who tells it"
+    ],
+    "keywords": "greece ancient classics",
+    "evidence": "listing"
+  },
+  {
+    "id": "ol-what-is-politics",
+    "provider": "openlearn",
+    "title": "What is politics?",
+    "url": "https://www.open.edu/openlearn/society-politics-law/what-politics/content-section-0",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": 900,
+    "summary": "What counts as politics, who takes part and where it happens.",
+    "outcomes": [
+      "Compare different views of politics",
+      "Notice politics in daily life"
+    ],
+    "keywords": "government power society democracy",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-early-modern-europe",
+    "provider": "openlearn",
+    "title": "Early modern Europe: an introduction",
+    "url": "https://www.open.edu/openlearn/history-the-arts/early-modern-europe-introduction/",
+    "topics": [
+      "world"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": 600,
+    "summary": "Europe from about 1500 to 1780, and how historians divide up the past.",
+    "outcomes": [
+      "Describe the main changes of the period",
+      "Judge what a source can tell you"
+    ],
+    "keywords": "history reformation enlightenment religion",
+    "evidence": "opened"
+  },
+  {
+    "id": "owid-population",
+    "provider": "our-world-in-data",
+    "title": "How the world's population grows",
+    "url": "https://ourworldindata.org/world-population-growth-past-future",
+    "topics": [
+      "world"
+    ],
+    "kind": "article",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "An article with charts on why the number of people rose so fast, and why that is slowing.",
+    "outcomes": [
+      "Read a chart that covers centuries",
+      "Explain why population growth slows"
+    ],
+    "keywords": "people birth future data charts geography",
+    "evidence": "opened"
+  },
+  {
+    "id": "os-world-history-2",
+    "provider": "openstax",
+    "title": "World history from 1400: understanding the past",
+    "url": "https://openstax.org/books/world-history-volume-2/pages/1-introduction",
+    "topics": [
+      "world"
+    ],
+    "kind": "lesson",
+    "level": "advanced",
+    "minutes": null,
+    "summary": "The opening chapter of a free college textbook. It is about how historians work.",
+    "outcomes": [
+      "See history from more than one place",
+      "Work with first-hand sources",
+      "Weigh up causes"
+    ],
+    "keywords": "textbook global sources university",
+    "evidence": "opened"
+  },
+  {
+    "id": "bcc-reads-1",
+    "provider": "bccampus",
+    "title": "BC Reads: course pack 1",
+    "url": "https://opentextbc.ca/abealf1/",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "beginner",
+    "minutes": null,
+    "summary": "Very short readings for adults who are starting to read, with recordings to listen to. It works best with a helper or teacher.",
+    "outcomes": [
+      "Read a short passage",
+      "Learn new words and spelling patterns",
+      "Write a little"
+    ],
+    "keywords": "literacy phonics read learn adults",
+    "evidence": "opened",
+    "audience": "adults"
+  },
+  {
+    "id": "bcc-reads-3",
+    "provider": "bccampus",
+    "title": "BC Reads: course pack 3",
+    "url": "https://opentextbc.ca/abealf3/",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "beginner",
+    "minutes": null,
+    "summary": "Readings of about a page for adults, with exercises on meaning, words and writing.",
+    "outcomes": [
+      "Find the main idea",
+      "Work out a hard word",
+      "Write in clear sentences"
+    ],
+    "keywords": "literacy reading comprehension adults",
+    "evidence": "opened",
+    "audience": "adults"
+  },
+  {
+    "id": "bcc-reads-5",
+    "provider": "bccampus",
+    "title": "BC Reads: course pack 5",
+    "url": "https://opentextbc.ca/abealf5/",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "Longer readings for adults, with vocabulary, grammar and writing tasks.",
+    "outcomes": [
+      "Understand a text of one or two pages",
+      "Plan and check your writing"
+    ],
+    "keywords": "literacy reading comprehension grammar adults",
+    "evidence": "opened",
+    "audience": "adults"
+  },
+  {
+    "id": "sbc-level-1",
+    "provider": "storybooks-canada",
+    "title": "Stories in English: level 1",
+    "url": "https://storybookscanada.ca/stories/en/level1/",
+    "topics": [
+      "english"
+    ],
+    "kind": "collection",
+    "level": "children",
+    "minutes": null,
+    "summary": "Twelve very short picture stories, with a sentence or two on each page.",
+    "outcomes": [
+      "Read a whole story in English",
+      "Match words with pictures"
+    ],
+    "keywords": "reading picture books kids phonics listen",
+    "evidence": "opened"
+  },
+  {
+    "id": "sbc-level-3",
+    "provider": "storybooks-canada",
+    "title": "Stories in English: level 3",
+    "url": "https://storybookscanada.ca/stories/en/level3/",
+    "topics": [
+      "english"
+    ],
+    "kind": "collection",
+    "level": "children",
+    "minutes": null,
+    "summary": "Eight stories with a short paragraph on each page. They come from African Storybook.",
+    "outcomes": [
+      "Read a longer story",
+      "Follow what happens and why"
+    ],
+    "keywords": "reading picture books kids anansi",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-sentences",
+    "provider": "oak",
+    "title": "Building sentences",
+    "url": "https://www.thenational.academy/pupils/programmes/english-primary-year-3/units/simple-compound-and-adverbial-complex-sentences/lessons",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Eight lessons on joining ideas in one sentence and where the comma goes.",
+    "outcomes": [
+      "Join two ideas in one sentence",
+      "Use a comma in the right place"
+    ],
+    "keywords": "grammar writing comma punctuation",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-word-origins",
+    "provider": "oak",
+    "title": "Word origins and prefixes",
+    "url": "https://www.thenational.academy/pupils/programmes/english-primary-year-5/units/etymology-and-prefixes/lessons",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Twelve spelling lessons on where words come from and how a beginning changes the meaning.",
+    "outcomes": [
+      "Spell words from Greek and Latin",
+      "Use beginnings such as re-, sub- and anti-"
+    ],
+    "keywords": "spelling vocabulary etymology words",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-history-of-language",
+    "provider": "oak",
+    "title": "A history of language",
+    "url": "https://www.thenational.academy/pupils/programmes/english-secondary-year-8/units/a-history-of-language/lessons",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "Eight lessons for school pupils on how English has changed. You end by speaking up for a new word.",
+    "outcomes": [
+      "Describe how English changed",
+      "Write a speech that persuades"
+    ],
+    "keywords": "words vocabulary speaking anglo-saxon",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-reading-viewpoints",
+    "provider": "oak",
+    "title": "Women's rights: reading and writing viewpoints",
+    "url": "https://www.thenational.academy/pupils/programmes/english-secondary-year-9/units/womens-rights-across-the-ages-non-fiction-reading-and-writing/lessons",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Twenty-five lessons for school pupils on comparing real texts and writing a speech.",
+    "outcomes": [
+      "Compare how two writers see a subject",
+      "Give evidence from a text",
+      "Write and give a speech"
+    ],
+    "keywords": "non-fiction analysis persuasive essay speech",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-english-skills-learning",
+    "provider": "openlearn",
+    "title": "English: skills for learning",
+    "url": "https://www.open.edu/openlearn/education-development/english-skills-learning/",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 1440,
+    "summary": "Reading and writing for people who are thinking about university.",
+    "outcomes": [
+      "Read a study text and take notes",
+      "Link ideas in an essay",
+      "Use a formal style"
+    ],
+    "keywords": "academic essay notes vocabulary punctuation",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-start-writing-fiction",
+    "provider": "openlearn",
+    "title": "Start writing fiction",
+    "url": "https://www.open.edu/openlearn/history-the-arts/creative-writing/start-writing-fiction/content-section-0",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 720,
+    "summary": "A first course in writing stories.",
+    "outcomes": [
+      "Begin writing stories of your own"
+    ],
+    "keywords": "creative story novel characters",
+    "evidence": "listing"
+  },
+  {
+    "id": "ol-approaching-poetry",
+    "provider": "openlearn",
+    "title": "Approaching poetry",
+    "url": "https://www.open.edu/openlearn/history-the-arts/literature/approaching-poetry/content-section-0",
+    "topics": [
+      "english"
+    ],
+    "kind": "course",
+    "level": "not-stated",
+    "minutes": null,
+    "summary": "A course on reading poems closely.",
+    "outcomes": [
+      "Find your way into a poem"
+    ],
+    "keywords": "literature poems reading",
+    "evidence": "listing"
+  },
+  {
+    "id": "os-writing-guide",
+    "provider": "openstax",
+    "title": "Writing guide: reading and responding",
+    "url": "https://openstax.org/books/writing-guide/pages/1-introduction",
+    "topics": [
+      "english"
+    ],
+    "kind": "lesson",
+    "level": "advanced",
+    "minutes": null,
+    "summary": "The opening chapter of a free college textbook on writing. Its examples come from social media.",
+    "outcomes": [
+      "See who a text is for and what it wants",
+      "Think critically before you write"
+    ],
+    "keywords": "essay rhetoric textbook critical thinking university",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-digital-writing",
+    "provider": "oak",
+    "title": "Digital writing",
+    "url": "https://www.thenational.academy/pupils/programmes/computing-primary-year-1/units/digital-writing/lessons",
+    "topics": [
+      "devices"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six first lessons on typing with a keyboard and changing how the words look.",
+    "outcomes": [
+      "Type and delete text",
+      "Change the look of words"
+    ],
+    "keywords": "keyboard typing word processor computer",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-computer-networks",
+    "provider": "oak",
+    "title": "Computer networks",
+    "url": "https://www.thenational.academy/pupils/programmes/computing-primary-year-3/units/computer-networks/lessons",
+    "topics": [
+      "devices"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six lessons on digital devices and how they are joined together.",
+    "outcomes": [
+      "Say what a digital device does",
+      "Describe how devices share information"
+    ],
+    "keywords": "internet network router computer",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-web-search",
+    "provider": "oak",
+    "title": "Computer systems and searching the web",
+    "url": "https://www.thenational.academy/pupils/programmes/computing-primary-year-5/units/introduction-to-computer-systems/lessons",
+    "topics": [
+      "devices"
+    ],
+    "kind": "course",
+    "level": "children",
+    "minutes": null,
+    "summary": "Six lessons on the systems around us and on what decides the results of a search.",
+    "outcomes": [
+      "Choose good search results",
+      "Know why some results come first"
+    ],
+    "keywords": "search engine internet results",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-ai-tools",
+    "provider": "oak",
+    "title": "Using AI and digital tools responsibly",
+    "url": "https://www.thenational.academy/pupils/programmes/digital-literacy-secondary-year-8/units/using-ai-and-digital-tools-responsibly/lessons",
+    "topics": [
+      "devices",
+      "safety"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": null,
+    "summary": "Six lessons for school pupils on chatbots, bias and keeping your own judgement.",
+    "outcomes": [
+      "Question what an AI tool tells you",
+      "Set limits with chatbots"
+    ],
+    "keywords": "artificial intelligence chatbot bias",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-cybersecurity",
+    "provider": "oak",
+    "title": "Introduction to cybersecurity",
+    "url": "https://www.thenational.academy/pupils/programmes/computing-secondary-year-9/units/introduction-to-cybersecurity/lessons",
+    "topics": [
+      "devices",
+      "safety"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Six lessons for school pupils on how attacks work and how networks are protected.",
+    "outcomes": [
+      "Recognise tricks used on people",
+      "Protect a network and its data"
+    ],
+    "keywords": "hacking malware password virus",
+    "evidence": "opened"
+  },
+  {
+    "id": "oak-web-pages",
+    "provider": "oak",
+    "title": "Developing for the web",
+    "url": "https://www.thenational.academy/pupils/programmes/computing-secondary-year-8/units/developing-for-the-web/lessons",
+    "topics": [
+      "devices"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Six lessons for school pupils on building a small website and being found by a search engine.",
+    "outcomes": [
+      "Build and style a web page",
+      "Use search well"
+    ],
+    "keywords": "html css website coding",
+    "evidence": "opened"
+  },
+  {
+    "id": "ol-computer-systems",
+    "provider": "openlearn",
+    "title": "An introduction to computers and computer systems",
+    "url": "https://www.open.edu/openlearn/digital-computing/an-introduction-computers-and-computer-systems/",
+    "topics": [
+      "devices"
+    ],
+    "kind": "course",
+    "level": "introductory",
+    "minutes": 960,
+    "summary": "What is inside a computer, from kitchen scales to networks.",
+    "outcomes": [
+      "Name the main parts and what they do",
+      "Tell an operating system from an app",
+      "Know the basics of networks"
+    ],
+    "keywords": "hardware software network processor",
+    "evidence": "opened"
+  },
+  {
+    "id": "mdn-how-the-web-works",
+    "provider": "mdn",
+    "title": "How the web works",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+    "topics": [
+      "devices"
+    ],
+    "kind": "article",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "What happens between opening an address and seeing the page. It uses technical words.",
+    "outcomes": [
+      "Follow a request from browser to server",
+      "Understand messages such as 404"
+    ],
+    "keywords": "internet browser server dns url",
+    "evidence": "opened"
+  },
+  {
+    "id": "mdn-first-website",
+    "provider": "mdn",
+    "title": "Your first website",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website",
+    "topics": [
+      "devices",
+      "work"
+    ],
+    "kind": "course",
+    "level": "intermediate",
+    "minutes": null,
+    "summary": "Step-by-step pages on making a small website. A computer is best for this.",
+    "outcomes": [
+      "Make a simple website"
+    ],
+    "keywords": "html css javascript coding",
+    "evidence": "listing"
+  },
+  {
+    "id": "csfg-images-colours",
+    "provider": "cs-field-guide",
+    "title": "How computers store colours",
+    "url": "https://www.csfieldguide.org.nz/en/chapters/data-representation/images-and-colours/",
+    "topics": [
+      "devices"
+    ],
+    "kind": "lesson",
+    "level": "advanced",
+    "minutes": null,
+    "summary": "How numbers become colours on a screen, with things to try. It is for high school students.",
+    "outcomes": [
+      "Read a colour code",
+      "Weigh picture quality against file size"
+    ],
+    "keywords": "data pixels binary hexadecimal rgb computer science",
+    "evidence": "opened"
+  },
+  {
+    "id": "os-computer-science",
+    "provider": "openstax",
+    "title": "Introduction to computer science",
+    "url": "https://openstax.org/books/introduction-computer-science/pages/1-introduction",
+    "topics": [
+      "devices",
+      "work"
+    ],
+    "kind": "lesson",
+    "level": "advanced",
+    "minutes": null,
+    "summary": "The opening chapter of a free college textbook: what the subject is and where it is used.",
+    "outcomes": [
+      "Know what computer science covers",
+      "See how it is used in other work"
+    ],
+    "keywords": "programming algorithms textbook university",
+    "evidence": "opened"
   }
 ]
