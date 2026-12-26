@@ -11,7 +11,7 @@
 .learn-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: var(--s3) var(--s1); padding: 0; list-style: none; }
 .learn-games a { display: grid; justify-items: center; align-content: center; gap: var(--s2); min-height: 104px; padding: var(--s2) 2px; border-radius: 22px; background: var(--plate); color: var(--on-plate); font-size: min(1.0625rem, 5vw); font-weight: 700; text-align: center; text-decoration: none; }
 .learn-games li:nth-child(1) svg { color: var(--learn); } .learn-games li:nth-child(2) svg { color: var(--people); } .learn-games li:nth-child(3) svg { color: var(--health); }
-.learn-games + .ll-button { margin-inline-start: -1.125rem; }
+.learn-games + .ll-button { margin-inline-start: max(-1.125rem, var(--s4) * -1); }
 .learn-own { max-width: 44rem; margin-block-start: var(--s2); --focus: #ffffff; display: grid; gap: var(--s4); align-content: space-between; }
 .learn-own__text { display: grid; gap: var(--s2); }
 .learn-own h2 { font-size: var(--text-xl); }
@@ -36,7 +36,7 @@
 .learn-find { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
 .learn-find__filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); align-content: start; }
 .learn-find__more { display: grid; justify-items: start; }
-.learn-find__more > .ll-button { margin-inline-start: -1.125rem; }
+.learn-find__more > .ll-button { margin-inline-start: max(-1.125rem, var(--s4) * -1); }
 .learn-find__more > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); width: 100%; }
 .learn-find__results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); align-content: start; }
 .learn-items { list-style: none; padding: 0; border-block-start: 2px solid var(--control-line); }
@@ -66,7 +66,7 @@
 .learn-outcomes { display: grid; gap: var(--s2); }
 .learn-outcomes h2 { margin: 0; }
 .learn-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.learn-actions--quiet { gap: 0 var(--s3); margin-inline-start: -1.125rem; }
+.learn-actions--quiet { gap: 0 var(--s3); margin-inline-start: max(-1.125rem, var(--s4) * -1); }
 .learn-status:empty { display: none; }
 .learn-status { font-weight: 650; }
 .learn-facts { display: grid; }

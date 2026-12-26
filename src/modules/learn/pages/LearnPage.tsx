@@ -11,6 +11,7 @@ import { timeText } from '../parts/Items';
 import { topicIcons } from '../parts/topics';
 import { progress } from '../progress';
 import { GAMES, type GameId } from '../games/types';
+import { StartCard } from '../start/parts/StartCard';
 import { TOPICS, type ItemRef } from '../types';
 import '../learn.css';
 
@@ -30,6 +31,7 @@ export default function LearnPage() {
   return (
     <>
       <PageHeader title={t('learn.name')} intro={t('learn.intro')}><OwnCourse /></PageHeader>
+      <StartCard />
       <div className="learn-front">
         <div className="learn-front__find">
           <form role="search" className="learn-search" onSubmit={find}>

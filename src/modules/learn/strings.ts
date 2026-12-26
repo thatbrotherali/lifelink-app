@@ -1,9 +1,11 @@
 import type { StringTable } from '@/core';
 import { gameStrings } from './games/strings';
+import { startStrings } from './start/strings';
 
 export const strings: StringTable = {
   en: {
     ...gameStrings,
+    ...startStrings,
     'learn.name': 'Learn',
     'learn.description': 'Free lessons, some without a connection',
     'learn.intro': 'Find free lessons for something you want to do, and keep your place in them.',
