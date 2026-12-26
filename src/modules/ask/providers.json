@@ -1,0 +1,22 @@
+{
+  "openrouter": {
+    "name": "OpenRouter", "kind": "openai", "base": "https://openrouter.ai/api/v1",
+    "signIn": "https://openrouter.ai/auth", "exchange": "https://openrouter.ai/api/v1/auth/keys", "keys": "https://openrouter.ai/settings/keys", "privacy": "https://openrouter.ai/settings/privacy"
+  },
+  "keyed": [
+    { "id": "gemini", "name": "Google Gemini", "kind": "openai", "base": "https://generativelanguage.googleapis.com/v1beta/openai", "keys": "https://aistudio.google.com/apikey", "prefer": "flash" },
+    { "id": "openai", "name": "OpenAI", "kind": "openai", "base": "https://api.openai.com/v1", "keys": "https://platform.openai.com/api-keys", "prefer": "mini" },
+    { "id": "anthropic", "name": "Anthropic Claude", "kind": "anthropic", "base": "https://api.anthropic.com/v1", "keys": "https://platform.claude.com/settings/keys", "prefer": "haiku" },
+    { "id": "mistral", "name": "Mistral", "kind": "openai", "base": "https://api.mistral.ai/v1", "keys": "https://console.mistral.ai/api-keys", "prefer": "small" },
+    { "id": "groq", "name": "Groq", "kind": "openai", "base": "https://api.groq.com/openai/v1", "keys": "https://console.groq.com/keys", "prefer": "llama" }
+  ],
+  "own": { "address": "http://localhost:11434/v1" },
+  "apps": [
+    { "name": "ChatGPT", "url": "https://chatgpt.com/" },
+    { "name": "Claude", "url": "https://claude.ai/new" },
+    { "name": "Gemini", "url": "https://gemini.google.com/app" },
+    { "name": "Copilot", "url": "https://copilot.microsoft.com/" },
+    { "name": "Le Chat", "url": "https://chat.mistral.ai/chat" }
+  ],
+  "app": "https://app.peopleoftheworld.net/"
+}

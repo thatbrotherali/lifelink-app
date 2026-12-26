@@ -163,6 +163,9 @@ export const strings: StringTable = {
     'create.radio.problem.call': 'You are in a call. You can listen when it has ended.',
     'create.radio.problem.sos': 'SOS is open. You can listen when you have left it.',
 
+    'create.tool.radio': 'Play {station}? It comes straight from {who}, who will see your internet address.',
+    'create.tool.album': 'Play the album “{album}”?',
+
     'create.films': 'Free films',
     'create.films.detail': 'Short films that anyone may watch and share. They need a connection.',
     'create.films.row': '{about} {minutes} min',

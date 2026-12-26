@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import type { StringTable } from './i18n';
 import type { StoreDeclarations } from './storage';
+import type { Tool } from './tools';
 
 export interface ModuleRoute {
   /** Relative to "/<id>". "" is the front page. Parameters work as in React Router: "course/:courseId". */
@@ -13,7 +14,7 @@ export interface ModuleRoute {
 /** Each area has its own colour. "home" and "sos" are the shell's and SOS's. */
 export type AreaName = 'home' | 'people' | 'news' | 'enjoy' | 'learn' | 'health' | 'market' | 'sos';
 
-/** Something "Find anything" can lead to. */
+/** Something "Ask or find anything" can lead to. */
 export interface Findable {
   title: string;
   detail?: string;
@@ -36,9 +37,9 @@ export interface LifeLinkModule {
   status: 'building' | 'ready';
   /**
    * "main" (default) is listed in order; "sos", "me" and "market" have their own fixed place in the shell. "tab" stands beside
-   * the main module of the same area, as a tab in its header.
+   * the main module of the same area, as a tab in its header. "ask" is reached from the search bar on every page.
    */
-  placement?: 'main' | 'tab' | 'sos' | 'me' | 'market';
+  placement?: 'main' | 'tab' | 'sos' | 'me' | 'market' | 'ask';
   /** The label of the tab, for an area that has more than one module. */
   tabKey?: string;
   routes: ModuleRoute[];
@@ -47,8 +48,10 @@ export interface LifeLinkModule {
    * is nothing worth saying. Others may see Home, so never put anything private there.
    */
   HomeRow?: ComponentType;
-  /** For "Find anything". Loaded when the member opens it, and searched on this device only. */
+  /** For "Ask or find anything". Loaded when the member opens it, and searched on this device only. */
   find?: () => Promise<Findable[]>;
+  /** What an AI may do here, on the member's request. See src/core/tools.ts. Public things only. */
+  tools?: () => Promise<Tool[]>;
   /** Shown above everything on Home. Only for something that cannot wait, such as an open alert. */
   HomeCard?: ComponentType;
   /**

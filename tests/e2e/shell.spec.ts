@@ -43,7 +43,7 @@ test('phone: every place is one tap away, with SOS and Find always there', async
     await bar.getByRole('link', { name: place }).click();
     await expect(page.getByRole('heading', { level: 1, name: place })).toBeFocused();
     await expect(page.getByText(says)).toBeVisible();
-    await expect(page.getByRole('banner').getByRole('link', { name: 'Find anything' })).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Ask or find anything' })).toBeVisible();
     await page.getByRole('banner').getByRole('link', { name: 'SOS' }).click();
     await expect(page.getByText(/call your local emergency number now/)).toBeVisible();
   }
@@ -91,7 +91,7 @@ test('the circle: made-up people say so, lead to a call, and can be hidden', asy
 
 test('find anything: a song, a lesson, a setting, and nothing', async ({ page }) => {
   await firstRun(page);
-  await page.getByRole('link', { name: 'Find anything' }).click();
+  await page.getByRole('link', { name: 'Ask or find anything' }).click();
   const main = page.getByRole('main');
   const field = main.getByRole('searchbox');
   await field.fill('breathe');

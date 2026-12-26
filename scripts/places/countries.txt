@@ -1,0 +1,198 @@
+# ISO code | government website | numbers listed for emergencies | parliament. From Wikidata (CC0), 27 Dec 2026, read by hand:
+# tourist boards and news sites were left out. "http:" means that the site was only known without https.
+AD|www.govern.ad|110 116 118 112|http:www.consellgeneral.ad
+AE|u.ae|998 997 112 999|
+AF||102 101 100 112|
+AG|http:www.ab.gov.ag|999 911|
+AL|www.kryeministria.al/en|129 128 127 112|parlament.al
+AM|e-gov.am|103 101 102 112|parliament.am
+AO|www.governo.gov.ao|115 116 113|http:www.parlamento.ao
+AR|www.argentina.gob.ar|100 101 107 911|www.congreso.gob.ar
+AT|www.oesterreich.gv.at/en|144 133 122 112|www.parlament.gv.at
+AU|www.australia.gov.au|000|www.aph.gov.au
+AZ||102 101 103 112|meclis.gov.az
+BA||123 124 122 112|www.parlament.ba
+BB|www.gov.bb|311 211 511 911|www.barbadosparliament.com
+BD|http:www.bangladesh.gov.bd|999|www.parliament.gov.bd
+BE|www.belgium.be|101 100 112|www.fed-parl.be
+BF|www.gouvernement.gov.bf/accueil|17 18 112|www.assembleenationale.bf
+BG|http:www.government.bg|112|www.parliament.bg
+BH|www.bahrain.bh|999 112|
+BI|www.presidence.gov.bi|113 117 112|
+BJ|www.gouv.bj|118 117 112|http:assemblee-nationale.bj
+BN|www.gov.bn/bm/Home.aspx|991 993 995|http:www.councils.gov.bn
+BO||160 110 119 911|
+BR|www.gov.br|193 192 190|www.congressonacional.leg.br
+BS|www.bahamas.gov.bs|919 911|
+BT|http:www.bhutan.gov.bt|110 113 112|parliament.bt
+BW|gov.bw|998 997 999 911|www.parliament.gov.bw
+BY||101 103 102|
+BZ|http:www.belize.gov.bz|90 911|belizeparliament.bz
+CA|www.canada.ca|911|parl.ca
+CD||113 114 118|
+CF||1220 118 117|www.assembleenationale-rca.cf
+CG|gouvernement.cg|117 118|
+CH|www.admin.ch|144 118 117 112|www.parlament.ch
+CI|www.gouv.ci|170 110 185 180 111|
+CL|www.gob.cl|131 132 133|http:www.congreso.cl
+CM|www.prc.cm|112|
+CN|english.www.gov.cn|110 120 119|
+CO|www.gov.co|123|
+CR|www.presidencia.go.cr|112 911|http:www.asamblea.go.cr
+CU||105 104 106|http:www.parlamentocubano.gob.cu
+CV|http:www.governo.cv|132 131 130|www.parlamento.cv
+CY|http:www.cyprus.gov.cy|199 112|www.parliament.cy
+CZ||158 155 150 112|
+DE|verwaltung.bund.de|110 112|www.bundesrat.de
+DJ|www.presidence.dj|17 19 18|http:www.assemblee-nationale.dj
+DM|http:www.dominica.gov.dm|999|http:houseofassembly.gov.dm
+DO||911|
+DZ|www.el-mouradia.dz/ar/home|1055 1548 17 14|http:www.apn-dz.org
+EC|http:www.presidencia.gob.ec|911|www.asambleanacional.gob.ec
+EE|valitsus.ee|112|www.riigikogu.ee
+EG||180 123 122|
+ER||113 116 114|
+ES|administracion.gob.es|091 061 112|http:www.cortesgenerales.es
+ET||991 939 907 911|
+FI||112|www.eduskunta.fi
+FJ|www.fiji.gov.fj/Home|919 000 911|http:www.parliament.gov.fj
+FM|gov.fm|111 911|cfsm.gov.fm
+FR|www.service-public.fr|15 18 17 114 112|www.parlement.fr
+GA|gouvernement.ga|1722 1300 18|
+GB|www.gov.uk|999 112|www.parliament.uk
+GD|www.gov.gd|434 911|grenadaparliament.gd
+GE||112|parliament.ge
+GH|www.ghana.gov.gh|193 192 191 999|http:www.parliament.gh
+GM||116 118 112|www.assembly.gm
+GN|http:www.presidence.gov.gn|442-020 18 117|
+GQ||113 115 114 112|
+GR|www.government.gov.gr|100 166 199 112|www.hellenicparliament.gr
+GT|www.guatemala.gob.gt|123 120 110 128|congreso.gob.gt
+GW|www.gov.gw|119 180 121 112|www.parlamento.gw
+GY||913 912 999 911|parliament.gov.gy
+HN||199 198|http:www.congresonacional.hn
+HR|vlada.gov.hr/en|94 93 192 112|http:www.sabor.hr
+HT|http:primature.gouv.ht|122 116 115 114|http:www.leparlementhaitien.info
+HU|www.kormany.hu|105 104 107 112|www.parlament.hu
+ID|indonesia.go.id|112|mpr.go.id
+IE|www.gov.ie|112 999|http:www.oireachtas.ie
+IL|www.gov.il/en|101 100 102|main.knesset.gov.il
+IN|www.india.gov.in|108 100 101 102 112|sansad.in/poi
+IQ||911 104 122 115|www.parliament.iq
+IR|president.ir/en|125 110 115|rc.majlis.ir
+IS||112|althingi.is
+IT||115 113 118 112|www.parlamento.it
+JM|www.gov.jm|110 119 112 911|http:japarliament.gov.jm
+JO||911|http:www.parliament.jo
+JP||110 119|http:www.sangiin.go.jp/eng/index.htm
+KE|http:www.president.go.ke|999 112|http:www.parliament.go.ke
+KG|www.gov.kg/ky|103 101 102|http:www.kenesh.kg
+KH||118 117 119|
+KI|www.kiribati.gov.ki|195 194 193 192 999|http:www.parliament.gov.ki
+KM|beit-salam.km|17 18|
+KN|www.gov.kn|911|www.parliament.gov.kn
+KP|||
+KR||119 112|assembly.go.kr
+KW|www.e.gov.kw|112|http:kna.kw
+KZ|www.gov.kz|102 101 103 112|http:www.parlam.kz
+LA||195 190 191|http:www.na.gov.la
+LB||160 175 140 112|www.lp.gov.lb
+LC|http:www.govt.lc|999 911|parliament.govt.lc
+LI|www.liechtenstein.li|144 118 117 112|www.landtag.li
+LK|www.gov.lk/index.php|110 119|http:www.parliament.lk
+LR||911|
+LS|www.gov.ls|114 115 112|parliament.ls
+LT||112|www.lrs.lt
+LU|luxembourg.public.lu|113 112|www.chd.lu
+LV|www.president.lv|113 110 112|www.saeima.lv
+LY||193 190 191|parliament.ly
+MA|www.maroc.ma/ar|177 15 19 112|www.parlement.ma
+MC|www.gouv.mc|17 18 112|www.conseil-national.mc
+MD|http:www.moldova.md|112|parlament.md
+ME|www.gov.me|123 124 122 112|www.skupstina.me
+MG||124 118 117|
+MH||911|rmiparliament.org
+MK|vlada.mk|194 193 192 112|www.sobranie.mk
+ML|http:www.primature.gov.ml|15 17 18 112|http:www.assemblee-nationale.ml
+MM|www.myanmar.gov.mm|192 199 191|
+MN|www.gov.mn|105 103 101 102|www.parliament.mn
+MR||101 118 117|assembleenationale.mr
+MT|http:www.gov.mt|112|www.parlament.mt
+MU|http:www.govmu.org|114 115 999 112|mauritiusassembly.govmu.org
+MV||118 119 102|majlis.gov.mv
+MW|http:www.malawi.gov.mw|990 998 997 999|http:www.parliament.gov.mw
+MX|www.gob.mx|911|
+MY|www.malaysia.gov.my|999|http:www.parlimen.gov.my
+MZ|http:www.portaldogoverno.gov.mz|119 117 198|www.parlamento.mz
+NA|gov.na|10111 112|www.parliament.na
+NE|www.presidence.ne|17 18|http:www.assemblee.ne
+NG|nigeria.gov.ng|199 112|nass.gov.ng
+NI||120 118 128 115|www.asamblea.gob.ni
+NL|www.rijksoverheid.nl|112|
+NO|www.regjeringen.no/en|110 113 112|stortinget.no
+NP|nepal.gov.np|101 100 102|www.parliament.gov.np
+NR||110 111 112|http:naurugov.nr/parliament-of-nauru.aspx
+NZ|www.govt.nz|111|www.parliament.nz
+OM|www.oman.om|999|
+PA||104 103 911|http:www.asamblea.gob.pa
+PE|www.gob.pe|105 116 117 106 911|http:www.congreso.gob.pe
+PG||110 111 112|http:www.parliament.gov.pg
+PH|www.gov.ph|911|
+PK|pakistan.gov.pk|16 15 1122|
+PL|www.gov.pl|998 997 999 112|
+PS|president.ps||plc.ps
+PT|portugal.gov.pt|112|www.parlamento.pt
+PW|www.palaugov.pw|911|http:www.palauoek.com
+PY|www.paraguay.gov.py|911|http:www.congreso.gov.py
+QA|www.diwan.gov.qa|999 112|www.shura.qa/en
+RO||112|http:www.parlament.ro
+RS|www.srbija.gov.rs|194 193 192|www.parlament.gov.rs
+RU|http:gov.ru|101 103 102 112|
+RW|www.gov.rw|912 112|www.parliament.gov.rw
+SA|http:www.saudi.gov.sa|911 999 112|www.shura.gov.sa
+SB|solomons.gov.sb|988 999 911|http:www.parliament.gov.sb
+SC|egov.sc|151 133 999 112|www.nationalassembly.sc
+SD|http:www.sudan.gov.sd|999|
+SE||112|www.riksdagen.se
+SG|www.gov.sg|995 999|www.parliament.gov.sg
+SI|www.gov.si/en|113 112|http:www.dz-rs.si
+SK||158 155 150 112|http:www.nrsr.sk
+SL|statehouse.gov.sl|019 999|www.parliament.gov.sl
+SM|www.gov.sm|113 115 118 112|www.consigliograndeegenerale.sm
+SN|www.sec.gouv.sn|17 18|http:www.assemblee-nationale.sn
+SO||888 555 999|http:www.parliament.gov.so
+SR|gov.sr|110 113 115 112|www.dna.sr
+SS||911|
+ST||112|http:www.parlamento.st
+SV||913 911|www.asamblea.gob.sv
+SY||110 113 112|http:www.parliament.gov.sy
+SZ|http:www.gov.sz|977 933 999|www.parliament.gov.sz
+TD||18 17|www.assemblee-nationale.td
+TG||172 171 118 117|http:www.assemblee-nationale.tg
+TH|www.thaigov.go.th|199 191 1669|http:www.parliament.go.th
+TJ||112|parlament.tj
+TL|timor-leste.gov.tl|112|www.parlamento.tl
+TM|http:www.turkmenistan.gov.tm|112|
+TN||198 197 193 190|
+TO|http:www.mic.gov.to|922 933 999 911|parliament.gov.to
+TR|www.turkiye.gov.tr|112|www.tbmm.gov.tr
+TT|http:www.gov.tt|990 811 999 911|http:www.ttparliament.org
+TV||911|
+TW|www.gov.tw|110 119 112|www.ly.gov.tw
+TZ|www.tanzania.go.tz|115 112 114|www.parliament.go.tz
+UA||102 103 101 112|rada.gov.ua
+UG|http:www.statehouse.go.ug|999 911 112|www.parliament.go.ug
+US|www.usa.gov|911|www.congress.gov
+UY|www.gub.uy|911|parlamento.gub.uy
+UZ|www.gov.uz/en|112|parliament.gov.uz
+VA|www.vaticanstate.va/it|112|
+VC|www.gov.vc|999 911|assembly.gov.vc
+VE|mppre.gob.ve|171 911|
+VN|chinhphu.vn|115 113 114|quochoi.vn
+VU|www.gov.vu|112|parliament.gov.vu
+WS|http:www.samoagovt.ws|994 996 995 999|www.palemene.ws
+XK|http:www.rks-gov.net|112|www.kuvendikosoves.org
+YE|http:www.yemen.gov.ye|199|http:yemenparliament.gov.ye
+ZA|www.gov.za|10111 112|www.parliament.gov.za
+ZM||991 993 992 999 911|www.parliament.gov.zm
+ZW|www.zim.gov.zw/index.php|994 993 995 999|www.parlzim.gov.zw

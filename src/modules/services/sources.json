@@ -1,0 +1,5 @@
+{
+  "near": { "ask": "https://overpass-api.de/api/interpreter", "who": "OpenStreetMap (overpass-api.de)", "credit": "https://www.openstreetmap.org/copyright", "place": "https://www.openstreetmap.org/" },
+  "wikidata": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "govdirectory": "https://www.govdirectory.org/"
+}

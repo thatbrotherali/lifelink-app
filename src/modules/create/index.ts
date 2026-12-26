@@ -36,6 +36,7 @@ const module: LifeLinkModule = {
       ...albums.flatMap((a) => a.tracks.map(({ track }) => ({ title: track.title, detail: a.title, to: trackPath(a, track), words: `song music ${artist}` }))),
     ];
   },
+  tools: async () => (await import('./tools')).tools,
   Dock: lazy(() => import('./music/Dock')),
   strings,
   stores: { files: 'standard', pages: 'standard', pictures: 'standard', places: 'standard', works: 'private', media: 'private', recent: 'standard', agreed: 'standard' },

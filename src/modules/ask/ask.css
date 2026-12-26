@@ -1,0 +1,26 @@
+.ask { max-width: 46rem; }
+.ask-examples { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 10px; }
+.ask-examples button { width: 100%; height: 100%; min-height: 60px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); font: inherit; line-height: 1.35; text-align: start; }
+.ask-examples button:hover:not(:disabled) { background: var(--ice); color: var(--on-ice); }
+.ask-turns { list-style: none; padding: 0; display: grid; gap: var(--s5); }
+.ask-turns:empty { display: none; }
+.ask-turn { display: grid; gap: var(--s3); min-width: 0; overflow-wrap: anywhere; }
+.ask-turn__question { justify-self: end; max-width: 90%; padding: var(--s2) var(--s4); border-radius: 22px 22px 6px; background: var(--plate); color: var(--on-plate); white-space: pre-wrap; }
+.ask-turn__answer { display: grid; gap: var(--s2); min-width: 0; }
+.ask-turn__answer > p { white-space: pre-wrap; }
+.ask-turn__doing { color: var(--ink-2); }
+.ask-turn__by { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); color: var(--ink-2); font-size: var(--text-s); }
+.ask-form { display: flex; align-items: flex-end; gap: var(--s2); }
+.ask-form .ll-field { flex: 1; min-width: 0; }
+.ask-form .ll-button { flex: none; width: 52px; height: 52px; }
+.ask-who { display: flex; align-items: flex-start; gap: var(--s2); color: var(--ink-2); font-size: var(--text-s); }
+.ask-who svg { flex: none; margin-block-start: 2px; }
+.ask-dock { display: flex; align-items: center; gap: var(--s1); padding-inline: var(--s3) var(--s1); background: var(--plate); color: var(--on-plate); min-width: 0; }
+.ask-dock :focus-visible { outline-color: var(--plate-ice); outline-offset: -2px; }
+.ask-dock a { flex: 1; min-width: 0; min-height: var(--target); display: flex; align-items: center; gap: var(--s3); color: inherit; text-decoration: none; }
+.ask-dock a svg { flex: none; }
+.ask-dock a > span { min-width: 0; display: grid; line-height: 1.25; }
+.ask-dock a > span > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ask-dock a > span > span { color: var(--on-plate-2); font-size: var(--text-s); }
+.ask-dock .ll-button { color: var(--on-plate); }
+.ask-dock .ll-button:hover { background: var(--plate-2); }

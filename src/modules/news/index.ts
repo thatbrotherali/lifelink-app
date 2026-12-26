@@ -25,6 +25,7 @@ const module: LifeLinkModule = {
       ...stories.map((s) => ({ title: s.title, detail: s.source, to: `/news/story/${s.id}`, words: s.author })),
     ];
   },
+  tools: async () => (await import('./tools')).tools,
   strings,
   // "kept" holds the headline of every story the member has written about, because old ones leave the news file.
   stores: { prefs: 'standard', posts: 'standard', questions: 'standard', kept: 'standard', last: 'standard' },

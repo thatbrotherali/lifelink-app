@@ -4,9 +4,11 @@ export const appStrings: StringTable = {
   en: {
     'app.home': 'Home',
     'app.all': 'All',
-    'app.find': 'Find anything',
+    'app.find': 'Ask or find anything',
     'app.find.label': 'What are you looking for?',
-    'app.find.hint': 'A person, a song, a lesson, a place in LifeLink. It searches on this device only.',
+    'app.find.hint': 'One or two words find things as you type, on this device only. For a whole question, press Enter.',
+    'app.find.ask': 'Ask: “{text}”',
+    'app.find.askDetail': 'Say it in your own words',
     'app.find.places': 'Everything in LifeLink',
     'app.find.none': 'Nothing matches that. Try one word, or look through the list below.',
     'app.find.found.one': '{count} match',
