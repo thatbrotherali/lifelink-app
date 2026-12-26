@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-26T10:20:00.000Z",
+ "collectedAt": "2026-12-26T10:44:36.800Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -380,7 +380,9 @@
    "author": "Civic Media Observatory",
    "published": "2026-12-18T18:37:30.000Z",
    "regions": [
+    "africa",
     "americas",
+    "europe",
     "oceania"
    ]
   },
