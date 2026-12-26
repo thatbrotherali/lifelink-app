@@ -1,0 +1,399 @@
+{
+ "collectedAt": "2026-12-26T10:20:00.000Z",
+ "sources": [
+  {
+   "name": "Global Voices",
+   "licence": "CC BY 3.0",
+   "terms": "https://globalvoices.org/about/global-voices-attribution-policy/"
+  },
+  {
+   "name": "Mongabay",
+   "licence": "CC BY-ND 4.0",
+   "terms": "https://news.mongabay.com/copyright/creative-commons/"
+  },
+  {
+   "name": "The Conversation",
+   "licence": "CC BY-ND 4.0",
+   "terms": "https://theconversation.com/us/republishing-guidelines"
+  }
+ ],
+ "stories": [
+  {
+   "id": "globalvoices-qa-meet-onyekachi-ogbu-igbo-language-activist",
+   "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+   "url": "https://globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist/",
+   "source": "Global Voices",
+   "author": "Franca Umasoye Igwe",
+   "published": "2026-12-26T08:23:49.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-australian-state-to-phase-out-native-forest-logging-by-2030-as-market-ecological-risks-ali",
+   "title": "Australian state to phase out native forest logging by 2030 as market, ecological risks align",
+   "url": "https://news.mongabay.com/short-article/2026/12/australian-state-to-phase-out-native-forest-logging-by-2030-as-market-ecological-risks-align/",
+   "source": "Mongabay",
+   "author": "Naina Rao",
+   "published": "2026-12-25T14:50:45.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "mongabay-latest-mining-waste-spill-in-zambia-raises-concerns-over-environmental-oversight",
+   "title": "Latest mining waste spill in Zambia raises concerns over environmental oversight",
+   "url": "https://news.mongabay.com/short-article/2026/12/latest-mining-waste-spill-in-zambia-raises-concerns-over-environmental-oversight/",
+   "source": "Mongabay",
+   "author": "Victoria Schneider",
+   "published": "2026-12-25T14:43:02.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-in-2026-tigers-grab-headlines-among-big-cats-in-nepal",
+   "title": "In 2026, tigers grab headlines among big cats in Nepal",
+   "url": "https://news.mongabay.com/2026/12/in-2026-tigers-grab-headlines-among-big-cats-in-nepal/",
+   "source": "Mongabay",
+   "author": "Abhaya Raj Joshi",
+   "published": "2026-12-25T11:25:47.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-congos-endangered-gorillas-get-a-ray-of-hope",
+   "title": "Congo’s endangered gorillas get a ray of hope",
+   "url": "https://news.mongabay.com/short-article/2026/12/congos-endangered-gorillas-get-a-ray-of-hope/",
+   "source": "Mongabay",
+   "author": "Sandy Watt",
+   "published": "2026-12-25T09:22:07.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-strange-laughter-zanzibars-small-furry-elephant-cousin-could-fall-silent",
+   "title": "‘Strange laughter’: Zanzibar’s small, furry elephant cousin could fall silent",
+   "url": "https://news.mongabay.com/2026/12/strange-laughter-zanzibars-small-furry-elephant-cousin-could-fall-silent/",
+   "source": "Mongabay",
+   "author": "Ryan Truscott",
+   "published": "2026-12-25T07:04:29.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-as-manatees-reappear-across-the-caribbean-conservationists-push-for-regional-cooperation",
+   "title": "As manatees reappear across the Caribbean, conservationists push for regional cooperation",
+   "url": "https://news.mongabay.com/2026/12/as-manatees-reappear-across-the-caribbean-conservationists-push-for-regional-cooperation/",
+   "source": "Mongabay",
+   "author": "Kelsey Nowakowski",
+   "published": "2026-12-25T07:00:39.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "conversation-carnival-calabar-the-history-bands-and-politics-of-nigerias-christmas-festival-298512",
+   "title": "Carnival Calabar: the history, bands and politics of Nigeria’s Christmas festival",
+   "url": "https://theconversation.com/carnival-calabar-the-history-bands-and-politics-of-nigerias-christmas-festival-298512",
+   "source": "The Conversation",
+   "author": "Bassey Ekpenyong Bassey",
+   "published": "2026-12-25T04:45:04.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-cli",
+   "title": "Indigenous hunters in Canada help scientists detect caribou disease, likely worsened by climate change",
+   "url": "https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/",
+   "source": "Mongabay",
+   "author": "Spoorthy Raman",
+   "published": "2026-12-25T04:37:44.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-giant-dung-beetles-help-chimpanzees-regenerate-rainforests",
+   "title": "Giant dung beetles help chimpanzees regenerate rainforests",
+   "url": "https://news.mongabay.com/short-article/2026/12/giant-dung-beetles-help-chimpanzees-regenerate-rainforests/",
+   "source": "Mongabay",
+   "author": "Ryan Truscott",
+   "published": "2026-12-25T04:26:48.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "globalvoices-tirudui-ped-a-bamboo-voice-that-carries-a-community",
+   "title": "Tirudui ped: A bamboo voice that carries a community in India",
+   "url": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community/",
+   "source": "Global Voices",
+   "author": "Guest Contributor",
+   "published": "2026-12-25T00:00:00.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-what-wildlife-rangers-know-about-hungry-elephants-could-reshape-coexistence-in-sri-lanka",
+   "title": "What wildlife rangers know about hungry elephants could reshape coexistence in Sri Lanka",
+   "url": "https://news.mongabay.com/2026/12/what-wildlife-rangers-know-about-hungry-elephants-could-reshape-coexistence-in-sri-lanka/",
+   "source": "Mongabay",
+   "author": "Dilrukshi Handunnetti",
+   "published": "2026-12-24T22:55:12.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-magenta-orchid-discovery-highlights-rich-biodiversity-in-tanzanian-mountains",
+   "title": "Magenta orchid discovery highlights rich biodiversity in Tanzanian mountains",
+   "url": "https://news.mongabay.com/2026/12/magenta-orchid-discovery-highlights-rich-biodiversity-in-tanzanian-mountains/",
+   "source": "Mongabay",
+   "author": "Ryan Truscott",
+   "published": "2026-12-24T21:12:24.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "conversation-why-is-it-pink-and-why-does-it-smell-like-that-the-chemistry-of-christmas-ham-298875",
+   "title": "Why is it pink, and why does it smell like that? The chemistry of Christmas ham",
+   "url": "https://theconversation.com/why-is-it-pink-and-why-does-it-smell-like-that-the-chemistry-of-christmas-ham-298875",
+   "source": "The Conversation",
+   "author": "Nathan Kilah",
+   "published": "2026-12-24T20:02:31.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-how-mysterious-persian-astrologers-became-the-three-kings-of-christmas-298008",
+   "title": "How mysterious Persian astrologers became the ‘three kings’ of Christmas",
+   "url": "https://theconversation.com/how-mysterious-persian-astrologers-became-the-three-kings-of-christmas-298008",
+   "source": "The Conversation",
+   "author": "Philip C. Almond",
+   "published": "2026-12-24T20:02:17.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-why-do-we-say-merry-christmas-but-happy-new-year-297831",
+   "title": "Why do we say ‘Merry Christmas’ but ‘Happy New Year’?",
+   "url": "https://theconversation.com/why-do-we-say-merry-christmas-but-happy-new-year-297831",
+   "source": "The Conversation",
+   "author": "Sharon Harvey",
+   "published": "2026-12-24T20:02:05.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-the-incoming-gender-equity-policy-that-may-change-aussie-sport-292234",
+   "title": "The incoming gender equity policy that may change Aussie sport",
+   "url": "https://theconversation.com/the-incoming-gender-equity-policy-that-may-change-aussie-sport-292234",
+   "source": "The Conversation",
+   "author": "Katherine Raw and others",
+   "published": "2026-12-24T20:01:52.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-constitutions-africaines-une-etude-dans-huit-pays-montre-que-les-quotas-de-genre-comptent-",
+   "title": "Constitutions africaines : une étude dans huit pays montre que les quotas de genre comptent davantage que les pronoms",
+   "url": "https://theconversation.com/constitutions-africaines-une-etude-dans-huit-pays-montre-que-les-quotas-de-genre-comptent-davantage-que-les-pronoms-299002",
+   "source": "The Conversation",
+   "author": "Amartey Laryea",
+   "published": "2026-12-24T08:57:10.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "globalvoices-shared-island-complex-history-how-haiti-and-the-dominican-republic-coexist",
+   "title": "Shared island, complex history: How Haiti and the Dominican Republic coexist",
+   "url": "https://globalvoices.org/2026/12/24/shared-island-complex-history-how-haiti-and-the-dominican-republic-coexist/",
+   "source": "Global Voices",
+   "author": "Jude Pierre Louis",
+   "published": "2026-12-24T00:00:00.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "globalvoices-brazil-bids-farewell-to-the-leader-who-showed-indigenous-peoples-struggle-to-the-world",
+   "title": "Brazil bids farewell to the leader who showed Indigenous peoples’ struggle to the world",
+   "url": "https://globalvoices.org/2026/12/23/brazil-bids-farewell-to-the-leader-who-showed-indigenous-peoples-struggle-to-the-world/",
+   "source": "Global Voices",
+   "author": "Liam Anderson",
+   "published": "2026-12-23T20:51:26.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "conversation-why-we-cant-get-enough-of-dystopian-stories-299351",
+   "title": "Why we can’t get enough of dystopian stories",
+   "url": "https://theconversation.com/why-we-cant-get-enough-of-dystopian-stories-299351",
+   "source": "The Conversation",
+   "author": "Gemma Ware",
+   "published": "2026-12-23T16:05:31.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "conversation-dinosaurs-the-best-of-2026-research-299109",
+   "title": "Dinosaurs: the best of 2026 research",
+   "url": "https://theconversation.com/dinosaurs-the-best-of-2026-research-299109",
+   "source": "The Conversation",
+   "author": "Richard Butler",
+   "published": "2026-12-23T12:25:47.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "globalvoices-from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online",
+   "title": "From Lagos to Abuja, Wikipedia volunteers are making Nigeria visible online",
+   "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online/",
+   "source": "Global Voices",
+   "author": "Guest Contributor",
+   "published": "2026-12-23T08:06:07.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "conversation-amapiano-the-struggle-hasnt-ended-but-neither-has-the-music-296524",
+   "title": "Amapiano: the struggle hasn’t ended – but neither has the music",
+   "url": "https://theconversation.com/amapiano-the-struggle-hasnt-ended-but-neither-has-the-music-296524",
+   "source": "The Conversation",
+   "author": "Sithembiso Mdlalose",
+   "published": "2026-12-23T05:22:54.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "conversation-clint-eastwood-the-hollywood-legend-who-was-never-afraid-to-take-risks-227448",
+   "title": "Clint Eastwood: the Hollywood legend who was never afraid to take risks",
+   "url": "https://theconversation.com/clint-eastwood-the-hollywood-legend-who-was-never-afraid-to-take-risks-227448",
+   "source": "The Conversation",
+   "author": "Peter C. Pugsley",
+   "published": "2026-12-23T02:19:34.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "conversation-is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220",
+   "title": "Is the UN still fit for purpose, and how do we fix it?",
+   "url": "https://theconversation.com/is-the-un-still-fit-for-purpose-and-how-do-we-fix-it-297220",
+   "source": "The Conversation",
+   "author": "Anjali Dayal and others",
+   "published": "2026-12-22T16:15:43.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "globalvoices-a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions",
+   "title": "A human resource specialist in China admits men are prioritized in hiring decisions",
+   "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions/",
+   "source": "Global Voices",
+   "author": "Lina Ma",
+   "published": "2026-12-22T08:19:18.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "conversation-ambazonias-independence-dreams-may-be-fading-but-cameroons-anglophone-conflict-is-far-from",
+   "title": "Ambazonia’s independence dreams may be fading, but Cameroon’s Anglophone conflict is far from over",
+   "url": "https://theconversation.com/ambazonias-independence-dreams-may-be-fading-but-cameroons-anglophone-conflict-is-far-from-over-297708",
+   "source": "The Conversation",
+   "author": "Maurice Beseng and others",
+   "published": "2026-12-21T13:58:31.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "globalvoices-ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazi",
+   "title": "Ultra-processed food industry turns to the courts to delay public health policies in Brazil",
+   "url": "https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/",
+   "source": "Global Voices",
+   "author": "O Joio E O Trigo",
+   "published": "2026-12-21T08:45:32.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "globalvoices-ecuador-led-latin-america-on-food-labels-now-its-time-for-the-next-step",
+   "title": "Ecuador led Latin America on food labels; now it's time for the next step",
+   "url": "https://globalvoices.org/2026/12/20/ecuador-led-latin-america-on-food-labels-now-its-time-for-the-next-step/",
+   "source": "Global Voices",
+   "author": "Carlos E. Flores",
+   "published": "2026-12-20T04:45:53.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "globalvoices-a-project-that-turns-women-into-grassroots-paralegals-in-brazil",
+   "title": "A community project trains women to become grassroots paralegals in Brazil",
+   "url": "https://globalvoices.org/2026/12/19/a-project-that-turns-women-into-grassroots-paralegals-in-brazil/",
+   "source": "Global Voices",
+   "author": "Fernanda Canofre",
+   "published": "2026-12-19T20:12:25.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "globalvoices-inside-the-little-known-nonprofit-taking-its-anti-lgbtq-agenda-worldwide",
+   "title": "Inside the little-known nonprofit taking its anti-LGBTQ+ agenda worldwide",
+   "url": "https://globalvoices.org/2026/12/19/inside-the-little-known-nonprofit-taking-its-anti-lgbtq-agenda-worldwide/",
+   "source": "Global Voices",
+   "author": "Uncloseted Media",
+   "published": "2026-12-19T08:46:08.000Z",
+   "regions": [
+    "africa",
+    "americas",
+    "europe"
+   ]
+  },
+  {
+   "id": "globalvoices-resisting-data-centers-a-shared-narrative-among-community-organizers",
+   "title": "Resisting data centers: A shared narrative among community organizers",
+   "url": "https://globalvoices.org/2026/12/18/resisting-data-centers-a-shared-narrative-among-community-organizers/",
+   "source": "Global Voices",
+   "author": "Civic Media Observatory",
+   "published": "2026-12-18T18:37:30.000Z",
+   "regions": [
+    "americas",
+    "oceania"
+   ]
+  },
+  {
+   "id": "globalvoices-digital-repression-in-latin-america-you-dont-need-to-arrest-everyone-to-make-a-whole-commu",
+   "title": "Digital repression in Latin America: ‘You don’t need to arrest everyone to make a whole community afraid to speak’",
+   "url": "https://globalvoices.org/2026/12/18/digital-repression-in-latin-america-you-dont-need-to-arrest-everyone-to-make-a-whole-community-afraid-to-speak/",
+   "source": "Global Voices",
+   "author": "Gabriela Mesones Rojo",
+   "published": "2026-12-18T06:00:54.000Z",
+   "regions": [
+    "americas"
+   ]
+  }
+ ]
+}

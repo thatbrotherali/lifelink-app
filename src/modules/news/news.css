@@ -1,0 +1,30 @@
+.news-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); }
+.news-bar .ll-field { flex: 0 1 18rem; min-width: 0; }
+.news-list { display: grid; column-gap: var(--s6); grid-template-columns: minmax(0, 1fr); }
+@container page (min-width: 48rem) { .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.news-list li { border-block-start: 1px solid var(--line); }
+.news-story { display: grid; gap: var(--s1); align-content: start; height: 100%; padding-block: var(--s4); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.news-story:hover .news-story__title { text-decoration: underline; }
+.news-story__title { font-size: var(--text-l); font-weight: 700; line-height: 1.3; }
+.news-story__talk { display: inline-flex; align-items: center; gap: var(--s1); color: var(--accent); font-weight: 650; }
+.news-end { padding-block: var(--s4); border-block: 3px solid var(--ink); text-align: center; font-weight: 650; }
+.news-try { display: grid; gap: var(--s3); }
+.news-try p { max-width: 38rem; }
+.news-points { display: grid; gap: var(--s2); padding-inline-start: 1.2rem; list-style: disc; }
+.news-rooms { margin-block-start: var(--s4); }
+.news-rooms h3 { font-size: var(--text-m); }
+.news-posts { display: grid; gap: var(--s4); }
+.news-posts--under { margin-block-start: var(--s3); }
+.news-post { display: grid; gap: var(--s2); padding-inline-start: var(--s3); border-inline-start: 4px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.news-post[data-side='for'] { border-color: var(--news-for); }
+.news-post[data-side='against'] { border-color: var(--news-against); }
+.news-post__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
+.news-post__text { max-width: 42rem; white-space: pre-wrap; }
+.news-post blockquote { margin: 0; padding: var(--s2) var(--s3); border-radius: var(--r-control); background: var(--surface-2); color: var(--ink-2); }
+.news-side { font-weight: 700; }
+.news-reply { padding: var(--s4); border-radius: var(--r-panel); background: var(--surface-2); }
+.news-question { font-size: var(--text-xl); line-height: 1.25; }
+.news-tally { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-weight: 650; }
+.news-tally li { padding-inline-start: var(--s2); border-inline-start: 4px solid var(--line); }
+.news-tally [data-side='for'] { border-color: var(--news-for); }
+.news-tally [data-side='against'] { border-color: var(--news-against); }

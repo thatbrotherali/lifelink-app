@@ -1,0 +1,28 @@
+# Refreshes the headlines at app.peopleoftheworld.net. GitHub runs schedules only from the main branch,
+# so this does nothing until it is merged there.
+name: Collect headlines
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: headlines
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: app, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: site, ref: gh-pages }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir -p site/news && node app/scripts/collect-news.mjs site/news/latest.json site/news/latest.json
+      - working-directory: site
+        run: |
+          git config user.name 'LifeLink headlines'
+          git config user.email 'noreply@peopleoftheworld.net'
+          git add news/latest.json
+          git diff --cached --quiet || (git commit -m 'Headlines' && git pull --rebase && git push)

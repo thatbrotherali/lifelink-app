@@ -6,7 +6,7 @@ import { updates, useOnline, useUpdate } from '@/platform';
 import { Avatar, Banner, Button, IconButton, RingsMark, useToast, type IconType } from '@/ui';
 import { ModuleBoundary } from './ErrorBoundary';
 import { barModules } from './nav';
-import { dockModules, mainModules, meModule, sosModule } from './registry';
+import { dockModules, mainModules, marketModule, meModule, sosModule } from './registry';
 import './shell.css';
 
 /** Side navigation or bottom bar. Very large text needs more room before a side column fits. */
@@ -173,6 +173,19 @@ function NavItem({ to, icon: Icon, label, end }: { to: string; icon: IconType; l
   );
 }
 
+/** Always one tap away, and always behind a dividing line: ads and selling stay in there. */
+function MarketItem() {
+  const t = useT();
+  return marketModule ? (
+    <li className="shell__market">
+      <NavLink to={`/${marketModule.id}`} className="shell__item">
+        <span className="shell__item-icon"><marketModule.icon size={22} aria-hidden /></span>
+        <span>{t(marketModule.nameKey)}</span>
+      </NavLink>
+    </li>
+  ) : null;
+}
+
 function BottomBar() {
   const t = useT();
   const items = barModules(useSettings().textSize);
@@ -182,6 +195,7 @@ function BottomBar() {
         <NavItem to="/" end icon={House} label={t('app.home')} />
         {items.map((m) => <NavItem key={m.id} to={`/${m.id}`} icon={m.icon} label={t(m.nameKey)} />)}
         <NavItem to="/more" icon={Ellipsis} label={t('app.more')} />
+        <MarketItem />
       </ul>
     </nav>
   );
@@ -201,6 +215,7 @@ function SideNav() {
         <ul className="shell__items">
           <NavItem to="/" end icon={House} label={t('app.home')} />
           {mainModules.map((m) => <NavItem key={m.id} to={`/${m.id}`} icon={m.icon} label={t(m.nameKey)} />)}
+          <MarketItem />
         </ul>
       </nav>
       <div className="shell__side-end">

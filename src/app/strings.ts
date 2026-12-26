@@ -26,7 +26,7 @@ export const appStrings: StringTable = {
 
     'app.welcome.title': 'One place that belongs to you',
     'app.welcome.body':
-      'LifeLink is for staying in touch, learning, enjoying yourself and looking after your wellbeing. There are no ads and nothing to buy.',
+      'LifeLink is for staying in touch, learning, enjoying yourself and looking after your wellbeing. Ads and selling stay in Market, apart from everything else.',
     'app.welcome.prototype': 'This is an early test version. Some parts are still being built, and they say so.',
     'app.welcome.start': 'Get started',
     'app.welcome.nameTitle': 'What should we call you?',

@@ -21,8 +21,8 @@ export interface LifeLinkModule {
   order: number;
   /** "building" shows a "Being built" tag wherever the module is listed. */
   status: 'building' | 'ready';
-  /** "main" (default) is listed in order; "sos" and "me" have their own fixed place in the shell. */
-  placement?: 'main' | 'sos' | 'me';
+  /** "main" (default) is listed in order; "sos", "me" and "market" have their own fixed place in the shell. */
+  placement?: 'main' | 'sos' | 'me' | 'market';
   routes: ModuleRoute[];
   /** Shown on Home. Real state only; return null when there is nothing worth saying. */
   HomeCard?: ComponentType;

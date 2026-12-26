@@ -1,0 +1,26 @@
+/* Plain steel and square corners: a shop, and it should feel like stepping into one. */
+.market { --r-panel: 6px; --r-control: 6px; }
+.market-hero { display: grid; gap: var(--s3); margin-block-end: var(--s4); padding: var(--s5); border-radius: 6px; background: var(--market); color: var(--on-market); }
+.ll-stack > .market-hero { margin: 0; }
+.market-hero h2 { font-size: var(--text-xl); }
+.market-hero p { max-width: 38rem; }
+.market-hero .market-balance { font-size: var(--text-3xl); font-weight: 800; line-height: 1.1; }
+.market-columns { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+@container page (min-width: 48rem) { .market-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.market-items { display: grid; }
+.market-items li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); padding-block: var(--s3); border-block-start: 1px solid var(--line); }
+.market-items li:first-child { border: 0; }
+.market-item { display: grid; flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
+.market-worth { font-weight: 700; }
+.market-post { display: grid; gap: var(--s3); margin-block-start: var(--s3); padding-block-start: var(--s4); border-block-start: 2px solid var(--line); }
+.market-post h3 { font-size: var(--text-l); }
+.market-loop { display: grid; gap: var(--s4); margin-block-end: var(--s5); padding: 0; list-style: none; counter-reset: step; }
+.market-loop li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s3); counter-increment: step; }
+.market-loop li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--market); color: var(--on-market); font-weight: 800; }
+.market-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--s4); margin: 0; }
+.market-totals dt { color: var(--ink-2); }
+.market-totals dd { margin: 0; font-size: var(--text-2xl); font-weight: 800; }
+.market-check { display: flex; gap: var(--s2); margin-block-start: var(--s4); color: var(--ok); font-weight: 650; }
+.market-check svg { flex: none; margin-block-start: 0.15em; }
+.market-ways { display: grid; gap: var(--s1); margin: 0; padding: 0; border: 0; }
+.market-ways legend { padding: 0; font-weight: 650; }

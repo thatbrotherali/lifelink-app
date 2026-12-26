@@ -1,0 +1,8 @@
+[
+  { "id": "globalvoices", "name": "Global Voices", "feed": "https://globalvoices.org/feed/", "hosts": ["globalvoices.org"], "licence": "CC BY 3.0", "terms": "https://globalvoices.org/about/global-voices-attribution-policy/", "max": 12, "on": true },
+  { "id": "mongabay", "name": "Mongabay", "feed": "https://news.mongabay.com/feed/", "hosts": ["news.mongabay.com"], "licence": "CC BY-ND 4.0", "terms": "https://news.mongabay.com/copyright/creative-commons/", "max": 10, "on": true },
+  { "id": "conversation-global", "name": "The Conversation", "feed": "https://theconversation.com/global/articles.atom", "hosts": ["theconversation.com"], "licence": "CC BY-ND 4.0", "terms": "https://theconversation.com/us/republishing-guidelines", "max": 4, "on": true },
+  { "id": "conversation-africa", "name": "The Conversation", "feed": "https://theconversation.com/africa/articles.atom", "hosts": ["theconversation.com"], "licence": "CC BY-ND 4.0", "terms": "https://theconversation.com/us/republishing-guidelines", "max": 4, "region": "africa", "on": true },
+  { "id": "conversation-au", "name": "The Conversation", "feed": "https://theconversation.com/au/articles.atom", "hosts": ["theconversation.com"], "licence": "CC BY-ND 4.0", "terms": "https://theconversation.com/us/republishing-guidelines", "max": 4, "region": "oceania", "on": true },
+  { "id": "unnews", "name": "UN News", "feed": "https://news.un.org/feed/subscribe/en/news/all/rss.xml", "hosts": ["news.un.org"], "licence": "Credit, a link, and the UN told of the use", "terms": "https://www.un.org/en/about-us/copyright/", "max": 10, "on": false, "why": "The UN asks to be told first. Turn on after the owner has written to them." }
+]

@@ -23,9 +23,14 @@
 .shell__item[aria-current] { color: var(--ink); font-weight: 750; }
 .shell__bar li { flex: 1; min-width: 0; }
 .shell__bar .shell__item { flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: var(--s1) 1px; font-size: 0.8125rem; line-height: 1.15; text-align: center; }
-.shell__bar .shell__item-icon { width: 56px; height: 30px; border-radius: 15px; }
+.shell__bar .shell__item-icon { width: min(56px, 100%); height: 30px; border-radius: 15px; }
 .shell__bar .shell__item[aria-current] .shell__item-icon { background: var(--ice); color: var(--on-ice); }
 .shell__bar .shell__item:focus-visible { outline-offset: -3px; }
+/* Market stands apart: a line before it, and steel instead of ice when it is open. */
+.shell__bar .shell__market { border-inline-start: 2px solid var(--control-line); margin-block: var(--s1); }
+.shell__bar .shell__market .shell__item[aria-current] .shell__item-icon { background: var(--market); color: var(--on-market); border-radius: 6px; }
+.shell__side .shell__market { margin-block-start: var(--s2); padding-block-start: var(--s2); border-block-start: 2px solid var(--control-line); }
+.shell__side .shell__market .shell__item[aria-current] { background: var(--market); color: var(--on-market); }
 /* --nav-height is the bottom bar. --bar-height is everything fixed at the bottom: pages, toasts and chat keep clear of it. */
 :root { --nav-height: calc(68px + env(safe-area-inset-bottom)); --bar-height: var(--nav-height); --side-width: 0px; scroll-padding-block-end: calc(var(--bar-height) + var(--s2)); }
 :root:has(.shell--wide) { --nav-height: 0px; --side-width: min(14rem, 30vw); }

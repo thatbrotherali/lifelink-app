@@ -96,7 +96,7 @@ plain('leaving LifeLink says where to, opens a new tab without a trace, and is m
 
 test('a lesson works offline from the first visit, with the keyboard, and resumes', async ({ page }) => {
   await firstRun(page);
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeHidden();
+  await expect(page.getByText('0 of 5 lessons finished')).toBeHidden();
   await goOffline(page);
   await page.goto('./#/learn/course/digital-basics');
   await page.reload();

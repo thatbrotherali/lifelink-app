@@ -13,7 +13,7 @@ Done means two people on different devices can: sign up, chat, call, finish a le
 log their wellbeing, and send a test SOS.
 
 ## 2. Principles (testable; the reviewer checks each)
-1. No ads, purchases, autoplay-next, streaks, infinite feeds, engagement nudges or third-party trackers.
+1. No ads or selling outside Market (section 13), and no autoplay-next, streaks, infinite feeds, engagement nudges or third-party trackers.
 2. No third-party network requests in the background. Fonts, icons and libraries are bundled. The app contacts
    another organisation only when the member chooses to (opening a partner course, signing in to a messaging
    server), after saying plainly who will be contacted. No member data goes along except what that needs.
@@ -86,7 +86,7 @@ leaves the rest of the app working.
 Until its stage, a module shows an honest "being built" page saying what will be there.
 
 ## 8. Deliberate differences from the planning documents
-- Advertising and paid tiers are left out: they conflict with the ad-free, purchase-free goal.
+- Advertising is kept inside Market (section 13), which nothing else in the app feeds. Paid tiers are left out.
 - No personal data on a blockchain: a permanent ledger conflicts with the promised right to delete.
 - Civic Credits are demo units with no monetary value, and never reward health activity, because that
   would expose private health information.
@@ -143,3 +143,28 @@ The people who receive an SOS must be able to tell **who** is asking for help an
 - **Games belong in Learn**, as "Brain training": the owner's Decision, Memory and Focus games, rebuilt to work offline.
   Own bests stay on the device. No streaks, no leaderboard and no player ID in LifeLink. No claim that they improve
   intelligence or prevent illness.
+
+## 13. Market and Civic Credits (owner, 26 Dec 2026)
+Market is a separate place, always one tap away behind a dividing line. Ads never appear outside it; it never reads
+messages, health, learning or music; it sends no alerts; every ad names who paid. It is the showplace for Civic Credits.
+
+The trial follows the owner's plan (Civic Credits technical white paper) wherever a prototype can:
+- **Work creates credits.** Only a program confirming finished hours can issue them, once for each piece of work.
+- **Businesses back credits; they cannot buy or create them.** A pledge of goods, services or places is what a credit
+  can be used for. Money sponsorship and donations are kept apart and never turn into credits.
+- **No debt.** Nobody goes below zero. Issued always equals held plus retired, and the open ledger shows it without names.
+- **Different from the plan for now:** 10 credits for every hour whoever works it, and no dollar value. The plan pegs one
+  credit to one dollar and pays wages; that needs a legal framework first. Health activity never earns credits.
+- All places in the trial are made up. Real organisations are named only after they agree.
+Before real use, take advice on: tax and GST on exchanges, benefit payments to volunteers, financial services law for
+payment facilities, charity fundraising and receipts, volunteer insurance and checks.
+
+## 14. World news (owner, 26 Dec 2026)
+- `scripts/collect-news.mjs` collects headline, link, writer and date from sources whose licence allows it
+  (`scripts/news-sources.json`). No article text or pictures. Members get the file from LifeLink, not from the newsroom.
+- UN News is switched off until the owner has told the UN, as its terms ask. Other newsrooms are links only.
+- Newest first, no ranking, no alerts, and the list ends. Headlines are never hand-picked.
+- Debates have one question. Points alternate between sides. An answer starts with what the writer heard the other say.
+- Comments are for members of 16 and over and stay on the device until the server can carry them. Before they are shared:
+  moderators, a complaints route that acts within seven days, an age check, and advice on defamation and on whether
+  public comments would make LifeLink an age-restricted platform in Australia.

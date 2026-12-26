@@ -31,7 +31,7 @@ export default function MePage() {
         <Card flush className="me-links">
           <ul className="ll-list">
             <ListRow icon={Settings} title={t('me.settings')} detail={t('me.settings.row')} to="/me/settings" />
-            <ListRow icon={HandHeart} title={t('me.credits.title')} detail={t('me.credits.row')} end={<DemoTag />} to="/me/credits" />
+            <ListRow icon={HandHeart} title={t('me.credits.title')} detail={t('me.credits.row')} end={<DemoTag />} to="/market/credits" />
             <ListRow icon={ShieldCheck} title={t('me.privacy')} detail={t('me.privacy.row')} to="/me/privacy" />
           </ul>
         </Card>

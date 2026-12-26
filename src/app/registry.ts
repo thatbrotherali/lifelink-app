@@ -4,21 +4,24 @@ import type { LifeLinkModule } from '@/core/module';
 import community from '@/modules/community';
 import create from '@/modules/create';
 import learn from '@/modules/learn';
+import market from '@/modules/market';
 import me from '@/modules/me';
 import messages from '@/modules/messages';
+import news from '@/modules/news';
 import safety from '@/modules/safety';
 import wellbeing from '@/modules/wellbeing';
 import { homeStores, homeStrings } from './home/data';
 import { appStrings } from './strings';
 
 /** The one list of modules. Adding a module means adding it here. */
-export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, community, me, safety].sort(
+export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, news, community, me, market, safety].sort(
   (a, b) => a.order - b.order,
 );
 
 export const dockModules = modules.filter((m) => m.Dock);
 export const mainModules = modules.filter((m) => (m.placement ?? 'main') === 'main');
 export const sosModule = modules.find((m) => m.placement === 'sos');
+export const marketModule = modules.find((m) => m.placement === 'market');
 export const meModule = modules.find((m) => m.placement === 'me');
 
 registerStrings('app', appStrings);

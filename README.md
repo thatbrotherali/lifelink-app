@@ -1,7 +1,7 @@
 # LifeLink, generation 1 prototype
 
 One app for phones, tablets and computers: messages, learning, wellbeing, entertainment and community, with no
-ads and nothing to buy. This stage has the shell, Home, Me, settings, the encrypted private space, export and
+ads or selling outside one separate section, Market. This stage has the shell, Home, Me, settings, the encrypted private space, export and
 delete. The other areas open an honest "being built" page. Everything is stored on the device, except messages, which need a messaging server (see `server/`).
 
 ## Run it on Windows

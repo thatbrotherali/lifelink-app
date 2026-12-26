@@ -13,3 +13,11 @@ Publishing (25 Dec 2026)
 - Repository: thatbrotherali/lifelink-app. `main` holds the source; `gh-pages` holds only the built app.
 - Address: https://app.peopleoftheworld.net (GitHub Pages, branch gh-pages, folder /). Search engines asked not to list it.
 - To publish: `npm run build`, then replace the contents of `gh-pages` with `dist` plus CNAME, .nojekyll and the music folder at `media/music/` (not in the source branch).
+
+## Stage 2b, first part: Market and World news (branch `stage-2b-market-news`)
+- Civic Credits trial seen as a member, program or business; open ledger; interest note for organisations. The old demo in Me is gone.
+- World news with real headlines from three sources, comments and debates kept on the device, and a practice debate.
+- `.github/workflows/news.yml` starts refreshing headlines every three hours once it is on `main`. It has not been run.
+- Publishing the app must keep `news/latest.json` on `gh-pages` once the refresh is on.
+- Quiet mode is now saved at once; before, it could be lost if the app restarted immediately.
+- Known: `learn.spec.ts` "private notes need the passcode" failed once in a full run and passed 16 repeats. Look for a race between saving and locking.

@@ -25,6 +25,10 @@
   --sos: #9b2c1a;
   --sos-soft: #f8e6e1;
   --on-sos: #ffffff;
+  --market: #c3d0da;
+  --on-market: #0e2a44;
+  --news-for: #2f7a4d;
+  --news-against: #b4552a;
   --danger: #9b2c1a;
   --ok: #1d6644;
   --ok-soft: #d9ede2;
@@ -84,6 +88,10 @@
   --sos: #ffb3a1;
   --sos-soft: #4a2a24;
   --on-sos: #3b0f06;
+  --market: #435563;
+  --on-market: #f1f6f8;
+  --news-for: #93d8b2;
+  --news-against: #f0a07c;
   --danger: #ffb3a1;
   --ok: #93d8b2;
   --ok-soft: #1d4030;

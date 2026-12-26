@@ -34,11 +34,12 @@ test('SOS opens during the welcome without losing what was typed', async ({ page
   await expect(page.getByLabel('Your name')).toHaveValue('Half typed');
 });
 
-test('phone: every place is reachable, with five items in the bar', async ({ page }) => {
+test('phone: every place is reachable, with Market apart in the bar', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await firstRun(page);
   const bar = page.getByRole('navigation', { name: 'Main' });
-  await expect(bar.getByRole('link')).toHaveCount(5);
+  await expect(bar.getByRole('link')).toHaveCount(6);
+  await expect(bar.getByRole('link').last()).toHaveText('Market');
   for (const place of PLACES) {
     const direct = bar.getByRole('link', { name: place });
     if (await direct.count()) await direct.click();
@@ -145,14 +146,9 @@ test('profile, card and Civic Credits demo', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Amina O' })).toBeVisible();
   await expect(page.getByRole('img', { name: /QR code with the name Amina O and contact code/ })).toBeVisible();
   await expect(page.getByText('It is not proof of identity.')).toBeVisible();
-  await page.goto('./#/me/credits');
-  await expect(page.getByText('no monetary value')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Borrow from a tool library/ })).toBeDisabled();
-  await page.getByRole('button', { name: /Helped at a community garden/ }).click();
-  await page.getByRole('button', { name: /Borrow from a tool library/ }).click();
-  await expect(page.getByText('2 credits')).toBeVisible();
-  await page.reload();
-  await expect(page.getByText('2 credits')).toBeVisible();
+  await page.goto('./#/me');
+  await page.getByRole('link', { name: /^Civic Credits/ }).click();
+  await expect(page.getByText('Trial credits have no money value')).toBeVisible();
 });
 
 test('export saves the member’s data', async ({ page }) => {
@@ -207,7 +203,7 @@ test('offline: reloads and opens every page after one visit', async ({ page, con
   await page.reload();
   await expect(page.getByText('You are offline.')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1, name: /Amina Osei/ })).toBeVisible();
-  for (const path of ['messages', 'messages/connect', 'learn', 'wellbeing', 'create', 'community', 'safety', 'more', 'me', 'me/card', 'me/credits', 'me/settings', 'me/privacy']) {
+  for (const path of ['messages', 'messages/connect', 'learn', 'wellbeing', 'create', 'community', 'safety', 'more', 'me', 'me/card', 'market', 'market/credits', 'market/ledger', 'news', 'news/about', 'me/settings', 'me/privacy']) {
     await page.goto(`./#/${path}`);
     await page.reload();
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();

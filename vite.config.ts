@@ -20,7 +20,7 @@ export default defineConfig({
       manifest: {
         name: 'LifeLink',
         short_name: 'LifeLink',
-        description: 'Stay in touch, learn, enjoy and look after yourself. No ads, no purchases.',
+        description: 'Stay in touch, learn, enjoy and look after yourself. Ads stay in one place, away from your life.',
         lang: 'en',
         start_url: './',
         scope: './',
@@ -37,7 +37,7 @@ export default defineConfig({
         cacheId: 'lifelink',
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,json,wasm}'],
         // Music never comes with the app. The messaging software is large and only some members use it. It is kept when first used, below.
-        globIgnores: ['sw-*.js', 'media/**', '**/messaging-*', '**/*.wasm'],
+        globIgnores: ['sw-*.js', 'media/**', 'news/**', '**/messaging-*', '**/*.wasm'],
         runtimeCaching: [
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/(messaging-[^/]+|[^/]+\.wasm)$/.test(url.pathname),
