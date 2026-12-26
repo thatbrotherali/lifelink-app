@@ -1,0 +1,1 @@
+import{t}from"./file-question-mark-Bx-Z6lGq.js";import{Et as e,ft as n,ht as r,on as i}from"./index-2vXlMzt_.js";var a=e();function o(){let e=i();return a.jsxs(a.Fragment,{children:[a.jsx(r,{title:e(`create.name`),back:{to:`/create`,label:e(`create.name`)}}),a.jsx(n,{icon:t,title:e(`create.notHere`),children:a.jsx(`p`,{children:e(`create.notHereDetail`)})})]})}export{o as t};
