@@ -2,6 +2,7 @@ import { Landmark, Scale, Vote } from 'lucide-react';
 import { useState } from 'react';
 import { useT } from '@/core';
 import { Banner, Card, LeaveDialog, ListRow, PageHeader } from '@/ui';
+import { Note } from '../parts/Note';
 import { PlaceBar } from '../parts/PlaceBar';
 import { usePlace, useWhere } from '../parts/usePlace';
 import { basicsOf, regionsOf } from '../places';
@@ -15,13 +16,12 @@ export default function LawsPage() {
   const b = where ? basicsOf(where.country) : {};
   return (
     <>
-      <PageHeader title={t('services.laws')} intro={t('services.laws.intro')} back={{ to: '/services', label: t('services.name') }} />
+      <PageHeader title={t('services.laws')} intro={t('services.laws.intro')} back={{ to: '/services', label: t('services.title') }} />
       <div className="ll-stack ll-measure">
         <PlaceBar where={where} guessed={guessed} />
-        <Banner tone="info"><p>{t('services.checking')}</p></Banner>
         {where && !where.region && regionsOf(where.country).length > 0 && <p>{t('services.region.more')}</p>}
         {p === 'failed' && <Banner tone="danger">{t('services.loadFailed')}</Banner>}
-        {p && p !== 'failed' && (
+        {where && p && p !== 'failed' && (
           <Card flush>
             <h2 className="ll-visually-hidden">{t('services.laws.where')}</h2>
             <ul className="ll-list">{p.laws.map((l) => <ListRow key={l.url} icon={Scale} tint="people-soft" title={l.name} detail={l.about} onClick={() => setGoing(l)} />)}</ul>
@@ -37,6 +37,7 @@ export default function LawsPage() {
           </Card>
         )}
         <p className="ll-muted">{t('services.laws.advice')}</p>
+        <Note checked={p && p !== 'failed' ? p.checked : undefined} />
       </div>
       {going && <LeaveDialog url={going.url} provider={going.name} onClose={() => setGoing(undefined)} />}
     </>

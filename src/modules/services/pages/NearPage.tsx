@@ -33,7 +33,7 @@ export default function NearPage() {
   const busy = state === 'locating' || state === 'searching';
   return (
     <>
-      <PageHeader title={t('services.near')} intro={t('services.near.intro')} back={{ to: '/services', label: t('services.name') }} />
+      <PageHeader title={t('services.near')} intro={t('services.near.intro')} back={{ to: '/services', label: t('services.title') }} />
       <div className="ll-stack ll-measure">
         <div><Button variant={list ? 'secondary' : 'primary'} icon={LocateFixed} disabled={busy} onClick={() => setAsking(true)}>{t(list ? 'services.near.again' : 'services.near.go')}</Button></div>
         <p role="status">{busy ? t(`services.near.${state}`) : list ? t('services.near.found', { count: shown!.length }) : ''}</p>

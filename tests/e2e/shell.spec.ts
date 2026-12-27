@@ -82,7 +82,7 @@ test('find anything: a song, a lesson, a setting, and nothing', async ({ page })
   await field.fill('dark theme');
   await expect(main.getByRole('link', { name: /^Settings/ })).toBeVisible();
   await field.fill('zzzz');
-  await expect(main.getByText('Nothing matches that.')).toBeVisible();
+  await expect(main.getByText('Nothing here fits that yet.')).toBeVisible();
   await field.fill('scam');
   await main.getByRole('link', { name: /Spot a scam/i }).first().click();
   await expect(main.getByRole('heading', { level: 1 })).toBeVisible();

@@ -1,4 +1,4 @@
-import { allFindables, bestMatches, settings, TEXT_SIZES, type Settings, type Tool } from '@/core';
+import { allFindables, answerFor, settings, TEXT_SIZES, type Settings, type Tool } from '@/core';
 
 export const tools: Tool[] = [
   {
@@ -6,15 +6,16 @@ export const tools: Tool[] = [
     description: 'Searches everything in LifeLink: lessons, courses, games, music, radio, films, news headlines, calming exercises, government help, community, market and settings. Returns titles and page addresses for open_page. Use two or three plain English words.',
     input: { type: 'object', properties: { words: { type: 'string', description: 'What to look for, in English' } }, required: ['words'] },
     async run({ words }) {
-      const found = bestMatches(await allFindables(), String(words ?? ''), 10);
+      const { calls, rows } = answerFor(await allFindables(), String(words ?? ''), 10);
+      const found = [...calls, ...rows];
       return found.length
-        ? { text: found.map((f) => `- ${f.title}${f.detail ? ` (${f.detail})` : ''}: ${f.to}`).join('\n'), links: found }
+        ? { text: found.map((f) => `- ${f.title}${f.detail ? ` (${f.detail})` : ''}${f.call ? `, phone ${f.call}${f.callFor ? ` (${f.callFor})` : ''}` : ''}: ${f.to}`).join('\n'), links: rows }
         : { text: 'Nothing in LifeLink matches these words. Try other words once, then say so.' };
     },
   },
   {
     name: 'open_page',
-    description: 'Opens a page of LifeLink for the member. Use an address returned by find_in_lifelink, or one of: / (Home), /messages, /community, /services, /works (local works), /record (my record, private), /record/cv, /news, /create, /create/radio, /create/watch, /learn, /learn/start (find your level), /wellbeing, /wellbeing/breathing, /market, /market/credits, /me/settings, /safety (SOS).',
+    description: 'Opens a page of LifeLink for the member. Use an address returned by find_in_lifelink, or one of: / (Home), /messages, /community, /services (get help), /services/events (steps after losing a home, a new baby, losing work, a death, illness, or feeling unsafe), /works (local works), /record (my record, private), /record/cv, /news, /create, /create/radio, /create/watch, /learn, /learn/start (find your level), /wellbeing, /wellbeing/breathing, /market, /market/credits, /me/settings, /safety (SOS).',
     input: { type: 'object', properties: { address: { type: 'string' } }, required: ['address'] },
     async run({ address }) {
       const to = String(address ?? '').replace(/^#/, '');

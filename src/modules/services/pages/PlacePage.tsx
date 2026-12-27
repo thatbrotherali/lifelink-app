@@ -13,7 +13,7 @@ export default function PlacePage() {
   const { status, where } = useWhere();
   return (
     <>
-      <PageHeader title={t('services.place')} intro={t('services.place.why')} back={{ to: '/services', label: t('services.name') }} />
+      <PageHeader title={t('services.place')} intro={t('services.place.why')} back={{ to: '/services', label: t('services.title') }} />
       {status === 'ready' && <Choose start={where} />}
     </>
   );

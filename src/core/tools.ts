@@ -38,13 +38,15 @@ const gather = async <T,>(loaders: Map<string, Loader<T>>) =>
 export const allTools = (): Promise<Tool[]> => gather(toolLoaders);
 export const allFindables = (): Promise<Findable[]> => gather(findLoaders);
 
-/** A question typed elsewhere, on its way to the assistant. It is not put in the address, where it would be kept. */
-let question: string | undefined;
-export const handOver = {
-  put(text: string): void { question = text; },
-  take(): string | undefined {
-    const q = question;
-    question = undefined;
-    return q;
+/**
+ * What was asked under "Ask or find" is kept in memory until LifeLink closes. A page that is left in a hurry has it
+ * forgotten at once, so that going back does not show it.
+ */
+const forgetters = new Set<() => void>();
+export const conversation = {
+  forget(): void { for (const f of forgetters) f(); },
+  onForget(run: () => void): () => void {
+    forgetters.add(run);
+    return () => void forgetters.delete(run);
   },
 };

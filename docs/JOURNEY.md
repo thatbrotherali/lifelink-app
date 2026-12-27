@@ -32,4 +32,5 @@ Colours besides the areas: `--help`, `--works`, `--community`, each with `-soft`
 ## Not done, and why
 - Moving whole pages (view transitions on the page): it swallowed taps in our test, also on SOS.
 - Vibration tricks on iPhone, glass, scroll effects, chat as the only way in, feeds that arrange themselves.
-- "I feel unsafe" needs review by someone who works with domestic violence before a public launch.
+- **Review needed before a public launch:** "I feel unsafe" (`/services/events/support`), the "Violence and abuse" topic, and what
+  Ask or find shows for violence were written without a domestic violence worker. One has to read and approve them.

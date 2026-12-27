@@ -9,6 +9,17 @@ const start = async (page: Page) => {
 };
 const pick = (page: Page, name: string) => main(page).getByRole('radio', { name, exact: true }).first().check({ force: true });
 
+for (const [timezoneId, number, says] of [['Australia/Brisbane', '000', 'This one is a guess from your place.'], ['Etc/UTC', '112', '112 works on many mobile networks, but not everywhere.']] as const)
+  test.describe(`in ${timezoneId}`, () => {
+    test.use({ timezoneId });
+    test(`support offers ${number}, and says how sure that is`, async ({ page }) => {
+      await firstRun(page);
+      await page.goto('./#/wellbeing');
+      await expect(main(page).getByRole('link', { name: `Call ${number}` })).toHaveAttribute('href', `tel:${number}`);
+      await expect(main(page).getByText(says)).toBeVisible();
+    });
+  });
+
 test('support is there without a passcode, and the only way out says where it goes', async ({ page }) => {
   await firstRun(page);
   await page.goto('./#/wellbeing');

@@ -5,7 +5,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 
 const SIZES = { phone: [360, 740], tablet: [820, 1180], desktop: [1440, 900] } as const;
 // Add the paths of new pages here.
-const PATHS = ['', 'find', 'messages', 'messages?example=1', 'messages/example/ben', 'messages/example/garden/call', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/start', 'learn/start/how', 'learn/games', 'learn/games/decision', 'learn/games/memory', 'learn/games/focus', 'learn/games/results', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'create/listen', 'community', 'safety', 'me', 'me/card', 'works', 'works/new', 'works/open', 'works/about', 'works/item/example-garden', 'record', 'record/area/health', 'record/area/work/check', 'record/cv', 'record/cv/add', 'ask', 'ask/connect', 'services', 'services/place', 'services/topic/housing', 'services/topic/safety', 'services/laws', 'services/near', 'market', 'market/credits', 'market/ledger', 'market/join', 'market/rules', 'news', 'news/about', 'news/story/practice', 'me/settings', 'me/privacy', 'create/music/anthology-1', 'create/music/ease-your-mind/from-adamus', 'create/saved', 'create/read', 'create/watch', 'create/watch/sintel', 'create/radio', 'create/make', 'community/new/event', 'community/new/offer', 'community/new/proposal', 'community/new/poll', 'community/add', 'wellbeing/breathing', 'wellbeing/grounding', 'wellbeing/evening', 'wellbeing/health', 'wellbeing/summary', 'wellbeing/about', 'safety/setup', 'safety/practice', 'safety/history', 'safety/about', 'record/area/health/check'];
+const PATHS = ['', 'find', 'messages', 'messages?example=1', 'messages/example/ben', 'messages/example/garden/call', 'messages/connect', 'messages/new', 'messages/account', 'messages/recovery', 'learn', 'learn/find', 'learn/find?need=devices', 'learn/item/bc-identifying-and-avoiding-scams', 'learn/mine', 'learn/notes', 'learn/files', 'learn/start', 'learn/start/how', 'learn/games', 'learn/games/decision', 'learn/games/memory', 'learn/games/focus', 'learn/games/results', 'learn/course/digital-basics', 'learn/course/digital-basics/passwords/1', 'learn/course/digital-basics/spot-scams/4', 'wellbeing', 'create', 'create/listen', 'community', 'safety', 'me', 'me/card', 'works', 'works/new', 'works/open', 'works/about', 'works/item/example-garden', 'record', 'record/area/health', 'record/area/work/check', 'record/cv', 'record/cv/add', 'ask', 'ask/connect', 'services', 'services/place', 'services/topic/housing', 'services/topic/safety', 'services/laws', 'services/near', 'market', 'market/credits', 'market/ledger', 'market/join', 'market/rules', 'news', 'news/about', 'news/story/practice', 'me/settings', 'me/privacy', 'create/music/anthology-1', 'create/music/ease-your-mind/from-adamus', 'create/saved', 'create/read', 'create/watch', 'create/watch/sintel', 'create/radio', 'create/make', 'community/new/event', 'community/new/offer', 'community/new/proposal', 'community/new/poll', 'community/add', 'wellbeing/breathing', 'wellbeing/grounding', 'wellbeing/evening', 'wellbeing/health', 'wellbeing/summary', 'wellbeing/about', 'safety/setup', 'safety/practice', 'safety/history', 'safety/about', 'record/area/health/check', 'services/events', 'services/events/home', 'services/events/death', 'services/events/ill', 'services/events/support'];
 
 async function check(page: Page, where: string) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -127,4 +127,29 @@ for (const colorScheme of ['light', 'dark'] as const) for (const textSize of [10
     await page.reload();
     await expect(page.getByRole('link', { name: /^Call or message/ })).toBeVisible();
     await check(page, 'simple Home');
+  });
+
+/** What stands on "Ask or find" while typing and after asking, and a list with a passcode being set. */
+for (const [colorScheme, width, textSize] of [['light', 360, 100], ['dark', 320, 200], ['dark', 1440, 100]] as const)
+  test(`asking and life events in use, ${colorScheme}, ${width}px, text ${textSize}%`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 740 });
+    await firstRun(page);
+    await page.evaluate((size) => localStorage.setItem('lifelink:settings', JSON.stringify({ textSize: size })), textSize);
+    await page.reload();
+    const main = page.getByRole('main');
+    await open(page, 'find');
+    await page.getByRole('searchbox').fill('my husband hits me');
+    await expect(main.getByText('If this is an emergency, call now')).toBeVisible();
+    await check(page, 'find, typing');
+    await page.keyboard.press('Enter');
+    await expect(main.getByText('These fit best:')).toBeVisible();
+    await page.getByRole('searchbox').fill('purple elephants dancing');
+    await page.keyboard.press('Enter');
+    await expect(main.getByText('Nothing here fits that.')).toBeVisible();
+    await check(page, 'find, answered');
+    await open(page, 'services/events/work');
+    await main.getByRole('checkbox').first().check();
+    await main.getByRole('button', { name: 'Keep this list' }).click();
+    await check(page, 'event, keeping');
   });

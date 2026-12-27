@@ -9,11 +9,11 @@ export function useWhere(): { status: 'loading' | 'ready'; where?: Where; guesse
   const [guessedPlace] = useState(() => guess());
   return { status: status === 'loading' ? 'loading' : 'ready', where: chosen ?? guessedPlace, guessed: !chosen };
 }
+/** Without a place, what works worldwide. */
 export function usePlace(where: Where | undefined): Place | undefined | 'failed' {
   const [found, setFound] = useState<Place | 'failed'>();
-  const [country, region] = [where?.country, where?.region];
+  const [country, region] = [where?.country ?? '', where?.region];
   useEffect(() => {
-    if (!country) return;
     let current = true;
     loadPlace({ country, region }).then((p) => current && setFound(p), () => current && setFound('failed'));
     return () => { current = false; };

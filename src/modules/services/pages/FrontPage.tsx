@@ -1,32 +1,36 @@
-import { Accessibility, Baby, BriefcaseBusiness, CloudLightning, FileText, Gavel, GraduationCap, HandCoins, Heart, House, IdCard, Landmark, MapPinned, MessageSquareWarning, Plane, Scale, ShieldAlert, Store, UserRound, Utensils, Vote } from 'lucide-react';
+import { LifeBuoy, MapPinned } from 'lucide-react';
 import { Link } from 'react-router';
 import { emergencyNumber, useEmergencyGuessed, useEmergencyNumber, useStore, useT } from '@/core';
-import { Banner, Button, Card, EmptyState, ListRow, PageHeader, useToast } from '@/ui';
+import { Banner, Button, Card, Choice, ListRow, PageHeader, useToast } from '@/ui';
+import { Note } from '../parts/Note';
 import { PlaceBar } from '../parts/PlaceBar';
 import { ServiceCard } from '../parts/ServiceCard';
+import { LAWS_ICON, TOPIC_ICONS } from '../parts/topics';
 import { usePlace, useWhere } from '../parts/usePlace';
-import { basicsOf, isDetailed, kept, topicsOf, type Topic } from '../places';
+import { basicsOf, isDetailed, kept, topicsOf, URGENT } from '../places';
 import '../services.css';
-
-const ICONS: Record<Topic, typeof House> = {
-  start: Landmark, money: HandCoins, food: Utensils, housing: House, health: Heart, safety: ShieldAlert, legal: Scale, work: BriefcaseBusiness, family: Baby, documents: IdCard,
-  disability: Accessibility, older: UserRound, migration: Plane, disaster: CloudLightning, complaint: MessageSquareWarning, tax: FileText, vote: Vote, learning: GraduationCap, business: Store,
-};
 
 export default function FrontPage() {
   const t = useT();
   const { status, where, guessed } = useWhere();
   const p = usePlace(where);
   const mine = useStore(kept).entries;
+  const others = p && p !== 'failed' ? topicsOf(p).filter((x) => !URGENT.includes(x)) : [];
   return (
     <>
-      <PageHeader title={t('services.name')} intro={t('services.intro')} />
+      <PageHeader title={t('services.title')} />
       {status === 'ready' && (
-        <div className="ll-stack">
-          <PlaceBar where={where} guessed={guessed} />
-          <Banner tone="info"><p>{t('services.checking')}</p></Banner>
-          {!where && <EmptyState icon={MapPinned} title={t('services.place.none')}><p>{t('services.place.why')}</p></EmptyState>}
-          {where && <Emergency country={where.country} />}
+        <div className="ll-stack services-front">
+          <div className="ll-stack-s">
+            <PlaceBar where={where} guessed={guessed} />
+            {where && <Emergency country={where.country} />}
+          </div>
+          <section aria-label={t('services.urgent')}>
+            <ul className="ll-choices services-six" data-large>
+              {URGENT.map((x) => <Choice key={x} icon={TOPIC_ICONS[x]} tint="help-soft" title={t(`services.urgent.${x}`)} to={`/services/topic/${x}`} />)}
+            </ul>
+          </section>
+          <Card flush><ul className="ll-list"><ListRow icon={LifeBuoy} tint="help" title={t('services.events')} detail={t('services.events.row')} to="/services/events" /></ul></Card>
           {mine.length > 0 && (
             <section className="ll-stack-s" aria-labelledby="services-kept">
               <h2 id="services-kept">{t('services.kept')}</h2>
@@ -34,30 +38,29 @@ export default function FrontPage() {
             </section>
           )}
           {p === 'failed' && <Banner tone="danger">{t('services.loadFailed')}</Banner>}
-          {p && p !== 'failed' && (
-            <>
-              <section className="ll-stack-s" aria-labelledby="services-topics">
-                <h2 id="services-topics">{t('services.topics')}</h2>
-                {!isDetailed(p.country) && <p className="ll-muted">{t('services.notYet')}</p>}
-                <ul className="services-topics">
-                  {topicsOf(p).map((x) => { const Icon = ICONS[x]; return <li key={x}><Link to={`/services/topic/${x}`}><Icon size={26} aria-hidden /><span>{t(`services.topic.${x}`)}</span></Link></li>; })}
-                </ul>
-              </section>
-              <Card flush>
-                <ul className="ll-list">
-                  <ListRow icon={Gavel} tint="people-soft" title={t('services.laws')} detail={t('services.laws.row')} to="/services/laws" />
-                  <ListRow icon={MapPinned} tint="people-soft" title={t('services.near')} detail={t('services.near.row')} to="/services/near" />
-                </ul>
-              </Card>
-            </>
+          {others.length > 0 && (
+            <section className="ll-stack-s" aria-labelledby="services-topics">
+              <h2 id="services-topics">{t('services.topics')}</h2>
+              <ul className="services-topics">
+                {others.map((x) => { const Icon = TOPIC_ICONS[x]; return <li key={x}><Link to={`/services/topic/${x}`}><Icon size={22} aria-hidden /><span>{t(`services.topic.${x}`)}</span></Link></li>; })}
+              </ul>
+            </section>
           )}
-          <p className="ll-muted ll-small">{t('services.honest')}</p>
+          <Card flush>
+            <ul className="ll-list">
+              <ListRow icon={LAWS_ICON} tint="help-soft" title={t('services.laws')} detail={t('services.laws.row')} to="/services/laws" />
+              <ListRow icon={MapPinned} tint="help-soft" title={t('services.near')} detail={t('services.near.row')} to="/services/near" />
+            </ul>
+          </Card>
+          {where && p && !isDetailed(where.country) && <p className="ll-muted">{t('services.notYet')}</p>}
+          <Note checked={p && p !== 'failed' ? p.checked : undefined} />
         </div>
       )}
     </>
   );
 }
 
+/** One line. Where a country has several numbers, all are named: which is which is not known for certain. */
 function Emergency({ country }: { country: string }) {
   const t = useT();
   const toast = useToast();
@@ -71,11 +74,10 @@ function Emergency({ country }: { country: string }) {
     <section className="services-emergency" aria-label={t('services.emergency')}>
       {numbers.length === 1 ? (
         <>
-          <a className="ll-button ll-button--danger" href={`tel:${one}`}>{t('services.emergency.call', { number: one! })}</a>
-          {(own !== one || guessed) && <Button onClick={set}>{t('services.emergency.set', { number: one! })}</Button>}
-          <p>{t('services.emergency.one')}</p>
+          <a className="services-emergency__call" href={`tel:${one}`}>{t('services.emergency.call', { number: one! })}</a>
+          {(own !== one || guessed) && <Button variant="quiet" onClick={set}>{t('services.emergency.set', { number: one! })}</Button>}
         </>
-      ) : <p>{t('services.emergency.many', { numbers: numbers.join(', ') })}</p>}
+      ) : <p className="ll-small">{t('services.emergency.many', { numbers: numbers.join(', ') })}</p>}
     </section>
   );
 }
