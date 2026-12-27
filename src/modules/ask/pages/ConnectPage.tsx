@@ -19,7 +19,7 @@ export default function ConnectPage() {
   const [returning] = useState(hasReturned);
   return (
     <>
-      <PageHeader title={t('ask.connect')} intro={t('ask.connect.intro')} back={{ to: '/ask', label: t('ask.name') }} />
+      <PageHeader title={t('ask.connect')} intro={t('ask.connect.intro')} back={{ to: '/find', label: t('ask.find') }} />
       <div className="ll-stack ll-measure">
         {returning && !link && <VaultGate><Finish /></VaultGate>}
         {link && <Connected link={link} />}
@@ -58,7 +58,7 @@ function Finish() {
   const navigate = useNavigate();
   const [problem, setProblem] = useState<string>();
   useEffect(() => {
-    if (hasReturned()) finishSignIn().then(() => navigate('/ask'), (e: unknown) => setProblem(codeOf(e)));
+    if (hasReturned()) finishSignIn().then(() => navigate('/find'), (e: unknown) => setProblem(codeOf(e)));
   }, [navigate]);
   return problem ? <Banner tone="warn" live>{t('ask.signIn.failed')}</Banner> : <p role="status">{t('ask.signIn.finishing')}</p>;
 }
@@ -99,7 +99,7 @@ function Device() {
         await prepareDeviceAi(setShare);
       }
       await connect({ provider: 'device', name: t('ask.device.name'), kind: 'device', model: 'device', needsKey: false });
-      void navigate('/ask');
+      void navigate('/find');
     } catch {
       setShare(undefined);
       setFailed(true);
@@ -167,7 +167,7 @@ function OwnKey() {
         setModel(list[0]!);
       } else {
         await connect({ provider: p.id, name: p.name, kind: p.kind as Link['kind'], base: p.base, model, needsKey: true }, key.trim());
-        void navigate('/ask');
+        void navigate('/find');
       }
     } catch (error) {
       setProblem(codeOf(error));
@@ -184,7 +184,7 @@ function OwnKey() {
           <TextField label={t('ask.key.field')} hint={t('ask.key.hint', { name: p.name })} type="password" autoComplete="off" spellCheck={false} value={key} onChange={(e) => { setKey(e.target.value); reset(); }} />
           {models && <Select label={t('ask.model')} hint={t('ask.model.hint')} value={model} onChange={(e) => setModel(e.target.value)} options={models.map((m) => ({ value: m, label: m }))} />}
           {problem && <Banner tone="warn" live>{t(`ask.problem.${problem}`)}</Banner>}
-          <div><Button type="submit" variant="primary" icon={models ? Check : undefined} disabled={busy || !key.trim()}>{t(busy ? 'ask.checking' : models ? 'ask.use' : 'ask.check')}</Button></div>
+          <div><Button type="submit" variant="primary" icon={models ? Check : undefined} disabled={busy || !key.trim()}>{t(busy ? 'ask.checking' : models ? 'ask.use' : 'ask.checkKey')}</Button></div>
         </form>
       </VaultGate>
       {going && <LeaveDialog url={p.keys} provider={p.name} onClose={() => setGoing(false)} />}
@@ -213,7 +213,7 @@ function OwnComputer() {
         setModel(list[0]!);
       } else {
         await connect({ provider: 'own', name: t('ask.own.name'), kind: 'openai', base, model, needsKey: false });
-        void navigate('/ask');
+        void navigate('/find');
       }
     } catch {
       setProblem('ask.own.failed');

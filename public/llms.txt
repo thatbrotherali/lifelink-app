@@ -7,11 +7,11 @@ Pages have addresses of the form https://app.peopleoftheworld.net/#/<path>. Give
 
 ## Places
 - [Home](https://app.peopleoftheworld.net/#/)
-- [Ask or find anything](https://app.peopleoftheworld.net/#/find)
-- [Ask LifeLink](https://app.peopleoftheworld.net/#/ask): the assistant inside the app, with the member's own AI if they connected one
+- [Ask or find](https://app.peopleoftheworld.net/#/find): the member types what they need in their own words; answered by LifeLink, or by the member's own AI if they connected one
 - [People](https://app.peopleoftheworld.net/#/messages): encrypted messages and calls
 - [Community](https://app.peopleoftheworld.net/#/community): events, offers of help, proposals and votes
-- [Government and help](https://app.peopleoftheworld.net/#/services): official services and aid by country and state
+- [Get help](https://app.peopleoftheworld.net/#/services): official services and aid by country and state, with numbers to call
+- [Has something happened?](https://app.peopleoftheworld.net/#/services/events): steps for now, next and later, see below
 - [Laws and parliament](https://app.peopleoftheworld.net/#/services/laws)
 - [Offices and support near the member](https://app.peopleoftheworld.net/#/services/near)
 - [Local works](https://app.peopleoftheworld.net/#/works): what needs doing nearby; the member puts themselves down there
@@ -27,6 +27,11 @@ Pages have addresses of the form https://app.peopleoftheworld.net/#/<path>. Give
 ## Help with a need, in the member's own country
 Addresses are https://app.peopleoftheworld.net/#/services/topic/<topic>, where <topic> is one of:
 start, money, food, housing, health, safety, legal, work, family, documents, disability, older, migration, disaster, complaint, tax, vote, learning, business
+
+## When something has happened
+Addresses are https://app.peopleoftheworld.net/#/services/events/<event>, where <event> is one of:
+home (lost their home), baby (had a baby), work (need work), support (feel unsafe), death (someone has died), ill (ill or disabled)
+If someone may be unsafe at home, ask first if it is safe to open a page on this device.
 
 ## For developers
 - [Source code](https://github.com/thatbrotherali/lifelink-app)

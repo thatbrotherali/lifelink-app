@@ -94,6 +94,8 @@ export const strings: StringTable = {
     'wellbeing.support.helpline': 'Find a helpline',
     'wellbeing.support.emergency': 'Call {number}',
     'wellbeing.support.danger': 'If you or someone else is in danger now, call the emergency number. You can set it on the SOS page.',
+    'wellbeing.support.guessed': 'This one is a guess from your place.',
+    'wellbeing.support.unknown': '112 works on many mobile networks, but not everywhere.',
     'wellbeing.leave.title': 'You are leaving LifeLink',
     'wellbeing.leave.to': 'Opens: {name}',
     'wellbeing.leave.body': 'This website lists helplines by country. It opens in a new tab and has its own privacy rules. It can see your network address, and the visit may stay in your browser history. LifeLink sends nothing about you or what you wrote.',

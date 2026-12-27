@@ -10,10 +10,14 @@
 .ask-turn__answer > p { white-space: pre-wrap; }
 .ask-turn__doing { color: var(--ink-2); }
 .ask-turn__by { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); color: var(--ink-2); font-size: var(--text-s); }
-.ask-form { display: flex; align-items: flex-end; gap: var(--s2); }
-.ask-form .ll-field { flex: 1; min-width: 0; }
-.ask-form .ll-button { flex: none; width: 52px; height: 52px; }
-.ask-who { display: flex; align-items: flex-start; gap: var(--s2); color: var(--ink-2); font-size: var(--text-s); }
+.ask-calls { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 10px; min-width: 0; }
+.ask-calls > li { display: grid; align-content: space-between; gap: var(--s3); padding: var(--s4); border-radius: var(--r-panel); background: var(--help-soft); color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.ask-calls p { display: grid; gap: 2px; line-height: 1.35; }
+.ask-calls p strong { font-size: 1.0625rem; }
+.ask-calls .ll-button { min-height: 56px; font-size: 1.125rem; }
+.ask-calls .ll-button--secondary { background: var(--surface); }
+.ask-who { display: grid; gap: var(--s1); color: var(--ink-2); font-size: var(--text-s); max-width: 46rem; }
+.ask-who > p { display: flex; align-items: flex-start; gap: var(--s2); }
 .ask-who svg { flex: none; margin-block-start: 2px; }
 .ask-dock { display: flex; align-items: center; gap: var(--s1); padding-inline: var(--s3) var(--s1); background: var(--plate); color: var(--on-plate); min-width: 0; }
 .ask-dock :focus-visible { outline-color: var(--plate-ice); outline-offset: -2px; }

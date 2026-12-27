@@ -191,8 +191,14 @@ Approved on the canvas "LifeLink interface directions". Where sections 1 to 12 d
 
 ## 16. Ask LifeLink: an AI may drive the app (owner, 27 Dec 2026)
 LifeLink should be driven by asking, not only by menus. It has no server and no budget for AI, so the member brings one.
-- The search bar on every page is "Ask or find anything". Without an AI, a whole sentence is matched on the device with everything
-  in LifeLink. That must stay useful: many members will never connect one.
+- There is one place to ask or find: `/find`, behind the search bar on every page. `/ask` leads there. While typing, things are found on
+  the device. Enter gives the full answer on the same screen: from the member's AI, or else from LifeLink itself. That must stay useful:
+  many members will never connect an AI.
+- **People's own words** (`src/core/needs.ts`): everyday phrases ("lost my flat", "he hits me", "im broke") and small misspellings are
+  read as needs, on the device, with rules in English only. A sentence about a need leads with numbers to call, then help pages; news is
+  left out. When nothing fits, the help topics are shown instead of weak matches. It decides what is shown first, never who may have help.
+- With an AI, LifeLink's own numbers to call stand above the answer. Under it: "An AI wrote this. Check it here:" and LifeLink's own rows.
+- A question about danger is never shown on other pages. `conversation.forget()` in `@/core` lets a page have everything asked forgotten.
 - Ways to connect: OpenRouter (sign-in without a password in LifeLink; free AIs), the browser's own AI (nothing leaves the
   device), a key from an AI company, or a program such as Ollama on the member's own computer. For subscriptions, LifeLink copies
   the question with a map of the app (`public/llms.txt`) for the member to paste into the app they pay for.
@@ -214,7 +220,15 @@ A tab in People: official services, aid, laws and parliament, by country and sta
 - Emergency numbers: one number is shown only where two open sources agree and no other is needed; otherwise all are listed.
 - "Near you" asks OpenStreetMap's volunteers' server, after a yes, with a position rounded to about a kilometre.
 - Home says only that services are kept, never which: the name of a refuge can put someone at risk.
-- LifeLink is not part of any government and says so.
+- LifeLink is not part of any government and says so, once, at the end of a page.
+- **Get help** (`/services`) is for someone who needs help today: the six most urgent needs first. On a topic page the first thing is
+  whom to call: a line of its own before a general number. Goal: from Home to a real number in two taps, where the list has one.
+- **Life events** (`/services/events`): six things that happen, each with steps for now, next and later that lead to places in LifeLink.
+  The steps are general and true everywhere. They say "You may be able to get this. Check with them", never that someone will get it.
+  Ticks are in memory only until the member keeps the list, which needs a passcode. Home then says "Your list" and nothing else.
+- **"I feel unsafe"** (`/services/events/support`): the address and the page title do not say what it is. Nothing can be ticked, kept or
+  read aloud. "Leave this page" replaces it in the history with World news and forgets what was asked under Ask or find. The page
+  says that the browser's history is not cleared. It must be reviewed by a domestic violence worker before a public launch.
 
 ## 18. The premise, and its parts (owner, 27 Dec 2026)
 Everyone in a country is represented, and reaches its knowledge and resources through LifeLink. Four parts carry this, side by side on Home:

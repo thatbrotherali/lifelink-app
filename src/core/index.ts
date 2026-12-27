@@ -46,11 +46,12 @@ export {
 } from './session';
 export { claimSound, interruptSound, onSoundInterruption, soundInterruption, type Interruption } from './sound';
 export { LOCK_TIMES, settings, TEXT_SIZES, type Settings } from './settings';
-export { allFindables, allTools, handOver, registerAbilities, type Tool, type ToolResult } from './tools';
+export { allFindables, allTools, conversation, registerAbilities, type Tool, type ToolResult } from './tools';
 export { memberPlace, type Where } from './place';
 export { RECORD_AREAS, recordFacts, registerRecord, type RecordArea, type RecordFact } from './record';
 export { registerResume, resumes, sortResumes, type Resume } from './resume';
-export { bestMatches } from './lookup';
+export { answerFor, bestMatches, type Found } from './lookup';
+export { FIRST_NEEDS, NEEDS, type Need } from './needs';
 export type { AreaName, Findable, LifeLinkModule, ModuleRoute } from './module';
 export { getStore, type Store, type StoreDeclarations, type StoreEntry, type StorePrivacy } from './storage';
 export { MIN_PASSCODE_LENGTH, vault, VaultError, type VaultStatus } from './vault';

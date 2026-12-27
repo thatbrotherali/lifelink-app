@@ -8,6 +8,8 @@ import zones from './data/zones.json';
 
 export const TOPICS = ['start', 'money', 'food', 'housing', 'health', 'safety', 'legal', 'work', 'family', 'documents', 'disability', 'older', 'migration', 'disaster', 'complaint', 'tax', 'vote', 'learning', 'business'] as const;
 export type Topic = (typeof TOPICS)[number];
+/** The most urgent, as large tiles. */
+export const URGENT: readonly Topic[] = ['housing', 'food', 'money', 'safety', 'health', 'legal'];
 export interface Entry {
   name: string;
   about: string;
@@ -69,12 +71,13 @@ export interface Place extends Where { services: Service[]; laws: Entry[]; world
 const here = (region?: string) => (e: Entry) => !e.region || e.region === region;
 const regionFirst = (a: Entry, b: Entry) => Number(!!b.region) - Number(!!a.region);
 
+/** With no country (""), only what works worldwide. */
 export async function loadPlace(w: Where): Promise<Place> {
   const [own, all] = await Promise.all([loadFile(w.country), loadFile('WORLD')]);
   const { iso3 } = basicsOf(w.country);
   const local = <E extends Entry>(e: E): E => {
     const pattern = (e as E & WorldEntry).perCountry;
-    if (!pattern || (/\{iso3\}/i.test(pattern) && !iso3)) return e;
+    if (!pattern || !w.country || (/\{iso3\}/i.test(pattern) && !iso3)) return e;
     return { ...e, url: pattern.replace('{iso2}', w.country.toLowerCase()).replace('{ISO2}', w.country).replace('{iso3}', iso3?.toLowerCase() ?? '').replace('{ISO3}', iso3 ?? '') };
   };
   return {
@@ -89,14 +92,19 @@ export const forTopic = (p: Place, topic: Topic) => ({
   here: p.services.filter((s) => s.topics.includes(topic)),
   worldwide: p.worldwide.filter((s) => s.topics.includes(topic)),
 });
+/** Whom to call first: a service with a number, for which this is the main thing. Otherwise the order of the list. */
+export const callFirst = (list: Service[], topic: Topic): Service[] => {
+  const rank = (s: Service) => (s.phone ? 4 : 0) + (s.topics[0] === topic ? 2 : 0) - (s.phoneFor ? 1 : 0);
+  return [...list].sort((a, b) => rank(b) - rank(a));
+};
 export const topicsOf = (p: Place): Topic[] => TOPICS.filter((x) => p.services.some((s) => s.topics.includes(x)) || p.worldwide.some((s) => s.topics.includes(x)));
 export const telephone = (n: string) => `tel:${n.replace(/[^\d+*#]/g, '')}`;
-/** Words people use for what they need, so that "I can't pay my rent" finds housing help. */
+/** Words for looking something up as it is typed. Whole sentences are understood in src/core/needs.ts. */
 export const TOPIC_WORDS: Record<Topic, string> = {
   start: 'government official website service public',
   money: 'benefits welfare allowance pension payment debt bills poor poverty cash income support broke afford',
   food: 'hungry hunger food bank meals groceries eat',
-  housing: 'rent landlord tenant homeless eviction evicted shelter house home bond lease sleep',
+  housing: 'flat apartment room rent landlord tenant homeless eviction evicted shelter house home bond lease sleep',
   health: 'doctor hospital clinic medicine sick ill fever pain injured medicare insurance nurse mental crisis suicide',
   safety: 'violence abuse abused hit hurt partner husband wife child protection refuge assault scared unsafe',
   legal: 'lawyer solicitor court legal aid rights law advice sued charged arrested',

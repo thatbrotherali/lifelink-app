@@ -1,6 +1,6 @@
 import { ExternalLink, Phone, Plus } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { useEmergencyNumber, useStore, useT, useVaultStatus } from '@/core';
+import { useEmergencyGuessed, useEmergencyNumber, useStore, useT, useVaultStatus } from '@/core';
 import { useOnline } from '@/platform';
 import { Banner, Button, Card, Dialog, TextField } from '@/ui';
 import { people } from '../journal';
@@ -13,7 +13,9 @@ const digits = (s: string) => s.replace(/[\s().\-/]/g, '');
 /** On every page of this area, locked or not. `gently` is used beside a note, and never says why it is there. */
 export function Support({ gently }: { gently?: boolean }) {
   const t = useT();
-  const number = useEmergencyNumber() ?? '112';
+  const known = useEmergencyNumber();
+  const guessed = useEmergencyGuessed();
+  const number = known ?? '112';
   const open = useVaultStatus() === 'unlocked';
   const { entries } = useStore(people);
   const [leaving, setLeaving] = useState(false);
@@ -38,7 +40,7 @@ export function Support({ gently }: { gently?: boolean }) {
           <Button icon={ExternalLink} onClick={() => setLeaving(true)}>{t('wellbeing.support.helpline')}</Button>
           <a className="ll-button ll-button--secondary" href={`tel:${number.replaceAll('#', '%23')}`}><Phone size={20} aria-hidden />{t('wellbeing.support.emergency', { number })}</a>
         </div>
-        <p className="ll-small ll-muted">{t('wellbeing.support.danger')}</p>
+        <p className="ll-small ll-muted">{t('wellbeing.support.danger')} {(guessed || !known) && t(known ? 'wellbeing.support.guessed' : 'wellbeing.support.unknown')}</p>
       </div>
       {leaving && <LeaveDialog onClose={() => setLeaving(false)} />}
       {editing && <PersonDialog {...editing} onClose={() => setEditing(undefined)} />}

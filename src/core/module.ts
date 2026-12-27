@@ -4,6 +4,7 @@ import type { StringTable } from './i18n';
 import type { StoreDeclarations } from './storage';
 import type { RecordFact } from './record';
 import type { Resume } from './resume';
+import type { Need } from './needs';
 import type { Tool } from './tools';
 
 export interface ModuleRoute {
@@ -25,6 +26,14 @@ export interface Findable {
   to: string;
   /** Other words a member might type. */
   words?: string;
+  /** What it helps with, the main thing first. See src/core/needs.ts. */
+  needs?: Need[];
+  /** A page for something that happened in someone's life. */
+  event?: boolean;
+  /** A number to call, as written in the list it comes from. */
+  call?: string;
+  /** What the number is for, when it is narrower than the title. */
+  callFor?: string;
 }
 
 /** What every folder in src/modules default-exports from its index.ts. See docs/MODULE_GUIDE.md. */

@@ -43,7 +43,7 @@ test('phone: every place is one tap away, with SOS and Find always there', async
     await bar.getByRole('link', { name: place }).click();
     await expect(page.getByRole('heading', { level: 1, name: place })).toBeFocused();
     await expect(page.getByText(says)).toBeVisible();
-    await expect(page.getByRole('banner').getByRole('link', { name: 'Ask or find anything' })).toBeVisible();
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Ask or find' })).toBeVisible();
     await page.getByRole('banner').getByRole('link', { name: 'SOS' }).click();
     await expect(page.getByText(/call your local emergency number now/)).toBeVisible();
   }
@@ -91,7 +91,7 @@ test('the circle: made-up people say so, lead to a call, and can be hidden', asy
 
 test('find anything: a song, a lesson, a setting, and nothing', async ({ page }) => {
   await firstRun(page);
-  await page.getByRole('link', { name: 'Ask or find anything' }).click();
+  await page.getByRole('link', { name: 'Ask or find' }).click();
   const main = page.getByRole('main');
   const field = main.getByRole('searchbox');
   await field.fill('breathe');
@@ -99,7 +99,7 @@ test('find anything: a song, a lesson, a setting, and nothing', async ({ page })
   await field.fill('dark theme');
   await expect(main.getByRole('link', { name: /^Settings/ })).toBeVisible();
   await field.fill('zzzz');
-  await expect(main.getByText('Nothing matches that.')).toBeVisible();
+  await expect(main.getByText('Nothing here fits that yet.')).toBeVisible();
   await field.fill('scam');
   await main.getByRole('link', { name: /Spot a scam/i }).first().click();
   await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
