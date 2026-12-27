@@ -29,7 +29,7 @@ const SAID: Record<Need, [said: string[], words: string]> = {
     'sleep(?:ing)? rough', 'sofa surf\\w*', '(?:on|onto) the streets?$', '(?:cant|behind|no money|struggl\\w+|late|missed|owe) (?:\\w+ ){0,4}(?:rent|mortgage)', 'rent (?:\\w+ ){0,3}(?:too high|gone up|going up|increase|arrears|afford)',
     '(?:notice|letter) (?:\\w+ ){0,8}(?:leave|quit|move out|landlord|get out)', '(?:days?|weeks?|months?) to (?:leave|move out|get out)', '(?:need|find|looking for|want) (?:\\w+ ){0,3}(?:room|flat|apartment|hostel|shelter|place to live|housing)', 'landlord',
     'leave (?:my|our|the) (?:home|flat|house)', '(?:sleep|stay) tonight', 'no (?:home|house|roof)', '(?:mould|mold|damp|no heating|no hot water|leak\\w*) (?:\\w+ ){0,4}(?:flat|home|house|landlord|room)',
-    '(?:chuck|kick|throw|threw|put|force)\\w* (?:\\w+ ){0,3}(?:pavement|sidewalk|kerb)', '(?:lease|tenancy|contract) (?:\\w+ ){0,3}(?:ends?|ending|ended|is up|runs out|expires?)', '(?:wants?|told|asked|asking|making|needs?) (?:me|us) (?:\\w+ ){0,2}(?:gone|out|to go|to leave|to move)\\b', '(?:mould|mold|damp|rats|mice|cockroaches|bed ?bugs|leak\\w*|broken (?:heating|boiler|window|roof)|no (?:heating|hot water|running water))', '(?:staying|living|sleeping|crashing|stay) (?:\\w+ ){0,3}(?:friends?|mates?|floor|sofas?|couch)', '(?:wait|waiting) (?:\\w+ ){0,3}(?:council|social|public) hous\\w+', '(?:social|council|public|cheap|affordable|emergency|temporary) (?:housing|accommodation|flat|home|rent)', 'overcrowded', 'deposit back',
+    '(?:chuck|kick|throw|threw|put|force)\\w* (?:\\w+ ){0,3}(?:pavement|sidewalk|kerb)', '(?:lease|tenancy|contract) (?:\\w+ ){0,3}(?:ends?|ending|ended|is up|runs out|expires?)', '(?:wants?|told|asked|asking|making|needs?) (?:me|us) (?:\\w+ ){0,2}(?:gone|out|to go|to leave|to move)\\b', '(?:mould|mold|damp|rats|mice|cockroaches|bed ?bugs|leak\\w*|broken (?:heating|boiler|window|roof)|no (?:heating|hot water|running water))', '(?:staying|living|sleeping|crashing|stay) (?:\\w+ ){0,3}(?:friends?|mates?|floor|sofas?|couch)', '(?:wait|waiting) (?:\\w+ ){0,3}(?:council|social|public) hous\\w+', '(?:social|council|public|cheap|affordable|emergency|temporary) (?:housing|accommodation|flat|home|rent)', 'overcrowded', '(?:taking|take|took|losing|lose|repossess\\w*) (?:\\w+ )?(?:my|our) (?:house|home|flat)', 'deposit back',
   ], 'rent|homeless|homelessness|tenant|tenants|tenancy|housing|eviction|mortgage|hostel|accommodation|shelter|lease'],
   food: [[
     '(?:no|any|need|without|out of|afford|buy|get|money for|not enough|free|little|some) (?:\\w+ )?(?:food|groceries|meals?)\\b', '(?:nothing|something|anything) (?:\\w+ )?to eat', '(?:im|were|are|so|go|going|kids|very|always) (?:\\w+ )?(?:hungry|starving)', 'food banks?', 'soup kitchen',
@@ -46,7 +46,7 @@ const SAID: Record<Need, [said: string[], words: string]> = {
     `${WHO} (?:\\w+ ){0,3}(?:hit|hits|hitting|beat|beats|beating|hurt|hurts|hurting|punch\\w*|slap\\w*|kick|kicks|kicked|kicking|chok\\w*|strangl\\w*|push|pushes|pushed|pushing|shov\\w*|threw|throws|threaten\\w*|attack\\w*|grab\\w*|abus\\w*|rape[ds]?|touch(?:es|ed|ing)|stalk\\w*|follow(?:s|ing|ed)|control(?:s|ling)?|scares?|scaring|kill|locks?|locked) ${ME}\\b(?! (?:out|at |in (?:a|the) game|on (?:insta|face|twit)))`,
     `(?:been|being|was|got|get) (?:hit|beaten|hurt|abused|raped|assaulted|attacked|stalked|threatened|bullied)`, '(?:scared|afraid|frightened|terrified) (?:\\w+ ){0,2}(?:of (?:my|him|her|them|someone|the man|what (?:he|she|they))|to go (?:back )?home|at home|for my life|he|she|they)',
     '(?:feel|im|am|are|were) (?:\\w+ )?(?:unsafe|not safe|in danger)', '(?:dont|not|never) (?:\\w+ )?(?:feel|feeling|be) safe', '(?:not|isnt) safe (?:\\w+ )?(?:home|here|house)', '(?:domestic|family|sexual) (?:violence|abuse|assault)', `${WHO} (?:\\w+ ){0,2}(?:violent|abusive|aggressive|dangerous)`, 'abusive (?:relationship|partner|husband|home|marriage)', 'violent (?:relationship|partner|husband|home|marriage)',
-    'forced (?:\\w+ )?(?:marriage|to marry|marry)', '(?:wont|doesnt|never|dont) let me (?:leave|go|see|have|work|use|out|talk)', 'takes? (?:all )?my (?:money|phone|passport)', '(?:leave|escape|get away from) (?:my |him|her|an? )(?:husband|wife|partner|boyfriend|girlfriend|abus\\w+|violent)?', '(?:protection|restraining) order', '(?:someone|man|he|ex) (?:\\w+ ){0,2}(?:is |keeps )?(?:following|stalking|watching) me', 'womens? refuge',
+    'forced (?:\\w+ )?(?:marriage|to marry|marry)', '(?:wont|doesnt|never|dont) let me (?:leave|go|see (?!my (?:\\w+ )?(?:kids?|children|child|son|daughter|girl|boy|baby))|have|work|use|out|talk)', 'takes? (?:all )?my (?:money|phone|passport)', '(?:leave|escape|get away from) (?:my |him|her|an? )(?:husband|wife|partner|boyfriend|girlfriend|abus\\w+|violent)?', '(?:protection|restraining) order', '(?:someone|man|he|ex) (?:\\w+ ){0,2}(?:is |keeps )?(?:following|stalking|watching) me', 'womens? refuge',
     '(?:he|she|they|dad|mum|mom|father|mother|husband|wife|partner|boyfriend|girlfriend|ex|brother|stepdad|son|uncle) (?:\\w+ ){0,5}(?:smash\\w*|breaks? things|broke the door|throws things|loses (?:it|his temper|her temper)|goes mad|screams?|screaming|shouts?|shouting|explodes?)', 'hands? (?:a?round|on|over) my (?:neck|throat|mouth)', '(?:pulled|pulls|pulling|dragged|drags) (?:my hair|me)', '(?:check|checks|checking|goes through|tracks|tracking|reads?) (?:all )?my (?:phone|messages|texts|location|emails)', '(?:held|holds|pulled|has|got|with) (?:\\w+ ){0,2}(?:knife|gun) (?:\\w+ )?(?:on me|to my|at me|against)', '(?:need|want|trying|how do i) (?:\\w+ ){0,3}(?:leave|escape|get out|get away) (?:\\w+ ){0,3}(?:relationship|marriage|him|her|husband|wife|partner)', '(?:doesnt|dont|wont) take no', '(?:made|makes|making|forced|forces|force|forcing) me (?:\\w+ ){0,2}(?:sex|do things|sleep with)', '(?:honou?r|gang) violence', '(?:hurt|hurting|hits?|beaten|abusing) (?:a|the|his|her|their) (?:kid|kids|child|children|wife|girlfriend|baby)', 'black eye', 'bruises?',
   ], 'violence|abuse|abused|unsafe|refuge|rape|raped|assault|assaulted|stalker|stalking|trafficking|bullied|bullying'],
   health: [[
@@ -56,18 +56,18 @@ const SAID: Record<Need, [said: string[], words: string]> = {
     '(?:cough\\w*|vomit\\w*|spitting|throwing up|peeing|pass\\w*) (?:\\w+ )?blood', '(?:pointless|no point|numb inside|cant get out of bed|stay in bed|dont see the point|no hope|given up|hate myself|hate my life|cry(?:ing)? (?:every|all))', '(?:drink|drinking|drunk|smoke|smoking|using|gambl\\w*|high) (?:\\w+ )?(?:every ?day|every night|all day|all the time|too much|again)', '(?:nobody|no one|noone) (?:\\w+ )?(?:called|calls|visits?|visited|talks?|speaks?|rings?|texts?|comes|knows im|would notice|wants me|likes me)', '(?:drugs?|alcohol|drinking|gambling|gambler) (?:\\w+ )?(?:problem|addiction|habit)', '(?:hear|hearing) voices', '(?:lump|swollen|infected|dizzy|faint\\w*|seizure|allergic|burnt myself|cant swallow|wound|stitches|broken (?:arm|leg|bone|wrist|ankle|foot))', '(?:hiv|std|sti|abortion|contraception|morning after pill|vaccin\\w*)', '(?:glasses|hearing aid|eye test)', '(?:need|want) (?:\\w+ )?(?:rehab|therapy|counselling|counseling)',
   ], 'doctor|doctors|dentist|hospital|clinic|medicine|medication|ill|sick|fever|pain|lonely|loneliness|depressed|depression|helpline|addiction|vaccine|contraception|nurse|toothache'],
   legal: [[
-    '(?:need|find|get|afford|free|see|want|a) (?:\\w+ )?(?:lawyers?|solicitors?|attorneys?|legal \\w+)', '(?:court|legal) (?:\\w+ )?(?:letter|date|papers|case|hearing|order|summons|notice)', '(?:go|going|gone|taken|taking|take|appear|been|letter|summons) (?:\\w+ ){0,2}(?:to|in|at|from|from the) (?:the )?court', 'summons', '(?:being|been|getting|is|are) su(?:ed|ing)', '(?:sued|suing) me', '(?:was|been|got|being|get) (?:arrested|charged)', 'arrested', '(?:in|to|from|of) (?:jail|prison)',
+    '(?:taking|take|took|takes) (?:me|us|him|her) to court',    '(?:need|find|get|afford|free|see|want|a) (?:\\w+ )?(?:lawyers?|solicitors?|attorneys?|legal \\w+)', '(?:court|legal) (?:\\w+ )?(?:letter|date|papers|case|hearing|order|summons|notice)', '(?:go|going|gone|taken|taking|take|appear|been|letter|summons) (?:\\w+ ){0,2}(?:to|in|at|from|from the) (?:the )?court', 'summons', '(?:being|been|getting|is|are) su(?:ed|ing)', '(?:sued|suing) me', '(?:was|been|got|being|get) (?:arrested|charged)', 'arrested', '(?:in|to|from|of) (?:jail|prison)',
     '(?:know|are|what|my) (?:\\w+ )?(?:legal )?rights', 'legal (?:aid|help|advice|problem)', 'police (?:\\w+ ){0,2}(?:want|took|came|charged|stopped|questioned|interview)',
     '(?:front of|see|seeing|before) (?:a|the) (?:judge|magistrate)', '(?:judge|magistrate|bailed|on bail|probation|parole)', '(?:legal|lawyers?) (?:letter|fees|costs)', '(?:cant|dont) (?:\\w+ )?afford (?:\\w+ )?(?:lawyer|solicitor|court)', '(?:accused|blamed) (?:\\w+ )?of', 'police (?:record|station|interview)',
   ], 'lawyer|lawyers|solicitor|legal|attorney|lawsuit'],
   work: [[
-    '(?:lost|losing|lose) (?:my |his |her |our |the |a )?(?:job|jobs|work)\\b', '(?:need|find|get|finding|getting|want|looking for|look for|any|no|without|apply for|out of) (?:\\w+ ){0,2}(?:work|job|jobs|employment)\\b', 'laid off', '(?:got|was|been|get|being|were|am|im) (?:\\w+ )?(?:fired|sacked|made redundant|let go|dismissed)', '(?:fired|sacked) me', 'redundan\\w*', '(?:im|been|were|am) (?:\\w+ )?unemployed',
+    '(?:lost|losing|lose) (?:my |his |her |our |the |a )?(?:job|jobs|work)\\b', '(?:need|find|get|finding|getting|want|looking for|look for|any|no|without|apply for|out of) (?:\\w+ ){0,2}(?:work|job|jobs|employment)\\b', 'laid off', '(?:got|was|been|get|being|were|am|im) (?:\\w+ )?(?:fired|sacked|made redundant|let go|dismissed)', '(?:fired|sacked) me', '(?:let|letting) (?:me|us) go(?: because| from|$)', 'redundan\\w*', '(?:im|been|were|am) (?:\\w+ )?unemployed',
     '(?:boss|employer|work|company|they|manager|job|agency|he|she) (?:\\w+ ){0,3}(?:not|hasnt|havent|wont|didnt|doesnt|dont|isnt|refus\\w*|never|stopped|late) (?:\\w+ ){0,2}(?:pay|paid|paying)\\b', '(?:unpaid|stolen|owed|minimum|my|missing|steal\\w*) (?:wages?|salary|overtime)', '(?:not|havent|hasnt|didnt|never) (?:\\w+ ){0,2}(?:been paid|got paid|get paid|paid me)', 'underpaid', 'unfair dismissal', '(?:hours|shifts) (?:\\w+ ){0,2}cut', '(?:hurt|injured|accident) at work', 'my boss',
     '(?:hire|hires|hiring|employ|employs) (?:me|people like)', '(?:job|work) (?:interview|centre|center|application|search|hunting)', '(?:kept|keeps|keeping|took|takes|stole|taking) (?:\\w+ )?my (?:tips|wages?|pay|last pay)', '(?:last|final) (?:pay ?(?:check|cheque|packet|slip)?|wages?) (?:\\w+ ){0,3}(?:never|not|late|missing|kept)', '(?:zero|no) hours contract', '(?:cash in hand|day labou?r)', '(?:lost|losing) (?:\\w+ )?shifts', '(?:contract|company|factory|shop) (?:\\w+ ){0,2}(?:closed|closing|shut down|ended)', '(?:manager|boss|supervisor) (?:\\w+ ){0,3}(?:shouts?|bull\\w+|screams?|unfair|threatens)',
   ], 'job|jobs|unemployed|unemployment|wages|wage|employer|employment|salary|redundancy|sacked'],
   family: [[
     'pregnan\\w*', '(?:had|having|have|expecting) (?:\\w+ ){0,3}(?:baby|twins)', 'new ?born', 'new (?:baby|mum|mom|mother|dad|parent)', 'child (?:support|benefit|maintenance|care|protection)', 'childcare', 'custody', 'divorc\\w*', '(?:look after|looking after|care for|cope with|raising|bring up) (?:\\w+ )?(?:kids?|children|child|baby|grandchildren|grandkids)', '(?:nappies|diapers|baby (?:formula|milk|clothes|food|things)|pram|breastfeed\\w*)',
-    'single (?:mum|mom|mother|dad|father|parent)', '(?:take|took|taken|taking|see|seeing) (?:away )?my (?:kids?|children|child|son|daughter|baby)(?: away)?', 'baby (?:\\w+ ){0,3}(?:crying|sleep|born|due)', '(?:my|our) (?:son|daughter|child|kid|teenager) (?:\\w+ ){0,3}(?:missing|ran away|run away|in trouble|out of control|wont listen)',
+    'expecting (?:our|my|a|another)\\b', 'single (?:mum|mom|mother|dad|father|parent)', '(?:take|took|taken|taking|see|seeing) (?:away )?my (?:kids?|children|child|son|daughter|baby)(?: away)?', 'baby (?:\\w+ ){0,3}(?:crying|sleep|born|due)', '(?:my|our) (?:son|daughter|child|kid|teenager) (?:\\w+ ){0,3}(?:missing|ran away|run away|in trouble|out of control|wont listen)',
     'let me (?:see|speak to|talk to|visit) (?:my|our) (?:\\w+ )?(?:kids?|children|child|son|daughter|girl|boy|baby|grandchildren)', '(?:giv\\w+|gave|after|before) birth', '(?:social (?:services|workers?)|foster care)', '(?:first|second|third|another) (?:baby|child)', '(?:my|our) (?:little|small|young) (?:one|girl|boy|ones)', '(?:splitting|split|separat\\w*) (?:up )?(?:from|with) my (?:husband|wife|partner)', '(?:trimester|ultrasound|due date|labour pains|contractions)',
   ], 'baby|childcare|adoption|parenting|fostering|divorce|midwife'],
   documents: [[
@@ -107,12 +107,38 @@ const SAID: Record<Need, [said: string[], words: string]> = {
 const ELSEWHERE = new RegExp('\\b(?:play|playing|listen|songs?|music|radio|films?|movies?|watch|games?|podcast|album|teach me|learn|learning|lessons?|courses?|quiz|recipes?|cook|cooking|news|headlines?|story|stories|poem|draw|drawing|paint|read about|book about|books|history of|in this app|this app|lifelink|passcode|text size|dark mode|dark theme|settings)\\b');
 /** "I cannot afford" says that money is short; what it is needed for says more. */
 const SHORT = /\b(?:no money|cant (?:afford|pay)|not enough money|struggl\w+ (?:to pay|for money)|(?:too|so) (?:poor|expensive)|poor)\b/;
+/** Questions about the world, and things to do at home: not a call for help, unless there is trouble in them too. */
+const ASKS_HOW = /^(?:what is (?:a|an|the)|who (?:won|is|was|invented|wrote)|did|is it|when (?:did|was|is)|why (?:is|are|do|does)|how (?:do|does|did) (?!i|we|you)|how (?:big|far|old|tall|long)|best way|volunteer)\b/;
+const OWN_TROUBLE = /\b(?:i|im|ive|me|my|we|us|our)\b/;
 /** Not about a person, or not about the need. */
-const NOT_THAT = /\b(?:phone|battery|laptop|tablet|computer|car|plant|cat|dog|screen) (?:is |has |just |suddenly )*(?:dead|died|dying|broke)\b|\bbroke (?:my|the|his|her) (?:phone|screen|laptop|tablet|car|glasses)\b|\b(?:sick|tired) of (?:this|the|all|my|waiting)\b|\blost my (?:phone number|passcode|password|notes?|place|way)\b|\bfood for thought\b|\bdoctor who\b|\b(?:job|death) (?:of|star|metal)\b|\bbaby (?:names?|shark|yoda)\b/g;
+const NOT_THAT = /\b(?:phone|battery|laptop|tablet|computer|car|plant|cat|dog|screen) (?:is |has |just |suddenly )*(?:dead|died|dying|broke)\b|\bbroke (?:my|the|his|her) (?:phone|screen|laptop|tablet|car|glasses)\b|\b(?:sick|tired) of (?:this|the|all|my|waiting)\b|\blost my (?:phone number|passcode|password|notes?|place|way)\b|\bfood for thought\b|\bhungry for (?!food)\w+|\boff sick\b|\bbroke up\b|\b(?:animal|dog|cat) shelters?\b|\bdoctor who\b|\b(?:job|death) (?:of|star|metal)\b|\bbaby (?:names?|shark|yoda)\b/g;
+
+/**
+ * Everyday words around each need. Two of them in a sentence about oneself count as that need: "a bed for the night".
+ * One alone is only a hint, which decides the order of the help topics when nothing else fits.
+ */
+const AROUND: Partial<Record<Need, string>> = {
+  housing: 'bed|beds|night|tonight|sleep|sleeping|slept|roof|room|flat|house|home|apartment|flatmate|housemate|roommate|moved|move|moving|repossess\\w*|foreclos\\w*|owner|tent|outside|hotel|motel|caravan|sofa|couch|bags|belongings|leave|council|heating|rented|renting|property',
+  food: 'bread|milk|dinner|breakfast|lunch|supper|eat|eating|ate|cupboards?|fridge|kitchen|hungry|kids|supermarket|coins|starve|thin|rice',
+  money: 'pay|paid|paying|borrow\\w*|lend\\w*|lent|loan|interest|coins|cash|savings|bank|afford|cost|costs|price|prices|bill|double|owed?|owes|wage|cheap|expensive|heating|week|month|broke|poor|payment|payments',
+  safety: 'hiding|hide|scared|afraid|frightened|angry|anger|temper|drunk|weapon|knife|gun|follows|following|bathroom|locked|uncle|stepdad|husband|boyfriend|partner|ex|him|touch\\w*|hurts?|night|room|secret|threat\\w*|screams?|escape|cry|crying|police|sex|bruis\\w*',
+  health: 'chest|numb|tight|breath\\w*|arm|leg|heart|dizzy|slept|sleep|breakdown|eyes?|ears?|skin|stomach|blood|check|checked|lump|swollen|weak|tired|pills?|tablets?|hurts?|pain|sad|crying|cry|empty|alone|nobody|sick|ill|body|weight|pregnancy|drink|drinking|free|period|cough\\w*',
+  legal: 'court|judge|lawyer|police|sign|signed|contract|rights|law|illegal|charge|charged|fine|fined|accused|sue|allowed|crime|criminal|evidence|witness',
+  work: 'job|work|worked|working|hire|hired|boss|manager|wages?|paid|cleaner|driver|builder|cook|waiter|shifts?|cv|interview|skills?|employ\\w*|become|contract|factory|career|qualification|hours',
+  family: 'baby|kids?|children|son|daughter|expecting|born|birth|mum|dad|husband|wife|marriage|married|separated|expect|toddler|teenager|school|pram|cot|midwife|grandchildren',
+  documents: 'passport|id|papers|card|certificate|licence|form|forms|name|born|office|proof|bank|burned|lost|stolen',
+  disability: 'chair|wheelchair|ramp|stairs|walk|walking|blind|deaf|carer|hearing|sight|disabled|crutches|autis\\w*|help',
+  older: 'gran|granny|grandma|grandad|grandpa|nan|elderly|old|older|age|retired|pension|forgets|forget|falls|alone|8\\d|9\\d|7\\d',
+  complaint: 'scam|gift|cards?|stranger|internet|online|fake|link|password|bitcoin|bank|account|refund|seller|website|money|sent|asked|call|called|email|unfair|treated',
+  migration: 'country|border|passport|visa|papers|stay|asylum|war|language|foreign|permit|fled|embassy|translator|sponsor',
+  death: 'died|dead|funeral|buried?|grave|ashes|coffin|widow|gone|loss|grief|goodbye|passed',
+};
+/** Someone speaks of themselves or their own people, or asks for something. */
+const OWN = /\b(?:i|im|ive|me|my|we|us|our|he|she|they|him|her|help|need)\b/;
 
 const RULES = NEEDS.map((need) => {
   const [said, words] = SAID[need];
-  return { need, said: said.map((p) => new RegExp(`\\b(?:${p})`)), word: new RegExp(`\\b(?:${words})\\b`) };
+  return { need, said: said.map((p) => new RegExp(`\\b(?:${p})`)), word: new RegExp(`\\b(?:${words})\\b`), around: AROUND[need] ? new RegExp(`\\b(?:${AROUND[need]})\\b`, 'g') : undefined };
 });
 
 /** Words worth mending when they are misspelt. Only long ones: short words are too easily something else. */
@@ -140,15 +166,26 @@ export const mend = (word: string): string => {
 };
 export const mendAll = (text: string): string => plainText(text).split(' ').map(mend).join(' ');
 
-/** The needs in a sentence, the clearest first. Empty when it is about something else. */
-export function needsOf(sentence: string): Need[] {
+/** What can hurt someone most is shown first when two needs fit equally well. */
+const GRAVE: readonly Need[] = ['death', 'safety'];
+const LEAST = 2;
+/** `needs`: what the sentence is about, the clearest first; empty when it is about something else. `hints`: what it may be about. */
+export function readNeeds(sentence: string): { needs: Need[]; hints: Need[] } {
   const text = mendAll(sentence).replace(NOT_THAT, ' ');
-  if (!text.trim()) return [];
+  if (!text.trim() || (ASKS_HOW.test(text) && !OWN_TROUBLE.test(text))) return { needs: [], hints: [] };
   const elsewhere = ELSEWHERE.test(text);
-  const found = RULES.map(({ need, said, word }) => {
+  const found = RULES.map(({ need, said, word, around }) => {
     const times = said.filter((p) => p.test(text)).length;
-    return { need, score: (times ? 3 + times : 0) + (!elsewhere && word.test(text) ? 2 : 0) + (need === 'money' && !elsewhere && SHORT.test(text) ? 2.5 : 0) };
-  }).filter((f) => f.score > 0).sort((a, b) => b.score - a.score || NEEDS.indexOf(a.need) - NEEDS.indexOf(b.need));
-  const top = found[0]?.score ?? 0;
-  return found.filter((f) => f.score >= top * 0.5).slice(0, 3).map((f) => f.need);
+    const near = !elsewhere && around && OWN.test(text) ? new Set(text.match(around)).size : 0;
+    const score = (times ? 3 + times + (GRAVE.includes(need) ? 1 : 0) : 0) + (!elsewhere && word.test(text) ? 2 : 0) + (need === 'money' && !elsewhere && SHORT.test(text) ? 2.5 : 0);
+    return { need, score: score || (near >= 2 ? near : 0), near };
+  });
+  const order = (a: { need: Need }, b: { need: Need }) => NEEDS.indexOf(a.need) - NEEDS.indexOf(b.need);
+  const sure = found.filter((f) => f.score >= LEAST).sort((a, b) => b.score - a.score || b.near - a.near || order(a, b));
+  const top = sure[0]?.score ?? 0;
+  return {
+    needs: sure.filter((f) => f.score >= top * 0.5).slice(0, 3).map((f) => f.need),
+    hints: found.filter((f) => f.near > 0).sort((a, b) => b.near - a.near || order(a, b)).map((f) => f.need),
+  };
 }
+export const needsOf = (sentence: string): Need[] => readNeeds(sentence).needs;
