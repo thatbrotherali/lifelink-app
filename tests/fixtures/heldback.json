@@ -1,0 +1,22 @@
+[
+  ["The council put a notice on my door saying we have two weeks to leave", "housing"],
+  ["me and the kids have been staying in the car since friday", "housing"],
+  ["cupboards are empty until payday", "food"],
+  ["I keep getting letters about a loan I cannot pay back", "money"],
+  ["they are going to turn off the electricity", "money"],
+  ["my partner threw me against the wall last night", "safety"],
+  ["scared to go home because of my dad", "safety"],
+  ["somebody stole my wallet with my ID in it", "documents"],
+  ["the boss hasn't paid me for three weeks", "work"],
+  ["got laid off yesterday", "work"],
+  ["im pregnant and dont know what to do", "family"],
+  ["who can look after my mum, she is 84 and keeps falling", "older"],
+  ["my tooth is killing me and I have no money for a dentist", "health"],
+  ["I got a court letter and dont understand it", "legal"],
+  ["my visa runs out next month", "migration"],
+  ["someone rang and said they were the bank and now my savings are gone", "complaint"],
+  ["where can I listen to old soul songs", null],
+  ["teach me how to use a spreadsheet", null],
+  ["how do I make the writing bigger in this app", null],
+  ["what is happening in the world today", null]
+]
