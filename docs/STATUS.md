@@ -51,7 +51,7 @@ Publishing (25 Dec 2026)
   PNG, housing in NG, GH, PG and MX. USA.gov's phone line closes on 29 Dec 2026 and is not listed. "079" in Mexico was left out as unconfirmed.
 - Next: the same lists for more countries; a check of all links every month; Open Referral and 211 data where they are free.
 
-## Stage 6: the journey (branch stage-6, not published)
+## Stage 6: the journey (published 27 Dec 2026)
 - See docs/JOURNEY.md. Built by three agents on stage 5, then reviewed by one who had not built it. Its four "must fix" points are fixed and
   tested (`src/core/urgent.test.ts`, `tests/e2e/danger.spec.ts`): emergencies in people's own words, a way out on every violence page,
   sensitive questions forgotten, and calling people without a server.
@@ -62,7 +62,7 @@ Publishing (25 Dec 2026)
   words for people in despair; an educator reads the 30 phrases of the starting point.
 - Not tried: real phones, real screen readers, Safari, Firefox, fingerprint unlock on a real device, the phone's contact list.
 
-## Stage 5, first part: Local works and My record (branch stage-5, not published)
+## Stage 5, first part: Local works and My record (published 27 Dec 2026)
 - See SPEC sections 18 to 20. Tested between two separate browsers on one computer: post, open, put down, accept, confirm, record, CV.
 - Not tried on real phones or between real people. The board is empty: a first real organiser is needed.
 - Next: a shared server, then vouching and official identity, then one council or community partner.
