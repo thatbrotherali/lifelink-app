@@ -90,6 +90,8 @@ export const strings: StringTable = {
     'services.topic.business': 'Starting a business',
 
     'services.events': 'Has something happened?',
+    'services.due': 'What I am due',
+    'services.due.row': 'Say once how things are, and see who owes you what, and by when',
     'services.events.row': 'Lost your home, a new baby, need work. Step by step.',
     'services.events.intro': 'Choose what fits best. You get a few steps, one at a time.',
     'services.events.other': 'Something else',

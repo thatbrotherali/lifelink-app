@@ -49,3 +49,22 @@
 .record-replies { display: grid; gap: var(--s2); }
 .record-replies .ll-choice[aria-pressed='true'] { outline: 3px solid var(--accent); outline-offset: -3px; }
 .record-look li > a { flex-basis: 100%; display: inline-flex; align-items: center; min-height: 44px; }
+/* Where I stand: who the member is, first and unchanging; then what comes first. */
+.stand-me { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s4); align-items: start; padding-block-end: var(--s4); border-block-end: 3px solid var(--accent); overflow-wrap: anywhere; }
+.stand-me h2 { font-size: var(--text-xl); }
+.stand-me__who { font-weight: 700; }
+.stand-focus { display: grid; gap: var(--s2); padding: var(--s5); border-radius: var(--r-panel); background: var(--help-soft); color: var(--ink); overflow-wrap: anywhere; }
+.stand-focus h2 { font-size: 1.4rem; }
+.stand-next { display: grid; gap: var(--s2); margin-block-start: var(--s2); }
+.stand-day { display: block; }
+.stand-question { min-height: 0; }
+.stand-parts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--s2); }
+.stand-parts a { display: flex; align-items: center; gap: var(--s2); min-height: 48px; height: 100%; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-panel); color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.stand-parts a > span:first-child { display: grid; flex: 1; min-width: 0; }
+.stand-parts svg { flex: none; }
+.stand-parts [data-state='needs'] a { border-width: 2px; border-color: var(--accent); }
+.stand-parts [data-state='open'] a { border-style: dashed; }
+.stand-rules { list-style: disc; display: grid; gap: var(--s1); padding-inline-start: 1.2em; }
+.stand-links { list-style: none; padding: 0; }
+.record-take--quiet { border: 1px solid var(--line); }
+.record-take__do { grid-column: 1 / -1; }

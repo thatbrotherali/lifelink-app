@@ -1,4 +1,4 @@
-import { FileText, GraduationCap, Hammer, Heart, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { FileText, GraduationCap, Hammer, Heart, ShieldCheck, UserRound, type LucideIcon } from 'lucide-react';
 import { RECORD_AREAS, useT, type RecordArea } from '@/core';
 import { ButtonLink, Card, PageHeader } from '@/ui';
 import { RecordGate } from '../parts/RecordGate';
@@ -26,10 +26,15 @@ function Overview() {
   const goals = r.goals.map((g) => g.value);
   return (
     <div className="ll-stack">
-      <section className="record-take" aria-labelledby="record-take">
+      <section className="record-take" aria-labelledby="record-stand">
+        <UserRound size={30} aria-hidden />
+        <div><h2 id="record-stand">{t('record.stand')}</h2><p>{t('record.stand.row')}</p></div>
+        <div className="ll-row record-take__do"><ButtonLink to="/record/stand" variant="primary">{t('record.stand.open')}</ButtonLink><ButtonLink to="/record/due">{t('record.due')}</ButtonLink></div>
+      </section>
+      <section className="record-take record-take--quiet" aria-labelledby="record-take">
         <FileText size={30} aria-hidden />
         <div><h2 id="record-take">{t('record.cv')}</h2><p>{hours > 0 ? t('record.cv.hoursIn', { count: hours }) : t('record.cv.row')}</p></div>
-        <ButtonLink to="/record/cv" variant="primary">{t('record.cv.see')}</ButtonLink>
+        <ButtonLink to="/record/cv">{t('record.cv.see')}</ButtonLink>
       </section>
       <ul className="record-areas">
         {RECORD_AREAS.map((area) => {

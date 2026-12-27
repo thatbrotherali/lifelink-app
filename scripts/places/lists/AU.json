@@ -23,7 +23,9 @@
       "about": "Centrelink, Medicare and child support. This page lists every phone line.",
       "url": "https://www.servicesaustralia.gov.au/phone-us",
       "kind": "government",
-      "seen": "https://www.servicesaustralia.gov.au/phone-us"
+      "seen": "https://www.servicesaustralia.gov.au/phone-us",
+      "phone": "132 850",
+      "phoneFor": "Looking for work, a crisis, or a social worker. Monday to Friday, 8 am to 5 pm"
     },
     {
       "id": "ndh",
@@ -417,6 +419,72 @@
       "region": "AU-QLD",
       "kind": "government",
       "seen": "https://www.qld.gov.au/"
+    },
+    {
+      "id": "qld-rentconnect",
+      "name": "RentConnect",
+      "topics": [
+        "housing"
+      ],
+      "about": "Help to stay in your rental or find another, with money for some.",
+      "url": "https://www.qld.gov.au/housing/renting/help-with-your-current-rental-home/help-to-stay-in-your-rental-rentconnect",
+      "phone": "13 74 68",
+      "phoneFor": "Ask for a RentConnect appointment",
+      "region": "AU-QLD",
+      "kind": "government",
+      "seen": "https://www.qld.gov.au/housing/renting/help-with-your-current-rental-home/help-to-stay-in-your-rental-rentconnect"
+    },
+    {
+      "id": "qld-bond",
+      "name": "Bond loans and rental grants",
+      "topics": [
+        "housing",
+        "money"
+      ],
+      "about": "A loan without interest for a rental bond, and a grant in a housing crisis.",
+      "url": "https://www.qld.gov.au/housing/renting/help-to-find-a-rental-home/bond-loan/check-eligibility",
+      "region": "AU-QLD",
+      "kind": "government",
+      "seen": "https://www.qld.gov.au/housing/renting/help-to-find-a-rental-home/bond-loan/check-eligibility"
+    },
+    {
+      "id": "qld-tenants",
+      "name": "Tenants Queensland",
+      "topics": [
+        "housing",
+        "legal"
+      ],
+      "about": "Free advice for people who rent. Monday to Friday, 9 am to 5 pm.",
+      "url": "https://tenantsqld.org.au/",
+      "phone": "1300 744 263",
+      "region": "AU-QLD",
+      "kind": "charity",
+      "seen": "https://www.rta.qld.gov.au/forms-resources/useful-links"
+    },
+    {
+      "id": "qld-relief",
+      "name": "Emergency Relief Program",
+      "topics": [
+        "food",
+        "money"
+      ],
+      "about": "Food parcels and vouchers from local organisations.",
+      "url": "https://www.qld.gov.au/community/cost-of-living-support/emergency-relief-program",
+      "region": "AU-QLD",
+      "kind": "government",
+      "seen": "https://www.qld.gov.au/community/cost-of-living-support/emergency-relief-program"
+    },
+    {
+      "id": "qld-energy",
+      "name": "Help with a power or gas bill",
+      "topics": [
+        "money"
+      ],
+      "about": "Rebates for card holders, and help once in 2 years after a crisis.",
+      "url": "https://www.qld.gov.au/community/cost-of-living-support/concessions/energy-concessions/home-energy-emergency-assistance-scheme",
+      "region": "AU-QLD",
+      "kind": "government",
+      "seen": "https://www.qld.gov.au/community/cost-of-living-support/concessions/energy-concessions/home-energy-emergency-assistance-scheme"
     }
   ],
   "laws": [

@@ -1,4 +1,4 @@
-import { LifeBuoy, MapPinned } from 'lucide-react';
+import { LifeBuoy, UserRoundCheck, MapPinned } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { emergencyNumber, useEmergencyGuessed, useEmergencyNumber, useStore, useT } from '@/core';
@@ -34,7 +34,7 @@ export default function FrontPage() {
               {URGENT.map((x) => <Choice key={x} icon={TOPIC_ICONS[x]} tint="help-soft" title={t(`services.urgent.${x}`)} to={x === 'safety' ? '/services/events/support' : `/services/topic/${x}`} />)}
             </ul>
           </section>
-          <Card flush><ul className="ll-list"><ListRow icon={LifeBuoy} tint="help" title={t('services.events')} detail={t('services.events.row')} to="/services/events" /></ul></Card>
+          <Card flush><ul className="ll-list"><ListRow icon={LifeBuoy} tint="help" title={t('services.events')} detail={t('services.events.row')} to="/services/events" /><ListRow icon={UserRoundCheck} tint="help" title={t('services.due')} detail={t('services.due.row')} to="/record/due" /></ul></Card>
           {mine.length > 0 && (
             <section className="ll-stack-s" aria-labelledby="services-kept">
               <h2 id="services-kept">{t('services.kept')}</h2>

@@ -73,3 +73,7 @@ Publishing (25 Dec 2026)
   Android phone, Safari or Firefox. A passkey may be synced by the device's password manager.
 - The camera scanner in Local works ignored work codes, because it only accepted codes starting with "lifelink:". Fixed; not tried with a real camera.
 - To add in Health (another folder): a link to `/record/area/health`, "The longer view is in My record".
+
+## Stage 7: Where I stand, and what I am due (built 27 Dec 2026, not published)
+- See SPEC section 21. 23 entries for Australia and Queensland; missing housing, food and energy listings added to Get help.
+- Not reviewed by a social worker, a community legal centre or a settlement service. Do this before a wide launch.

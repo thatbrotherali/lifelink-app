@@ -279,3 +279,14 @@ would need legal citizenship. Safeguards:
   Whoever can unlock the device, also with its PIN, can then open the private space, and the page says so.
 - Other modules add facts with `record` (MODULE_GUIDE). "2 of 3 in place" counts the member's own answers and is compared only with their own past.
 - The CV takes what the member wrote and what others confirmed. Health, safety and levels cannot go into it (tested). Print, PDF, or JSON Resume.
+
+## 21. Where I stand, and what I am due (owner, 27 Dec 2026)
+Aid is directed at a person with a name, not at a problem. Part of My record (`src/modules/record/stand`), private on the device.
+- **Who is a member.** Citizens first: they are documented and the state's duty to them is clear. Then refugees whose protection has been granted. Rights are claimed by people who are represented. Someone not yet settled sees what is open to everyone, and that settling their place comes first. Permanent residents are listed too, because Australian law gives them claims, with a note on waiting periods.
+- **Standing** never changes with how life goes. **Situation** does; the member sets it, and it decides only what comes first (`focusOf`: tonight, hold, build, steady). Never a grade, never set by LifeLink.
+- **What I am due** (`dues.json`): for each, what it is, who is responsible, the last day to ask, what to have ready, what to say, and whether it was asked for, came or was refused, with the review day. Food and a bed for today come first, then the nearest last day.
+- Words: "you may be able to get this". Only the office can say yes. A day that is LifeLink's own suggestion says so.
+- The safety question leads to help and is never saved. The page to show leaves health out until it is ticked. Home says only "Your next step", and only while unlocked.
+- Four rules: rights belong to the person, not the device; missing papers are the first thing to put right; nobody can switch off someone's standing; the member holds the record.
+- Only Australia and Queensland have a list. `checked` is the day it was compared with the official pages: do so again at least every three months, since amounts change on 1 January, 20 March, 1 July and 20 September.
+- Needs a government partner: confirmed status, answers and payments inside LifeLink, and counting unmet needs without names.
