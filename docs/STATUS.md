@@ -55,3 +55,10 @@ Publishing (25 Dec 2026)
 - See SPEC sections 18 to 20. Tested between two separate browsers on one computer: post, open, put down, accept, confirm, record, CV.
 - Not tried on real phones or between real people. The board is empty: a first real organiser is needed.
 - Next: a shared server, then vouching and official identity, then one council or community partner.
+
+## Stage 6, works and record (branch stage-6-do, not published)
+- One tracker for helper and organiser, drafts, passcode at the moment of value, calmer record, volunteering only in Local works. See SPEC 19 and 20.
+- Device unlock: built, and tested with Chromium's test authenticator, which computes a real PRF. Not tried on any real fingerprint reader, iPhone,
+  Android phone, Safari or Firefox. A passkey may be synced by the device's password manager.
+- The camera scanner in Local works ignored work codes, because it only accepted codes starting with "lifelink:". Fixed; not tried with a real camera.
+- To add in Health (another folder): a link to `/record/area/health`, "The longer view is in My record".

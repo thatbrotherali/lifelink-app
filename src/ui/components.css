@@ -224,3 +224,12 @@ textarea.ll-input { field-sizing: content; max-height: 50dvh; }
   .ll-segments__option input:checked + span, .ll-area-tabs a[aria-current], .shell__item:is([aria-current], [data-here]) .shell__item-icon { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .ll-choice, .ll-steps__dot, .ll-seat__face, .ll-orbit__centre > * { border: 2px solid ButtonBorder; }
 }
+.ll-draft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s3); min-height: var(--target); color: var(--ink-2); }
+/* Acts that are rarely needed. */
+.ll-more > summary { display: inline-flex; align-items: center; min-height: var(--target); padding-inline: var(--s3); border-radius: var(--r-button); color: var(--accent); font-weight: 650; cursor: pointer; }
+.ll-more > summary:hover { background: var(--ice); color: var(--on-ice); }
+.ll-more[open] > summary { margin-block-end: var(--s2); }
+.ll-more > summary { gap: var(--s2); list-style: none; }
+.ll-more > summary::-webkit-details-marker { display: none; }
+.ll-more > summary::after { content: ''; width: 8px; height: 8px; margin-block-start: -4px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.ll-more[open] > summary::after { margin-block-start: 4px; rotate: 225deg; }

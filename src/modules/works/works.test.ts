@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import '@/app/registry';
 import { base64url, checkWork, codeOf, isGenuine, myKey, openCode, openSigned, Refused, sign } from './signed';
-import { accept, confirmHours, forget, helperKey, helpers, isOver, merge, mine, misfitOf, publish, putDown, readDone, works, type KnownWork } from './store';
+import { accept, confirmHours, forget, helperKey, helpers, helperStage, isExpected, isOver, merge, mine, misfitOf, noteAnswerTold, noteProofTold, noteWorkTold, organiserStage, publish, putDown, readDone, setFinished, takeBack, works, type Helper, type KnownWork } from './store';
 import type { Claim, Done, Signed, Work } from './types';
 
 const ID = '11111111-1111-4111-8111-111111111111';
@@ -95,5 +95,99 @@ describe('helping', () => {
     const newer: KnownWork = { ...known, work: work({ title: 'Plant more trees', at: '2028-01-01T00:00:00.000Z' }), from: 'board' };
     expect(merge([known], [newer])[0]!.work.title).toBe('Plant more trees');
     expect([isOver(work({ day: '2027-01-01' }), '2027-01-02'), isOver(work({ day: '2027-01-02' }), '2027-01-02'), isOver(work())]).toEqual([true, false, false]);
+  });
+});
+
+describe('links and data of the version before', () => {
+  // Made and signed by the version of 27 December 2026 (commit 08ab75f), with a key that no longer exists.
+  const OLD = {
+    work: 'w1.BPRmYdPUtHCWhQ3EcC3CA89H7v1WJ1LIp6MPLDEt_6YBV9RwBqYKRnANnDVuwUxImmtOVfUXuHd57R6xykRv0pQ.0xD4RHcTmwSHk3tXGOTHX0JelpwULh6BVCpBk8Nudfesn_Ti2csMAGf2gGZCGS9_vncw_IX93DxD7fkn2lfJqA.NVBNT8MwDP0r0RPHtEq7iW058XFFDKEiJD4OWWfaqFlSJWkHQvx35MF8eJL9bL9nf8PuoVH_R3GCJcP6nJ4DEtlmR9C4dWS8mEaRexJtJBogYXZhytC4idZ3onNhplS--WcSvZlJ7EyXSkiE2EFj6yaxjZ3xNlGERBt8Ni2PBzdd0ac5jI5K7mVu8jl-QeP6CRKjMy2beLQzRfFgIovvDfO1qleFqgq1gcSxJw-NjchBVBUk-jDFBL2QGCmMfMhSIg3WuQT9ijv7ka1nwYbM4RjigHeJTPGQoDEau2fxk87FohbGC1548jdThEbDzwiTb63jak_twJP3wRO_J_8ZvCyquqhXjVprpbRSpVLqBT-_',
+    claim: 'c1.BPRmYdPUtHCWhQ3EcC3CA89H7v1WJ1LIp6MPLDEt_6YBV9RwBqYKRnANnDVuwUxImmtOVfUXuHd57R6xykRv0pQ.83HcaYEeFhfkXBoU8F_L5GER594qbqbjz2oX-6-KiN8Uck3EqWvWBCCeROBDh2x3yjrggTj4GOBF8yb5b-G5Dw.NYpRb4IwGEX_SnOfYfmoDrBvgCawuYnNwOHL0iCbxFAcVnBZ_O8L2zzJPclNzjeGtjtAgP9j_2o6yr_dG7DQdh9K16eqg0CYyqbYpZmJo81-PVmU0SQK_Fns9c7mwVkmR_cpXc4X5s0twnwmh_CzeJQ6eNbz_Dxkl6RpzCp_z17P8e7ek-7l6yB7Oq5hQaumgkDQ1Fqx1amqYaFstVGlgQBNiRj9bYxbM8YJ26u-Yor1SsOCGktO3LUdbnPvhXxBJIjuiGiL6w8',
+    done: 'd1.BPRmYdPUtHCWhQ3EcC3CA89H7v1WJ1LIp6MPLDEt_6YBV9RwBqYKRnANnDVuwUxImmtOVfUXuHd57R6xykRv0pQ.R5pP_33nDkA67p3c93Bkfh6IpFKWBZ8V1p2K31yrA5dhi4t-PdP892ApJLMEnVnZf4lCvS1mWRs4j8kazzzT6g.TVBda4NAAPsrkudrOe1q7b1ZW7BbN63Mdt0Y46hXe6inO89-MPbfh2OF5SGQkBDIF861LsDg_GHwS3c9eTd5AwiMNKUAQ1AKrqyuscxRWHstRAGCWudgiMrOinTOlWyFBkFT8n1fSeRJaCvmuo82Qre1AsMsTqpdFqcmDLbH9WixD0aB703Dycne3turZeM-xqv5wny4u9lmmpxnn7uHRPlPar7pzullWVUm2hzSly7MxpPEvVyL5ESbNQgUr_pZv5KKW1ErJAiOdadbMGc4JmgLWZYt2BtW8mCkyvFOkPFrfwZ13IHtDBwXBNz8dybP1GOUMkqHlNJXfP8A',
+  };
+  it('still open, and mean the same', async () => {
+    const id = '22222222-2222-4222-8222-222222222222';
+    expect((await openCode(OLD.work)).data).toEqual({
+      id, title: 'Clean up the creek', about: 'Bring gloves.\nWe have bags.', org: 'Olu Organiser', contact: 'olu@example.org', country: 'AU', place: 'River Park', day: '2027-01-09', when: '9 to 11', hours: 3, people: 4,
+      skills: ['Lifting', 'Teamwork'], terms: 'paid', pay: '$32 an hour', cover: 'The council', checks: 'None', at: '2026-12-27T08:00:00.000Z',
+    });
+    expect((await openCode(OLD.claim)).data).toMatchObject({ work: id, name: 'Amina Osei', contact: '0400 000 000', note: 'I have a van' });
+    expect((await openCode(OLD.done)).data).toMatchObject({ work: id, name: 'Amina Osei', hours: 2.5, day: '2026-12-26' });
+  });
+  it('do not claim to know whether something was passed on', () => {
+    const claim: Claim = { work: ID, organiser: 'x', name: 'Ben', at: '2027-01-02T08:00:00.000Z' };
+    const signed: Signed = { kind: 'claim', body: JSON.stringify(claim), key: 'x', sig: 'x' };
+    expect(helperStage({ state: 'taken', claim: signed, at: claim.at })).toBe('tell');
+    expect(helperStage({ state: 'finished', claim: signed, at: claim.at })).toBe('ask');
+    const k: KnownWork = { work: work(), key: 'x', signed, from: 'me' };
+    expect(organiserStage(k, [{ claim, done: signed, doneHours: 2 }])).toBe('proof');
+  });
+});
+
+describe('where a work stands', () => {
+  it('goes step by step for the helper, and only by what they did', async () => {
+    const organiser = await stranger();
+    await accept(await openSigned(await organiser.sign('work', work())));
+    const stage = async () => helperStage(await mine.get(ID));
+    expect(await stage()).toBe('free');
+    await putDown((await works.get(ID))!, { name: 'Amina' });
+    expect(await stage()).toBe('tell');
+    await noteAnswerTold(ID, 'copied');
+    expect(await stage()).toBe('waiting');
+    await setFinished(ID, true);
+    expect(await stage()).toBe('ask');
+    const asked = await openSigned((await mine.get(ID))!.claim);
+    expect(asked.data).toMatchObject({ name: 'Amina', did: true });
+    await noteAnswerTold(ID, 'sent');
+    expect(await stage()).toBe('asked');
+    await setFinished(ID, false);
+    expect(await stage()).toBe('waiting');
+    expect((await openSigned((await mine.get(ID))!.claim)).data).not.toHaveProperty('did');
+    await takeBack((await works.get(ID))!, 'Amina');
+    expect(await stage()).toBe('off');
+    await noteAnswerTold(ID, 'shown');
+    expect(await stage()).toBe('offTold');
+  });
+  it('goes step by step for the organiser', async () => {
+    await publish(work({ day: '2027-01-10' }));
+    const stage = async (day: string) => organiserStage((await works.get(ID))!, (await helpers.list()).map((h) => h.value), day);
+    expect(await stage('2027-01-01')).toBe('open');
+    await noteWorkTold(ID, 'copied');
+    expect(await stage('2027-01-01')).toBe('sent');
+    expect(await stage('2027-01-11')).toBe('over');
+    const ben = await stranger();
+    const claim: Claim = { work: ID, organiser: await myKey(), name: 'Ben', at: '2027-01-02T08:00:00.000Z' };
+    await accept(await openSigned(await ben.sign('claim', claim)));
+    expect(await stage('2027-01-03')).toBe('early');
+    expect(await stage('2027-01-10')).toBe('confirm');
+    await accept(await openSigned(await ben.sign('claim', { ...claim, at: '2027-01-03T08:00:00.000Z', did: true })));
+    expect(await stage('2027-01-03')).toBe('confirm');
+    await confirmHours((await works.get(ID))!, ben.key, 2, ' 12 trees stand ');
+    expect(readDone((await helpers.get(helperKey(ID, ben.key)))!.done!).result).toBe('12 trees stand');
+    expect(await stage('2027-01-11')).toBe('proof');
+    await noteProofTold(ID, ben.key, 'sent');
+    expect(await stage('2027-01-11')).toBe('finished');
+    // A change keeps what is known about passing it on.
+    await publish(work({ day: '2027-01-12', at: '2027-01-04T08:00:00.000Z' }));
+    expect((await works.get(ID))!.told?.how).toBe('copied');
+  });
+  it('is full when enough people are down, and does not count those who cannot come', () => {
+    const h = (over: Partial<Claim>): Helper => ({ claim: { work: ID, organiser: 'x', name: 'Ben', at: '2027-01-02T08:00:00.000Z', ...over } });
+    const k: KnownWork = { work: work({ people: 1 }), key: 'x', signed: { kind: 'work', body: '', key: '', sig: '' }, from: 'me' };
+    expect([organiserStage(k, [h({})]), organiserStage(k, [h({ off: true })])]).toEqual(['full', 'open']);
+  });
+  it('takes hours by itself only for a work the member put themselves down for', async () => {
+    const organiser = await stranger();
+    const done: Done = { work: ID, title: 'Plant trees', org: 'Street group', place: 'x', person: await myKey(), name: 'Amina', hours: 2, skills: [], day: '2027-01-02', at: '2027-01-03T08:00:00.000Z' };
+    const o = await openSigned(await organiser.sign('done', done));
+    expect(await isExpected(o)).toBe(false);
+    await accept(await openSigned(await organiser.sign('work', work())));
+    expect(await isExpected(o)).toBe(false);
+    await putDown((await works.get(ID))!, { name: 'Amina' });
+    expect(await isExpected(o)).toBe(true);
+    expect(await isExpected(await openSigned(await (await stranger()).sign('done', done)))).toBe(false);
+    // Hours that were corrected are not replaced by the older ones.
+    await accept(await openSigned(await organiser.sign('done', { ...done, hours: 3, at: '2027-01-04T08:00:00.000Z' })));
+    expect(await misfitOf(o)).toBe('older');
   });
 });

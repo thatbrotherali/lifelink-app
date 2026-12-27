@@ -45,6 +45,7 @@ function ItemView({ id, item }: { id: string; item: Item }) {
             </Banner>
           )}
           <Fields content={c} />
+          {own && !item.demo && c.kind === 'offer' && <Banner title={t('community.help.moved')}><p>{t('community.help.body')}</p><ButtonLink to={c.direction === 'need' ? '/works/new' : '/works'}>{t(c.direction === 'need' ? 'community.help.post' : 'community.help.see')}</ButtonLink></Banner>}
           {c.kind === 'poll' && (own ? <OwnPoll id={id} poll={c} /> : <AnswerPoll id={id} poll={c} from={item.from!} />)}
           <div className="ll-row">
             {own && !item.demo && c.kind !== 'poll' && <ButtonLink variant="quiet" icon={Pencil} to={`/community/item/${id}/edit`}>{t('common.edit')}</ButtonLink>}

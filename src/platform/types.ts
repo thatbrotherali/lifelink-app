@@ -12,6 +12,7 @@ export interface Platform {
   storage: PersistentStorageService;
   files: FileService;
   deviceCheck: DeviceCheckService;
+  deviceSecret: DeviceSecretService;
 }
 
 export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed';
@@ -77,6 +78,20 @@ export interface DeviceCheckService {
   confirm(key: DeviceCheckKey, signal?: AbortSignal): Promise<DeviceCheckOutcome>;
   /** Asks the device to remove its side. Not every browser can; the member may have to do it. */
   forget(key: DeviceCheckKey): Promise<void>;
+}
+
+/**
+ * A secret that only the device can compute, and only after its own unlock (WebAuthn PRF). Used to open the private space.
+ * Not every device has it, and it is only known after trying.
+ */
+export interface DeviceSecretService {
+  isAvailable(): Promise<boolean>;
+  /** Must be called from a tap. Makes a new key on the device, and 32 bytes from it and `input`. */
+  setUp(name: string, input: Uint8Array<ArrayBuffer>): Promise<{ id: Uint8Array<ArrayBuffer>; output: Uint8Array<ArrayBuffer> } | 'cancelled' | 'unsupported'>;
+  /** Must be called from a tap. The same 32 bytes again. undefined if the member stopped or the device refused. */
+  ask(id: Uint8Array<ArrayBuffer>, input: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer> | undefined>;
+  /** Asks the device to remove its side. Not every browser can. */
+  forget(id: Uint8Array<ArrayBuffer>): Promise<void>;
 }
 
 export type InstallState =

@@ -25,7 +25,7 @@ const module: LifeLinkModule = {
   ],
   strings,
   // Everything here is private. Nothing is offered to an AI, to the government, or to anyone else.
-  stores: { entries: 'private', goals: 'private', checks: 'private', about: 'private' },
+  stores: { entries: 'private', goals: 'private', checks: 'private', about: 'private', drafts: 'private' },
 };
 
 export default module;

@@ -109,12 +109,13 @@ export function checkWork(raw: Raw): Work {
   };
 }
 const checkClaim = (raw: Raw): Claim => ({
-  work: pattern(raw, 'work', ID), organiser: pattern(raw, 'organiser', KEY), name: text(raw, 'name', 60), ...maybe(raw, 'contact', LENGTH.short), ...maybe(raw, 'note', 300),
-  at: pattern(raw, 'at', TIME), ...(raw.off === true && { off: true as const }),
+  work: pattern(raw, 'work', ID), organiser: pattern(raw, 'organiser', KEY), name: text(raw, 'name', 60), ...maybe(raw, 'contact', LENGTH.short), ...maybe(raw, 'note', LENGTH.note),
+  at: pattern(raw, 'at', TIME), ...(raw.off === true && { off: true as const }), ...(raw.did === true && raw.off !== true && { did: true as const }),
 });
 const checkDone = (raw: Raw): Done => ({
   work: pattern(raw, 'work', ID), title: text(raw, 'title', LENGTH.title), org: text(raw, 'org', LENGTH.short), place: text(raw, 'place', LENGTH.short), person: pattern(raw, 'person', KEY),
-  name: text(raw, 'name', 60), hours: number(raw, 'hours', 0.25, MOST.hours, false), skills: skills(raw), day: pattern(raw, 'day', DAY), at: pattern(raw, 'at', TIME),
+  name: text(raw, 'name', 60), hours: number(raw, 'hours', 0.25, MOST.hours, false), skills: skills(raw), day: pattern(raw, 'day', DAY),
+  ...maybe(raw, 'result', LENGTH.note), at: pattern(raw, 'at', TIME),
 });
 
 /** Checks the form and the signature. */
@@ -167,6 +168,9 @@ export async function codeOf(s: Signed): Promise<string> {
 }
 /** The part after "#" is never sent to any server, so only whoever gets the link can read it. */
 export const linkOf = async (s: Signed): Promise<string> => `${location.origin}${location.pathname}#/works/open/${await codeOf(s)}`;
+
+/** Whether a scanned code may be one of these. The full check comes after. */
+export const looksLikeOurs = (s: string): boolean => /(?:^|\/)[wcd]1\.[\w-]{87}\./.test(s);
 
 /** Takes a link, a code, or any text that has one in it, such as a whole message. */
 export async function openCode(input: string): Promise<Opened> {

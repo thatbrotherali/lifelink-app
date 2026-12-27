@@ -4,6 +4,7 @@ import { platform, updates, useInstallState, useUpdate } from '@/platform';
 import {
   Banner, Button, ButtonLink, Checkbox, Dialog, PageHeader, PasscodeForm, SegmentedControl, Select, Switch, UnlockForm, useToast,
 } from '@/ui';
+import { DeviceUnlock } from './DeviceUnlock';
 import { DeleteEverything } from './DeleteEverything';
 import { ExportEverything } from './ExportEverything';
 import { formatBytes } from './formatBytes';
@@ -98,6 +99,7 @@ function Lock() {
       </Setting>
       {status !== 'unset' && (
         <>
+          <DeviceUnlock />
           <Select
             label={t('me.settings.lock.after')}
             hint={t('me.settings.lock.also')}
@@ -131,7 +133,9 @@ function Forgot({ onClose }: { onClose: () => void }) {
   const toast = useToast();
   const [sure, setSure] = useState(false);
   const destroy = async () => {
+    const device = await vault.deviceKeyId().catch(() => undefined);
     await vault.destroy();
+    if (device) void platform.deviceSecret.forget(device);
     onClose();
     toast(t('me.settings.lock.forgotDone'));
   };

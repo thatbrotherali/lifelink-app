@@ -1,4 +1,5 @@
-import { getStore, type RecordArea } from '@/core';
+import { getStore, type RecordArea, type RecordFact } from '@/core';
+import type { Draft } from '@/ui';
 
 export const ENTRY_KINDS = ['job', 'study', 'certificate', 'skill', 'language'] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
@@ -36,6 +37,9 @@ export const goals = getStore<Goal>('record', 'goals');
 /** By "<area>/<day>": one for each day, so that a second look on the same day replaces the first. */
 export const checks = getStore<Check>('record', 'checks');
 export const about = getStore<About>('record', 'about');
+/** What the member was writing for the CV. By "new", or the key of the entry. */
+export type EntryValues = Record<'title' | 'org' | 'from' | 'to' | 'details', string> & { kind: EntryKind };
+export const drafts = getStore<Draft<EntryValues>>('record', 'drafts');
 
 /** Not a mark: how many things are in place, out of those answered. */
 export const inPlace = (c: Check) => ({ yes: Object.values(c.replies).filter((r) => r === 'yes').length, of: Object.keys(c.replies).length });
@@ -51,3 +55,24 @@ export function nextFrom(c: Check | undefined): { id: string; help: string } | u
   return list.find((q) => c.replies[q.id] === 'no') ?? list.find((q) => c.replies[q.id] === 'partly');
 }
 export const goalStep = (g: Goal) => g.steps.find((s) => !s.done);
+
+/** How things are, in words. Compared with nothing and nobody. */
+export function standing(c: Check): 'all' | 'most' | 'some' | 'none' {
+  const { yes, of } = inPlace(c);
+  return yes === of ? 'all' : yes === 0 ? 'none' : yes * 2 >= of ? 'most' : 'some';
+}
+export type Next = { title: string; to: string; goal?: true } | { help: string; to: string };
+/** One next step: the member's own goal first, then what the look showed, then what another part of LifeLink suggests. */
+export function nextIn(area: RecordArea, all: Check[], list: Goal[], facts: RecordFact[]): Next | undefined {
+  const goal = list.find((g) => g.area === area && !g.doneAt);
+  if (goal) return { title: goalStep(goal)?.text ?? goal.title, to: `/record/area/${area}`, goal: true };
+  const missing = nextFrom(latest(all, area).now);
+  if (missing) return { help: missing.id, to: missing.help };
+  const fact = facts.find((f) => f.area === area && f.kind === 'next');
+  return fact && { title: fact.title, to: fact.to ?? `/record/area/${area}` };
+}
+/** What was achieved, newest first. */
+export const doneIn = (area: RecordArea, list: Goal[], facts: RecordFact[]): RecordFact[] =>
+  [...facts.filter((f) => f.area === area && f.kind === 'done'), ...list.filter((g) => g.area === area && g.doneAt).map((g): RecordFact => ({ area, kind: 'done', title: g.title, at: g.doneAt }))]
+    .sort((a, b) => (b.at ?? '').localeCompare(a.at ?? ''));
+export const dayKey = (d = new Date()): string => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

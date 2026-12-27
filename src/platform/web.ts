@@ -1,4 +1,5 @@
 import { createDeviceCheck } from './deviceCheck';
+import { createDeviceSecret } from './deviceSecret';
 import type { InstallState, PermissionState, Platform, PositionResult } from './types';
 
 interface InstallPromptEvent extends Event {
@@ -121,6 +122,7 @@ export function createWebPlatform(): Platform {
       },
     },
     deviceCheck: createDeviceCheck(),
+    deviceSecret: createDeviceSecret(),
     geolocation: {
       async getPermission() {
         if (!navigator.geolocation || !window.isSecureContext) return 'unsupported';

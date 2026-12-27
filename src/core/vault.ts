@@ -10,6 +10,10 @@ import { db, storeRange, type PrivateRecord } from './db';
  * At rest an observer can still see: which private stores exist, how many records each holds and
  * their approximate size. They cannot see record keys or contents. Changed, swapped or corrupted
  * records are detected; a record that was deleted or rolled back outside the app is not.
+ *
+ * The member may also open it with the device's own unlock. Then the same secret is wrapped a second time, by a key
+ * derived (HKDF) from a value that only the device's authenticator can compute (WebAuthn PRF), and only after it
+ * checked the person. That value is never stored. The passcode keeps working and is needed to turn this on.
  */
 export type VaultStatus =
   | 'loading'
@@ -21,7 +25,7 @@ export type VaultStatus =
 
 export class VaultError extends Error {
   constructor(
-    readonly code: 'locked' | 'unset' | 'unavailable' | 'wrong-passcode' | 'tampered' | 'exists' | 'too-short',
+    readonly code: 'locked' | 'unset' | 'unavailable' | 'wrong-passcode' | 'tampered' | 'exists' | 'too-short' | 'device',
     message: string,
   ) {
     super(message);
@@ -32,6 +36,7 @@ export class VaultError extends Error {
 export const MIN_PASSCODE_LENGTH = 6;
 export const PBKDF2_ITERATIONS = 600_000;
 const HEADER_KEY = 'vault';
+const DEVICE_KEY = 'vault-device';
 
 interface Header {
   version: 1;
@@ -40,6 +45,20 @@ interface Header {
   iv: Uint8Array<ArrayBuffer>;
   wrapped: ArrayBuffer;
 }
+/** The second way in. None of it is secret. */
+interface DeviceHeader {
+  version: 1;
+  /** Which key on the device. */
+  id: Uint8Array<ArrayBuffer>;
+  /** What the device is asked to compute with. */
+  input: Uint8Array<ArrayBuffer>;
+  iv: Uint8Array<ArrayBuffer>;
+  wrapped: ArrayBuffer;
+  /** Salt of the passcode header it belongs to, so that it can never open a vault that was replaced. */
+  belongsTo: Uint8Array<ArrayBuffer>;
+}
+/** What the device's authenticator gives: 32 bytes that depend on its own secret and on `input`. */
+export interface DeviceSecret { id: Uint8Array<ArrayBuffer>; output: Uint8Array<ArrayBuffer> }
 interface Keys {
   data: CryptoKey;
   names: CryptoKey;
@@ -50,6 +69,8 @@ const random = (n: number) => crypto.getRandomValues(new Uint8Array(n));
 
 let keys: Keys | undefined;
 let status: VaultStatus = 'loading';
+/** As last seen, so that a page can be drawn at once. */
+let deviceSeen = false;
 const listeners = new Set<() => void>();
 
 function setStatus(next: VaultStatus) {
@@ -119,6 +140,15 @@ async function unwrap(header: Header, passcode: string): Promise<Uint8Array<Arra
   }
 }
 
+const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
+async function deviceKey(output: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
+  if (output.length < 32) throw new VaultError('device', 'The device gave no usable key.');
+  const base = await crypto.subtle.importKey('raw', output, 'HKDF', false, ['deriveKey']);
+  const how = { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: utf8('lifelink-vault-device-v1') };
+  return crypto.subtle.deriveKey(how, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const deviceAad = (id: Uint8Array) => utf8(`lifelink-vault-device-v1|${toBase64(id)}`);
+
 async function deriveKeys(secret: Uint8Array<ArrayBuffer>): Promise<Keys> {
   const base = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
   const from = (info: string) => ({
@@ -145,6 +175,13 @@ async function deriveKeys(secret: Uint8Array<ArrayBuffer>): Promise<Keys> {
 async function readHeader(): Promise<Header | undefined> {
   return (await (await db()).get('meta', HEADER_KEY)) as Header | undefined;
 }
+/** Only the one that belongs to the vault as it is now. */
+async function readDevice(): Promise<DeviceHeader | undefined> {
+  const [header, found] = [await readHeader(), (await (await db()).get('meta', DEVICE_KEY)) as DeviceHeader | undefined];
+  const device = header && found?.version === 1 && same(found.belongsTo, header.salt) ? found : undefined;
+  deviceSeen = !!device;
+  return device;
+}
 
 function checkLength(passcode: string) {
   if ([...passcode].length < MIN_PASSCODE_LENGTH)
@@ -164,6 +201,7 @@ export const vault = {
     if (!globalThis.crypto?.subtle) return setStatus('unavailable');
     const header = await readHeader();
     if (!header) keys = undefined;
+    await readDevice();
     setStatus(keys ? 'unlocked' : header ? 'locked' : 'unset');
   },
 
@@ -218,9 +256,81 @@ export const vault = {
     const replacement = await wrap(secret, next);
     const nextKeys = await deriveKeys(secret);
     secret.fill(0);
-    await (await db()).put('meta', replacement, HEADER_KEY);
+    const tx = (await db()).transaction('meta', 'readwrite');
+    const device = (await tx.store.get(DEVICE_KEY)) as DeviceHeader | undefined;
+    await tx.store.put(replacement, HEADER_KEY);
+    // The secret is the same, so the device's way in stays good.
+    if (device && same(device.belongsTo, header.salt)) await tx.store.put({ ...device, belongsTo: replacement.salt }, DEVICE_KEY);
+    await tx.done;
     keys = nextKeys;
     setStatus('unlocked');
+  },
+
+  /** As last seen. `deviceKeyId` looks again. */
+  deviceKnown: (): boolean => deviceSeen,
+  /** Whether this device's own unlock can open the vault. Resolves to the id of its key. */
+  async deviceKeyId(): Promise<Uint8Array<ArrayBuffer> | undefined> {
+    return (await readDevice())?.id;
+  },
+
+  /**
+   * Turns on the second way in. `make` asks the device for a new key and is only called once the passcode was right.
+   * When it gives nothing, nothing is stored.
+   */
+  async addDevice(passcode: string, make: (input: Uint8Array<ArrayBuffer>) => Promise<DeviceSecret | undefined>): Promise<boolean> {
+    requireCrypto();
+    const header = await readHeader();
+    if (!header) throw new VaultError('unset', 'No passcode has been set.');
+    const secret = await unwrap(header, passcode);
+    try {
+      const input = random(32);
+      const made = await make(input);
+      if (!made) return false;
+      const iv = random(12);
+      const key = await deviceKey(made.output);
+      made.output.fill(0);
+      const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: deviceAad(made.id) }, key, secret);
+      const tx = (await db()).transaction('meta', 'readwrite');
+      const now = (await tx.store.get(HEADER_KEY)) as Header | undefined;
+      // Replaced or removed in another tab while the device was asking.
+      const good = !!now && same(now.salt, header.salt);
+      if (good) await tx.store.put({ version: 1, id: made.id, input, iv, wrapped, belongsTo: header.salt } satisfies DeviceHeader, DEVICE_KEY);
+      await tx.done;
+      if (!good) throw new VaultError('unset', 'The passcode changed meanwhile.');
+      deviceSeen = true;
+      return true;
+    } finally {
+      secret.fill(0);
+    }
+  },
+
+  /** Opens the vault with the device. `ask` resolves to undefined when the member stopped or the device refused. */
+  async unlockWithDevice(ask: (id: Uint8Array<ArrayBuffer>, input: Uint8Array<ArrayBuffer>) => Promise<Uint8Array<ArrayBuffer> | undefined>): Promise<boolean> {
+    requireCrypto();
+    const asked = await readDevice();
+    if (!asked) throw new VaultError('device', 'This device was not set up to open the vault.');
+    const output = await ask(asked.id, asked.input);
+    if (!output) return false;
+    // It may have been turned off, or the vault replaced, while the device was asking.
+    const device = await readDevice();
+    if (!device || !same(device.id, asked.id)) throw new VaultError('device', 'This was turned off meanwhile.');
+    const key = await deviceKey(output);
+    output.fill(0);
+    let secret: Uint8Array<ArrayBuffer>;
+    try {
+      secret = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: device.iv, additionalData: deviceAad(device.id) }, key, device.wrapped));
+    } catch {
+      throw new VaultError('device', 'The device gave a different key than before.');
+    }
+    keys = await deriveKeys(secret);
+    secret.fill(0);
+    setStatus('unlocked');
+    return true;
+  },
+
+  async removeDevice(): Promise<void> {
+    await (await db()).delete('meta', DEVICE_KEY);
+    deviceSeen = false;
   },
 
   /** For a forgotten passcode: removes the passcode together with everything it protected. */
@@ -229,9 +339,11 @@ export const vault = {
     await Promise.all([
       tx.objectStore('private').clear(),
       tx.objectStore('meta').delete(HEADER_KEY),
+      tx.objectStore('meta').delete(DEVICE_KEY),
       tx.done,
     ]);
     keys = undefined;
+    deviceSeen = false;
     setStatus('unset');
     emit({ type: 'vault-changed' });
   },

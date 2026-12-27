@@ -53,4 +53,4 @@ export { registerResume, resumes, sortResumes, type Resume } from './resume';
 export { bestMatches } from './lookup';
 export type { AreaName, Findable, LifeLinkModule, ModuleRoute } from './module';
 export { getStore, type Store, type StoreDeclarations, type StoreEntry, type StorePrivacy } from './storage';
-export { MIN_PASSCODE_LENGTH, vault, VaultError, type VaultStatus } from './vault';
+export { MIN_PASSCODE_LENGTH, vault, VaultError, type DeviceSecret, type VaultStatus } from './vault';

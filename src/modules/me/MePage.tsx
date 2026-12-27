@@ -1,4 +1,4 @@
-import { HandHeart, Pencil, Settings, ShieldCheck } from 'lucide-react';
+import { FolderHeart, HandHeart, Pencil, Settings, ShieldCheck } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { formatDate, session, useProfile, useT } from '@/core';
 import {
@@ -30,6 +30,7 @@ export default function MePage() {
         </section>
         <Card flush className="me-links">
           <ul className="ll-list">
+            <ListRow icon={FolderHeart} title={t('me.record')} detail={t('me.record.row')} to="/record" />
             <ListRow icon={Settings} title={t('me.settings')} detail={t('me.settings.row')} to="/me/settings" />
             <ListRow icon={HandHeart} title={t('me.credits.title')} detail={t('me.credits.row')} end={<DemoTag />} to="/market/credits" />
             <ListRow icon={ShieldCheck} title={t('me.privacy')} detail={t('me.privacy.row')} to="/me/privacy" />

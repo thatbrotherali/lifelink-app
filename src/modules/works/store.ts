@@ -1,7 +1,14 @@
 import { getStore } from '@/core';
 import { knownKey, myKey, openSigned, sign } from './signed';
-import type { Claim, Done, Opened, Signed, Work } from './types';
+import type { Draft } from '@/ui';
+import type { Claim, Done, Opened, Signed, Terms, Work } from './types';
 
+/**
+ * How the member last passed something on. It says what they did here, never that it arrived:
+ * they used the share sheet, copied the link, or showed the code.
+ */
+export type ToldHow = 'sent' | 'copied' | 'shown';
+export interface Told { how: ToldHow; at: string }
 /** A work this device knows: made here, opened from a link, or taken from the board. */
 export interface KnownWork {
   work: Work;
@@ -9,16 +16,25 @@ export interface KnownWork {
   key: string;
   signed: Signed;
   from: 'me' | 'link' | 'board';
+  /** Only for one's own. */
+  told?: Told;
 }
 /** What the member has to do with it. Nothing here says that the organiser knows: only the member can send it. */
 export interface Mine {
   state: 'taken' | 'off' | 'finished' | 'confirmed';
   claim?: Signed;
   done?: Signed;
+  /** Which of the messages was passed on last. Missing in what older versions kept: then nothing is known. */
+  told?: Told & { about: 'down' | 'did' | 'off' };
   at: string;
 }
 /** Someone who put themselves down for a work of the member's. */
-export interface Helper { claim: Claim; done?: Signed; doneHours?: number }
+export interface Helper { claim: Claim; done?: Signed; doneHours?: number; told?: Told }
+
+/** What someone was writing and has not posted. By "new", or the id of the work they change. */
+export type FormValues = Record<(typeof FIELDS)[number], string> & { terms: Terms };
+export const FIELDS = ['title', 'about', 'org', 'contact', 'place', 'day', 'when', 'hours', 'people', 'skills', 'pay', 'cover', 'checks'] as const;
+export const drafts = getStore<Draft<FormValues>>('works', 'drafts');
 
 export const works = getStore<KnownWork>('works', 'known');
 export const mine = getStore<Mine>('works', 'mine');
@@ -33,12 +49,14 @@ export const helperKey = (work: string, person: string) => `${work}/${person}`;
 /** Publishes a new work, or a new version of one's own. */
 export async function publish(work: Work): Promise<void> {
   const signed = await sign('work', work);
-  await works.put(work.id, { work, key: signed.key, signed, from: 'me' });
+  const told = (await works.get(work.id))?.told;
+  await works.put(work.id, { work, key: signed.key, signed, from: 'me', ...(told && { told }) });
 }
 export const close = (w: Work, closed: boolean) => publish({ ...w, closed: closed || undefined, at: now() } as Work);
 export async function forget(id: string): Promise<void> {
   await works.delete(id);
   await mine.delete(id);
+  await drafts.delete(id);
   for (const h of await helpers.list()) if (h.key.startsWith(`${id}/`)) await helpers.delete(h.key);
 }
 
@@ -51,18 +69,58 @@ export async function putDown(k: KnownWork, about: { name: string; contact?: str
 export async function takeBack(k: KnownWork, name: string): Promise<void> {
   await mine.put(k.work.id, { state: 'off', claim: await sign('claim', { work: k.work.id, organiser: k.key, name, at: now(), off: true }), at: now() });
 }
+/** The answer is signed again, so that the organiser's device learns that it is done and can confirm in one step. */
 export async function setFinished(id: string, finished: boolean): Promise<void> {
   const m = await mine.get(id);
-  if (m && (m.state === 'taken' || m.state === 'finished')) await mine.put(id, { ...m, state: finished ? 'finished' : 'taken', at: now() });
+  if (!m?.claim || (m.state !== 'taken' && m.state !== 'finished')) return;
+  const { did: _did, ...claim } = JSON.parse(m.claim.body) as Claim;
+  await mine.put(id, { ...m, state: finished ? 'finished' : 'taken', claim: await sign('claim', { ...claim, at: now(), ...(finished && { did: true as const }) }), at: now() });
+}
+/* The member passed something on. */
+export async function noteWorkTold(id: string, how: ToldHow): Promise<void> {
+  const k = await works.get(id);
+  if (k?.from === 'me') await works.put(id, { ...k, told: { how, at: now() } });
+}
+export async function noteAnswerTold(id: string, how: ToldHow): Promise<void> {
+  const m = await mine.get(id);
+  if (m && m.state !== 'confirmed') await mine.put(id, { ...m, told: { how, at: now(), about: m.state === 'off' ? 'off' : m.state === 'finished' ? 'did' : 'down' } });
+}
+export async function noteProofTold(id: string, person: string, how: ToldHow): Promise<void> {
+  const h = await helpers.get(helperKey(id, person));
+  if (h?.done) await helpers.put(helperKey(id, person), { ...h, told: { how, at: now() } });
+}
+
+/** Where a helper stands, and so what the one next thing is. */
+export type HelperStage = 'free' | 'tell' | 'waiting' | 'ask' | 'asked' | 'confirmed' | 'off' | 'offTold';
+export function helperStage(m: Mine | undefined): HelperStage {
+  switch (m?.state) {
+    case undefined: return 'free';
+    case 'confirmed': return 'confirmed';
+    case 'off': return m.told?.about === 'off' ? 'offTold' : 'off';
+    case 'finished': return m.told?.about === 'did' ? 'asked' : 'ask';
+    case 'taken': return m.told && m.told.about !== 'off' ? 'waiting' : 'tell';
+  }
+}
+/** Where an organiser stands. Whatever someone else waits for comes first. */
+export type OrganiserStage = 'open' | 'sent' | 'early' | 'full' | 'confirm' | 'proof' | 'finished' | 'closed' | 'over';
+export function organiserStage(k: KnownWork, all: Helper[], day = today()): OrganiserStage {
+  const down = all.filter((h) => !h.claim.off);
+  if (down.some((h) => h.done && !h.told)) return 'proof';
+  const waiting = down.filter((h) => !h.done);
+  // Hours are asked for once the day has come or a helper says that it is done. Without a day, the organiser says so.
+  const ready = waiting.some((h) => h.claim.did) || (!!k.work.day && k.work.day <= day);
+  if (waiting.length) return ready ? 'confirm' : down.length < k.work.people && !k.work.closed ? 'early' : 'full';
+  if (down.length) return 'finished';
+  return k.work.closed ? 'closed' : isOver(k.work, day) ? 'over' : k.told ? 'sent' : 'open';
 }
 /** Only the organiser's device can make this, because only it has the key the work was signed with. */
-export async function confirmHours(k: KnownWork, person: string, hours: number): Promise<void> {
+export async function confirmHours(k: KnownWork, person: string, hours: number, result?: string): Promise<void> {
   const key = helperKey(k.work.id, person);
   const h = await helpers.get(key);
   if (!h || k.key !== (await myKey())) throw new Error('This is not yours to confirm');
   const { id, title, org, place, skills, day } = k.work;
-  const done: Done = { work: id, title, org, place, person, name: h.claim.name, hours, skills, day: day && day <= today() ? day : today(), at: now() };
-  await helpers.put(key, { ...h, done: await sign('done', done), doneHours: hours });
+  const done: Done = { work: id, title, org, place, person, name: h.claim.name, hours, skills, day: day && day <= today() ? day : today(), ...(result?.trim() && { result: result.trim() }), at: now() };
+  await helpers.put(key, { claim: h.claim, done: await sign('done', done), doneHours: hours });
 }
 
 /** Why something that is genuine still cannot be used here. Text: `works.open.<reason>`. */
@@ -83,7 +141,15 @@ export async function misfitOf(o: Opened): Promise<Misfit | undefined> {
   }
   if (o.data.person !== me) return 'other-person';
   const known = await works.get(o.data.work);
-  return known && known.key !== o.key ? 'wrong-signer' : undefined;
+  if (known && known.key !== o.key) return 'wrong-signer';
+  const kept = (await mine.get(o.data.work))?.done;
+  return kept && kept.key === o.key && readDone(kept).at > o.data.at ? 'older' : undefined;
+}
+/** Hours that the member can expect: they put themselves down for this work, and its organiser signed. Anything else is asked about first. */
+export async function isExpected(o: Opened): Promise<boolean> {
+  if (o.kind !== 'done' || (await misfitOf(o))) return false;
+  const [k, m] = [await works.get(o.data.work), await mine.get(o.data.work)];
+  return !!k && k.key === o.key && !!m?.claim;
 }
 /** Keeps what the member has looked at and agreed to. Returns the work it belongs to. */
 export async function accept(o: Opened): Promise<string> {

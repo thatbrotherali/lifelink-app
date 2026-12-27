@@ -16,6 +16,7 @@ export const platform: Platform = {
   get storage() { return current.storage; },
   get files() { return current.files; },
   get deviceCheck() { return current.deviceCheck; },
+  get deviceSecret() { return current.deviceSecret; },
 };
 
 /** Replaces some or all device features. Call before the app renders (native shells) or in tests. */

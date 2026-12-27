@@ -32,22 +32,22 @@ const module: LifeLinkModule = {
   },
   tools: async () => (await import('./tools')).tools,
   async record() {
-    const { mine, readDone, works } = await import('./store');
+    const { helperStage, mine, readDone, works } = await import('./store');
     const { linkOf } = await import('./signed');
     const [list, known] = [await mine.list(), await works.list()];
-    const titleOf = (id: string) => known.find((k) => k.key === id)?.value.work.title ?? t('works.name');
+    const workOf = (id: string) => known.find((k) => k.key === id)?.value.work;
     const facts = await Promise.all(list.map(async ({ key, value: m }) => {
       const to = `/works/item/${key}`;
       if (m.state === 'confirmed' && m.done) {
         const d = readDone(m.done);
         return { area: 'work' as const, kind: 'done' as const, title: d.title, detail: t('works.record.done', { org: d.org, count: d.hours }), at: d.day, to, proof: { by: d.org, link: await linkOf(m.done), hours: d.hours, skills: d.skills } };
       }
-      return m.state === 'off' ? undefined : { area: 'work' as const, kind: 'next' as const, title: titleOf(key), detail: t(`works.mine.${m.state}`), to };
+      return m.state === 'off' ? undefined : { area: 'work' as const, kind: 'next' as const, title: workOf(key)?.title ?? t('works.name'), detail: t(`works.mine.${helperStage(m)}`, { org: workOf(key)?.org ?? '' }), to };
     }));
     return facts.filter((f) => f !== undefined);
   },
   strings,
-  stores: { known: 'standard', mine: 'standard', helpers: 'standard', key: 'standard' },
+  stores: { known: 'standard', mine: 'standard', helpers: 'standard', drafts: 'standard', key: 'standard' },
   // The key cannot be read out, so it cannot be in a file.
   notExported: ['key'],
 };

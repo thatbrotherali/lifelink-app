@@ -39,5 +39,6 @@ export async function firstRun(page: Page, { name = 'Amina Osei', passcode }: { 
   } else {
     await page.getByRole('button', { name: 'Skip for now' }).click();
   }
-  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+  // Home greets with the first name.
+  await expect(page.getByRole('heading', { level: 1, name: name.split(' ')[0] })).toBeVisible();
 }

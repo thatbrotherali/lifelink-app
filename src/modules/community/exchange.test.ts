@@ -130,7 +130,7 @@ it('adds examples that are marked, and removes only those', async () => {
   await items.put(ID, { content: poll, addedAt: '2027-01-01T00:00:00Z' });
   await addExamples(t);
   const all = await items.list();
-  expect(all).toHaveLength(5);
+  expect(all).toHaveLength(4);
   for (const { key, value } of all) if (key !== ID) {
     expect(value.demo).toBe(true);
     expect(checkContent(value.content)).toEqual(value.content);
