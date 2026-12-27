@@ -18,7 +18,7 @@ export default function RadioPage() {
   const on = now?.status === 'playing' || now?.status === 'loading';
   return (
     <>
-      <PageHeader title={t('create.radio')} intro={t('create.radio.intro')} back={{ to: '/create', label: t('create.name') }} />
+      <PageHeader title={t('create.radio')} intro={t('create.radio.intro')} back={{ to: '/create/listen', label: t('create.listen') }} />
       <div className="create-two">
         <div className="ll-stack">
           {now?.problem && <Banner tone="warn" live>{t(`create.radio.problem.${now.problem}`, { station: now.station.name })}</Banner>}

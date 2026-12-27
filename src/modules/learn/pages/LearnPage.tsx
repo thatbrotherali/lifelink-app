@@ -1,8 +1,8 @@
 import { BookMarked, FolderOpen, Layers, NotebookPen, Scale, Search, Target } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { formatDate, useStore, useT } from '@/core';
-import { Button, ButtonLink, ListRow, PageHeader, ProgressRing, TextField, type IconType } from '@/ui';
+import { Button, ButtonLink, Choice, ListRow, PageHeader, ProgressRing, TextField, type IconType } from '@/ui';
 import { listCatalogue } from '../adapters';
 import { providers } from '../adapters/link';
 import { courseMinutes, courses } from '../courses';
@@ -40,24 +40,14 @@ export default function LearnPage() {
           </form>
           <section aria-labelledby="learn-needs" className="learn-needs">
             <h2 id="learn-needs">{t('learn.needs')}</h2>
-            <ul>
-              {TOPICS.map((topic) => {
-                const Icon = topicIcons[topic];
-                return (
-                  <li key={topic}>
-                    <Link to={`/learn/find?need=${topic}`}>
-                      <Icon size={26} strokeWidth={1.75} aria-hidden />
-                      <span><strong>{t(`learn.topic.${topic}`)}</strong><span className="ll-muted ll-small">{t('learn.topic.count', { count: items.filter((i) => i.topics.includes(topic)).length })}</span></span>
-                    </Link>
-                  </li>
-                );
-              })}
+            <ul className="ll-choices">
+              {TOPICS.map((topic) => <Choice key={topic} icon={topicIcons[topic]} tint="learn-soft" title={t(`learn.topic.${topic}`)} detail={t('learn.topic.count', { count: items.filter((i) => i.topics.includes(topic)).length })} to={`/learn/find?need=${topic}`} />)}
             </ul>
           </section>
           <section aria-labelledby="learn-games">
             <h2 id="learn-games">{t('learn.games.name')}</h2>
-            <ul className="learn-games">
-              {GAMES.map((g) => { const Icon = gameIcons[g]; return <li key={g}><Link to={`/learn/games/${g}`}><Icon size={30} aria-hidden /><span>{t(`learn.games.${g}`)}</span></Link></li>; })}
+            <ul className="ll-choices learn-games">
+              {GAMES.map((g) => <Choice key={g} icon={gameIcons[g]} tint="people-soft" title={t(`learn.games.${g}`)} to={`/learn/games/${g}`} />)}
             </ul>
             <ButtonLink variant="quiet" to="/learn/games">{t('learn.games.row')}</ButtonLink>
           </section>

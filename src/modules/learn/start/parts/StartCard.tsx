@@ -17,7 +17,8 @@ export function StartCard() {
         <h2 id="learn-start">{t(points.length > 0 ? 'learn.place.yours' : 'learn.place.name')}</h2>
         {points.length > 0 ? (
           <dl className="learn-start-card__points">
-            {points.map((p) => <div key={p.subject}><dt>{t(`learn.place.subject.${p.subject}`)}</dt><dd>{t(`learn.place.band.${p.use}`)}</dd></div>)}
+            {/* The one the member wanted first. The others are a tap away. */}
+            {points.slice(0, 1).map((p) => <div key={p.subject}><dt>{t(`learn.place.subject.${p.subject}`)}</dt><dd>{t(`learn.place.at.${p.subject}.${p.use}`)}</dd></div>)}
           </dl>
         ) : (
           <p>{waiting ? t('learn.place.card.continue', { number: inSession(state).length + 1 }) : t('learn.place.card.invite')}</p>
@@ -26,7 +27,7 @@ export function StartCard() {
       {points.length > 0 ? (
         <ButtonLink to="/learn/start/results">{t('learn.place.card.see')}</ButtonLink>
       ) : waiting ? (
-        <ButtonLink variant="primary" to="/learn/start/question">{t('learn.place.continue')}</ButtonLink>
+        <ButtonLink to="/learn/start/question">{t('learn.place.continue')}</ButtonLink>
       ) : (
         <ButtonLink to="/learn/start">{t('learn.place.card.look')}</ButtonLink>
       )}

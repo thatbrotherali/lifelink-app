@@ -1,8 +1,18 @@
 /* Not connected, and connecting */
 .messages-none { display: grid; gap: var(--s4); align-items: start; }
-.messages-none .ll-card--plate .ll-button--secondary { border-color: var(--plate-line); background: var(--plate-2); color: var(--on-plate); }
-.messages-none .ll-card--plate .ll-button--secondary:hover { border-color: var(--plate-ice); }
-.messages-what .ll-card__head, .messages-listcard .ll-card__head { padding: var(--s4) var(--s4) 0; margin-block-end: var(--s1); }
+.messages-none > .ll-stack { grid-template-columns: minmax(0, 1fr); }
+/* The ring stands on the dark plate. */
+.messages-ring { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--s2) var(--s4) var(--s3); border-radius: 36px; background: var(--plate); color: var(--on-plate); --focus: #ffffff; }
+.messages-ring:not(:has(.messages-ring__note)) > .ll-orbit + .ll-button { margin-block-start: calc(var(--s3) * -1); }
+@container page (max-width: 22rem) { .messages-ring:has(> .ll-orbit) { padding-inline: 0; } .messages-ring__note { text-align: center; padding-inline: var(--s4); } .messages-ring > .ll-orbit + .ll-button { margin-block-start: var(--s2) !important; } }
+.messages-ring:has(> .ll-list) { padding-block-start: var(--s4); }
+.messages-ring > .ll-list { color: var(--ink); }
+.messages-ring > .ll-button { justify-self: center; color: var(--plate-ice); }
+.messages-ring > .ll-button:hover { background: var(--plate-2); color: var(--plate-ice); }
+.messages-ring__note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s1) var(--s3); padding-block-start: var(--s2); color: var(--on-plate-2); font-size: var(--text-s); }
+.messages-what { display: grid; gap: var(--s3); padding-inline: var(--s1); color: var(--ink-2); }
+.messages-what li { display: flex; gap: var(--s3); }
+.messages-listcard .ll-card__head { padding: var(--s4) var(--s4) 0; margin-block-end: var(--s1); }
 .messages-pad { padding: var(--s3) var(--s4) var(--s4); }
 .messages-connect { display: grid; gap: var(--s4); align-items: start; }
 .messages-connect h2:focus { outline: none; }

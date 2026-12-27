@@ -1,13 +1,16 @@
-import { LockKeyhole, MessagesSquare, MonitorSmartphone, Phone, UserCheck, UserRound } from 'lucide-react';
+import { LockKeyhole, MessagesSquare, MonitorSmartphone, Phone, UserCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useT, useVaultStatus } from '@/core';
-import { Banner, Button, ButtonLink, Card, DemoTag, EmptyState, ListRow, VaultGate } from '@/ui';
+import { useLocation, useSearchParams } from 'react-router';
+import { useT, useVaultStatus, type CirclePerson } from '@/core';
+import { Banner, Button, ButtonLink, Card, DemoTag, EmptyState, VaultGate } from '@/ui';
+import { EXAMPLES } from './examples';
 import { connection, phase, type Phase } from './connection';
 import { MAX_FILE_MB } from './lib/limits';
 import { parseServer } from './lib/address';
 import { errorCode, type ErrorCode } from './lib/errors';
 import { useValue } from './lib/observable';
 import type { Messaging } from './live/messaging';
+import { PeopleRing } from './pages/PeopleRing';
 import './messages.css';
 
 /** The server this copy of the app was built for, if any. */
@@ -82,29 +85,37 @@ function NotOpen({ phase: p }: { phase: Phase }) {
   );
 }
 
+/** Nobody is here yet. The ring shows where people will be, and the made-up ones only when the member asks. */
 function NotConnected({ note }: { note?: 'ended' | 'reset' }) {
   const t = useT();
   const server = builtInServer();
+  const [search, setSearch] = useSearchParams();
+  // Other pages that need a server say only why it is missing.
+  const front = useLocation().pathname === '/messages';
+  const example = search.has('example');
+  const show = (on: boolean) => setSearch(on ? { example: '1' } : {}, { replace: true });
+  const people = Object.entries(EXAMPLES).map(([id, e]): CirclePerson => ({ id, name: t(`messages.example.${id}`), to: `/messages/example/${id}`, demo: true, ...e }));
   return (
     <div className="messages-none">
+      {front && <section className="messages-ring" aria-label={t('messages.ring')}>
+        {example && <div className="messages-ring__note"><DemoTag /><p>{t('messages.example.these')}</p></div>}
+        <PeopleRing people={example ? people : []} addTo="/messages/connect" />
+        <Button variant="quiet" onClick={() => show(!example)}>{t(example ? 'messages.example.hide' : 'messages.example')}</Button>
+      </section>}
       <div className="ll-stack">
         {note && <Banner tone="warn" live>{t(`messages.none.${note}`)}</Banner>}
-        <Card variant="plate" title={t('messages.none.title')}>
+        <Card title={t('messages.none.title')}>
           <div className="ll-stack">
             <p>{server ? t('messages.none.bodyServer', { host: server.host }) : t('messages.none.body')}</p>
-            {!server && <p>{t('messages.none.tester')}</p>}
-            <div><ButtonLink to="/messages/connect" variant={server ? 'primary' : 'secondary'}>{t('messages.none.connect')}</ButtonLink></div>
+            <div><ButtonLink to="/messages/connect" variant="primary">{t('messages.none.connect')}</ButtonLink></div>
           </div>
         </Card>
-      </div>
-      <Card flush title={t('messages.none.what')} className="messages-what">
-        <ul className="ll-list">
-          <ListRow icon={UserRound} tint="people" title={t('messages.example')} detail={t('messages.example.row')} end={<DemoTag />} to="/messages/example/ben" />
-          <ListRow icon={MessagesSquare} title={t('messages.none.chat.title')} detail={t('messages.none.chat.detail')} />
-          <ListRow icon={Phone} title={t('messages.none.call.title')} detail={t('messages.none.call.detail')} />
-          <ListRow icon={UserCheck} title={t('messages.none.choose.title')} detail={t('messages.none.choose.detail')} />
+        <ul className="messages-what">
+          <li><MessagesSquare size={22} aria-hidden /><span>{t('messages.none.chat')}</span></li>
+          <li><Phone size={22} aria-hidden /><span>{t('messages.none.call')}</span></li>
+          <li><UserCheck size={22} aria-hidden /><span>{t('messages.none.choose')}</span></li>
         </ul>
-      </Card>
+      </div>
     </div>
   );
 }

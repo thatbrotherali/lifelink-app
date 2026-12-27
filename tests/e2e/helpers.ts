@@ -32,6 +32,7 @@ export async function firstRun(page: Page, { name = 'Amina Osei', passcode }: { 
   await page.getByLabel('Your name').fill(name);
   await page.getByRole('button', { name: 'Continue' }).click();
   if (passcode) {
+    await page.getByRole('button', { name: 'Set a passcode' }).click();
     await page.getByLabel('Passcode', { exact: true }).fill(passcode);
     await page.getByLabel('Type it again').fill(passcode);
     await page.getByLabel('I understand that nobody can recover it').check();
@@ -39,5 +40,6 @@ export async function firstRun(page: Page, { name = 'Amina Osei', passcode }: { 
   } else {
     await page.getByRole('button', { name: 'Skip for now' }).click();
   }
-  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+  // Home greets with the first name.
+  await expect(page.getByRole('heading', { level: 1, name: name.split(' ')[0] })).toBeVisible();
 }

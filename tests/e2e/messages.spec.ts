@@ -6,13 +6,13 @@ test('says plainly that there is no server, and contacts nobody before being tol
   page.on('request', (r) => requests.push(r.url()));
   await firstRun(page);
   await page.goto('./#/messages');
-  await expect(page.getByText('Messages and calls are built, but LifeLink does not have a public messaging server yet.')).toBeVisible();
-  // Nothing that pretends to be a conversation: the two tabs, the way to connect, and an example that says it is one.
-  await expect(page.getByRole('main').getByRole('link')).toHaveText(['Chats', 'Community', 'Government', 'Connect to a server', /^See an example.*Demo$/]);
+  await expect(page.getByText('LifeLink does not have a public messaging server yet.')).toBeVisible();
+  // Nothing that pretends to be a conversation: the tabs, an empty ring, and the way to connect.
+  await expect(page.getByRole('main').getByRole('link')).toHaveText(['Chats', 'Community', 'Government', 'Add someone', 'Connect to a server']);
   await page.getByRole('link', { name: 'Connect to a server' }).click();
   await expect(page.getByText('Messages keeps its keys in your private space')).toBeVisible();
   await page.goto('./#/messages/account');
-  await expect(page.getByText('Not connected to a messaging server')).toBeVisible();
+  await expect(page.getByText('There is nobody here yet')).toBeVisible();
   await page.goto('./#/');
   await page.waitForTimeout(2500); // Front pages are fetched in the background after a moment.
   expect(requests.filter((r) => /messaging-|\.wasm|_matrix/.test(r))).toEqual([]);
@@ -48,3 +48,73 @@ test('the messaging software is not part of installing the app', async ({ page }
   expect(kept.length).toBeGreaterThan(20);
   expect(kept.filter((u) => /messaging-|\.wasm/.test(u))).toEqual([]);
 });
+
+test('the ring: made-up people only when asked for, marked, and they lead to a call', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await firstRun(page);
+  const main = page.getByRole('main');
+  await page.goto('./#/messages');
+  await expect(main.getByRole('link', { name: 'Add someone' })).toBeVisible();
+  await expect(main.getByRole('link', { name: 'Ben' })).toHaveCount(0);
+  await main.getByRole('button', { name: 'See an example' }).click();
+  await expect(main.getByText('These people are made up.')).toBeVisible();
+  await expect(main.getByText('Demo', { exact: true })).toBeVisible();
+  await main.getByRole('link', { name: 'Ben' }).click();
+  await expect(main.getByRole('heading', { level: 1, name: 'Ben Adeyemi' })).toBeFocused();
+  await main.getByRole('link', { name: 'Video' }).click();
+  await expect(main.getByText('Nobody is on the other end')).toBeVisible();
+  await main.getByRole('link', { name: 'Hang up' }).click();
+  await main.getByRole('link', { name: 'People', exact: true }).click();
+  await expect(main.getByRole('link', { name: 'Ben' })).toBeVisible();
+  await main.getByRole('button', { name: 'Hide the example' }).click();
+  await expect(main.getByRole('link', { name: 'Ben' })).toHaveCount(0);
+});
+
+for (const motion of ['no-preference', 'reduce', 'reduced in Settings'] as const)
+  test(`a face travels to the page about the person, and nothing else is held up (motion: ${motion})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: motion === 'reduce' ? 'reduce' : 'no-preference' });
+    // Counts the transitions, and what moves in them while they run.
+    await page.addInitScript(() => {
+      const seen = { transitions: 0, moving: [] as string[], names: [] as string[] };
+      Object.assign(window, { seen });
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = ((...a: Parameters<typeof start>) => {
+        const t = start(...a);
+        seen.transitions++;
+        void t.ready.then(() => {
+          for (const x of document.getAnimations()) {
+            const e = (x.effect as KeyframeEffect).pseudoElement;
+            if (e?.startsWith('::view-transition')) (Number(x.effect!.getComputedTiming().duration) > 1 ? seen.moving : seen.names).push(e);
+          }
+        }, () => undefined);
+        return t;
+      }) as typeof start;
+    });
+    await firstRun(page);
+    if (motion === 'reduced in Settings') await page.evaluate(() => localStorage.setItem('lifelink:settings', JSON.stringify({ motion: 'reduced' })));
+    await page.goto('./#/messages?example=1');
+    await page.reload();
+    await page.waitForTimeout(2500); // The page about a person is fetched in the background.
+    const main = page.getByRole('main');
+    await main.getByRole('link', { name: 'Ben' }).click();
+    await expect(main.getByRole('heading', { level: 1, name: 'Ben Adeyemi' })).toBeFocused();
+    const seen = () => page.evaluate(() => (window as unknown as { seen: { transitions: number; moving: string[] } }).seen);
+    await expect.poll(async () => (await seen()).transitions).toBeGreaterThan(0);
+    const { moving } = await seen();
+    if (motion === 'no-preference') {
+      expect(moving.some((m) => m.includes('person-ben'))).toBe(true);
+      expect(moving.filter((m) => !m.includes('person-ben'))).toEqual([]);
+    } else expect(moving).toEqual([]);
+
+    // The bars answer in the middle of it: slowed down, SOS is pressed while the face is still on its way.
+    if (motion !== 'no-preference') return;
+    await main.getByRole('link', { name: 'People', exact: true }).click();
+    await page.addStyleTag({ content: '::view-transition-group(.travel) { animation-duration: 3s !important; }' });
+    await main.getByRole('link', { name: 'Mum' }).click();
+    await expect(main.getByRole('heading', { level: 1, name: 'Mum' })).toBeVisible();
+    const sos = (await page.getByRole('banner').getByRole('link', { name: 'SOS' }).boundingBox())!;
+    expect(await page.evaluate(() => document.getAnimations().some((a) => (a.effect as KeyframeEffect).pseudoElement?.includes('person-mum')))).toBe(true);
+    await page.mouse.click(sos.x + sos.width / 2, sos.y + sos.height / 2);
+    await expect(page).toHaveURL(/#\/safety/);
+  });

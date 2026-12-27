@@ -11,7 +11,9 @@ science, language and the other standard subjects, from first steps to the end o
 - "I don't know this yet" is always there and is a good answer: it counts as not known, without the chance of a lucky guess.
 - No clock is shown and nothing is timed out. No right/wrong during a session; at the end each question can be looked at with why.
 - "Read it to me" where the device has a voice that works on the device itself (`voice.localService`).
-- After each session: a starting point for each subject so far, with one to three real lessons, how sure it is, and
+- It opens with one sentence and one button. Each question about the member has its own screen; a tap answers it.
+- After each session: first one recommended lesson and why; then a line for each subject so far. Closed until opened: one to three real
+  lessons, how sure it is, how the member answered, the questions, and
   "Easier" / "Harder", which the member can always use. The member's choice wins over the estimate.
 - Session 1 opens with two questions that are not a test: what they want to do first, and whether they learn as an adult or
   a young person. Do not ask for an age. Young people get lessons made for them.
@@ -23,7 +25,8 @@ society works), `digital` (using devices and the internet: the operational level
 Bands 1 to 6. School years are for writers only, never shown: 1 = years 1-2, 2 = years 3-4, 3 = years 5-6, 4 = years 7-8,
 5 = years 9-10, 6 = years 11-12 and ready for college. For `digital`: 1 first touches, 2 everyday use, 3 confident,
 4 organising and judging, 5 troubleshooting and tools, 6 technical.
-Names for members: 1 First steps, 2 Building up, 3 Everyday, 4 Confident, 5 Going further, 6 Ready for college level.
+Members never see a band or a level. They see what to begin with, in words of its own for each subject and band (`learn.place.at.*`),
+such as "Percentages and ratios", taken from what the questions there are about.
 
 ## The method
 - Ability is a normal distribution over five subjects at once, with correlation between subjects, so an answer in maths also

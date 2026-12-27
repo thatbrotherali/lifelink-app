@@ -1,7 +1,7 @@
 import { MessagesSquare, Phone, Plus, UserRoundCog, Video, WifiOff } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { formatDate, useT } from '@/core';
+import { formatDate, useCircle, useT } from '@/core';
 import { Avatar, Banner, Button, ButtonLink, Card, EmptyState, IconButton, PageHeader, useToast } from '@/ui';
 import { Gate, useErrorText } from '../common';
 import { colourOf } from '../lib/colour';
@@ -9,6 +9,7 @@ import { useValue } from '../lib/observable';
 import type { Messaging } from '../live/messaging';
 import type { Conversation, Invitation } from '../live/model';
 import { Chat } from './Chat';
+import { PeopleRing } from './PeopleRing';
 import { preview } from './preview';
 
 /** The list, a conversation, or both side by side when there is room. */
@@ -16,7 +17,7 @@ export default function MessagesPage() {
   const t = useT();
   const { roomId } = useParams();
   return (
-    <Gate header={<PageHeader title={t('messages.name')} intro={t('messages.intro')} />}>
+    <Gate header={<PageHeader title={t('messages.name')} />}>
       {(messaging) => (
         <div className="messages-split" data-open={roomId ? true : undefined}>
           <div className="messages-split__list">
@@ -36,6 +37,7 @@ export default function MessagesPage() {
 function List({ messaging, selected }: { messaging: Messaging; selected?: string }) {
   const t = useT();
   const { conversations, requests } = useValue(messaging.overview);
+  const people = useCircle();
   const link = useValue(messaging.link);
   const safety = useValue(messaging.keys.safety);
   const actions = (
@@ -47,7 +49,7 @@ function List({ messaging, selected }: { messaging: Messaging; selected?: string
   return (
     <div className="ll-stack">
       {/* One h1 per page: next to an open conversation, the conversation has it. */}
-      {selected ? <div className="messages-sidehead"><h2>{t('messages.name')}</h2><div className="ll-row">{actions}</div></div> : <PageHeader title={t('messages.name')} actions={actions} />}
+      {selected ? <div className="messages-sidehead"><h2>{t('messages.name')}</h2><div className="ll-row">{actions}</div></div> : <PageHeader title={t('messages.name')} />}
       {link !== 'online' && (
         <p className="messages-link" role="status"><WifiOff size={18} aria-hidden />{t(`messages.link.${link}`)}</p>
       )}
@@ -64,6 +66,7 @@ function List({ messaging, selected }: { messaging: Messaging; selected?: string
           </ul>
         </Card>
       )}
+      {!selected && <section className="messages-ring" aria-label={t('messages.ring')}><PeopleRing people={people.status === 'open' ? people.people : []} addTo="/messages/new" /></section>}
       {conversations.length === 0 ? (
         requests.length === 0 && (
           <EmptyState icon={MessagesSquare} title={t('messages.empty.title')}>
@@ -79,6 +82,7 @@ function List({ messaging, selected }: { messaging: Messaging; selected?: string
           </ul>
         </Card>
       )}
+      {!selected && <div className="ll-row">{actions}</div>}
     </div>
   );
 }

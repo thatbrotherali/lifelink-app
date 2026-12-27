@@ -1,22 +1,27 @@
 import { Eye, Info, Moon, Pill, Printer, Wind } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore, useT, useVaultStatus } from '@/core';
-import { Banner, Card, ListRow, PageHeader, VaultGate } from '@/ui';
+import { Banner, Card, Choice, ListRow, PageHeader, VaultGate } from '@/ui';
 import { byDay, entries } from '../journal';
 import { DayForm } from '../parts/DayForm';
+import { FirstMood } from '../parts/FirstMood';
 import { LookBack } from '../parts/LookBack';
+import { MoodFaces } from '../parts/MoodFaces';
 import { Support } from '../parts/Support';
 import { useToday } from '../parts/useToday';
-import type { Day } from '../types';
+import type { Day, Mood } from '../types';
 import '../wellbeing.css';
 
-const TOOLS = [['breathing', Wind, 'people-soft'], ['grounding', Eye, 'learn-soft'], ['evening', Moon, 'news-soft'], ['health', Pill, 'enjoy-soft'], ['summary', Printer, 'health-soft'], ['about', Info, 'people-soft']] as const;
+const CALM = [['breathing', Wind, 'people-soft'], ['grounding', Eye, 'learn-soft'], ['evening', Moon, 'news-soft']] as const;
+const MORE = [['health', Pill, 'enjoy-soft'], ['summary', Printer, 'health-soft'], ['about', Info, 'people-soft']] as const;
 
 export default function WellbeingPage() {
   const t = useT();
-  const open = useVaultStatus() === 'unlocked';
+  const vault = useVaultStatus();
   const today = useToday();
   const [day, setDay] = useState<Day>();
+  // Chosen while the private space was not open. Kept in memory only, until it can be written.
+  const [waiting, setWaiting] = useState<Mood>();
   const top = useRef<HTMLDivElement>(null);
   const shown = day ?? today;
   const go = (d: Day) => {
@@ -25,23 +30,57 @@ export default function WellbeingPage() {
   };
   return (
     <>
-      <PageHeader title={t('wellbeing.name')} intro={t('wellbeing.intro')} />
+      <PageHeader title={t('wellbeing.name')} />
       <div className="wellbeing">
-        <div className="wellbeing__journal ll-stack" ref={top}><VaultGate><Today day={shown} today={today} onDay={go} /></VaultGate></div>
+        <div className="wellbeing__journal ll-stack" ref={top}>
+          {vault === 'unset' ? <FirstMood mood={waiting} onMood={setWaiting} /> : (
+            <>
+              {vault === 'locked' && (
+                <Card title={t('wellbeing.today')}>
+                  <div className="ll-stack">
+                    <MoodFaces value={waiting} onChange={setWaiting} />
+                    <p role="status" className="ll-muted">{waiting ? t('wellbeing.first.unlock', { mood: t(`wellbeing.mood.${waiting}`) }) : t('wellbeing.first.locked')}</p>
+                  </div>
+                </Card>
+              )}
+              <VaultGate>{waiting ? <Keep mood={waiting} day={today} onKept={() => setWaiting(undefined)} /> : <Today day={shown} today={today} onDay={go} />}</VaultGate>
+            </>
+          )}
+        </div>
         <div className="wellbeing__side">
+          <section aria-labelledby="wellbeing-calm" className="ll-stack-s">
+            <h2 id="wellbeing-calm">{t('wellbeing.calm')}</h2>
+            <ul className="ll-choices wellbeing-calm" data-large>
+              {CALM.map(([id, icon, tint]) => <Choice key={id} icon={icon} tint={tint} title={t(`wellbeing.${id}`)} to={`/wellbeing/${id}`} />)}
+            </ul>
+          </section>
+          <Support />
           <Card flush>
             <h2 className="ll-visually-hidden">{t('wellbeing.tools')}</h2>
             <ul className="ll-list">
-              {TOOLS.map(([id, icon, tint]) => <ListRow key={id} icon={icon} tint={tint} title={t(`wellbeing.${id}`)} detail={t(`wellbeing.${id}.row`)} to={`/wellbeing/${id}`} />)}
+              {MORE.map(([id, icon, tint]) => <ListRow key={id} icon={icon} tint={tint} title={t(`wellbeing.${id}`)} detail={t(`wellbeing.${id}.row`)} to={`/wellbeing/${id}`} />)}
             </ul>
           </Card>
-          <Support />
           <p className="ll-muted">{t('wellbeing.notMedical')}</p>
         </div>
-        {open && <div className="wellbeing__back"><Back today={today} onDay={go} /></div>}
+        {vault === 'unlocked' && !waiting && <div className="wellbeing__back"><Back today={today} onDay={go} /></div>}
       </div>
     </>
   );
+}
+
+/** Writes the answer that was given before the private space was open, beside anything already there for today. */
+function Keep({ mood, day, onKept }: { mood: Mood; day: Day; onKept: () => void }) {
+  const t = useT();
+  const [failed, setFailed] = useState(false);
+  const kept = useRef(onKept);
+  kept.current = onKept;
+  useEffect(() => {
+    let current = true;
+    entries.get(day).then((old) => entries.put(day, { ...old, mood, at: new Date().toISOString() })).then(() => current && kept.current(), () => current && setFailed(true));
+    return () => { current = false; };
+  }, [mood, day]);
+  return failed ? <Banner tone="danger" live>{t('wellbeing.saveFailed')}</Banner> : <p>{t('common.loading')}</p>;
 }
 
 function Today({ day, today, onDay }: { day: Day; today: Day; onDay: (d: Day) => void }) {

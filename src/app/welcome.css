@@ -4,7 +4,8 @@
 .welcome__plate svg { width: 46%; max-width: 13rem; height: auto; overflow: visible; }
 .welcome__body { display: grid; align-content: start; gap: var(--s4); width: 100%; max-width: 34rem; padding: var(--s5) var(--s4) var(--s6); }
 .welcome__body h1 { font-size: var(--text-2xl); }
-.welcome__lead { font-size: var(--text-l); }
+.welcome__listen { margin-inline-start: -1.125rem; }
+.welcome__listen:empty { display: none; }
 .welcome__main-action { justify-self: stretch; }
 @media (min-width: 40rem) and (max-width: 59.99rem) {
   .welcome { width: min(100%, 40rem); margin-inline: auto; grid-template-rows: auto auto auto; align-content: center; }

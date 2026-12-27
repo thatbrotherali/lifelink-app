@@ -1,61 +1,57 @@
-import { BookOpen, Clapperboard, HardDriveDownload, PenLine, Play, Radio } from 'lucide-react';
+import { BookOpen, Clapperboard, Gamepad2, Headphones, PenLine, Play } from 'lucide-react';
 import { Link } from 'react-router';
 import { useStore, useT } from '@/core';
-import { ListRow, PageHeader } from '@/ui';
-import { megabytes } from '../format';
-import links from '../links.json';
-import { albumPath, albums, artist, writer } from '../music/catalogue';
+import { Choice, PageHeader } from '@/ui';
+import { albumById, albumPath, albums, artist, trackPath } from '../music/catalogue';
 import { Cover } from '../music/Cover';
 import { playFrom } from '../music/player';
-import { OutLinks } from '../parts/OutLinks';
-import { MusicNotice, useMusic } from '../parts/MusicParts';
+import { recent } from '../music/recent';
+import { useMusic } from '../parts/MusicParts';
 import { books } from '../read/library';
 import '../create.css';
 
+const first = albums.find((a) => a.id === 'ease-your-mind') ?? albums[0]!;
+
+/** The music the member had on last, or else the first album. Then five ways to go on. */
 export default function FrontPage() {
   const t = useT();
-  const { saved, playable } = useMusic();
+  const { state, playable } = useMusic();
+  const last = useStore(recent);
   const { entries } = useStore(books);
   const shelf = entries.filter((e) => e.value.ready).length;
-  const kept = [...(saved?.values() ?? [])];
-  const hero = albums.find((a) => a.id === 'ease-your-mind') ?? albums[0]!;
-  const first = hero.tracks[0]!.track;
-  const TILES = [
-    ['read', BookOpen, 'learn', shelf ? t('create.read.count', { count: shelf }) : t('create.read.detail')],
-    ['watch', Clapperboard, 'enjoy', t('create.watch.detail')],
-    ['radio', Radio, 'people', t('create.radio.detail')],
-    ['make', PenLine, 'news', t('create.make.detail')],
+  const was = last.entries[0]?.value;
+  const album = albumById(was?.album) ?? first;
+  const heard = album.tracks.find((x) => x.track.id === was?.track)?.track;
+  const track = heard ?? album.tracks[0]!.track;
+  const can = playable(track);
+  const title = heard ? heard.title : album.title;
+  const WAYS = [
+    ['listen', Headphones, 'enjoy-soft', '/create/listen', t('create.listen.detail')],
+    ['watch', Clapperboard, 'people-soft', '/create/watch', t('create.watch.detail')],
+    ['read', BookOpen, 'learn-soft', '/create/read', shelf ? t('create.read.count', { count: shelf }) : t('create.read.detail')],
+    ['make', PenLine, 'news-soft', '/create/make', t('create.make.detail')],
+    ['play', Gamepad2, 'health-soft', '/learn/games', t('create.play.detail')],
   ] as const;
   return (
     <>
-      <PageHeader title={t('create.name')} intro={t('create.intro')}>
-        <div className="create-hero">
-          <Cover album={hero} />
-          <Link to={albumPath(hero)}><strong>{hero.title}</strong><span>{artist}</span></Link>
-          <button type="button" className="create-play" aria-label={t('create.hero.play', { title: hero.title })} disabled={!playable(first)} onClick={() => playFrom(hero, first)}><Play aria-hidden fill="currentColor" /></button>
-        </div>
+      <PageHeader title={t('create.name')}>
+        {last.status !== 'loading' && (
+          <div className="create-hero">
+            <Cover album={album} track={heard} />
+            <Link to={heard ? trackPath(album, heard) : albumPath(album)}>
+              {heard && <span>{t('create.carryOn')}</span>}
+              <strong>{title}</strong>
+              <span>{can ? artist : t(state === 'offline' ? 'create.hero.offline' : 'create.music.missing')}</span>
+            </Link>
+            {can && <button type="button" className="create-play" aria-label={t('create.hero.play', { title })} onClick={() => playFrom(album, track)}><Play aria-hidden fill="currentColor" /></button>}
+          </div>
+        )}
       </PageHeader>
-      <div className="create-front">
-        <div className="ll-stack">
-          <MusicNotice />
-          <ul className="create-tiles">
-            {TILES.map(([id, Icon, tint, detail]) => (
-              <li key={id}><Link to={`/create/${id}`} style={{ background: `var(--${tint}-soft)` }}><Icon size={32} aria-hidden /><span><strong>{t(`create.${id}`)}</strong><span>{detail}</span></span></Link></li>
-            ))}
-          </ul>
-        </div>
-        <section className="ll-stack-s" aria-labelledby="create-albums">
-          <h2 id="create-albums">{t('create.albums')}</h2>
-          <p className="ll-muted">{t('create.music.by', { writer })}</p>
-          <ul className="ll-list create-places">
-            {albums.map((a) => (
-              <ListRow key={a.id} start={<span className="create-thumb"><Cover album={a} /></span>} title={a.title} detail={t('create.album.facts', { year: String(a.year), count: a.tracks.length })} to={albumPath(a)} />
-            ))}
-            {kept.length > 0 && <ListRow icon={HardDriveDownload} tint="enjoy-soft" title={t('create.saved')} detail={t('create.saved.detail', { count: kept.length, size: megabytes(kept.reduce((a, b) => a + b, 0)) })} to="/create/saved" />}
-          </ul>
-          <h2>{t('create.elsewhere')}</h2>
-          <OutLinks links={links.artist} />
-        </section>
+      <div className="ll-stack">
+        <ul className="ll-choices create-ways" data-large>
+          {WAYS.map(([id, icon, tint, to, detail]) => <Choice key={id} icon={icon} tint={tint} title={t(`create.${id}`)} detail={detail} to={to} />)}
+        </ul>
+        <p className="ll-muted ll-measure">{t('create.intro')}</p>
       </div>
     </>
   );

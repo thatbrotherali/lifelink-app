@@ -114,6 +114,8 @@ or critical issue; the agent reports what is unfinished or untested, plainly.
   No provider logos without permission.
 - Providers are data plus an adapter behind one interface, so one can be added or removed without touching the rest.
 - Outreach is drafted for the owner. Agents never contact anyone.
+- A finished lesson ends in `Finish`: what it covered in the lesson's own words, "Added to My record", one next lesson. A finished course
+  lists its own aims. My record shows finished lessons under "now", so that a half-finished course never reaches the CV.
 
 ## 11. SOS is authenticated (owner decision, 26 Dec 2026)
 The people who receive an SOS must be able to tell **who** is asking for help and **where** they are.
@@ -139,6 +141,8 @@ The people who receive an SOS must be able to tell **who** is asking for help an
   released albums. Free to listen; use in anything that earns money needs a licence.
 - Audio files are not in the source branch. They sit in `media/music/` on the published site, with `tracks.json`.
   They are never downloaded at install; a member may save chosen tracks for offline use and see the space used.
+- The front page has one thing to play: the track that was on last ("Carry on listening"), or else the owner's album. Then five ways:
+  Listen (`/create/listen`: albums, saved music, radio), Watch, Read, Make, and Play, which leads to the games in Learn.
 - No autoplay, no endless queue, no recommendations engine, no play counts sent anywhere.
 - **Radio** (27 Dec 2026): a short, hand-picked list (`radio/stations.json`), not an open directory. Only public or
   listener-supported stations that publish a stream address for listeners, over https. Stopping really disconnects.
@@ -172,6 +176,9 @@ payment facilities, charity fundraising and receipts, volunteer insurance and ch
   (`scripts/news-sources.json`). No article text or pictures. Members get the file from LifeLink, not from the newsroom.
 - UN News is switched off until the owner has told the UN, as its terms ask. Other newsrooms are links only.
 - Newest first, no ranking, no alerts, and the list ends. Headlines are never hand-picked.
+- The page about a story says what LifeLink knows (writer, time, list, licence) and that it has not read the story. Up to three other
+  headlines follow: those that share a word, which is named, then those from the same region (`related.ts`, on the device).
+  Then the member's comment or debate, and last the way out, which stays within reach at the bottom of the screen.
 - Debates have one question. Points alternate between sides. An answer starts with what the writer heard the other say.
 - Comments are for members of 16 and over and stay on the device until the server can carry them. Before they are shared:
   moderators, a complaints route that acts within seven days, an age check, and advice on defamation and on whether
@@ -179,14 +186,18 @@ payment facilities, charity fundraising and receipts, volunteer insurance and ch
 
 ## 15. Interface: Circle, Instrument and Simple (owner, 26 Dec 2026)
 Approved on the canvas "LifeLink interface directions". Where sections 1 to 12 describe the earlier navigation, this one applies.
-- Home is the member's circle of people, linked in a ring in the logo's colours. "Everyone" is in the middle.
+- Home is the ring of what the member is linked to (docs/JOURNEY.md), with My record in the middle.
 - Seven places in the bar, and no more: Home, People, News, Enjoy, Learn, Health, then Market behind a line. There is no More page.
   With text of 130% or larger the bar keeps Home, People, All and Market; All leads to every place.
 - The same on every page: the member's initials (profile and settings), Find anything, SOS in the top corner.
 - Each area has one colour. The front page of an area opens under a band of it, with the main action at the top.
 - Circle is the light theme and Instrument the dark one: one layout, two looks. Simple is a setting, with six large buttons.
 - Module ids and addresses did not change: `messages` is People, `create` is Enjoy, `wellbeing` is Health.
-- Until a server is connected, the circle shows made-up people marked Demo, which the member can hide.
+- The circle of six people stands at the top of People, with "Add someone" in the middle. Empty seats are dashed. Made-up people, marked Demo,
+  appear only when the member chooses "See an example". A face travels to the page about the person; nothing else moves.
+- Health: how the member is comes first and takes one tap. Without a passcode, or while locked, the answer waits in memory only, and the page
+  says so; it is written when the private space opens.
+- The welcome says in one sentence what LifeLink is for. The two rings join when there is a name. The passcode can be skipped in one tap.
 - Home never shows whether a member wrote in their journal.
 
 ## 16. Ask LifeLink: an AI may drive the app (owner, 27 Dec 2026)

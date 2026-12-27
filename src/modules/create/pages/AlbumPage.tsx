@@ -27,7 +27,7 @@ function AlbumView({ album }: { album: Album }) {
   const first = here && p.status !== 'finished' ? p.track : album.tracks.find((x) => playable(x.track))?.track;
   return (
     <>
-      <PageHeader title={album.title} intro={t('create.album.by', { artist, year: String(album.year) })} back={{ to: '/create', label: t('create.name') }} />
+      <PageHeader title={album.title} intro={t('create.album.by', { artist, year: String(album.year) })} back={{ to: '/create/listen', label: t('create.listen') }} />
       <div className="create-two">
         <div className="ll-stack create-album__side">
           <div className="create-album__top">

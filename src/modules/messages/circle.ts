@@ -1,4 +1,4 @@
-/** Keeps Home's circle of people up to date: whoever the member was last in touch with. Nothing is stored for it. */
+/** Keeps the circle of people up to date, for the ring here and the count on Home: whoever the member was last in touch with. Nothing is stored for it. */
 import { circle, type CirclePerson } from '@/core';
 import { account } from './account';
 import { phase } from './connection';
@@ -6,6 +6,9 @@ import { colourOf } from './lib/colour';
 import type { Conversation } from './live/model';
 
 export const personPath = (roomId: string) => `/messages/person/${encodeURIComponent(roomId)}`;
+
+/** The same on the ring and on the page about them, so that the face travels from one to the other. */
+export const travelName = (id: string) => `person-${id.replace(/[^A-Za-z0-9-]/g, (c) => `_${c.codePointAt(0)!}_`)}`;
 
 export const circleOf = (conversations: Conversation[]): CirclePerson[] =>
   conversations

@@ -19,6 +19,11 @@
 .wellbeing-choice.wellbeing-choice--mood { padding-block-start: 0; }
 .wellbeing-choice--mood > .ll-button { inset-block-start: 0; }
 
+.wellbeing-listen { margin: calc(var(--s3) * -1) 0 calc(var(--s2) * -1) -1.125rem; }
+.wellbeing-listen:empty { display: none; }
+
+@container page (max-width: 30rem) { .wellbeing-calm > :last-child:nth-child(odd) { grid-column: 1 / -1; } .wellbeing-calm > :last-child:nth-child(odd) > .ll-choice { min-height: 68px; flex-direction: row; justify-content: flex-start; align-items: center; } }
+
 /* A day */
 /* "Clear" has its place beside the question from the start, so nothing jumps under a finger when it appears. */
 .wellbeing-choice { position: relative; padding-block-start: var(--s2); }

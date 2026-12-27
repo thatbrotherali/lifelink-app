@@ -17,7 +17,7 @@ export default function SavedPage() {
   const total = list.reduce((n, x) => n + saved!.get(x.id)!, 0);
   return (
     <>
-      <PageHeader title={t('create.saved')} intro={list.length ? t('create.saved.detail', { count: list.length, size: megabytes(total) }) : undefined} back={{ to: '/create', label: t('create.name') }} />
+      <PageHeader title={t('create.saved')} intro={list.length ? t('create.saved.detail', { count: list.length, size: megabytes(total) }) : undefined} back={{ to: '/create/listen', label: t('create.listen') }} />
       {saved && list.length === 0 && <EmptyState icon={HardDriveDownload} title={t('create.saved.none')}><p>{t('create.saved.noneDetail')}</p></EmptyState>}
       {list.length > 0 && (
         <div className="ll-stack ll-measure">

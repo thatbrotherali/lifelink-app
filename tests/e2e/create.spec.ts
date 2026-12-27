@@ -23,6 +23,7 @@ test('music plays on through the app, and stops for SOS without starting again',
   await page.setViewportSize({ width: 360, height: 740 });
   await firstRun(page);
   await page.goto('./#/create');
+  await main(page).getByRole('link', { name: /^Listen/ }).click();
   await expect(main(page).getByText('Music by Shareef Ali Rashada')).toBeVisible();
   expect(await sound(page)).toBeUndefined();
   await page.getByRole('link', { name: 'Music to Ease Your Mind 2013, 9 tracks' }).click();
@@ -54,6 +55,13 @@ test('music plays on through the app, and stops for SOS without starting again',
   await plays(page, 'from-adamus.mp3');
   await dock(page).getByRole('button', { name: 'Stop and close the player' }).click();
   await expect(dock(page)).toHaveCount(0);
+
+  // The front page offers what was on last, and starts nothing by itself.
+  await page.goto('./#/create');
+  await expect(main(page).getByRole('link', { name: /^Carry on listening\s*From Adamus/ })).toBeVisible();
+  await expect(dock(page)).toHaveCount(0);
+  await main(page).getByRole('button', { name: 'Play From Adamus' }).click();
+  await plays(page, 'from-adamus.mp3');
 });
 
 test('the full player: seek by keyboard, next, volume, lock screen, timer, and the end of the album', async ({ page }) => {

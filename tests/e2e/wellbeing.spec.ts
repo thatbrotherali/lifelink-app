@@ -13,7 +13,9 @@ test('support is there without a passcode, and the only way out says where it go
   await firstRun(page);
   await page.goto('./#/wellbeing');
   await expect(main(page).getByRole('heading', { name: 'Talk to someone' })).toBeVisible();
-  await expect(main(page).getByRole('link', { name: 'Call 112' })).toHaveAttribute('href', 'tel:112');
+  // The number follows the country, which here is wherever the tests run.
+  const emergency = main(page).getByRole('link', { name: /^Call \d{3}$/ });
+  await expect(emergency).toHaveAttribute('href', `tel:${(await emergency.innerText()).replace(/\D/g, '')}`);
   await main(page).getByRole('button', { name: 'Find a helpline' }).click();
   const link = page.getByRole('dialog').getByRole('link', { name: 'Open website' });
   await expect(link).toHaveAttribute('href', 'https://findahelpline.com/');
@@ -130,3 +132,30 @@ for (const motion of ['reduce', 'no-preference'] as const)
     await main(page).getByRole('button', { name: 'Stop' }).click();
     await expect(main(page).getByRole('button', { name: 'Start' })).toBeVisible();
   });
+
+test('one tap says how you are, before there is a passcode and while it is locked', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await firstRun(page);
+  await page.goto('./#/wellbeing');
+  await expect(main(page).getByText('The first time, you choose a passcode to keep it.')).toBeVisible();
+  await pick(page, 'Good');
+  await expect(main(page).getByText('You chose “Good”. It is not kept yet.')).toBeVisible();
+  await main(page).getByRole('button', { name: 'Set a passcode' }).click();
+  await main(page).getByLabel('Passcode', { exact: true }).fill(PASSCODE);
+  await main(page).getByLabel('Type it again').fill(PASSCODE);
+  await main(page).getByLabel('I understand that nobody can recover it').check();
+  await main(page).getByRole('button', { name: 'Set passcode and keep my answer' }).click();
+  await expect(main(page).getByRole('button', { name: 'Clear How are you?' })).toBeVisible();
+  await expect(main(page).getByRole('radio', { name: 'Good', exact: true })).toBeChecked();
+  await main(page).getByRole('button', { name: 'Write more about today' }).click();
+  await main(page).getByLabel('Note').fill('Rain on the roof');
+  await page.waitForTimeout(800);
+
+  // Locked: a new answer is kept with the unlock, and what was there stays.
+  await page.reload();
+  await pick(page, 'Low');
+  await main(page).getByLabel('Passcode', { exact: true }).fill(PASSCODE);
+  await main(page).getByRole('button', { name: 'Unlock' }).click();
+  await expect(main(page).getByLabel('Note')).toHaveValue('Rain on the roof');
+  await expect(main(page).getByRole('radio', { name: 'Low', exact: true })).toBeChecked();
+});

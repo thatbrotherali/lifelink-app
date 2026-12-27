@@ -1,4 +1,4 @@
-import { CircleOff, Square, Volume2 } from 'lucide-react';
+import { Check, CircleOff, Square, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router';
 import { useQuiet, useT } from '@/core';
@@ -115,6 +115,8 @@ function Ask({ question: q, seed, number, old, onBack, onAnswer }: {
     shownAt.current = performance.now();
     void onAnswer(choice, seconds, listened.current);
   };
+  // Short answers stand side by side.
+  const short = q.options.every((o) => o.text.length <= 22);
   const options = [...order.map((i) => ({ value: i, text: q.options[i]!.text })), { value: UNKNOWN, text: t('learn.place.unknown') }];
   return (
     <div className="learn-start learn-start-question" ref={page}>
@@ -124,12 +126,13 @@ function Ask({ question: q, seed, number, old, onBack, onAnswer }: {
         <Listen question={q} options={options.map((o) => o.text)} onListen={() => { listened.current = true; }} />
         {q.passage && <section className="learn-start-passage" lang="en" aria-label={t('learn.place.read')}><p>{q.passage}</p></section>}
         {q.figure && <div lang="en"><FigureView figure={q.figure} /></div>}
-        <fieldset className="learn-start-options learn-start-options--answers" aria-describedby={missing ? 'learn-start-missing' : undefined}>
+        <fieldset className="learn-start-options" data-short={short || undefined} aria-describedby={missing ? 'learn-start-missing' : undefined}>
           <legend lang="en">{q.prompt}</legend>
           {options.map((o) => (
             <label key={o.value} lang={o.value === UNKNOWN ? undefined : 'en'}>
               <input type="radio" name="answer" checked={choice === o.value} onChange={() => setChoice(o.value)} />
               <span>{o.text}</span>
+              <Check size={24} strokeWidth={3} aria-hidden />
             </label>
           ))}
         </fieldset>
@@ -154,11 +157,11 @@ function Listen({ question, options, onListen }: { question: Question; options: 
   if (!voice || quiet) return null;
   const listen = () => {
     if (read(parts(question, options))) onListen();
-    else toast(t('learn.place.listen.busy'));
+    else toast(t('common.listenBusy'));
   };
   return (
-    <div>
-      <Button icon={reading ? Square : Volume2} onClick={reading ? stop : listen}>{t(reading ? 'learn.place.listen.stop' : 'learn.place.listen')}</Button>
+    <div className="learn-actions learn-actions--quiet">
+      <Button variant="quiet" className="ll-listen" icon={reading ? Square : Volume2} onClick={reading ? stop : listen}>{t(reading ? 'common.listenStop' : 'common.listen')}</Button>
     </div>
   );
 }

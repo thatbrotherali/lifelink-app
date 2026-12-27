@@ -2,7 +2,7 @@ import { Bookmark, Check, ExternalLink, NotebookPen, SearchX, Trash2, Undo2 } fr
 import { useCallback, useState } from 'react';
 import { useParams } from 'react-router';
 import { formatDate, useT } from '@/core';
-import { Banner, Button, ButtonLink, Card, EmptyState, PageHeader, useToast } from '@/ui';
+import { Banner, Button, ButtonLink, Card, EmptyState, Listen, PageHeader, useToast } from '@/ui';
 import { destinationOf, findItem } from '../adapters';
 import { useLoaded, useNotices, useProgressOf, useSaving } from '../parts/hooks';
 import { ItemFacts } from '../parts/Items';
@@ -64,6 +64,7 @@ function Item({ item, to, back }: { item: LearningItem; to: Extract<Destination,
             {status === 'saved' && t('learn.status.saved', { date: formatDate(mine!.savedAt!) })}
           </p>
           <div className="learn-actions learn-actions--quiet">
+            <Listen parts={() => [item.title, item.summary, t('learn.item.outcomes'), ...item.outcomes]} />
             <ButtonLink variant="quiet" icon={NotebookPen} to={notesPath(item.ref)}>{t('learn.item.notes')}</ButtonLink>
             {status && (
               <Button

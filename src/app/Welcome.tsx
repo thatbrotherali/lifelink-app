@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type Ref } from 'react';
 import { useNavigate } from 'react-router';
 import { session, useT, useVaultStatus, type AvatarColour } from '@/core';
 import { platform } from '@/platform';
-import { Banner, Button, ColourPicker, PasscodeForm, RingsMark, TextField, useDocumentTitle } from '@/ui';
+import { Banner, Button, ColourPicker, Listen, PasscodeForm, readableParts, RingsMark, TextField, useDocumentTitle } from '@/ui';
 import { SosLink } from './Shell';
 import './welcome.css';
 
@@ -13,6 +13,8 @@ export function Welcome({ onDone }: { onDone: () => void }) {
   const t = useT();
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>('intro');
+  const [named, setNamed] = useState(false);
+  const body = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
   useDocumentTitle(t('common.appName'));
@@ -34,33 +36,33 @@ export function Welcome({ onDone }: { onDone: () => void }) {
         <SosLink />
       </header>
       <div className="welcome__plate" aria-hidden>
-        {/* The rings start apart and join as the member's place is made. */}
+        {/* Two rings, one link: they join as soon as there is a name. */}
         <RingsMark
           size="100%"
-          apart={step === 'intro' ? 26 : step === 'name' ? 15 : 0}
+          apart={step === 'intro' ? 26 : step === 'name' && !named ? 13 : 0}
           left="var(--plate-steel)"
           right="var(--plate-ice)"
         />
       </div>
-      <main className="welcome__body">
+      <main className="welcome__body" ref={body}>
         {step === 'intro' && (
           <>
             <h1 ref={heading} tabIndex={-1}>{t('app.welcome.title')}</h1>
-            <p className="welcome__lead">{t('app.welcome.body')}</p>
-            <p className="ll-muted">{t('app.welcome.prototype')}</p>
             <Button variant="primary" className="welcome__main-action" onClick={() => setStep('name')}>
               {t('app.welcome.start')}
             </Button>
+            <p className="ll-muted">{t('app.welcome.promise')} {t('app.welcome.prototype')}</p>
           </>
         )}
-        {step === 'name' && <NameStep onNext={() => setStep('passcode')} />}
+        {step === 'name' && <NameStep onNamed={setNamed} onNext={() => setStep('passcode')} />}
         {step === 'passcode' && <PasscodeStep heading={heading} onFinish={finish} />}
+        <div className="welcome__listen"><Listen key={step} parts={() => readableParts(body.current!)} /></div>
       </main>
     </div>
   );
 }
 
-function NameStep({ onNext }: { onNext: () => void }) {
+function NameStep({ onNamed, onNext }: { onNamed: (yes: boolean) => void; onNext: () => void }) {
   const t = useT();
   const [name, setName] = useState('');
   const [colour, setColour] = useState<AvatarColour>('ice');
@@ -78,9 +80,7 @@ function NameStep({ onNext }: { onNext: () => void }) {
   };
   return (
     <form className="ll-stack" onSubmit={(e) => void submit(e)} noValidate>
-      <p className="ll-muted">{t('app.welcome.step', { step: 1 })}</p>
       <h1 tabIndex={-1}>{t('app.welcome.nameTitle')}</h1>
-      <p className="ll-muted">{t('app.welcome.nameBody')}</p>
       <TextField
         label={t('app.welcome.name')}
         hint={t('app.welcome.nameHint')}
@@ -88,7 +88,7 @@ function NameStep({ onNext }: { onNext: () => void }) {
         maxLength={40}
         autoFocus
         autoComplete="nickname"
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => { setName(e.target.value); onNamed(e.target.value.trim() !== ''); }}
         error={error && t(error)}
       />
       <ColourPicker value={colour} onChange={setColour} />
@@ -100,9 +100,9 @@ function NameStep({ onNext }: { onNext: () => void }) {
 function PasscodeStep({ heading, onFinish }: { heading: Ref<HTMLHeadingElement>; onFinish: () => void }) {
   const t = useT();
   const status = useVaultStatus();
+  const [setting, setSetting] = useState(false);
   return (
     <div className="ll-stack">
-      <p className="ll-muted">{t('app.welcome.step', { step: 2 })}</p>
       <h1 ref={heading} tabIndex={-1}>{t('app.welcome.passTitle')}</h1>
       <p className="ll-muted">{t('app.welcome.passBody')}</p>
       {status === 'unavailable' ? (
@@ -112,8 +112,8 @@ function PasscodeStep({ heading, onFinish }: { heading: Ref<HTMLHeadingElement>;
         </>
       ) : (
         <>
-          <Button full onClick={onFinish}>{t('app.welcome.skip')}</Button>
-          <PasscodeForm submitLabel={t('app.welcome.passSet')} onDone={onFinish} />
+          {setting ? <PasscodeForm submitLabel={t('app.welcome.passSet')} onDone={onFinish} /> : <Button full variant="primary" onClick={() => setSetting(true)}>{t('app.welcome.passStart')}</Button>}
+          <Button full variant={setting ? 'quiet' : 'secondary'} onClick={onFinish}>{t('app.welcome.skip')}</Button>
         </>
       )}
     </div>

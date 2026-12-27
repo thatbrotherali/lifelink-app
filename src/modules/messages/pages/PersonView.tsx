@@ -1,11 +1,14 @@
 import { MessageCircle, Phone, Video } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { initials, useT, type AvatarColour } from '@/core';
 import { PageHeader } from '@/ui';
 
 /** One person: three ways to reach them, and what was said last. Used for real people and for the example. */
-export function PersonView({ name, colour, group, tag, messageTo, voice, video, last, children }: {
+export function PersonView({ travel, back = '/messages', name, colour, group, tag, messageTo, voice, video, last, children }: {
+  /** From travelName(). */
+  travel: string;
+  back?: string;
   name: string;
   colour: AvatarColour;
   group?: boolean;
@@ -26,8 +29,10 @@ export function PersonView({ name, colour, group, tag, messageTo, voice, video, 
   return (
     <div className="messages-person">
       <div className="messages-person__top">
-        <PageHeader title={name} back={{ to: '/messages', label: t('messages.name') }} />
-        <span className="messages-person__face" aria-hidden data-initials={initials(name)} data-group={group || undefined} style={{ background: `var(--avatar-${colour})` }} />
+        <PageHeader title={name} back={{ to: back, label: t('messages.name') }} />
+        <ViewTransition name={travel} share="travel" default="none">
+          <span className="messages-person__face" aria-hidden data-initials={initials(name)} data-group={group || undefined} style={{ background: `var(--avatar-${colour})` }} />
+        </ViewTransition>
         {tag}
         <div className="messages-person__ways">
           {way(MessageCircle, t('messages.message'), 'message', messageTo)}

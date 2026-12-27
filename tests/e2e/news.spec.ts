@@ -11,9 +11,19 @@ test('headlines by region, and nothing leaves until the member chooses', async (
   await page.getByRole('radio', { name: 'Africa' }).check({ force: true });
   expect(await list.count()).toBeLessThan(all);
   await page.getByRole('link', { name: /Zambia/ }).click();
+  // Honest about how little LifeLink knows, with other headlines, and the way to the story within reach at once.
+  await expect(page.getByText('LifeLink has the headline only.')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Other headlines' }).getByRole('link').first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Read it at Mongabay' })).toBeInViewport();
+  await page.getByRole('button', { name: 'Say what you think' }).click();
+  await expect(page.getByLabel('I am 16 or over')).toBeVisible();
   await page.getByRole('button', { name: 'Read it at Mongabay' }).click();
   await expect(page.getByRole('dialog').getByText('news.mongabay.com')).toBeVisible();
   await page.getByRole('button', { name: 'Stay here' }).click();
+  await page.getByRole('link', { name: 'News', exact: true }).first().click();
+  await page.goBack();
+  await page.goBack();
+  await expect(page.getByRole('radio', { name: 'Africa' })).toBeChecked();
 });
 
 test('a debate: listen first, then answer', async ({ page }) => {

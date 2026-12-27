@@ -34,24 +34,21 @@ export const appStrings: StringTable = {
     'app.boot.body':
       'The browser is not letting LifeLink keep data on this device. This happens in some private windows, or when the device is full. Open LifeLink in a normal window, or free some space, then try again.',
 
-    'app.welcome.title': 'One place that belongs to you',
-    'app.welcome.body':
-      'LifeLink is for staying in touch, learning, enjoying yourself and looking after your wellbeing. Ads and selling stay in Market, apart from everything else.',
-    'app.welcome.prototype': 'This is an early test version. Some parts are still being built, and they say so.',
+    'app.welcome.title': 'LifeLink links you to the help, work, learning and people around you.',
+    'app.welcome.promise': 'Ads and selling stay in Market, apart from everything else.',
+    'app.welcome.prototype': 'This is an early test version. Parts still being built say so.',
     'app.welcome.start': 'Get started',
     'app.welcome.nameTitle': 'What should we call you?',
-    'app.welcome.nameBody': 'No email address or phone number is needed. You can change this later.',
     'app.welcome.name': 'Your name',
-    'app.welcome.nameHint': 'A first name or nickname is fine.',
+    'app.welcome.nameHint': 'A first name or nickname is fine. No email or phone number is needed. You can change this later.',
     'app.welcome.nameError': 'Type a name to continue.',
     'app.welcome.saveError': 'Your name could not be saved on this device. Free some space and try again.',
     'app.welcome.passTitle': 'Protect your private notes',
-    'app.welcome.passBody':
-      'A passcode encrypts private entries, such as wellbeing notes, on this device. You can skip this and set one later in Settings.',
+    'app.welcome.passBody': 'A passcode encrypts what you write about yourself, such as health notes. You can also set one later in Settings.',
+    'app.welcome.passStart': 'Set a passcode',
     'app.welcome.passSet': 'Set passcode and finish',
     'app.welcome.skip': 'Skip for now',
     'app.welcome.unavailable': 'Go to Home',
     'app.welcome.return': 'Back to setting up',
-    'app.welcome.step': 'Step {step} of 2',
   },
 };

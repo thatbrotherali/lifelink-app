@@ -19,8 +19,9 @@ const module: LifeLinkModule = {
     { path: '', load: () => import('./pages/MessagesPage') },
     { path: 'chat/:roomId', load: () => import('./pages/MessagesPage') },
     { path: 'chat/:roomId/details', load: () => import('./pages/DetailsPage') },
-    { path: 'person/:roomId', load: () => import('./pages/PersonPage') },
-    { path: 'example/:id', load: () => import('./pages/ExamplePage') },
+    // Ready before they are opened, so that a face can travel there from the ring.
+    { path: 'person/:roomId', load: () => import('./pages/PersonPage'), preload: true },
+    { path: 'example/:id', load: () => import('./pages/ExamplePage'), preload: true },
     { path: 'example/:id/call', load: () => import('./pages/ExampleCallPage') },
     { path: 'new', load: () => import('./pages/NewPage') },
     { path: 'connect', load: () => import('./pages/ConnectPage') },

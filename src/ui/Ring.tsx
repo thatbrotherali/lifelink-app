@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { ViewTransition, type CSSProperties, type ReactNode } from 'react';
 import './ring.css';
 
 export interface RingSeat { id: string; /** The colour of the link that leaves this seat, clockwise: a name from tokens.css. */ colour: string; node?: ReactNode }
@@ -34,10 +34,14 @@ export function Ring({ seats, children, label }: { seats: RingSeat[]; children: 
   );
 }
 /** What stands in a seat: a round face or sign with a name under it. */
-export function SeatFace({ children, name, badge, group, style }: { children?: ReactNode; name: string; badge?: ReactNode; group?: boolean; style?: CSSProperties }) {
+export function SeatFace({ children, name, badge, group, style, travel }: {
+  children?: ReactNode; name: string; badge?: ReactNode; group?: boolean; style?: CSSProperties;
+  /** The face moves to the element with the same name on the next page. Unique on the page: letters, digits, - and _. */ travel?: string;
+}) {
+  const face = <span className="ll-seat__face" data-group={group || undefined} aria-hidden style={style}>{children}</span>;
   return (
     <>
-      <span className="ll-seat__face" data-group={group || undefined} aria-hidden style={style}>{children}</span>
+      {travel ? <ViewTransition name={travel} share="travel" default="none">{face}</ViewTransition> : face}
       {badge && <span className="ll-seat__badge">{badge}</span>}
       <span className="ll-seat__name">{name}</span>
     </>

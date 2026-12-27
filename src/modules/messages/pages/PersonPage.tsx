@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useParams } from 'react-router';
 import { useT } from '@/core';
 import { ButtonLink, PageHeader, useToast } from '@/ui';
+import { travelName } from '../circle';
 import { Gate, useErrorText } from '../common';
 import { colourOf } from '../lib/colour';
 import { useValue } from '../lib/observable';
@@ -31,7 +32,7 @@ function Person({ messaging, roomId }: { messaging: Messaging; roomId: string })
   const call = (video: boolean) => () => void messaging.calls.place(roomId, video).catch((e: unknown) => toast(errorText(e)));
   return (
     <PersonView
-      name={name} colour={colourOf(c.other?.id ?? c.id)} group={c.group} last={last}
+      travel={travelName(roomId)} name={name} colour={colourOf(c.other?.id ?? c.id)} group={c.group} last={last}
       messageTo={`/messages/chat/${encodeURIComponent(roomId)}`} voice={canCall ? call(false) : undefined} video={canCall ? call(true) : undefined}
     >
       {!canCall && <p className="ll-muted">{t(c.group ? 'messages.person.group' : 'messages.person.wait', { name })}</p>}

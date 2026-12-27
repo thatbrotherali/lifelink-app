@@ -133,6 +133,8 @@ test('a lesson works offline from the first visit, with the keyboard, and resume
   await noSeriousProblems(page);
   await page.getByRole('button', { name: 'Finish the lesson' }).click();
   await h1(page, 'Lesson finished');
+  await expect(page.getByText('What it covered: Touch, apps, going back, and making things easier to see.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Added to My record' })).toHaveAttribute('href', '#/record/area/learning');
   await expect(page.getByText('1 of 5 lessons finished')).toBeVisible();
   await page.getByRole('link', { name: /^Next lesson: Wi-Fi/ }).click();
   await h1(page, 'Two ways to get online');

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useT } from '@/core';
-import { Button, ButtonLink, EmptyState, PageHeader } from '@/ui';
+import { Button, ButtonLink, EmptyState, Listen, PageHeader } from '@/ui';
 import { SearchX } from 'lucide-react';
 import { findCourse } from '../courses';
 import { Blocks } from '../parts/Blocks';
@@ -49,6 +49,7 @@ function Step({ course, lesson, step }: { course: Course; lesson: Lesson; step: 
         back={{ to: `/learn/course/${course.id}`, label: course.title }}
       />
       <div className="learn-steps" aria-hidden>{lesson.steps.map((s, i) => <span key={s.title} data-done={i <= step || undefined} />)}</div>
+      {course.language === 'en' && <div className="learn-listen"><Listen key={step} /></div>}
       <Blocks blocks={part.blocks} />
       <div className="learn-lesson__nav">
         {step > 0 && <ButtonLink to={stepPath(course.id, lesson.id, step - 1)}>{t('learn.lesson.back')}</ButtonLink>}

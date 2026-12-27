@@ -1,16 +1,19 @@
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { useT } from '@/core';
-import { ButtonLink, PageHeader, ProgressRing } from '@/ui';
+import { ButtonLink, Finish, Listen, PageHeader } from '@/ui';
+import { listCatalogue } from '../adapters';
 import { findCourse } from '../courses';
-import { useProgressOf } from '../parts/hooks';
+import { useLoaded, useProgressOf } from '../parts/hooks';
 import { NextCourses } from '../parts/NextCourses';
-import { stepPath } from '../paths';
+import { pathOf, stepPath } from '../paths';
 import { CourseMissing } from './CoursePage';
 import '../learn.css';
 
+/** What was covered comes from the lesson's own summary, and for a course from its own aims. Nothing else is claimed. */
 export default function LessonDonePage() {
   const t = useT();
   const params = useParams();
+  const items = useLoaded(listCatalogue);
   const course = findCourse(params.course);
   const lesson = course?.lessons.find((l) => l.id === params.lesson);
   const { ready, progress: mine } = useProgressOf(`carried:${course?.id ?? ''}`);
@@ -20,22 +23,29 @@ export default function LessonDonePage() {
   // Opened by hand, without finishing: say nothing that did not happen.
   if (!done.includes(lesson.id)) return <CourseMissing />;
   const next = course.lessons.find((l) => !done.includes(l.id));
+  const after = next ? undefined : course.next.flatMap((id) => items?.find((i) => i.ref === `link:${id}`) ?? [])[0];
   return (
     <>
-      <PageHeader
-        title={t(next ? 'learn.lesson.done' : 'learn.course.done')}
-        intro={t('learn.lesson.doneDetail', { title: lesson.title })}
-        back={{ to: `/learn/course/${course.id}`, label: course.title }}
-      />
+      <PageHeader title={t(next ? 'learn.lesson.done' : 'learn.course.done')} back={{ to: `/learn/course/${course.id}`, label: course.title }} />
       <div className="ll-stack ll-measure">
-        <div className="learn-continue">
-          <ProgressRing value={done.length} max={course.lessons.length} label={t('learn.course.progress')} />
-          <p>{t('learn.start.lessons', { done: done.length, total: course.lessons.length })}</p>
+        <Finish
+          title={next ? lesson.title : course.title}
+          actions={next ? <ButtonLink variant="primary" to={stepPath(course.id, next.id, 0)}>{t('learn.lesson.nextLesson', { title: next.title })}</ButtonLink>
+            : after && <ButtonLink variant="primary" to={pathOf(after.ref)}>{t('learn.course.nextOne', { title: after.title })}</ButtonLink>}
+        >
+          {next ? <p>{t('learn.done.lesson', { summary: lesson.summary })}</p> : (
+            <>
+              <h3>{t('learn.done.course')}</h3>
+              <ul className="learn-plain">{course.outcomes.map((x) => <li key={x}>{x}</li>)}</ul>
+            </>
+          )}
+          <p><Link to="/record/area/learning">{t('learn.done.record')}</Link></p>
+        </Finish>
+        <div className="learn-actions learn-actions--quiet">
+          <Listen />
+          <ButtonLink variant="quiet" to={`/learn/course/${course.id}`}>{t('learn.lesson.toCourse')}</ButtonLink>
         </div>
-        <div className="learn-actions">
-          {next && <ButtonLink variant="primary" to={stepPath(course.id, next.id, 0)}>{t('learn.lesson.nextLesson', { title: next.title })}</ButtonLink>}
-          <ButtonLink to={`/learn/course/${course.id}`}>{t('learn.lesson.toCourse')}</ButtonLink>
-        </div>
+        <p className="ll-muted">{t('learn.start.lessons', { done: done.length, total: course.lessons.length })}</p>
         {!next && <NextCourses ids={course.next} />}
       </div>
     </>

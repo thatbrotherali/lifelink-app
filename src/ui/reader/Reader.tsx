@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { useT } from '@/core';
 import { Banner, ButtonLink, PageHeader } from '../components';
 import { LeaveDialog } from '../LeaveDialog';
+import { Listen } from '../Listen';
 import { cleanStored, hasContent } from './clean';
 import { pageKey, type Book, type Library, type Page } from './library';
 import './reader.css';
@@ -40,6 +41,8 @@ export function Reader({
   return (
     <article className="ll-reader">
       <PageHeader title={title} intro={t('reader.page', { page: n + 1, total })} back={{ to: home, label: book.title }} />
+      {/* The voice is English. A book in another language would only be noise. */}
+      {page && /^en\b/i.test(book.language ?? 'en') && <div className="ll-reader__listen"><Listen key={n} /></div>}
       {!page && <Banner tone="warn">{t('reader.unreadable')}</Banner>}
       {page && !hasContent(html.__html) && <p className="ll-muted">{t('reader.empty')}</p>}
       {/* Safe: see clean.ts for what is allowed through. */}

@@ -8,24 +8,28 @@
 .learn-start { max-width: 46rem; }
 /* So that a wide table scrolls by itself and does not widen the page. */
 :is(.learn-start, .learn-start-results) :is(.ll-stack, .ll-stack-s, .learn-start-look) { grid-template-columns: minmax(0, 1fr); }
-.learn-start-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
-.learn-start-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0; padding: 0; border: 0; }
-.learn-start-options legend { padding: 0; margin-block-end: var(--s3); font-weight: 700; }
-.learn-start-options label { display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: var(--s2) var(--s4); border: 1.5px solid var(--control-line); border-radius: var(--r-control); background: var(--surface); line-height: 1.35; cursor: pointer; }
-.learn-start-options label:hover { background: var(--surface-2); }
-.learn-start-options label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--learn-soft); font-weight: 650; }
+.learn-start-lead { font-size: var(--text-l); line-height: 1.4; }
+/* Answers: the same tile as every other choice in LifeLink. The mark shows which one is chosen. */
+.learn-start-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; padding: 0; border: 0; }
+.learn-start-options[data-short] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.learn-start-options legend { padding: 0; margin-block-end: var(--s3); font-size: var(--text-xl); font-weight: 700; line-height: 1.3; white-space: pre-line; }
+.learn-start-options label { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 68px; padding: var(--s3) 16px; border: 2px solid transparent; border-radius: 20px; background: var(--learn-soft); color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; cursor: pointer; }
+.learn-start-options label:hover span { text-decoration: underline; }
+.learn-start-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.learn-start-options label span { min-width: 0; overflow-wrap: anywhere; }
+.learn-start-options label svg { visibility: hidden; }
+.learn-start-options label:has(:checked) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.learn-start-options label:has(:checked) svg { visibility: visible; }
 .learn-start-options label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-.learn-start-options label span { min-width: 0; }
-.learn-start-options input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
-.learn-start-options input:focus-visible { outline: none; }
-.learn-start-options--answers legend { font-size: var(--text-xl); line-height: 1.3; white-space: pre-line; }
 /* "I don't know this yet" stands a little apart from the answers. */
-.learn-start-options--answers label:last-child { margin-block-start: var(--s3); border-style: dashed; }
-.learn-start-options--answers label:last-child:has(:checked) { border-style: solid; }
+.learn-start-options label:last-child { grid-column: 1 / -1; min-height: 56px; border: 2px dashed var(--control-line); background: var(--surface); }
+.learn-start-options label:last-child:has(:checked) { border: 2px solid var(--accent); background: var(--accent); }
+@media (forced-colors: active) { .learn-start-options label { border: 2px solid ButtonBorder; } .learn-start-options label:has(:checked) { border: 4px solid Highlight; } }
 .learn-start-error { color: var(--danger); font-weight: 650; }
 .learn-start-error:empty { display: none; }
 .learn-start-nav { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.learn-start-nav > * { flex: 1 1 8rem; max-width: 20rem; }
+.learn-start-nav > * { flex: 1 1 8rem; }
+@container page (min-width: 30rem) { .learn-start-nav > * { max-width: 20rem; } }
 
 .learn-start-question .ll-page-header { margin-block-end: var(--s3); }
 .learn-start-question h1 { font-size: var(--text-l); font-weight: 700; letter-spacing: 0; }
@@ -46,16 +50,28 @@
 .learn-start-fraction span { flex: 1 1 28px; height: 56px; border: 2px solid var(--accent); border-radius: 6px; forced-color-adjust: none; }
 .learn-start-fraction span[data-shaded] { background: var(--accent); }
 
-.learn-start-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
-.learn-start-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s4) var(--s5); border-radius: var(--r-panel); background: var(--ice); color: var(--on-ice); }
+.learn-start-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+.learn-start-more { max-width: 44rem; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s4) var(--s5); border-radius: var(--r-panel); background: var(--ice); color: var(--on-ice); }
 .learn-start-more p { flex: 1 1 14rem; max-width: 62ch; }
-.learn-start-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s4); align-items: start; }
-.learn-start-point { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
-.learn-start-point h2 { font-size: var(--text-m); color: var(--ink-2); margin-block-end: calc(var(--s3) * -1); }
-.learn-start-point__band { font-size: var(--text-xl); font-weight: 800; line-height: 1.2; }
+.learn-start-more .ll-button { flex: 0 1 auto; max-width: 100%; }
+.learn-start-best { font-size: var(--text-m) !important; }
+.learn-own .learn-start-best__title { color: var(--on-plate); font-size: var(--text-xl); font-weight: 800; line-height: 1.2; }
+.learn-start-points, .learn-start-closed { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 44rem; border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
+.learn-start-point + .learn-start-point, .learn-start-fold + .learn-start-fold { border-block-start: 1px solid var(--line); }
+.learn-start-point > details > summary, .learn-start-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 64px; padding: var(--s3) var(--s4); font-weight: 700; cursor: pointer; list-style: none; }
+.learn-start-point > details > summary::-webkit-details-marker, .learn-start-fold > summary::-webkit-details-marker { display: none; }
+.learn-start-point > details > summary:hover, .learn-start-fold > summary:hover { background: var(--surface-2); }
+.learn-start-point > details > summary:focus-visible, .learn-start-fold > summary:focus-visible { outline-offset: -3px; }
+.learn-start-point > details > summary > div { flex: 1; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; display: grid; min-width: 0; }
+.learn-start-point > details[open] > summary svg { rotate: 180deg; }
+.learn-start-point > details > div, .learn-start-fold > div { padding: var(--s1) var(--s4) var(--s4); }
+.learn-start-point h3 { color: var(--ink-2); font-size: var(--text-s); font-weight: 600; }
+.learn-start-point__at { font-size: 1.0625rem; line-height: 1.3; }
 .learn-start-point__step { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .learn-start-point__step [aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
-.learn-start-point__lessons { margin-inline: calc(var(--s4) * -1); }
+.learn-start-point__lessons { margin-inline: calc(var(--s4) * -1); border-block-start: 1px solid var(--line); }
+.learn-start-fold > summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-inline-end: 6px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.learn-start-fold[open] > summary::after { rotate: 225deg; }
 .learn-start-look { display: grid; border-block-start: 1px solid var(--line); }
 .learn-start-look li { border-block-end: 1px solid var(--line); }
 .learn-start-look summary { min-height: var(--target); padding: var(--s3) var(--s1); font-weight: 650; cursor: pointer; }

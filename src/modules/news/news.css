@@ -1,17 +1,27 @@
-/* Regions, in the band. They wrap rather than scroll, so that none is hidden. */
-.news-regions { display: flex; flex-wrap: wrap; gap: var(--s2); min-width: 0; margin-block-start: var(--s1); padding: 0; border: 0; }
-.news-regions label { position: relative; }
-.news-regions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.news-regions span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--area-field); color: var(--on-area-field); font-weight: 700; }
-.news-regions input:checked + span { background: var(--accent); color: var(--on-accent); }
-.news-regions input:focus-visible + span { outline: 3px solid var(--on-area); outline-offset: 2px; }
-.news-list { display: grid; column-gap: var(--s6); grid-template-columns: minmax(0, 1fr); }
+/* Regions, in the band. Their name is there for screen readers; the places speak for themselves. */
+.news .ll-page-header .ll-segments { color: var(--on-area-field); margin-block-start: var(--s1); }
+.news .ll-page-header .ll-segments legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.news .ll-page-header .ll-segments__track { background: var(--area-field); border-color: transparent; max-width: 44rem; }
+.news .ll-page-header .ll-segments__option span { font-weight: 700; }
+.news-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); }
+.news-top .ll-button { margin-inline-end: -1.125rem; }
+.news-list { grid-template-columns: minmax(0, 1fr); column-gap: var(--s6); }
+.news-list > * + * { border: 0; }
+.news-list > * { border-block-start: 1px solid var(--line) !important; }
+.news-list .ll-list-row { height: 100%; padding-inline: 0; }
 @container page (min-width: 48rem) { .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.news-list li { border-block-start: 1px solid var(--line); }
-.news-story { display: grid; gap: var(--s1); align-content: start; height: 100%; padding-block: var(--s4); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-.news-story:hover .news-story__title { text-decoration: underline; }
-.news-story__title { font-size: var(--text-l); font-weight: 700; line-height: 1.3; }
-.news-story__talk { display: inline-flex; align-items: center; gap: var(--s1); color: var(--accent); font-weight: 650; }
+.news-count { display: inline-flex; align-items: center; gap: var(--s1); color: var(--accent); font-size: var(--text-s); font-weight: 650; }
+.news-page { max-width: 46rem; }
+.news-page .ll-stack { grid-template-columns: minmax(0, 1fr); }
+.news-listen { margin-inline-start: -1.125rem; }
+.news-listen:empty { display: none; }
+.news-talk { grid-template-columns: minmax(0, 1fr); }
+/* The way to the story itself is last on the page, and always within reach of the thumb. */
+@media (min-height: 40rem) {
+  .news-out { position: sticky; z-index: 5; inset-block-end: var(--bar-height); margin-inline: calc(var(--s4) * -1); padding: var(--s2) var(--s4); border-block-start: 1px solid var(--line); background: var(--page); }
+  .shell--wide .news-out { margin-inline: 0; padding-inline: 0; }
+  :root:has(.news-out) { scroll-padding-block-end: calc(var(--bar-height) + 5rem); }
+}
 .news-end { text-align: center; font-weight: 700; }
 .news-try { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); padding: 18px 20px; border-radius: 24px; background: var(--plate); color: var(--on-plate); text-decoration: none; }
 .news-try > span:nth-of-type(1) { flex: 1 1 12rem; display: grid; min-width: 0; }

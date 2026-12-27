@@ -1,5 +1,5 @@
 import { useT } from '@/core';
-import { PageHeader } from '@/ui';
+import { Listen, PageHeader } from '@/ui';
 import { DeleteStart } from '../parts/DeleteStart';
 import { useStart } from '../parts/hooks';
 import '../../learn.css';
@@ -12,6 +12,7 @@ export default function HowPage() {
     <>
       <PageHeader title={t('learn.place.how')} intro={t('learn.place.how.intro')} back={{ to: '/learn/start', label: t('learn.place.name') }} />
       <div className="learn-start-how">
+        <div className="learn-listen"><Listen /></div>
         <section>
           <h2>{t('learn.place.how.method')}</h2>
           {([1, 2, 3, 4] as const).map((n) => <p key={n}>{t(`learn.place.how.method.${n}`)}</p>)}
