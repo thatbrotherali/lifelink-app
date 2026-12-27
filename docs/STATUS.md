@@ -38,3 +38,15 @@ Publishing (25 Dec 2026)
 - Learn has 97 linked lessons (12 seen only in a listing). The owner should read the Oak National Academy terms and the MDN licence page.
 - **Radio** (7 stations) and **films** (8) in Enjoy. All played in a real browser on 27 Dec 2026. No subtitles yet.
 - Health topic search waits for the MedlinePlus topic file.
+
+## Stage 4: Ask LifeLink, and Government and help (built 27 Dec 2026, not yet published)
+- Ask LifeLink was tested with a stand-in AI only. Signing in to the real OpenRouter still has to be tried with a real account.
+- Government and help: lists for 18 countries (AU, NZ, GB, IE, US, CA, ZA, KE, NG, GH, IN, PH, JM, TT, FJ, PG, BR, MX), 274 services
+  and 68 laws, and worldwide entries for all others. A person in each country should check them. Gaps are in the researchers' notes below.
+- Links, 27 Dec 2026: 311 of 353 answered. The rest gave no answer that could be read from Brisbane, which may mean a block, a slow
+  site or a dead link: NSW legislation, New Brunswick, Yukon and Justice Canada laws, AEC, Fala.BR, FLAC, NHRC India, RGD, NHT and MLSS Jamaica, Work and Income
+  (phone), Fiji employment law, Ghana births and legal aid, Kenya GBV page and Boma Yangu, PNG Public Solicitor, Mexico IFDP and Diputados,
+  Scotland SDAFMH, ten Philippine sites, six from Trinidad and Tobago, CCMA, NATLEX, FAOLEX, ILO, Refworld, OHCHR.
+- To check first: Healthdirect's number in Queensland (left out), both ombudsman numbers in Australia, New Zealand food help, food and cash help in Fiji and
+  PNG, housing in NG, GH, PG and MX. USA.gov's phone line closes on 29 Dec 2026 and is not listed. "079" in Mexico was left out as unconfirmed.
+- Next: the same lists for more countries; a check of all links every month; Open Referral and 211 data where they are free.

@@ -4,7 +4,7 @@ import { useT } from '@/core';
 import { Banner, Card, LeaveDialog, ListRow, PageHeader } from '@/ui';
 import { PlaceBar } from '../parts/PlaceBar';
 import { usePlace, useWhere } from '../parts/usePlace';
-import { basicsOf } from '../places';
+import { basicsOf, regionsOf } from '../places';
 import '../services.css';
 
 export default function LawsPage() {
@@ -18,6 +18,7 @@ export default function LawsPage() {
       <PageHeader title={t('services.laws')} intro={t('services.laws.intro')} back={{ to: '/services', label: t('services.name') }} />
       <div className="ll-stack ll-measure">
         <PlaceBar where={where} guessed={guessed} />
+        {where && !where.region && regionsOf(where.country).length > 0 && <p>{t('services.region.more')}</p>}
         {p === 'failed' && <Banner tone="danger">{t('services.loadFailed')}</Banner>}
         {p && p !== 'failed' && (
           <Card flush>

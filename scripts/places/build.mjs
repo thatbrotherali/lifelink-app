@@ -39,10 +39,12 @@ const round = (n) => Math.round(n * 100) / 100;
 const regions = read(regionsFile).features.map(({ properties: p, geometry: g }) => ({
   id: p.iso_3166_2, name: p.name_en || p.name,
   rings: (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(([outer]) => outer.map(([x, y]) => [round(x), round(y)]).filter((q, i, a) => !i || q[0] !== a[i - 1][0] || q[1] !== a[i - 1][1])),
-})).filter((r) => /^(AU|BR|CA|IN|US|ZA)-[A-Z]+$/.test(r.id)); // Only where LifeLink has entries by state.
+})).filter((r) => /^(AU|CA|US)-[A-Z]+$/.test(r.id)); // Only where LifeLink has entries by state.
 writeFileSync(new URL('regions-map.json', out), `${JSON.stringify(regions)}\n`);
 const names = {};
 for (const r of regions) (names[r.id.slice(0, 2)] ??= []).push([r.id, r.name]);
 for (const l of Object.values(names)) l.sort((a, b) => a[1].localeCompare(b[1], 'en'));
+// The nations of the United Kingdom are not on that map. locate.ts finds them another way.
+names.GB = [['GB-ENG', 'England'], ['GB-NIR', 'Northern Ireland'], ['GB-SCT', 'Scotland'], ['GB-WLS', 'Wales']];
 writeFileSync(new URL('regions.json', out), `${JSON.stringify(names)}\n`);
 console.log(Object.keys(world).length, 'countries,', one, 'with one agreed emergency number,', Object.keys(zones).length, 'zones,', regions.length, 'regions');

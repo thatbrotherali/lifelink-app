@@ -10,6 +10,8 @@ export const strings: StringTable = {
     'ask.example.learn': 'I want to get better at maths',
     'ask.example.calm': 'I feel stressed and can’t sleep',
     'ask.example.jazz': 'Play some jazz on the radio',
+    'ask.bigger': 'Bigger letters, other colours',
+    'ask.bigger.detail': 'Settings',
     'ask.field': 'What do you need?',
     'ask.send': 'Ask',
     'ask.stop': 'Stop',

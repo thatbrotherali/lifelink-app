@@ -26,6 +26,7 @@ How to build a LifeLink module without touching the shell. `docs/SPEC.md` is bin
 | `HomeRow` | Optional. `<ListRow>`s under "Pick up again" on Home, or `null`. Others may see Home: nothing private. Use `React.lazy` |
 | `HomeCard` | Only for something that cannot wait, such as an open alert. Stands above everything on Home |
 | `find` | Optional. Resolves to what "Find anything" can lead to. Loaded when Find opens; searched on the device only |
+| `tools` | Optional. What an AI may do here for the member, see `src/core/tools.ts`. Public things only; use `confirm` for sound or anything that contacts others |
 | `Dock` | Optional. A one-line strip above the bottom bar on every page while something runs, such as music. Return `null` otherwise |
 | `strings` | `{ en: { '<id>.key': '…' } }` |
 | `stores` | `{ name: 'standard' \| 'private' }`. Declare every store you use |

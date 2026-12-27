@@ -4,7 +4,7 @@ import { Banner, ButtonLink, PageHeader } from '@/ui';
 import { PlaceBar } from '../parts/PlaceBar';
 import { ServiceCard } from '../parts/ServiceCard';
 import { usePlace, useWhere } from '../parts/usePlace';
-import { forTopic, TOPICS } from '../places';
+import { forTopic, regionsOf, TOPICS } from '../places';
 import '../services.css';
 
 export default function TopicPage() {
@@ -22,6 +22,7 @@ export default function TopicPage() {
       <div className="ll-stack">
         {(topic === 'safety' || topic === 'health') && <Banner tone="warn"><p>{t('services.danger')}</p><ButtonLink to="/safety">{t('services.sos')}</ButtonLink></Banner>}
         <PlaceBar where={where} guessed={guessed} />
+        {where && !where.region && regionsOf(where.country).length > 0 && <p>{t('services.region.more')}</p>}
         {p === 'failed' && <Banner tone="danger">{t('services.loadFailed')}</Banner>}
         {found && found.here.length === 0 && <p>{t('services.noneHere')}</p>}
         {found && where && found.here.length > 0 && <ul className="services-list">{found.here.map((s) => <ServiceCard key={s.id} service={s} country={where.country} />)}</ul>}

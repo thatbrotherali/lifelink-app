@@ -188,3 +188,30 @@ Approved on the canvas "LifeLink interface directions". Where sections 1 to 12 d
 - Module ids and addresses did not change: `messages` is People, `create` is Enjoy, `wellbeing` is Health.
 - Until a server is connected, the circle shows made-up people marked Demo, which the member can hide.
 - Home never shows whether a member wrote in their journal.
+
+## 16. Ask LifeLink: an AI may drive the app (owner, 27 Dec 2026)
+LifeLink should be driven by asking, not only by menus. It has no server and no budget for AI, so the member brings one.
+- The search bar on every page is "Ask or find anything". Without an AI, a whole sentence is matched on the device with everything
+  in LifeLink. That must stay useful: many members will never connect one.
+- Ways to connect: OpenRouter (sign-in without a password in LifeLink; free AIs), the browser's own AI (nothing leaves the
+  device), a key from an AI company, or a program such as Ollama on the member's own computer. For subscriptions, LifeLink copies
+  the question with a map of the app (`public/llms.txt`) for the member to paste into the app they pay for.
+- Subscriptions inside LifeLink: Anthropic does not allow it. OpenAI allows it for programs on the member's own computer, and for
+  chosen partners on websites. The owner could apply to OpenAI; a small LifeLink server could offer the same tools to
+  ChatGPT and Claude as a connector.
+- **Tools** (`src/core/tools.ts`): each module offers what an AI may do there. The same list serves the assistant and, as an
+  experiment, AIs built into browsers (WebMCP). A tool reads only public things. Anything that contacts others or makes sound asks
+  the member first. No tool sends, buys, deletes, or reads messages, contacts, health notes, SOS details or test results.
+- Words of danger are recognised on the device before anything is sent, and show the emergency number, SOS and people to talk to.
+- What an AI writes is shown as plain text, never as links or code. Rows under it come from LifeLink's own tools. It always says
+  that an AI answered. The conversation is forgotten when LifeLink closes. Keys are encrypted with the passcode and never exported.
+
+## 17. Government and help (owner, 27 Dec 2026)
+A tab in People: official services, aid, laws and parliament, by country and state.
+- Lists come with the app (`src/modules/services/data`), so nobody learns what a member looks up. Sources and the page where each
+  entry was seen are in `scripts/places/lists`. A phone number is only listed when it was seen on an official page.
+- Place: guessed from the device's clock, chosen by hand, or found from the position **on the device**. Never kept as a position.
+- Emergency numbers: one number is shown only where two open sources agree and no other is needed; otherwise all are listed.
+- "Near you" asks OpenStreetMap's volunteers' server, after a yes, with a position rounded to about a kilometre.
+- Home says only that services are kept, never which: the name of a refuge can put someone at risk.
+- LifeLink is not part of any government and says so.

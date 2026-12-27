@@ -16,10 +16,17 @@ export const inside = ([x, y]: [number, number], ring: Ring): boolean => {
 };
 export const regionAt = (point: [number, number], regions: Region[]) => regions.find((r) => r.rings.some((ring) => inside(point, ring)))?.id;
 
+/** Wikidata's names for them, which the location library uses. */
+const NATIONS: Record<string, string> = { Q21: 'GB-ENG', Q22: 'GB-SCT', Q25: 'GB-WLS', Q26: 'GB-NIR' };
+
 export async function whereIs(latitude: number, longitude: number): Promise<Where | undefined> {
-  const { iso1A2Code } = await import('@rapideditor/country-coder');
+  const { featuresContaining, iso1A2Code } = await import('@rapideditor/country-coder');
   const country = iso1A2Code([longitude, latitude]);
   if (!country || !Object.keys(basicsOf(country)).length) return undefined;
+  if (country === 'GB') {
+    const nation = featuresContaining([longitude, latitude]).map((f) => NATIONS[f.properties.id]).find(Boolean);
+    return { country, ...(nation && { region: nation }) };
+  }
   const regions = await fetch(mapUrl).then((r) => (r.ok ? (r.json() as Promise<Region[]>) : [])).catch(() => [] as Region[]);
   const region = regionAt([longitude, latitude], regions.filter((r) => r.id.startsWith(`${country}-`)));
   return { country, ...(region && { region }) };

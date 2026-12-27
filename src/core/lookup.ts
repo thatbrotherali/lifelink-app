@@ -1,7 +1,7 @@
 import type { Findable } from './module';
 
 const SMALL = new Set(('a an and any are at be can cannot could did do does for from get give go has have help how i if in is it its ' +
-  'know like me my near need of on one or our out please should show some tell that the them there they this to up us want was we what when where which who why will with would you your').split(' '));
+  'know like me my near need of on one or our out please should show some tell that the them there they this to up us want was we what when where which who why will with would you your not no feel feeling make find im i\'m really very some someone something').split(' '));
 const plain = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[’']/g, '').toLowerCase();
 const wordsOf = (s: string) => plain(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 /** "lawyers" and "lawyer", "paying" and "pay": enough for finding things, not grammar. */

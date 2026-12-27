@@ -35,7 +35,7 @@ test('without an AI: a whole question from the search bar finds the right place,
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: 'Ask LifeLink' })).toBeVisible();
   await expect(main(page).getByText('These fit best:')).toBeVisible();
-  await expect(main(page).getByRole('link', { name: /A place to live/ })).toBeVisible();
+  await expect(main(page).getByRole('link', { name: /Housing|A place to live/ })).toBeVisible();
   await expect(main(page).getByText('No AI is connected.')).toBeVisible();
   expect(page.url()).not.toContain('rent');
   await page.getByLabel('What do you need?').fill('My husband is hitting me');

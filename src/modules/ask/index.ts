@@ -18,7 +18,9 @@ const module: LifeLinkModule = {
     { path: 'connect', load: () => import('./pages/ConnectPage') },
   ],
   Dock: lazy(() => import('./Dock')),
-  find: async () => [{ title: t('ask.connect'), detail: t('ask.name'), to: '/ask/connect', words: 'ai chatgpt claude gemini assistant key openrouter artificial intelligence' }],
+  find: async () => [
+    { title: t('ask.bigger'), detail: t('ask.bigger.detail'), to: '/me/settings', words: 'letters text size bigger larger big read eyes dark light colours buttons' },
+    { title: t('ask.connect'), detail: t('ask.name'), to: '/ask/connect', words: 'ai chatgpt claude gemini assistant key openrouter artificial intelligence' }],
   tools: async () => (await import('./tools')).tools,
   strings,
   // "link" says which AI; the key itself is private, and never put in an export file.

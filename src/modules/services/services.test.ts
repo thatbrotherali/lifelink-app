@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { distance, question, readPlaces } from './near';
-import { regionAt } from './locate';
+import { regionAt, whereIs } from './locate';
 import { basicsOf, COUNTRIES, countryName, forTopic, guess, loadPlace, placeName, regionsOf, telephone, TOPIC_WORDS, TOPICS, type PlaceFile } from './places';
 import { strings } from './strings';
 import regions from './data/regions-map.json';
@@ -25,6 +25,11 @@ describe('places', () => {
     expect(regionAt([-97.74, 30.27], map)).toBe('US-TX');
     expect(regionAt([0, 0], map)).toBeUndefined();
   });
+  it('finds the nations of the United Kingdom, and knows open sea', async () => {
+    expect(await whereIs(55.95, -3.19)).toEqual({ country: 'GB', region: 'GB-SCT' });
+    expect(await whereIs(54.6, -5.93)).toEqual({ country: 'GB', region: 'GB-NIR' });
+    expect(await whereIs(40, -40)).toBeUndefined();
+  });
   it('has words and a name for every topic', () => {
     for (const x of TOPICS) {
       expect(TOPIC_WORDS[x]).toBeTruthy();
@@ -45,7 +50,7 @@ describe('the lists', () => {
       expect(s.about.length, s.name).toBeLessThanOrEqual(130);
       expect(s.about, s.name).not.toMatch(/—/);
       expect(['government', 'charity', 'independent']).toContain(s.kind);
-      if (s.region && known.length) expect(known, s.name).toContain(s.region);
+      if (s.region) expect(known, s.name).toContain(s.region);
     }
     for (const s of f.services) {
       expect(s.topics.length).toBeGreaterThan(0);
