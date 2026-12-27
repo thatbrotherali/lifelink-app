@@ -37,10 +37,10 @@ export default defineConfig({
         cacheId: 'lifelink',
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,json,wasm}'],
         // Music never comes with the app. The messaging software and the maps for finding a country are large and only some members use them. They are kept when first used, below.
-        globIgnores: ['sw-*.js', 'media/**', 'news/**', '**/messaging-*', '**/places-*', '**/regions-map-*', 'llms.txt', '**/*.wasm'],
+        globIgnores: ['sw-*.js', 'media/**', 'news/**', '**/messaging-*', '**/geolibrary-*', '**/regions-map-*', 'llms.txt', '**/*.wasm'],
         runtimeCaching: [
           {
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/((messaging|places|regions-map)-[^/]+|[^/]+\.wasm)$/.test(url.pathname),
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/((messaging|geolibrary|regions-map)-[^/]+|[^/]+\.wasm)$/.test(url.pathname),
             handler: 'CacheFirst',
             // File names change with their contents, so a kept copy is never out of date. Old versions make room.
             options: { cacheName: 'lifelink-messaging', expiration: { maxEntries: 12 }, cacheableResponse: { statuses: [200] } },
@@ -61,7 +61,7 @@ export default defineConfig({
         // The name is how the service worker above tells large, seldom used parts from the rest of the app.
         chunkFileNames: ({ moduleIds }) =>
           moduleIds.some((id) => /node_modules[\\/](matrix-js-sdk|@matrix-org)[\\/]/.test(id)) ? 'assets/messaging-[name]-[hash].js'
-            : moduleIds.some((id) => /country-coder/.test(id)) ? 'assets/places-[name]-[hash].js' : 'assets/[name]-[hash].js',
+            : moduleIds.some((id) => /country-coder/.test(id)) ? 'assets/geolibrary-[name]-[hash].js' : 'assets/[name]-[hash].js',
       },
     },
     chunkSizeWarningLimit: 2000,

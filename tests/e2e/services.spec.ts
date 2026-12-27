@@ -29,6 +29,20 @@ test('government: guesses the place, shows services to call and keep, and the la
   await expect(main(page).getByRole('link', { name: 'Call 000' })).toBeVisible();
 });
 
+test('works without a connection', async ({ page, context }) => {
+  await firstRun(page);
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.goto('./#/services/topic/housing');
+  await expect(main(page).getByRole('link', { name: 'Call 1800 474 753 Homeless Hotline Queensland' })).toBeVisible();
+  await page.goto('./#/ask');
+  await page.getByLabel('What do you need?').fill('I can’t pay my rent');
+  await page.keyboard.press('Enter');
+  await expect(main(page).getByText('These fit best:')).toBeVisible();
+});
+
 test.describe('with a position', () => {
   test.use({ geolocation: { latitude: -33.8688, longitude: 151.2093 }, permissions: ['geolocation'] });
   test('finds the state on the device, and asks before the map is asked', async ({ page }) => {
