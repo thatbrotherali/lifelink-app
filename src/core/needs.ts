@@ -1,0 +1,139 @@
+/**
+ * What someone needs, read from their own words, on this device and without an AI. "lost my flat" is housing.
+ * It only decides what is shown first. It never decides who may have help, and nothing about it is kept.
+ */
+export const NEEDS = ['housing', 'food', 'money', 'safety', 'health', 'legal', 'work', 'family', 'documents', 'disability', 'older', 'migration', 'disaster', 'complaint', 'tax', 'vote', 'learning', 'business', 'death'] as const;
+export type Need = (typeof NEEDS)[number];
+/** Shown first under Get help, and when nothing else fits. */
+export const FIRST_NEEDS: readonly Need[] = ['housing', 'food', 'money', 'safety', 'health', 'legal'];
+
+/** Lower case, no accents, and one spelling for "can not", "can’t" and "cant". */
+export const plainText = (s: string): string => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`]/g, "'")
+  .replace(/\bi'd\b/g, 'i would').replace(/'/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  .replace(/\b(can ?not|unable to|not able to)\b/g, 'cant').replace(/\b(do|does|did|have|has|is|was|will|would) not\b/g, (_, v: string) => (v === 'will' ? 'wont' : `${v}nt`)).replace(/\bi am\b/g, 'im').replace(/\bi have\b/g, 'ive');
+
+const KIN = '(?:mum|mom|mam|mother|dad|father|parents?|gran|granny|grandma|grandmother|grandad|grandpa|grandfather|nan|nana|son|daughter|child|baby|brother|sister|husband|wife|partner|aunt|auntie|uncle|cousin|friend|neighbour|neighbor)';
+const WHO = `(?:he|she|they|${KIN}|boyfriend|girlfriend|ex|stepdad|stepfather|stepmum|man|guy|someone|somebody|people|carer|family|boss|landlord)`;
+const ME = '(?:me|us|my (?:kids?|children|child|son|daughter|baby|mum|mom|mother|sister|brother)|the (?:kids|children|baby))';
+const HOME = '(?:flat|home|house|room|apartment|place|tenancy|accommodation|lodgings|bedsit|unit)';
+const CARD = '(?:papers|passport|id|ids|identity|documents|birth certificate|certificate|licen[cs]e|id card|identity card)';
+
+/**
+ * For each need, first what people say when it is about them, then single words that only point that way. The words count for
+ * nothing in a sentence about music, news or learning: "a film about homeless people" is not a call for help.
+ */
+const SAID: Record<Need, [said: string[], words: string]> = {
+  housing: [[
+    `lost (?:my |our |the |a )?${HOME}`, `los(?:e|ing) (?:my|our) ${HOME}`, '(?:kick|throw|threw|chuck|turf|put)\\w* (?:me |us )?out(?: on| of|$)', '(?:kick|throw|chuck)\\w* (?:me |us )out', 'evict\\w*',
+    '(?:nowhere|somewhere|no place|a place|anywhere|safe place) (?:\\w+ ){0,3}(?:sleep|stay|live|go)\\b', '(?:im|were|we are|be|become|been|made|being) homeless', '(?:sleep|live|stay|sleeping|living|staying|slept) (?:\\w+ )?(?:in|on|at) (?:\\w+ )?(?:streets?|car|van|park|sofa|couch|tent|station|floor)',
+    'sleep(?:ing)? rough', 'sofa surf\\w*', '(?:on|onto) the streets?$', '(?:cant|behind|no money|struggl\\w+|late|missed|owe) (?:\\w+ ){0,4}(?:rent|mortgage)', 'rent (?:\\w+ ){0,3}(?:too high|gone up|going up|increase|arrears|afford)',
+    '(?:notice|letter) (?:\\w+ ){0,8}(?:leave|quit|move out|landlord|get out)', '(?:days?|weeks?|months?) to (?:leave|move out|get out)', '(?:need|find|looking for|want) (?:\\w+ ){0,3}(?:room|flat|apartment|hostel|shelter|place to live|housing)', 'landlord',
+    'leave (?:my|our|the) (?:home|flat|house)', '(?:sleep|stay) tonight', 'no (?:home|house|roof)', '(?:mould|mold|damp|no heating|no hot water|leak\\w*) (?:\\w+ ){0,4}(?:flat|home|house|landlord|room)',
+  ], 'rent|homeless|homelessness|tenant|tenants|tenancy|housing|eviction|mortgage|hostel|accommodation|shelter|lease'],
+  food: [[
+    '(?:no|any|need|without|out of|afford|buy|get|money for|not enough|free|little|some) (?:\\w+ )?(?:food|groceries|meals?)\\b', '(?:nothing|something|anything) (?:\\w+ )?to eat', '(?:im|were|are|so|go|going|kids|very|always) (?:\\w+ )?(?:hungry|starving)', 'food banks?', 'soup kitchen',
+    `feed (?:${ME}|myself|ourselves|my family|the family|our \\w+)`, '(?:cupboards?|fridge|pantry) (?:\\w+ ){0,3}(?:empty|bare)', 'empty (?:cupboards?|fridge)', 'skip\\w* meals?', '(?:havent|not|hasnt) (?:\\w+ )?eaten', 'eat (?:today|tonight|tomorrow)', 'cant (?:afford to )?eat',
+  ], 'food|hungry|hunger|starving|groceries|meal|meals'],
+  money: [[
+    '(?:im|were|we are|totally|flat|completely|so) (?:\\w+ )?(?:broke|skint)', 'bankrupt\\w*', '(?:im|get|got|out|deep|lots?|were|big) (?:\\w+ )?(?:in |of )debt', '(?:my|our) debts?', 'debt collectors?', 'bailiffs?', 'loan sharks?', 'owe (?:\\w+ ){0,3}(?:money|bank|lot|thousands|company)',
+    '(?:pay|paying|behind|owe|cant|letters?|afford) (?:\\w+ ){0,5}(?:bills?|loans?|credit card|debts?|electricity|power|gas|water|heating)', '(?:cut|turn|shut|switch)\\w* (?:\\w+ ){0,3}off (?:\\w+ ){0,2}(?:electric\\w*|power|gas|water|heating)', '(?:electric\\w*|power|gas|water|heating) (?:\\w+ ){0,3}(?:cut|turned|shut|switched) off',
+    '(?:run|ran|running) out of money', '(?:until|till|before) (?:pay ?day|i get paid)', 'ends meet', 'cost of living', 'benefits? (?:\\w+ ){0,3}(?:stopped|cut|claim|late|refused|delayed)', '(?:claim|apply|get|stopped|cut|lost|losing) (?:\\w+ ){0,3}(?:benefits?|welfare|allowance)', 'money (?:problems?|worries|troubles?|is tight|help)', 'live on nothing', 'help with money', 'need money', 'poverty',
+  ], 'debt|debts|bills|benefits|welfare|skint|broke|money|allowance|loan'],
+  safety: [[
+    `${WHO} (?:\\w+ ){0,3}(?:hit|hits|hitting|beat|beats|beating|hurt|hurts|hurting|punch\\w*|slap\\w*|kick|kicks|kicked|kicking|chok\\w*|strangl\\w*|push|pushes|pushed|pushing|shov\\w*|threw|throws|threaten\\w*|attack\\w*|grab\\w*|abus\\w*|rape[ds]?|touch(?:es|ed|ing)|stalk\\w*|follow(?:s|ing|ed)|control(?:s|ling)?|scares?|scaring|kill|locks?|locked) ${ME}\\b(?! (?:out|at |in (?:a|the) game|on (?:insta|face|twit)))`,
+    `(?:been|being|was|got|get) (?:hit|beaten|hurt|abused|raped|assaulted|attacked|stalked|threatened|bullied)`, '(?:scared|afraid|frightened|terrified) (?:\\w+ ){0,2}(?:of (?:my|him|her|them|someone|the man|what (?:he|she|they))|to go (?:back )?home|at home|for my life|he|she|they)',
+    '(?:feel|im|am|are|were) (?:\\w+ )?(?:unsafe|not safe|in danger)', '(?:dont|not|never) (?:\\w+ )?(?:feel|feeling|be) safe', '(?:not|isnt) safe (?:\\w+ )?(?:home|here|house)', '(?:domestic|family|sexual) (?:violence|abuse|assault)', `${WHO} (?:\\w+ ){0,2}(?:violent|abusive|aggressive|dangerous)`, 'abusive (?:relationship|partner|husband|home|marriage)', 'violent (?:relationship|partner|husband|home|marriage)',
+    'forced (?:\\w+ )?(?:marriage|to marry|marry)', '(?:wont|doesnt|never|dont) let me (?:leave|go|see|have|work|use|out|talk)', 'takes? (?:all )?my (?:money|phone|passport)', '(?:leave|escape|get away from) (?:my |him|her|an? )(?:husband|wife|partner|boyfriend|girlfriend|abus\\w+|violent)?', '(?:protection|restraining) order', '(?:someone|man|he|ex) (?:\\w+ ){0,2}(?:is |keeps )?(?:following|stalking|watching) me', 'womens? refuge',
+  ], 'violence|abuse|abused|unsafe|refuge|rape|raped|assault|assaulted|stalker|stalking|trafficking|bullied|bullying'],
+  health: [[
+    '(?:need|see|find|get|want|afford|a|for|no) (?:\\w+ )?(?:doctors?|dentists?|nurse|midwife|gp|hospital|clinic|medicines?|medication|prescription|therapist|counsell?or)', '(?:tooth|teeth|toothache|stomach|chest|back|head|leg|arm|foot|throat|ear) (?:\\w+ ){0,3}(?:hurts?|hurting|pain|ache|aches|aching|killing|bleeding|infected|swollen)', '(?:toothache|chest pains?|panic attacks?)',
+    '(?:im|feel|feeling|been|is|are|were|so|very|really|got|getting) (?:\\w+ )?(?:ill|sick|unwell|poorly|injured|depressed|lonely|suicidal|hopeless|worthless|empty inside)\\b(?! of)', '(?:fever|temperature|vomiting|throwing up|rash|bleeding|infection|cancer|diabetes|asthma)', '(?:in|terrible|bad|awful|lot of|so much|severe) pain', 'suicid\\w*', '(?:kill|hurt|harm|harming|cut|cutting) myself', 'want to die', '(?:end|ending) (?:my life|it all)', 'dont want to (?:live|be here)',
+    '(?:nobody|no one|someone|somebody|anyone|noone) (?:\\w+ )?to talk to', '(?:nobody|no one|no friends) (?:\\w+ ){0,3}(?:cares?|understands?|left)', 'have no friends', '(?:im|feel|feeling|so|all|always) (?:\\w+ )?alone', 'mental health', 'nervous breakdown', '(?:addicted|addiction|overdose|withdrawal)', '(?:stop|too much|quit) (?:drinking|drink|alcohol|drugs|gambling|using)', '(?:run|ran|running) out of (?:\\w+ )?(?:medicine|medication|tablets|insulin|pills)', 'broke (?:my|his|her) (?:arm|leg|wrist|ankle|foot|hand|hip)', 'cant (?:cope|go on)',
+  ], 'doctor|doctors|dentist|hospital|clinic|medicine|medication|ill|sick|fever|pain|lonely|loneliness|depressed|depression|helpline|addiction|vaccine|contraception|nurse|toothache'],
+  legal: [[
+    '(?:need|find|get|afford|free|see|want|a) (?:\\w+ )?(?:lawyers?|solicitors?|attorneys?|legal \\w+)', '(?:court|legal) (?:\\w+ )?(?:letter|date|papers|case|hearing|order|summons|notice)', '(?:go|going|gone|taken|taking|take|appear|been|letter|summons) (?:\\w+ ){0,2}(?:to|in|at|from|from the) (?:the )?court', 'summons', '(?:being|been|getting|is|are) su(?:ed|ing)', '(?:sued|suing) me', '(?:was|been|got|being|get) (?:arrested|charged)', 'arrested', '(?:in|to|from|of) (?:jail|prison)',
+    '(?:know|are|what|my) (?:\\w+ )?(?:legal )?rights', 'legal (?:aid|help|advice|problem)', 'police (?:\\w+ ){0,2}(?:want|took|came|charged|stopped|questioned|interview)',
+  ], 'lawyer|lawyers|solicitor|legal|attorney|lawsuit'],
+  work: [[
+    '(?:lost|losing|lose) (?:my |his |her |our |the |a )?(?:job|jobs|work)\\b', '(?:need|find|get|finding|getting|want|looking for|look for|any|no|without|apply for|out of) (?:\\w+ ){0,2}(?:work|job|jobs|employment)\\b', 'laid off', '(?:got|was|been|get|being|were|am|im) (?:\\w+ )?(?:fired|sacked|made redundant|let go|dismissed)', '(?:fired|sacked) me', 'redundan\\w*', '(?:im|been|were|am) (?:\\w+ )?unemployed',
+    '(?:boss|employer|work|company|they|manager|job|agency|he|she) (?:\\w+ ){0,3}(?:not|hasnt|havent|wont|didnt|doesnt|dont|isnt|refus\\w*|never|stopped|late) (?:\\w+ ){0,2}(?:pay|paid|paying)\\b', '(?:unpaid|stolen|owed|minimum|my|missing|steal\\w*) (?:wages?|salary|overtime)', '(?:not|havent|hasnt|didnt|never) (?:\\w+ ){0,2}(?:been paid|got paid|get paid|paid me)', 'underpaid', 'unfair dismissal', '(?:hours|shifts) (?:\\w+ ){0,2}cut', '(?:hurt|injured|accident) at work', 'my boss',
+  ], 'job|jobs|unemployed|unemployment|wages|wage|employer|employment|salary|redundancy|sacked'],
+  family: [[
+    'pregnan\\w*', '(?:had|having|have|expecting) (?:\\w+ ){0,3}(?:baby|twins)', 'new ?born', 'new (?:baby|mum|mom|mother|dad|parent)', 'child (?:support|benefit|maintenance|care|protection)', 'childcare', 'custody', 'divorc\\w*', '(?:look after|looking after|care for|cope with|raising|bring up) (?:\\w+ )?(?:kids?|children|child|baby|grandchildren|grandkids)', '(?:nappies|diapers|baby (?:formula|milk|clothes|food|things)|pram|breastfeed\\w*)',
+    'single (?:mum|mom|mother|dad|father|parent)', '(?:take|took|taken|taking|see|seeing) (?:away )?my (?:kids?|children|child|son|daughter|baby)(?: away)?', 'baby (?:\\w+ ){0,3}(?:crying|sleep|born|due)', '(?:my|our) (?:son|daughter|child|kid|teenager) (?:\\w+ ){0,3}(?:missing|ran away|run away|in trouble|out of control|wont listen)',
+  ], 'baby|childcare|adoption|parenting|fostering|divorce|midwife'],
+  documents: [[
+    `(?:lost|lose|stole|stolen|steal|need|get|getting|renew|no|without|expired|replace|got|apply for|a new|have) (?:\\w+ ){0,3}${CARD}\\b`, `${CARD} (?:\\w+ ){0,3}(?:stolen|lost|expired|missing|ran out|runs out|burn\\w*|taken|out of date)`, 'birth certificate', '(?:marriage|death) certificate', '(?:lost|stole|stolen|took) (?:\\w+ )?(?:wallet|purse|handbag)', '(?:wallet|purse|handbag|bag) (?:\\w+ ){0,3}(?:stolen|lost|gone)', 'prove who i am', 'register (?:\\w+ ){0,2}(?:birth|baby|marriage)', 'undocumented',
+  ], 'passport|papers|identity|documents'],
+  disability: [[
+    'disab(?:led|ility|ilities)', 'wheelchair', '(?:im|my|a|a full time) carer', '(?:caring|care) for (?:my|a) (?:disabled|sick|ill)', 'cant (?:walk|see|hear|move)\\b', '(?:im|is|going|gone|am) (?:\\w+ )?(?:blind|deaf|autistic)', 'special needs', `(?:${KIN}|has) (?:\\w+ ){0,3}(?:autism|autistic|down syndrome|cerebral palsy)`, '(?:cant|too (?:ill|sick)) (?:\\w+ ){0,3}work (?:any ?more|because|due)', 'too (?:ill|sick|unwell) to work',
+  ], 'carer|blind|deaf|autism'],
+  older: [[
+    `(?:${KIN}|he|she|im|who) (?:\\w+ ){0,4}(?:6[5-9]|[789]\\d|10\\d)\\b`, 'dementia', 'alzheimers?', '(?:elderly|old|ageing|aging|older) (?:people|person|parents?|mum|mom|mother|dad|father|neighbour|neighbor|relative|gran\\w*|man|lady|woman)', '(?:care|nursing|old peoples|retirement) home', '(?:aged|elderly|home) care', '(?:my|the|state|old age|get|claim|a|no) (?:\\w+ )?pension\\b', `${KIN} (?:\\w+ ){0,4}(?:falling|forgetting|forgets|falls)`, 'about to retire',
+  ], 'pension|pensioner|elderly|retirement'],
+  migration: [['(?:my|a|need|get|no|student|work|for|tourist) (?:\\w+ )?visa\\b', 'visa (?:\\w+ ){0,3}(?:expire\\w*|runs? out|ran out|refused|rejected|denied|cancel\\w*)', '(?:im|as|seek\\w*|claim|apply for|are|were) (?:\\w+ )?(?:refugees?|asylum)', 'deport\\w*', '(?:work|residence|residency) permit', '(?:get|apply for|become) (?:\\w+ )?citizen(?:ship)?', 'immigration (?:\\w+ )?(?:help|lawyer|office|papers|status)', 'new (?:in|to) (?:this|the) country', 'fled (?:\\w+ ){0,3}(?:war|country|home)'],
+    'visa|refugee|refugees|asylum|immigration|citizenship|migrant'],
+  disaster: [['(?:house|home|flat|street|we|town|village|everything|room|car) (?:\\w+ ){0,3}(?:flood\\w*|burn(?:t|ed)|burning|washed away|on fire|destroyed)', '(?:flood|fire|storm|cyclone|hurricane|earthquake|tornado) (?:\\w+ ){0,4}(?:my|our|took|destroyed|damaged|coming|near|warnings?|hit|in my)', '(?:lost|damaged|destroyed) (?:\\w+ ){0,4}(?:flood|fire|storm|cyclone|hurricane|earthquake)\\w*', 'evacuat\\w*'],
+    'flood|flooded|floods|cyclone|hurricane|earthquake|bushfire|wildfire|tornado|typhoon|tsunami|landslide'],
+  complaint: [[
+    '(?:been|was|got|being|think|get|were|im) (?:\\w+ ){0,3}(?:scammed|conned|tricked|cheated|ripped off|hacked|defrauded|blackmailed)', '(?:is|was|think|might be|maybe) (?:\\w+ ){0,2}(?:a )?scams?\\b', '(?:scammer|scammers|fraudsters?|identity theft|blackmail\\w*)', '(?:scam|scammed|fraud) (?:\\w+ ){0,4}(?:me|my|money|savings|bank|report)', '(?:report|fell for|victim) (?:\\w+ ){0,3}(?:scam|fraud)', '(?:stole|took|taken|stolen|emptied) (?:\\w+ ){0,3}(?:savings|money|bank|account|card details)',
+    '(?:money|savings|account|card) (?:\\w+ ){0,3}(?:gone|stolen|emptied|disappeared|hacked)', '(?:said|says|saying|pretend\\w*|claim\\w*) (?:\\w+ ){0,3}(?:bank|police|tax|government|microsoft)', '(?:gave|sent|given) (?:\\w+ ){0,4}(?:bank details|card number|my pin|money to (?:a stranger|someone))', '(?:make|file|report|a|to) (?:\\w+ )?compla(?:in|int)\\b', 'discriminat\\w*', '(?:treated|treat) (?:\\w+ )?(?:unfairly|badly|differently)', '(?:asking|asked|ask|wants?|paid?) (?:\\w+ ){0,3}bribes?', '(?:wont|refus\\w+) (?:\\w+ ){0,4}refund',
+  ], 'scam|scams|scammed|fraud|complaint|complain|discrimination|corruption|bribe|ombudsman'],
+  tax: [['tax(?:es)? (?:return|refund|office|bill|debt|number|help|form|back)', '(?:pay|paying|owe|file|do|my) (?:\\w+ )?tax(?:es)?'], 'tax|taxes'],
+  vote: [['(?:register|enrol|enroll|how|where|want|can i|am i|able|registered) (?:\\w+ ){0,3}(?:to )?vote', 'polling (?:station|place)'], 'vote|voting'],
+  learning: [[`(?:my|our) (?:\\w+ )?(?:kids?|children|child|son|daughter) (?:\\w+ ){0,5}(?:school|homework|nursery|exams?)`, 'school (?:fees|place|uniform|books|meals)', '(?:student|study|college|university) (?:loan|grant|fees|debt)', 'scholarships?', '(?:go|going|get|back) (?:\\w+ )?(?:to|into) (?:school|college|university|uni)', '(?:finish|left|leave) school', 'enrol\\w* (?:\\w+ ){0,3}(?:school|college|university)'],
+    'school|scholarship|university'],
+  business: [['(?:start|starting|open|opening|set up|setting up|register|run|running) (?:\\w+ ){0,3}(?:business|shop|company|stall|cafe)', 'self employed', 'my (?:\\w+ )?business', 'be my own boss'], 'business'],
+  death: [[
+    `(?:my|our|his|her) (?:\\w+ ){0,3}${KIN}(?: \\w+){0,3} (?:died|dead|dying|passed(?: away| on)?|killed|death)\\b`, `(?:died|death|loss|killed)(?: \\w+){0,2} (?:my|our) (?:\\w+ )?${KIN}`, `(?:lost|losing|miss|missing) (?:my|our) (?:\\w+ )?${KIN}\\b(?! (?:at|in|number|phone))`, '(?:someone|somebody|who|he|she|they)(?: \\w+){0,2} (?:died|passed away|has died|is dead)', 'passed away', '(?:pay|plan|arrange|organise|organize|afford|for|a|the) (?:\\w+ ){0,2}funeral', 'griev\\w*', 'bereave\\w*', '(?:im|now a|a|been) wido\\w+', 'miscarr\\w*', 'stillb\\w*', '(?:cope|coping|deal|dealing) with (?:\\w+ )?(?:death|grief|loss)',
+  ], 'funeral|grief|bereavement|widow|widower|cremation|died'],
+};
+/** A sentence about something else in LifeLink: to listen to, to read, to learn, or how the app works. */
+const ELSEWHERE = new RegExp('\\b(?:play|playing|listen|songs?|music|radio|films?|movies?|watch|games?|podcast|album|teach me|learn|learning|lessons?|courses?|quiz|recipes?|cook|cooking|news|headlines?|story|stories|poem|draw|drawing|paint|read about|book about|books|history of|in this app|this app|lifelink|passcode|text size|dark mode|dark theme|settings)\\b');
+/** "I cannot afford" says that money is short; what it is needed for says more. */
+const SHORT = /\b(?:no money|cant (?:afford|pay)|not enough money|struggl\w+ (?:to pay|for money)|(?:too|so) (?:poor|expensive)|poor)\b/;
+/** Not about a person, or not about the need. */
+const NOT_THAT = /\b(?:phone|battery|laptop|tablet|computer|car|plant|cat|dog|screen) (?:is |has |just |suddenly )*(?:dead|died|dying|broke)\b|\bbroke (?:my|the|his|her) (?:phone|screen|laptop|tablet|car|glasses)\b|\b(?:sick|tired) of (?:this|the|all|my|waiting)\b|\blost my (?:phone number|passcode|password|notes?|place|way)\b|\bfood for thought\b|\bdoctor who\b|\b(?:job|death) (?:of|star|metal)\b|\bbaby (?:names?|shark|yoda)\b/g;
+
+const RULES = NEEDS.map((need) => {
+  const [said, words] = SAID[need];
+  return { need, said: said.map((p) => new RegExp(`\\b(?:${p})`)), word: new RegExp(`\\b(?:${words})\\b`) };
+});
+
+/** Words worth mending when they are misspelt. Only long ones: short words are too easily something else. */
+const MEND = [...new Set(('homeless housing landlord eviction evicted tenant mortgage accommodation shelter hungry groceries starving benefits welfare electricity bailiff violence violent abused abusive assault scared frightened unsafe ' +
+  'doctor doctors dentist hospital medicine medication toothache depressed depression lonely suicide suicidal pregnant pregnancy lawyer solicitor arrested custody divorce unemployed employer redundant children childcare passport certificate documents identity ' +
+  'disabled disability wheelchair pension elderly dementia refugee asylum immigration citizenship flooded earthquake scammed scammer complaint discrimination funeral apartment stressed anxious anxiety sleeping husband boyfriend girlfriend partner').split(' '))];
+const KNOWN: Record<string, string> = {
+  hous: 'house', howse: 'house', appartment: 'apartment', mony: 'money', monny: 'money', monney: 'money', muney: 'money', fud: 'food', foood: 'food', wrk: 'work', jobb: 'job', rentt: 'rent', dept: 'debt', dets: 'debts', docter: 'doctor', docters: 'doctors',
+  hospitle: 'hospital', hosptial: 'hospital', medecine: 'medicine', nowere: 'nowhere', nowear: 'nowhere', somwhere: 'somewhere', somewere: 'somewhere', sleap: 'sleep', slepe: 'sleep', eatt: 'eat', wer: 'where', hlep: 'help', halp: 'help', pls: 'please', u: 'you', bf: 'boyfriend', gf: 'girlfriend', hubby: 'husband',
+  passaport: 'passport', pasport: 'passport', lisence: 'licence', papars: 'papers', lawer: 'lawyer', loyer: 'lawyer', funral: 'funeral', babby: 'baby', wich: 'which', pregnent: 'pregnant', kidz: 'kids', skool: 'school', tonite: 'tonight', tonigt: 'tonight', lonley: 'lonely', alown: 'alone', flatt: 'flat',
+};
+/** Whether one letter more, less, changed, or two swapped, makes the other word. */
+export function oneOff(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)) return true;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1);
+}
+export const mend = (word: string): string => {
+  const known = KNOWN[word];
+  if (known) return known;
+  if (word.length < 6 || MEND.includes(word)) return word;
+  return MEND.find((m) => m.length >= 6 && m[0] === word[0] && oneOff(word, m)) ?? word;
+};
+export const mendAll = (text: string): string => plainText(text).split(' ').map(mend).join(' ');
+
+/** The needs in a sentence, the clearest first. Empty when it is about something else. */
+export function needsOf(sentence: string): Need[] {
+  const text = mendAll(sentence).replace(NOT_THAT, ' ');
+  if (!text.trim()) return [];
+  const elsewhere = ELSEWHERE.test(text);
+  const found = RULES.map(({ need, said, word }) => {
+    const times = said.filter((p) => p.test(text)).length;
+    return { need, score: (times ? 3 + times : 0) + (!elsewhere && word.test(text) ? 2 : 0) + (need === 'money' && !elsewhere && SHORT.test(text) ? 2.5 : 0) };
+  }).filter((f) => f.score > 0).sort((a, b) => b.score - a.score || NEEDS.indexOf(a.need) - NEEDS.indexOf(b.need));
+  const top = found[0]?.score ?? 0;
+  return found.filter((f) => f.score >= top * 0.5).slice(0, 3).map((f) => f.need);
+}
