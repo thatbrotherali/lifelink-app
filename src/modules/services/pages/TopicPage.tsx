@@ -22,6 +22,7 @@ export default function TopicPage() {
       <div className="ll-stack">
         {(topic === 'safety' || topic === 'health') && <Banner tone="warn"><p>{t('services.danger')}</p><ButtonLink to="/safety">{t('services.sos')}</ButtonLink></Banner>}
         <PlaceBar where={where} guessed={guessed} />
+        <Banner tone="info"><p>{t('services.checking')}</p></Banner>
         {where && !where.region && regionsOf(where.country).length > 0 && <p>{t('services.region.more')}</p>}
         {p === 'failed' && <Banner tone="danger">{t('services.loadFailed')}</Banner>}
         {found && found.here.length === 0 && <p>{t('services.noneHere')}</p>}

@@ -18,6 +18,7 @@ export default function LawsPage() {
       <PageHeader title={t('services.laws')} intro={t('services.laws.intro')} back={{ to: '/services', label: t('services.name') }} />
       <div className="ll-stack ll-measure">
         <PlaceBar where={where} guessed={guessed} />
+        <Banner tone="info"><p>{t('services.checking')}</p></Banner>
         {where && !where.region && regionsOf(where.country).length > 0 && <p>{t('services.region.more')}</p>}
         {p === 'failed' && <Banner tone="danger">{t('services.loadFailed')}</Banner>}
         {p && p !== 'failed' && (

@@ -24,6 +24,7 @@ export default function FrontPage() {
       {status === 'ready' && (
         <div className="ll-stack">
           <PlaceBar where={where} guessed={guessed} />
+          <Banner tone="info"><p>{t('services.checking')}</p></Banner>
           {!where && <EmptyState icon={MapPinned} title={t('services.place.none')}><p>{t('services.place.why')}</p></EmptyState>}
           {where && <Emergency country={where.country} />}
           {mine.length > 0 && (

@@ -8,6 +8,7 @@ export const strings: StringTable = {
     'services.intro': 'Official services, aid and the law where you are.',
     'services.find': 'Help in {place}',
     'services.failed': 'That was not saved. Free some space on this device, then try again.',
+    'services.checking': 'This list is new and still being checked. If a number or link is wrong, look on the organisation’s own website.',
     'services.loadFailed': 'The list did not load. Check your connection, then open this page again.',
     'services.honest': 'LifeLink is not part of any government and none of these organisations has endorsed it. The list comes with the app, so nobody is told what you look at.',
 

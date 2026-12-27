@@ -39,7 +39,7 @@ Publishing (25 Dec 2026)
 - **Radio** (7 stations) and **films** (8) in Enjoy. All played in a real browser on 27 Dec 2026. No subtitles yet.
 - Health topic search waits for the MedlinePlus topic file.
 
-## Stage 4: Ask LifeLink, and Government and help (built 27 Dec 2026, not yet published)
+## Stage 4: Ask LifeLink, and Government and help (published 27 Dec 2026)
 - Ask LifeLink was tested with a stand-in AI only. Signing in to the real OpenRouter still has to be tried with a real account.
 - Government and help: lists for 18 countries (AU, NZ, GB, IE, US, CA, ZA, KE, NG, GH, IN, PH, JM, TT, FJ, PG, BR, MX), 274 services
   and 68 laws, and worldwide entries for all others. A person in each country should check them. Gaps are in the researchers' notes below.
