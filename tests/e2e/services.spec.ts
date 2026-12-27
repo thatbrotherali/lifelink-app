@@ -75,7 +75,7 @@ test('from Home to a real number in two taps', async ({ page }) => {
   await main(page).getByRole('link', { name: 'A place to live' }).click();
   await expect(main(page).getByRole('link', { name: /^Call / }).first()).toBeInViewport({ ratio: 1 });
   await page.goto('./#/');
-  await main(page).getByRole('link', { name: /Has something happened/ }).click();
+  await main(page).getByRole('link', { name: 'Something happened' }).click();
   await main(page).getByRole('link', { name: 'I lost my home' }).click();
   await expect(main(page).getByRole('link', { name: /^Call .*Homeless Hotline/ })).toBeInViewport({ ratio: 1 });
 });

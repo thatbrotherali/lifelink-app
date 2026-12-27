@@ -119,7 +119,7 @@ test('from a posted work to a CV that proves it, between two devices', async ({ 
   // Opening the link is all it takes. The passcode comes now, on the same page, with what it is for.
   await visit(amina, done);
   await expect(main(amina).getByRole('heading', { name: '2.5 hours, confirmed by Olu Organiser' })).toBeFocused();
-  await expect(main(amina).getByText('Added to your record')).toBeVisible();
+  await expect(main(amina).getByText('Waiting for your record')).toBeVisible();
   await expect(main(amina).getByText('What it did: 12 bags of rubbish are out')).toBeVisible();
   await calm(amina, 'finish');
   await main(amina).getByRole('link', { name: 'See my CV' }).click();

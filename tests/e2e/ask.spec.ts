@@ -49,8 +49,8 @@ test('without an AI: a whole question from the search bar finds the right place,
   await expect(page.locator('.shell__dock').getByText('Back to your question')).toHaveCount(0);
   await page.goto('./#/ask');
   await expect(page).toHaveURL(/#\/find$/);
-  await expect(main(page).getByText('My husband is hitting me')).toBeVisible();
-  await page.getByRole('button', { name: 'Forget this conversation' }).click();
+  // Nor is it still there when someone opens this page again.
+  await expect(page.getByLabel('What do you need?')).toBeVisible();
   await expect(main(page).getByText('My husband')).toHaveCount(0);
   expect(outside).toEqual([]);
 });
@@ -139,12 +139,16 @@ test('finds help while typing, in people’s own words, and says so when nothing
   await field.fill('he hits me');
   await expect(main(page).getByText('If this is an emergency, call now')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'Call 000' })).toHaveAttribute('href', 'tel:000');
-  await field.fill('purple elephants dancing');
+  await field.fill('I need purple elephants');
   await expect(main(page).getByRole('link', { name: 'A place to live' })).toBeVisible();
   await expect(main(page).getByRole('link', { name: /^Call / })).toHaveCount(0);
   await page.keyboard.press('Enter');
   await expect(main(page).getByText('Nothing here fits that.')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'Food', exact: true })).toBeVisible();
+  // Not about the member at all: what LifeLink has, not help they did not ask for.
+  await field.fill('purple elephants dancing');
+  await expect(main(page).getByText('This is what LifeLink has:')).toBeVisible();
+  await expect(main(page).getByRole('link', { name: /^Enjoy/ })).toBeVisible();
 });
 
 test('a question waits while the key is locked, and can go on without the AI', async ({ page }) => {
