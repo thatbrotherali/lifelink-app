@@ -232,7 +232,7 @@ export function useDocumentTitle(title: string) {
 /* ---- Rows ---- */
 
 type Area = 'people' | 'news' | 'enjoy' | 'learn' | 'health';
-export type Tint = Area | `${Area}-soft` | 'market';
+export type Tint = Area | `${Area}-soft` | 'market' | 'help' | 'works' | 'community' | 'help-soft' | 'works-soft';
 
 /** A row in a <ul className="ll-list">. Becomes a link with `to`, a button with `onClick`. */
 export function ListRow({
