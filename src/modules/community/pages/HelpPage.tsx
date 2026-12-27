@@ -9,7 +9,7 @@ export default function HelpPage() {
     <>
       <PageHeader title={t('community.help')} intro={t('community.help.body')} back={{ to: '/community', label: t('community.name') }} />
       <ul className="ll-choices ll-measure" data-large>
-        <Choice icon={Hammer} tint="works" title={t('community.help.see')} to="/works" />
+        <Choice icon={Hammer} tint="works-soft" title={t('community.help.see')} to="/works" />
         <Choice icon={Plus} tint="works-soft" title={t('community.help.post')} to="/works/new" />
       </ul>
     </>

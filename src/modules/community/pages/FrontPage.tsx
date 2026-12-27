@@ -25,7 +25,7 @@ export default function FrontPage() {
       <section className="ll-stack-s">
         <h2>{t('community.new')}</h2>
         <ul className="ll-choices">
-          {NEW_KINDS.map((k) => <Choice key={k} icon={ICONS[k]} tint="community" title={t(`community.kind.${k}`)} to={`/community/new/${k}`} />)}
+          {NEW_KINDS.map((k) => <Choice key={k} icon={ICONS[k]} tint="people-soft" title={t(`community.kind.${k}`)} to={`/community/new/${k}`} />)}
         </ul>
         <ul className="ll-list community-list"><ListRow icon={Hammer} tint="works-soft" title={t('community.works')} detail={t('community.works.detail')} to="/works" /></ul>
       </section>

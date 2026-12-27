@@ -55,7 +55,7 @@ export default function WorksPage() {
             <EmptyState icon={Hammer} title={t('works.none')}><p>{t('works.none.body')}</p></EmptyState>
             {empty && (
               <ul className="ll-choices works-first" data-large>
-                <Choice icon={Plus} tint="works" title={t('works.none.post')} to="/works/new" />
+                <Choice icon={Plus} tint="works-soft" title={t('works.none.post')} to="/works/new" />
                 <Choice icon={Link2} tint="works-soft" title={t('works.none.open')} to="/works/open" />
                 <Choice icon={ScrollText} tint="works-soft" title={t('works.none.example')} to={`/works/item/${EXAMPLE}`} />
               </ul>
