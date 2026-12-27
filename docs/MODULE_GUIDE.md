@@ -27,6 +27,7 @@ How to build a LifeLink module without touching the shell. `docs/SPEC.md` is bin
 | `HomeCard` | Only for something that cannot wait, such as an open alert. Stands above everything on Home |
 | `find` | Optional. Resolves to what "Find anything" can lead to. Loaded when Find opens; searched on the device only |
 | `tools` | Optional. What an AI may do here for the member, see `src/core/tools.ts`. Public things only; use `confirm` for sound or anything that contacts others |
+| `record` | Optional. What this module can say in My record: what is so now, the next step, what was achieved. Shown only to the member, after the passcode. See `src/core/record.ts` |
 | `Dock` | Optional. A one-line strip above the bottom bar on every page while something runs, such as music. Return `null` otherwise |
 | `strings` | `{ en: { '<id>.key': '…' } }` |
 | `stores` | `{ name: 'standard' \| 'private' }`. Declare every store you use |

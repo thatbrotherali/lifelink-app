@@ -215,3 +215,27 @@ A tab in People: official services, aid, laws and parliament, by country and sta
 - "Near you" asks OpenStreetMap's volunteers' server, after a yes, with a position rounded to about a kilometre.
 - Home says only that services are kept, never which: the name of a refuge can put someone at risk.
 - LifeLink is not part of any government and says so.
+
+## 18. The premise, and its parts (owner, 27 Dec 2026)
+Everyone in a country is represented, and reaches its knowledge and resources through LifeLink. Four parts carry this, side by side on Home:
+Local works, My record, Government and help, Community. Assumption to confirm: "citizen" means everyone who lives in a place; only voting
+would need legal citizenship. Safeguards:
+- Being verified never decides who gets help, SOS or learning.
+- A record belongs to the member. It is never a score, and no government, employer or organiser can look into it.
+- Local works do not replace paid jobs. Terms (paid, voluntary, expenses) and who carries the insurance are shown, or "Not stated".
+
+## 19. Local works (owner, 27 Dec 2026)
+- Works, answers and confirmations are **signed links** (`src/modules/works/signed.ts`): ECDSA P-256 with a key that cannot leave the device.
+  They travel by any messenger or as a code to scan, because there is no shared server yet. A changed link is refused.
+- `public/works/board.json` is the public board: the same signed works, added by hand by whoever runs LifeLink. Empty for now.
+- Members put themselves down; nobody is allocated by someone else. Only the organiser's device can confirm hours.
+- A signature proves which device signed, **not who the person is**. One person with two devices can confirm themselves. Community vouching
+  and official identity are the answer, and come after the shared server. Until then no Civic Credits are paid for these hours.
+- The key belongs to one device: a new device cannot confirm what the old one posted.
+- The link itself carries what the person typed, so contact details go only to those who get the link.
+
+## 20. My record (owner, 27 Dec 2026)
+- Four areas: health, learning, safety, work and community. Each has five questions, goals with steps, one next step, and what was done.
+- Encrypted with the passcode. Not on Home, not visible to the AI, not in Find.
+- Other modules add facts with `record` (MODULE_GUIDE). "2 of 3 in place" counts the member's own answers and is compared only with their own past.
+- The CV takes what the member wrote and what others confirmed. Health, safety and levels cannot go into it (tested). Print, PDF, or JSON Resume.

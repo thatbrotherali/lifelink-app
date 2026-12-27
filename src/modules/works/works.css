@@ -13,3 +13,6 @@
 .works-people li { display: grid; gap: var(--s1); padding-block-start: var(--s3); border-block-start: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 .works-confirm { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s2); }
 .works-confirm .ll-field { flex: 0 1 14rem; }
+.ll-page-header--band .works-actions .ll-button { background: transparent; color: var(--on-area); border-color: var(--on-area); }
+.ll-page-header--band .works-actions .ll-button--primary { background: var(--on-area); color: var(--area); }
+.ll-page-header--band .works-actions .ll-button:hover { text-decoration: underline; }

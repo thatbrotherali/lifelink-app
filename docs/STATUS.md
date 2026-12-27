@@ -50,3 +50,8 @@ Publishing (25 Dec 2026)
 - To check first: Healthdirect's number in Queensland (left out), both ombudsman numbers in Australia, New Zealand food help, food and cash help in Fiji and
   PNG, housing in NG, GH, PG and MX. USA.gov's phone line closes on 29 Dec 2026 and is not listed. "079" in Mexico was left out as unconfirmed.
 - Next: the same lists for more countries; a check of all links every month; Open Referral and 211 data where they are free.
+
+## Stage 5, first part: Local works and My record (branch stage-5, not published)
+- See SPEC sections 18 to 20. Tested between two separate browsers on one computer: post, open, put down, accept, confirm, record, CV.
+- Not tried on real phones or between real people. The board is empty: a first real organiser is needed.
+- Next: a shared server, then vouching and official identity, then one council or community partner.
