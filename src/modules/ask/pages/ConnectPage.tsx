@@ -118,7 +118,10 @@ function Device() {
   );
 }
 
-/** Subscriptions to ChatGPT, Claude or Gemini may not be used inside a web app like this one. So the question goes to them. */
+/**
+ * Subscriptions, December 2026: Anthropic does not allow them in other apps; OpenAI does for programs that run on the member's own
+ * computer, and on websites only for chosen partners (developers.openai.com, Sign in with ChatGPT). So the question goes to them.
+ */
 function OtherApp() {
   const t = useT();
   const [question, setQuestion] = useState('');

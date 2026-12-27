@@ -1,0 +1,158 @@
+{
+ "iso": "FJ",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "fiji-government",
+   "name": "Fiji Government",
+   "topics": [
+    "start"
+   ],
+   "about": "Official website with news, notices and the government directory.",
+   "url": "https://www.fiji.gov.fj/",
+   "phone": "+679 3301 806",
+   "kind": "government",
+   "seen": "https://www.fiji.gov.fj/"
+  },
+  {
+   "id": "health-fiji",
+   "name": "Ministry of Health",
+   "topics": [
+    "health"
+   ],
+   "about": "Public hospitals, health centres and health advice.",
+   "url": "https://www.health.gov.fj/",
+   "kind": "government",
+   "seen": "https://www.health.gov.fj/"
+  },
+  {
+   "id": "housing-fiji",
+   "name": "Ministry of Housing and Community Development",
+   "topics": [
+    "housing"
+   ],
+   "about": "Government housing help.",
+   "url": "https://www.housing.gov.fj/",
+   "kind": "government",
+   "seen": "https://www.housing.gov.fj/"
+  },
+  {
+   "id": "legal-aid-fiji",
+   "name": "Legal Aid Commission",
+   "topics": [
+    "legal"
+   ],
+   "about": "Contact details for the national legal aid body.",
+   "url": "https://directory.digital.gov.fj/organisation?orgId=119",
+   "kind": "government",
+   "seen": "https://directory.digital.gov.fj/organisation?orgId=119"
+  },
+  {
+   "id": "fiji-womens-crisis-centre",
+   "name": "Fiji Women's Crisis Centre",
+   "topics": [
+    "safety"
+   ],
+   "about": "Domestic violence helpline and counselling.",
+   "url": "https://www.fijiwomen.com/",
+   "phone": "1560",
+   "kind": "charity",
+   "seen": "https://www.fijiwomen.com/"
+  },
+  {
+   "id": "child-helpline-fiji",
+   "name": "Child Helpline Fiji (MSP)",
+   "topics": [
+    "safety",
+    "family"
+   ],
+   "about": "Phone help for children, by Medical Services Pacific.",
+   "url": "https://www.msp.org.fj/blog/toll-free-crisis-helplines-in-fiji/",
+   "phone": "1325",
+   "kind": "charity",
+   "seen": "https://www.msp.org.fj/blog/toll-free-crisis-helplines-in-fiji/"
+  },
+  {
+   "id": "fhradc",
+   "name": "Human Rights and Anti-Discrimination Commission",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complaints about human rights and discrimination.",
+   "url": "https://www.fhradc.org.fj/contact-us/",
+   "phone": "330 8577",
+   "kind": "independent",
+   "seen": "https://www.fhradc.org.fj/contact-us/"
+  },
+  {
+   "id": "ebdm",
+   "name": "eBDM: births, deaths and marriages",
+   "topics": [
+    "documents"
+   ],
+   "about": "Birth, death and marriage records online.",
+   "url": "https://bdm.digital.gov.fj/",
+   "kind": "government",
+   "seen": "https://bdm.digital.gov.fj/"
+  },
+  {
+   "id": "employment-fiji",
+   "name": "Ministry of Employment, Productivity and Industrial Relations",
+   "topics": [
+    "work"
+   ],
+   "about": "Labour laws and workers' rights.",
+   "url": "https://www.employment.gov.fj/labourlaws.php",
+   "kind": "government",
+   "seen": "https://www.employment.gov.fj/labourlaws.php"
+  },
+  {
+   "id": "immigration-fiji",
+   "name": "Ministry of Immigration",
+   "topics": [
+    "migration",
+    "documents"
+   ],
+   "about": "Passports, visas and permits: contact details.",
+   "url": "https://www.immigration.gov.fj/contact-us",
+   "kind": "government",
+   "seen": "https://www.immigration.gov.fj/contact-us"
+  },
+  {
+   "id": "met-fiji",
+   "name": "Fiji Meteorological and Hydrological Services",
+   "topics": [
+    "disaster"
+   ],
+   "about": "Weather, cyclone and flood warnings: contact details.",
+   "url": "https://www.met.gov.fj/about-fiji-met/contact-us/",
+   "kind": "government",
+   "seen": "https://www.met.gov.fj/about-fiji-met/contact-us/"
+  },
+  {
+   "id": "elections-fiji",
+   "name": "Fijian Elections Office",
+   "topics": [
+    "vote"
+   ],
+   "about": "Voter and election information: contact details.",
+   "url": "https://www.feo.org.fj/feo-the-feo-contact-info-hq-and-online/",
+   "kind": "independent",
+   "seen": "https://www.feo.org.fj/feo-the-feo-contact-info-hq-and-online/"
+  }
+ ],
+ "laws": [
+  {
+   "name": "Laws of Fiji",
+   "about": "The official online collection of Fiji's laws.",
+   "url": "https://www.laws.gov.fj/#/",
+   "kind": "government"
+  },
+  {
+   "name": "PacLII: Fiji",
+   "about": "Free legislation and court decisions for Fiji.",
+   "url": "https://www.paclii.org/countries/fj.html",
+   "kind": "independent"
+  }
+ ]
+}

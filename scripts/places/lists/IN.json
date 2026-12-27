@@ -1,0 +1,179 @@
+{
+ "iso": "IN",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "myscheme",
+   "name": "myScheme",
+   "topics": [
+    "start",
+    "money"
+   ],
+   "about": "Find government schemes you may qualify for and how to apply.",
+   "url": "https://www.myscheme.gov.in/",
+   "phone": "(011) 24303714",
+   "kind": "government",
+   "seen": "https://www.myscheme.gov.in/"
+  },
+  {
+   "id": "nfsa",
+   "name": "National Food Security Portal",
+   "topics": [
+    "food"
+   ],
+   "about": "Ration cards, food entitlements, fair price shops and complaints.",
+   "url": "https://nfsa.gov.in/",
+   "kind": "government",
+   "seen": "https://nfsa.gov.in/"
+  },
+  {
+   "id": "pm-jay",
+   "name": "Ayushman Bharat PM-JAY",
+   "topics": [
+    "health"
+   ],
+   "about": "Government health cover for hospital care for poor families.",
+   "url": "https://nha.gov.in/PM-JAY",
+   "kind": "government",
+   "seen": "https://nha.gov.in/PM-JAY"
+  },
+  {
+   "id": "tele-manas",
+   "name": "Tele MANAS",
+   "topics": [
+    "health"
+   ],
+   "about": "National mental health helpline service of the Ministry of Health.",
+   "url": "https://telemanas.mohfw.gov.in/",
+   "kind": "government",
+   "seen": "https://telemanas.mohfw.gov.in/"
+  },
+  {
+   "id": "nalsa",
+   "name": "National Legal Services Authority (NALSA)",
+   "topics": [
+    "legal"
+   ],
+   "about": "Free legal aid, mediation, Lok Adalats and victim compensation.",
+   "url": "https://nalsa.gov.in/",
+   "phone": "15100",
+   "kind": "government",
+   "seen": "https://nalsa.gov.in/"
+  },
+  {
+   "id": "ncw-helpline",
+   "name": "National Commission for Women helpline",
+   "topics": [
+    "safety"
+   ],
+   "about": "Helpline for women, open 24 hours every day.",
+   "url": "https://www.ncw.gov.in/other-useful-helplines",
+   "phone": "14490",
+   "kind": "government",
+   "seen": "https://www.ncw.gov.in/other-useful-helplines"
+  },
+  {
+   "id": "women-helpline-181",
+   "name": "Women Helpline 181",
+   "topics": [
+    "safety"
+   ],
+   "about": "Help for women facing violence, at home or in public.",
+   "url": "https://wcd.gov.in/women/help",
+   "phone": "181",
+   "kind": "government",
+   "seen": "https://wcd.gov.in/women/help"
+  },
+  {
+   "id": "childline-1098",
+   "name": "National Child Helpline 1098",
+   "topics": [
+    "safety",
+    "family"
+   ],
+   "about": "Phone help for children in need or in danger.",
+   "url": "https://www.ncw.gov.in/other-useful-helplines",
+   "phone": "1098",
+   "kind": "government",
+   "seen": "https://www.ncw.gov.in/other-useful-helplines"
+  },
+  {
+   "id": "e-shram",
+   "name": "e-Shram",
+   "topics": [
+    "work",
+    "money"
+   ],
+   "about": "Social security schemes for workers in the unorganised sector.",
+   "url": "https://eshram.gov.in/Schemes",
+   "kind": "government",
+   "seen": "https://eshram.gov.in/Schemes"
+  },
+  {
+   "id": "depwd",
+   "name": "Department of Empowerment of Persons with Disabilities",
+   "topics": [
+    "disability"
+   ],
+   "about": "National department for disability, with a list of helplines.",
+   "url": "https://depwd.gov.in/en/others-helplines/",
+   "kind": "government",
+   "seen": "https://depwd.gov.in/en/others-helplines/"
+  },
+  {
+   "id": "cpgrams",
+   "name": "CPGRAMS public grievance portal",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complain to any central ministry or state government and track the answer.",
+   "url": "https://pgportal.gov.in/",
+   "kind": "government",
+   "seen": "https://pgportal.gov.in/"
+  },
+  {
+   "id": "nhrc-india",
+   "name": "National Human Rights Commission",
+   "topics": [
+    "complaint"
+   ],
+   "about": "File a human rights complaint online and follow its progress.",
+   "url": "https://nhrc.nic.in/",
+   "phone": "14433",
+   "kind": "independent",
+   "seen": "https://nhrc.nic.in/"
+  },
+  {
+   "id": "consumer-helpline",
+   "name": "National Consumer Helpline",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complaints about goods and services. Open 8AM to 8PM.",
+   "url": "https://consumerhelpline.gov.in/",
+   "phone": "1915",
+   "kind": "government",
+   "seen": "https://consumerhelpline.gov.in/"
+  },
+  {
+   "id": "uidai",
+   "name": "UIDAI (Aadhaar)",
+   "topics": [
+    "documents"
+   ],
+   "about": "Aadhaar identity number: enrol, update and get help.",
+   "url": "https://uidai.gov.in/",
+   "phone": "1947",
+   "kind": "government",
+   "seen": "https://uidai.gov.in/"
+  }
+ ],
+ "laws": [
+  {
+   "name": "India Code",
+   "about": "The official database of Acts. It is moving to indiacode.gov.in.",
+   "url": "https://www.indiacode.nic.in/",
+   "kind": "government"
+  }
+ ]
+}

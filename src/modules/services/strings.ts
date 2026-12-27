@@ -85,7 +85,7 @@ export const strings: StringTable = {
 
     'services.near': 'Near you',
     'services.near.row': 'Offices, clinics, police, libraries and community centres',
-    'services.near.intro': 'Public places within about 10 km, from the map that volunteers around the world make together.',
+    'services.near.intro': 'Public places around you, from the map that volunteers around the world make together.',
     'services.near.go': 'Look around me',
     'services.near.again': 'Look again',
     'services.near.ask': 'Ask the map?',

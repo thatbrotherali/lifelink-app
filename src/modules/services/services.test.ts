@@ -70,7 +70,7 @@ describe('the lists', () => {
 
 describe('near you', () => {
   it('asks for a rough place only', () => {
-    expect(question(-27.469771, 153.025124)).toContain('(around:10000,-27.47,153.03)');
+    expect(question(-27.469771, 153.025124, 10_000)).toContain('(around:10000,-27.47,153.03)');
   });
   it('sorts by distance, names the kind, and refuses odd links', () => {
     const list = readPlaces({ elements: [

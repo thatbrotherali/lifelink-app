@@ -1,0 +1,108 @@
+{
+ "iso": "GH",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "ghana-gov",
+   "name": "Ghana.GOV",
+   "topics": [
+    "start"
+   ],
+   "about": "The government's website for public services and information.",
+   "url": "https://www.ghana.gov.gh/",
+   "kind": "government",
+   "seen": "https://www.ghana.gov.gh/"
+  },
+  {
+   "id": "leap",
+   "name": "LEAP cash grants",
+   "topics": [
+    "money",
+    "older",
+    "disability"
+   ],
+   "about": "Livelihood Empowerment Against Poverty: cash grants for very poor households.",
+   "url": "https://leap.mogcsp.gov.gh/contact-us/",
+   "phone": "0800 800 800",
+   "kind": "government",
+   "seen": "https://leap.mogcsp.gov.gh/contact-us/"
+  },
+  {
+   "id": "nhis-ghana",
+   "name": "National Health Insurance Scheme (NHIS)",
+   "topics": [
+    "health"
+   ],
+   "about": "Public health insurance: joining, renewing and complaints.",
+   "url": "https://www.nhis.gov.gh/contact",
+   "kind": "government",
+   "seen": "https://www.nhis.gov.gh/contact"
+  },
+  {
+   "id": "legal-aid-commission-ghana",
+   "name": "Legal Aid Commission",
+   "topics": [
+    "legal"
+   ],
+   "about": "Legal help for people who cannot afford a lawyer.",
+   "url": "https://www.lac.gov.gh/",
+   "phone": "0302 975 749",
+   "kind": "government",
+   "seen": "https://www.lac.gov.gh/"
+  },
+  {
+   "id": "dovvsu",
+   "name": "Police Domestic Violence and Victim Support Unit (DOVVSU)",
+   "topics": [
+    "safety",
+    "family"
+   ],
+   "about": "Police unit for domestic violence, abuse and child protection cases.",
+   "url": "https://police.gov.gh/en/index.php/domestic-violence-victims-support-unit-dovvsu/",
+   "kind": "government",
+   "seen": "https://police.gov.gh/en/index.php/domestic-violence-victims-support-unit-dovvsu/"
+  },
+  {
+   "id": "chraj",
+   "name": "Commission on Human Rights and Administrative Justice (CHRAJ)",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complaints about human rights, unfair public offices and corruption.",
+   "url": "https://chraj.gov.gh/faqs/",
+   "phone": "0800-330-330",
+   "kind": "independent",
+   "seen": "https://chraj.gov.gh/faqs/"
+  },
+  {
+   "id": "births-deaths-registry",
+   "name": "Births and Deaths Registry",
+   "topics": [
+    "documents"
+   ],
+   "about": "Register a birth or death and get certificates.",
+   "url": "https://bdr.gov.gh/about/",
+   "kind": "government",
+   "seen": "https://bdr.gov.gh/about/"
+  },
+  {
+   "id": "ghana-card",
+   "name": "National Identification Authority",
+   "topics": [
+    "documents"
+   ],
+   "about": "The Ghana Card: common questions and answers.",
+   "url": "https://nia.gov.gh/faqs/",
+   "kind": "government",
+   "seen": "https://nia.gov.gh/faqs/"
+  }
+ ],
+ "laws": [
+  {
+   "name": "GhaLII",
+   "about": "Ghana's laws and court decisions, free to all.",
+   "url": "https://ghalii.org/",
+   "kind": "independent"
+  }
+ ]
+}

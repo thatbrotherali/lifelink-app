@@ -22,7 +22,7 @@ export const distance = (a: [number, number], b: [number, number]): number => {
   return 12_742_000 * Math.asin(Math.sqrt(h));
 };
 const rough = (n: number) => (Math.round(n * 100) / 100).toFixed(2);
-export const question = (latitude: number, longitude: number, metres = 10_000) => {
+export const question = (latitude: number, longitude: number, metres: number) => {
   const around = `(around:${metres},${rough(latitude)},${rough(longitude)})`;
   return `[out:json][timeout:20];(nwr[amenity~"^(townhall|social_facility|community_centre|hospital|clinic|police|courthouse|library|post_office)$"][name]${around};nwr[office=government][name]${around};);out center tags 300;`;
 };
@@ -44,9 +44,21 @@ export function readPlaces(data: { elements?: Element[] }, from: [number, number
   const seen = new Set<string>();
   return list.sort((a, b) => a.metres - b.metres).filter((p) => !seen.has(`${p.kind}${p.name}`) && seen.add(`${p.kind}${p.name}`));
 }
+/** Close by first: in a city, one wide question would be cut off before the nearest places. Wider only when little was found. */
+const CIRCLES = [2_500, 10_000, 40_000];
+const ENOUGH = 12;
 export async function findNear(latitude: number, longitude: number): Promise<NearPlace[]> {
-  const stop = AbortSignal.timeout(30_000);
-  const r = await fetch(sources.near.ask, { method: 'POST', body: new URLSearchParams({ data: question(latitude, longitude) }), signal: stop, referrerPolicy: 'strict-origin' });
-  if (!r.ok) throw new Error(`The map answered ${r.status}`);
-  return readPlaces((await r.json()) as { elements?: Element[] }, [latitude, longitude]);
+  let found: NearPlace[] = [];
+  for (const metres of CIRCLES) {
+    const r = await fetch(sources.near.ask, {
+      method: 'POST', body: new URLSearchParams({ data: question(latitude, longitude, metres) }), signal: AbortSignal.timeout(30_000), referrerPolicy: 'strict-origin',
+    });
+    if (!r.ok) {
+      if (found.length) return found;
+      throw new Error(`The map answered ${r.status}`);
+    }
+    found = readPlaces((await r.json()) as { elements?: Element[] }, [latitude, longitude]);
+    if (found.length >= ENOUGH) break;
+  }
+  return found;
 }

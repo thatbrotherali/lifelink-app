@@ -1,0 +1,149 @@
+{
+ "iso": "KE",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "ecitizen",
+   "name": "eCitizen",
+   "topics": [
+    "start",
+    "documents",
+    "business"
+   ],
+   "about": "One account for national government services online, with a help desk.",
+   "url": "https://support.ecitizen.go.ke/contact",
+   "phone": "0800 221 000",
+   "kind": "government",
+   "seen": "https://support.ecitizen.go.ke/contact"
+  },
+  {
+   "id": "inua-jamii",
+   "name": "Inua Jamii Call Centre",
+   "topics": [
+    "money",
+    "older",
+    "disability"
+   ],
+   "about": "Questions and complaints about Inua Jamii cash transfers.",
+   "url": "https://www.socialprotection.go.ke/sevices-1533",
+   "phone": "1533",
+   "kind": "government",
+   "seen": "https://www.socialprotection.go.ke/sevices-1533"
+  },
+  {
+   "id": "social-health-authority",
+   "name": "Social Health Authority (SHA)",
+   "topics": [
+    "health"
+   ],
+   "about": "Public health cover through accredited health facilities.",
+   "url": "https://sha.go.ke/",
+   "phone": "0800 720 601",
+   "kind": "government",
+   "seen": "https://sha.go.ke/"
+  },
+  {
+   "id": "boma-yangu",
+   "name": "Boma Yangu",
+   "topics": [
+    "housing"
+   ],
+   "about": "The government's affordable housing programme.",
+   "url": "https://www.bomayangu.go.ke/contacts",
+   "kind": "government",
+   "seen": "https://www.bomayangu.go.ke/contacts"
+  },
+  {
+   "id": "national-legal-aid-service",
+   "name": "National Legal Aid Service",
+   "topics": [
+    "legal"
+   ],
+   "about": "Free legal help for people who cannot afford it, with regional offices.",
+   "url": "https://nlas.go.ke/contact-us",
+   "phone": "0800720640",
+   "kind": "government",
+   "seen": "https://nlas.go.ke/contact-us"
+  },
+  {
+   "id": "gbv-helpline-1195",
+   "name": "National GBV Helpline 1195",
+   "topics": [
+    "safety"
+   ],
+   "about": "Counselling and referral to medical care, shelter and legal aid. Open 24 hours.",
+   "url": "https://migecah.go.ke/gbv-prevention-and-response",
+   "phone": "1195",
+   "kind": "government",
+   "seen": "https://migecah.go.ke/gbv-prevention-and-response"
+  },
+  {
+   "id": "child-helpline-116",
+   "name": "Child Helpline 116",
+   "topics": [
+    "safety",
+    "family"
+   ],
+   "about": "Report child abuse or neglect, or ask for help for a child.",
+   "url": "https://www.socialprotection.go.ke/services-116",
+   "phone": "116",
+   "kind": "government",
+   "seen": "https://www.socialprotection.go.ke/services-116"
+  },
+  {
+   "id": "ombudsman-kenya",
+   "name": "Commission on Administrative Justice (Ombudsman)",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complaints about unfair treatment or delay by public offices.",
+   "url": "https://www.ombudsman.go.ke/contact-us",
+   "phone": "0800 221 349",
+   "kind": "independent",
+   "seen": "https://www.ombudsman.go.ke/contact-us"
+  },
+  {
+   "id": "knchr",
+   "name": "Kenya National Commission on Human Rights",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Report human rights violations and get advice.",
+   "url": "https://www.knchr.org/Contact-Us",
+   "phone": "+254-020-3969000",
+   "phoneFor": "Head office",
+   "kind": "independent",
+   "seen": "https://www.knchr.org/Contact-Us"
+  },
+  {
+   "id": "refugee-services",
+   "name": "Department of Refugee Services",
+   "topics": [
+    "migration"
+   ],
+   "about": "Registration and services for refugees and people seeking asylum.",
+   "url": "https://refugee.go.ke/",
+   "kind": "government",
+   "seen": "https://refugee.go.ke/"
+  },
+  {
+   "id": "kenya-revenue-authority",
+   "name": "Kenya Revenue Authority",
+   "topics": [
+    "tax"
+   ],
+   "about": "Tax registration, returns and help for taxpayers.",
+   "url": "https://www.kra.go.ke/",
+   "kind": "government",
+   "seen": "https://www.kra.go.ke/"
+  }
+ ],
+ "laws": [
+  {
+   "name": "Kenya Law",
+   "about": "Laws of Kenya, court decisions, the Kenya Gazette and reports of Parliament.",
+   "url": "https://new.kenyalaw.org/",
+   "kind": "government"
+  }
+ ]
+}

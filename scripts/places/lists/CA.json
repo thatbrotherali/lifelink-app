@@ -1,0 +1,363 @@
+{
+ "iso": "CA",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "canada-ca",
+   "name": "Canada.ca",
+   "topics": [
+    "start"
+   ],
+   "about": "All Government of Canada services, by topic.",
+   "url": "https://www.canada.ca/en/services.html",
+   "phone": "1-800-622-6232",
+   "phoneFor": "1 800 O-Canada, general information",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/contact/contact-1-800-o-canada.html"
+  },
+  {
+   "id": "211-canada",
+   "name": "211 Canada",
+   "topics": [
+    "housing",
+    "food",
+    "money"
+   ],
+   "about": "Free referrals to food, housing and other help near you.",
+   "url": "https://211.ca/",
+   "phone": "2-1-1",
+   "kind": "charity",
+   "seen": "https://211.ca/"
+  },
+  {
+   "id": "food-banks-canada",
+   "name": "Food Banks Canada",
+   "topics": [
+    "food"
+   ],
+   "about": "Type your location to find a food bank.",
+   "url": "https://foodbankscanada.ca/find-a-food-bank/",
+   "kind": "charity",
+   "seen": "https://foodbankscanada.ca/find-a-food-bank/"
+  },
+  {
+   "id": "canada-benefits",
+   "name": "Benefits",
+   "topics": [
+    "money"
+   ],
+   "about": "Federal payments for families, seniors and people out of work.",
+   "url": "https://www.canada.ca/en/services/benefits.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "ei",
+   "name": "Employment Insurance",
+   "topics": [
+    "money",
+    "work"
+   ],
+   "about": "Apply for regular benefits after losing a job.",
+   "url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/apply.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "child-benefit",
+   "name": "Canada Child Benefit",
+   "topics": [
+    "family",
+    "money"
+   ],
+   "about": "Monthly payment for families raising children.",
+   "url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "canada-debt",
+   "name": "Debt and borrowing",
+   "topics": [
+    "money"
+   ],
+   "about": "Managing debt, loans and credit reports.",
+   "url": "https://www.canada.ca/content/canadasite/en/services/finance/debt.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services/finance.html"
+  },
+  {
+   "id": "canada-housing",
+   "name": "Housing benefits",
+   "topics": [
+    "housing"
+   ],
+   "about": "Federal help with housing costs.",
+   "url": "https://www.canada.ca/en/services/benefits/housing.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "dental-plan",
+   "name": "Canadian Dental Care Plan",
+   "topics": [
+    "health"
+   ],
+   "about": "Help with the cost of dental care.",
+   "url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "988-canada",
+   "name": "988 Suicide Crisis Helpline",
+   "topics": [
+    "health"
+   ],
+   "about": "Call or text when you or someone else is thinking of suicide.",
+   "url": "https://www.chrc-ccdp.gc.ca/find-help/find-help-other-agencies-and-support-services/other-support-services",
+   "phone": "988",
+   "kind": "government",
+   "seen": "https://www.chrc-ccdp.gc.ca/find-help/find-help-other-agencies-and-support-services/other-support-services"
+  },
+  {
+   "id": "hope-for-wellness",
+   "name": "Hope for Wellness",
+   "topics": [
+    "health"
+   ],
+   "about": "Help line for First Nations, Inuit and Metis people.",
+   "url": "https://www.hopeforwellness.ca/",
+   "phone": "1-855-242-3310",
+   "kind": "government",
+   "seen": "https://www.chrc-ccdp.gc.ca/find-help/find-help-other-agencies-and-support-services/other-support-services"
+  },
+  {
+   "id": "legal-aid-canada",
+   "name": "Legal aid plans",
+   "topics": [
+    "legal"
+   ],
+   "about": "About legal aid, which each province and territory runs.",
+   "url": "https://www.justice.gc.ca/eng/fund-fina/gov-gouv/aid-aide.html",
+   "kind": "government",
+   "seen": "https://www.justice.gc.ca/eng/fund-fina/gov-gouv/aid-aide.html"
+  },
+  {
+   "id": "family-violence-canada",
+   "name": "Family violence resources",
+   "topics": [
+    "safety"
+   ],
+   "about": "Find crisis lines and services in your area.",
+   "url": "https://www.canada.ca/en/public-health/services/health-promotion/stop-family-violence/services.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/public-health/services/health-promotion/stop-family-violence/services.html"
+  },
+  {
+   "id": "canada-disability",
+   "name": "Disability benefits",
+   "topics": [
+    "disability"
+   ],
+   "about": "Federal payments and savings for people with disabilities.",
+   "url": "https://www.canada.ca/en/services/benefits/disability.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "old-age-security",
+   "name": "Old Age Security",
+   "topics": [
+    "older"
+   ],
+   "about": "Payments for people 65 and over.",
+   "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "human-rights-canada",
+   "name": "Human rights agencies in Canada",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Find the provincial or territorial agency for a discrimination complaint.",
+   "url": "https://www.chrc-ccdp.gc.ca/find-help/find-help-other-agencies-and-support-services/other-human-rights-agencies",
+   "kind": "government",
+   "seen": "https://www.chrc-ccdp.gc.ca/find-help/find-help-other-agencies-and-support-services/other-support-services"
+  },
+  {
+   "id": "consumer-canada",
+   "name": "Consumer affairs",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Consumer protection and how to resolve a complaint.",
+   "url": "https://www.canada.ca/content/canadasite/en/services/finance/consumer-affairs.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services/finance.html"
+  },
+  {
+   "id": "canada-passports",
+   "name": "Canadian passports",
+   "topics": [
+    "documents"
+   ],
+   "about": "Apply for a new adult passport.",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/new-adult-passport.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "canada-life-events",
+   "name": "Life events and birth certificates",
+   "topics": [
+    "documents",
+    "family"
+   ],
+   "about": "Links to the provincial offices that issue birth certificates.",
+   "url": "https://www.canada.ca/en/services/life-events.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "canada-immigration",
+   "name": "Immigration and citizenship",
+   "topics": [
+    "migration"
+   ],
+   "about": "Visas, permanent residence, refugees and citizenship.",
+   "url": "https://www.canada.ca/en/services/immigration-citizenship.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "canada-taxes",
+   "name": "Taxes",
+   "topics": [
+    "tax"
+   ],
+   "about": "Income tax, credits and refunds.",
+   "url": "https://www.canada.ca/en/services/taxes.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services.html"
+  },
+  {
+   "id": "canada-emergencies",
+   "name": "Emergencies",
+   "topics": [
+    "disaster"
+   ],
+   "about": "How to prepare for and get through an emergency.",
+   "url": "https://www.canada.ca/content/canadasite/en/services/policing/emergencies.html",
+   "kind": "government",
+   "seen": "https://www.canada.ca/en/services/policing.html"
+  }
+ ],
+ "laws": [
+  {
+   "name": "Justice Laws Website",
+   "about": "Federal Acts, regulations and the Constitution.",
+   "url": "https://laws-lois.justice.gc.ca/eng/",
+   "kind": "government"
+  },
+  {
+   "name": "CanLII",
+   "about": "Free federal and provincial laws, court and tribunal decisions.",
+   "url": "https://www.canlii.org/en/",
+   "kind": "independent"
+  },
+  {
+   "name": "Alberta King's Printer",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.alberta.ca/alberta-kings-printer.aspx",
+   "region": "CA-AB",
+   "kind": "government"
+  },
+  {
+   "name": "BC Laws",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.bclaws.gov.bc.ca/",
+   "region": "CA-BC",
+   "kind": "government"
+  },
+  {
+   "name": "Manitoba Laws",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://web2.gov.mb.ca/laws/index.php",
+   "region": "CA-MB",
+   "kind": "government"
+  },
+  {
+   "name": "New Brunswick Acts and Regulations",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www2.gnb.ca/content/gnb/en/departments/public-safety/attorney-general/content/acts_regulations.html",
+   "region": "CA-NB",
+   "kind": "government"
+  },
+  {
+   "name": "Newfoundland and Labrador statutes",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.assembly.nl.ca/legislation/default.htm",
+   "region": "CA-NL",
+   "kind": "government"
+  },
+  {
+   "name": "Nova Scotia bills and statutes",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://nslegislature.ca/legislative-business/bills-statutes",
+   "region": "CA-NS",
+   "kind": "government"
+  },
+  {
+   "name": "Northwest Territories legislation",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.justice.gov.nt.ca/en/legislation/",
+   "region": "CA-NT",
+   "kind": "government"
+  },
+  {
+   "name": "Nunavut legislation",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.nunavutlegislation.ca/",
+   "region": "CA-NU",
+   "kind": "government"
+  },
+  {
+   "name": "Ontario e-Laws",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.ontario.ca/laws",
+   "region": "CA-ON",
+   "kind": "government"
+  },
+  {
+   "name": "Prince Edward Island legislation",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.princeedwardisland.ca/en/legislation/all/all/a",
+   "region": "CA-PE",
+   "kind": "government"
+  },
+  {
+   "name": "LegisQuebec",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://www.legisquebec.gouv.qc.ca/en/",
+   "region": "CA-QC",
+   "kind": "government"
+  },
+  {
+   "name": "Saskatchewan Freelaw",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://publications.saskatchewan.ca/#/freelaw",
+   "region": "CA-SK",
+   "kind": "government"
+  },
+  {
+   "name": "Yukon legislation",
+   "about": "Official source for the statutes of this province or territory.",
+   "url": "https://laws.yukon.ca/",
+   "region": "CA-YT",
+   "kind": "government"
+  }
+ ]
+}

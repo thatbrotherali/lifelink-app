@@ -1,0 +1,195 @@
+{
+ "iso": "ZA",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "south-african-government",
+   "name": "South African Government",
+   "topics": [
+    "start",
+    "learning",
+    "business"
+   ],
+   "about": "Official website: how to apply for grants, documents, student aid and more.",
+   "url": "https://www.gov.za/",
+   "kind": "government",
+   "seen": "https://www.gov.za/"
+  },
+  {
+   "id": "sassa",
+   "name": "South African Social Security Agency (SASSA)",
+   "topics": [
+    "money",
+    "older",
+    "disability"
+   ],
+   "about": "Social grants for children, older people and people with disabilities.",
+   "url": "https://www.gov.za/about-government/contact-directory/soe/south-african-social-security-agency-sassa",
+   "phone": "0800601011",
+   "phoneFor": "Grant and fraud hotline",
+   "kind": "government",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "uif",
+   "name": "Unemployment Insurance Fund (UIF)",
+   "topics": [
+    "money",
+    "work"
+   ],
+   "about": "Payments for insured workers who lose their job, fall ill or have a baby.",
+   "url": "https://www.gov.za/services/services-residents/world-work/uif",
+   "kind": "government",
+   "seen": "https://www.gov.za/"
+  },
+  {
+   "id": "mental-health-line",
+   "name": "Mental Health Information Line",
+   "topics": [
+    "health"
+   ],
+   "about": "Phone line for mental health information, on the government's list of help lines.",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "phone": "0800 567 567",
+   "kind": "government",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "human-settlements",
+   "name": "Department of Human Settlements",
+   "topics": [
+    "housing"
+   ],
+   "about": "Questions about government housing and housing subsidies.",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "phone": "0800 146 873",
+   "phoneFor": "Housing enquiries",
+   "kind": "government",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "legal-aid-sa",
+   "name": "Legal Aid South Africa",
+   "topics": [
+    "legal"
+   ],
+   "about": "Free legal advice and lawyers for people who cannot afford one. A means test applies.",
+   "url": "https://legal-aid.co.za/",
+   "phone": "0800 110 110",
+   "phoneFor": "Advice line",
+   "kind": "government",
+   "seen": "https://legal-aid.co.za/"
+  },
+  {
+   "id": "gbv-command-centre",
+   "name": "Gender-Based Violence Command Centre",
+   "topics": [
+    "safety"
+   ],
+   "about": "Help by phone for people facing violence or abuse. Or dial *120*7867#.",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "phone": "0800 428 428",
+   "kind": "government",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "childline-sa",
+   "name": "Childline South Africa",
+   "topics": [
+    "safety",
+    "family"
+   ],
+   "about": "Phone help for children, and for adults worried about a child.",
+   "url": "https://www.gov.za/about-government/government-call-centres-and-help-lines",
+   "phone": "116",
+   "kind": "charity",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "ccma",
+   "name": "CCMA",
+   "topics": [
+    "work",
+    "legal"
+   ],
+   "about": "Settles disputes between workers and employers, such as unfair dismissal.",
+   "url": "https://www.ccma.org.za/",
+   "kind": "government",
+   "seen": "https://www.ccma.org.za/"
+  },
+  {
+   "id": "home-affairs",
+   "name": "Department of Home Affairs",
+   "topics": [
+    "documents",
+    "migration"
+   ],
+   "about": "Birth, marriage and death records, identity documents and passports.",
+   "url": "https://www.gov.za/services/birth/register-birth",
+   "phone": "0800 6011 90",
+   "phoneFor": "General enquiries",
+   "kind": "government",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "public-protector",
+   "name": "Public Protector South Africa",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Investigates unfair or improper conduct by government bodies.",
+   "url": "https://www.pprotect.org/",
+   "phone": "0800 112040",
+   "kind": "independent",
+   "seen": "https://www.gov.za/about-government/government-call-centres-and-help-lines"
+  },
+  {
+   "id": "national-consumer-commission",
+   "name": "National Consumer Commission",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complaints about unfair treatment by shops and suppliers.",
+   "url": "https://thencc.org.za/",
+   "kind": "government",
+   "seen": "https://thencc.org.za/"
+  },
+  {
+   "id": "electoral-commission-sa",
+   "name": "Electoral Commission of South Africa (IEC)",
+   "topics": [
+    "vote"
+   ],
+   "about": "Voter registration and election information.",
+   "url": "https://www.elections.org.za/pw/",
+   "kind": "independent",
+   "seen": "https://www.elections.org.za/pw/"
+  }
+ ],
+ "laws": [
+  {
+   "name": "Acts of Parliament (gov.za)",
+   "about": "National Acts published by the government.",
+   "url": "https://www.gov.za/documents/acts",
+   "kind": "government"
+  },
+  {
+   "name": "Constitution of South Africa, 1996",
+   "about": "The full text of the Constitution.",
+   "url": "https://www.gov.za/documents/constitution/constitution-republic-south-africa-1996-1",
+   "kind": "government"
+  },
+  {
+   "name": "SAFLII",
+   "about": "Free legislation and court decisions from Southern Africa.",
+   "url": "https://www.saflii.org/",
+   "kind": "independent"
+  },
+  {
+   "name": "LawLibrary",
+   "about": "Free South African legislation, judgments and gazettes.",
+   "url": "https://lawlibrary.org.za/",
+   "kind": "independent"
+  }
+ ]
+}

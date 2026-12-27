@@ -1,0 +1,132 @@
+{
+ "iso": "BR",
+ "checked": "2026-12-27",
+ "services": [
+  {
+   "id": "gov-br",
+   "name": "gov.br",
+   "topics": [
+    "start"
+   ],
+   "about": "Federal government portal with services for citizens.",
+   "url": "https://www.gov.br/pt-br",
+   "kind": "government",
+   "seen": "https://www.gov.br/pt-br"
+  },
+  {
+   "id": "mds",
+   "name": "Ministério do Desenvolvimento e Assistência Social",
+   "topics": [
+    "money",
+    "food"
+   ],
+   "about": "Bolsa Família, social assistance and the fight against hunger.",
+   "url": "https://www.gov.br/mds/pt-br/acesso-a-informacao/participacao-social/fale-conosco",
+   "phone": "121",
+   "kind": "government",
+   "seen": "https://www.gov.br/mds/pt-br/acesso-a-informacao/participacao-social/fale-conosco"
+  },
+  {
+   "id": "inss",
+   "name": "Instituto Nacional do Seguro Social (INSS)",
+   "topics": [
+    "money",
+    "older",
+    "disability"
+   ],
+   "about": "Pensions and other benefits. Monday to Saturday, 7am to 10pm.",
+   "url": "https://www.gov.br/inss/pt-br/noticias/utilize-os-canais-oficiais-do-inss-para-atendimento",
+   "phone": "135",
+   "kind": "government",
+   "seen": "https://www.gov.br/inss/pt-br/noticias/utilize-os-canais-oficiais-do-inss-para-atendimento"
+  },
+  {
+   "id": "ministerio-da-saude",
+   "name": "Ministério da Saúde",
+   "topics": [
+    "health"
+   ],
+   "about": "How to reach the public health system (SUS) for information and complaints.",
+   "url": "https://www.gov.br/saude/pt-br/canais-de-atendimento/canais-de-atendimento",
+   "kind": "government",
+   "seen": "https://www.gov.br/saude/pt-br/canais-de-atendimento/canais-de-atendimento"
+  },
+  {
+   "id": "cvv",
+   "name": "CVV: Centro de Valorização da Vida",
+   "topics": [
+    "health"
+   ],
+   "about": "Emotional support and suicide prevention, free, 24 hours a day.",
+   "url": "https://cvv.org.br/",
+   "phone": "188",
+   "kind": "charity",
+   "seen": "https://cvv.org.br/"
+  },
+  {
+   "id": "minha-casa-minha-vida",
+   "name": "Ministério das Cidades",
+   "topics": [
+    "housing"
+   ],
+   "about": "Minha Casa, Minha Vida and other housing programs.",
+   "url": "https://www.gov.br/cidades/pt-br",
+   "kind": "government",
+   "seen": "https://www.gov.br/cidades/pt-br"
+  },
+  {
+   "id": "dpu",
+   "name": "Defensoria Pública da União",
+   "topics": [
+    "legal"
+   ],
+   "about": "Free legal defence and advice for people who cannot pay.",
+   "url": "https://www.dpu.def.br/index.php",
+   "kind": "independent",
+   "seen": "https://www.dpu.def.br/index.php"
+  },
+  {
+   "id": "ligue-180",
+   "name": "Ligue 180: Central de Atendimento à Mulher",
+   "topics": [
+    "safety"
+   ],
+   "about": "Advice and reports of violence against women, 24 hours a day.",
+   "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+   "phone": "180",
+   "kind": "government",
+   "seen": "https://www.gov.br/mulheres/pt-br/ligue180"
+  },
+  {
+   "id": "fala-br",
+   "name": "Fala.BR",
+   "topics": [
+    "complaint"
+   ],
+   "about": "Complaints, reports and requests for information to public bodies.",
+   "url": "https://falabr.cgu.gov.br/",
+   "kind": "government",
+   "seen": "https://www.gov.br/pt-br"
+  }
+ ],
+ "laws": [
+  {
+   "name": "Constituição Federal (Planalto)",
+   "about": "The 1988 Constitution on the Presidency’s site.",
+   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+   "kind": "government"
+  },
+  {
+   "name": "Normas.leg.br",
+   "about": "Search of federal legislation.",
+   "url": "https://normas.leg.br/busca",
+   "kind": "government"
+  },
+  {
+   "name": "Legislação: Câmara dos Deputados",
+   "about": "Search of laws and other federal rules.",
+   "url": "https://www.camara.leg.br/legislacao",
+   "kind": "government"
+  }
+ ]
+}

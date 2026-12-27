@@ -89,7 +89,7 @@ export const strings: StringTable = {
     'ask.device.failed': 'That did not work. The device may need more free space.',
 
     'ask.app': 'An AI app you already use',
-    'ask.app.body': 'A ChatGPT, Claude or Gemini subscription cannot run inside LifeLink: their makers do not allow it for a web app like this. But you can take your question there. LifeLink copies it, with its own map, so that their answer can lead you back to the right page here.',
+    'ask.app.body': 'LifeLink cannot use a ChatGPT, Claude or Gemini subscription from inside yet. But you can take your question to them. LifeLink copies it, with its own map, so that their answer can lead you back to the right page here.',
     'ask.app.question': 'Your question',
     'ask.app.copied': 'Your question is copied. Paste it there.',
     'ask.app.notCopied': 'It could not be copied by itself. Copy this text, then paste it there:',
