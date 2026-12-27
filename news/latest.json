@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-27T05:56:58.562Z",
+ "collectedAt": "2026-12-27T13:32:48.064Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,17 @@
   }
  ],
  "stories": [
+  {
+   "id": "globalvoices-ai-race-and-a-new-alternative-for-democracy-a-serbian-story",
+   "title": "AI race and a new alternative for democracy: A Serbian story",
+   "url": "https://globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story/",
+   "source": "Global Voices",
+   "author": "Guest Contributor",
+   "published": "2026-12-27T07:21:26.000Z",
+   "regions": [
+    "europe"
+   ]
+  },
   {
    "id": "globalvoices-qa-meet-onyekachi-ogbu-igbo-language-activist",
    "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
@@ -384,17 +395,6 @@
     "americas",
     "europe",
     "oceania"
-   ]
-  },
-  {
-   "id": "globalvoices-digital-repression-in-latin-america-you-dont-need-to-arrest-everyone-to-make-a-whole-commu",
-   "title": "Digital repression in Latin America: ‘You don’t need to arrest everyone to make a whole community afraid to speak’",
-   "url": "https://globalvoices.org/2026/12/18/digital-repression-in-latin-america-you-dont-need-to-arrest-everyone-to-make-a-whole-community-afraid-to-speak/",
-   "source": "Global Voices",
-   "author": "Gabriela Mesones Rojo",
-   "published": "2026-12-18T06:00:54.000Z",
-   "regions": [
-    "americas"
    ]
   }
  ]
