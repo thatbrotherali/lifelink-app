@@ -6,6 +6,8 @@ import { travelName } from '../circle';
 
 const SEATS = ['learn', 'health', 'enjoy', 'learn', 'people', 'health'];
 
+/** "Dr" or "Aunt" alone says too little. */
+const TITLE = /^(?:dr|mr|mrs|ms|miss|aunt|aunty|auntie|uncle|the)\.?\s/i;
 /** The six people the member was last in touch with, linked in a ring, and room for one more in the middle. */
 export function PeopleRing({ people, addTo }: { people: CirclePerson[]; addTo: string }) {
   const t = useT();
@@ -31,7 +33,7 @@ function Seat({ person: p }: { person: CirclePerson }) {
   return (
     <Link to={p.to}>
       <SeatFace
-        name={p.group ? p.name : p.name.split(/\s+/)[0]!} group={p.group} travel={travelName(p.id)} style={p.group ? undefined : { background: `var(--avatar-${p.colour})` }}
+        name={p.group || TITLE.test(p.name) ? p.name : p.name.split(/\s+/)[0]!} group={p.group} travel={travelName(p.id)} style={p.group ? undefined : { background: `var(--avatar-${p.colour})` }}
         badge={unread > 0 && <><span aria-hidden>{unread}</span><span className="ll-visually-hidden">{t('messages.ring.unread', { count: unread })}</span></>}
       >
         {initials(p.name)}
