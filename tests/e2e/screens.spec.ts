@@ -144,7 +144,7 @@ for (const [colorScheme, width, textSize] of [['light', 360, 100], ['dark', 320,
     await check(page, 'find, typing');
     await page.keyboard.press('Enter');
     await expect(main.getByText('These fit best:')).toBeVisible();
-    await page.getByRole('searchbox').fill('purple elephants');
+    await page.getByRole('searchbox').fill('purple elephants dancing');
     await page.keyboard.press('Enter');
     await expect(main.getByText('Nothing here fits that.')).toBeVisible();
     await check(page, 'find, answered');
