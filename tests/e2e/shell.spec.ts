@@ -3,7 +3,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 
 /** Each area in the bar, with something its front page says to a new member. */
 const PLACES: [name: string, says: string][] = [
-  ['People', 'There is nobody here yet'],
+  ['People', 'Chats and calls inside LifeLink'],
   ['News', 'That is all the news for now.'],
   ['Enjoy', 'Plays what you choose and stops when it ends.'],
   ['Learn', 'Choose by need'],

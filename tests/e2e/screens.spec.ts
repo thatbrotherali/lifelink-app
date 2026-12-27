@@ -144,9 +144,9 @@ for (const [colorScheme, width, textSize] of [['light', 360, 100], ['dark', 320,
     await check(page, 'find, typing');
     await page.keyboard.press('Enter');
     await expect(main.getByText('These fit best:')).toBeVisible();
-    await page.getByRole('searchbox').fill('purple elephants dancing');
+    await page.getByRole('searchbox').fill('zorbleflap wuggles');
     await page.keyboard.press('Enter');
-    await expect(main.getByText('Nothing here fits that.')).toBeVisible();
+    await expect(main.getByText('This is what LifeLink has:')).toBeVisible();
     await check(page, 'find, answered');
     await open(page, 'services/events/work');
     await main.getByRole('checkbox').first().check();

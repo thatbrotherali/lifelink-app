@@ -139,14 +139,14 @@ test('finds help while typing, in people’s own words, and says so when nothing
   await field.fill('he hits me');
   await expect(main(page).getByText('If this is an emergency, call now')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'Call 000' })).toHaveAttribute('href', 'tel:000');
-  await field.fill('I need purple elephants');
+  await field.fill('I need a zorbleflap');
   await expect(main(page).getByRole('link', { name: 'A place to live' })).toBeVisible();
   await expect(main(page).getByRole('link', { name: /^Call / })).toHaveCount(0);
   await page.keyboard.press('Enter');
   await expect(main(page).getByText('Nothing here fits that.')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'Food', exact: true })).toBeVisible();
   // Not about the member at all: what LifeLink has, not help they did not ask for.
-  await field.fill('purple elephants dancing');
+  await field.fill('zorbleflap wuggles');
   await expect(main(page).getByText('This is what LifeLink has:')).toBeVisible();
   await expect(main(page).getByRole('link', { name: /^Enjoy/ })).toBeVisible();
 });
