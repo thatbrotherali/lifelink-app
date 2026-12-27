@@ -13,6 +13,8 @@ export const en = {
   'common.tryAgain': 'Try again',
   'common.loading': 'Loading',
   'common.demo': 'Demo',
+  'common.leaveNow': 'Leave this page',
+  'common.leaveNow.note': 'This does not clear your browser history.',
   'common.listen': 'Listen',
   'common.listenStop': 'Stop reading',
   'common.listenBusy': 'Sound is off or in use just now',

@@ -106,7 +106,7 @@ export const TOPIC_WORDS: Record<Topic, string> = {
   food: 'hungry hunger food bank meals groceries eat',
   housing: 'flat apartment room rent landlord tenant homeless eviction evicted shelter house home bond lease sleep',
   health: 'doctor hospital clinic medicine sick ill fever pain injured medicare insurance nurse mental crisis suicide',
-  safety: 'violence abuse abused hit hurt partner husband wife child protection refuge assault scared unsafe',
+  safety: 'violence abuse abused child protection refuge assault scared unsafe',
   legal: 'lawyer solicitor court legal aid rights law advice sued charged arrested',
   work: 'job unemployed wages boss employer fired sacked workplace pay worker union employment underpaid',
   family: 'child children baby parent custody school divorce birth',

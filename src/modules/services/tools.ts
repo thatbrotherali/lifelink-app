@@ -26,7 +26,7 @@ export const tools: Tool[] = [
       const line = (s: (typeof here)[number]) => `- ${s.name}: ${s.about} ${s.phone ? `Phone ${s.phone}${s.phoneFor ? ` (${s.phoneFor})` : ''}. ` : ''}${s.url}`;
       return {
         text: [`Place: ${placeName(where)}. List checked ${p.checked ?? 'not for this country, so only worldwide entries'}.`, ...here.map(line), ...worldwide.map(line)].join('\n'),
-        links: [{ title: `Help with: ${topic}`, detail: placeName(where), to: `/services/topic/${topic}` }],
+        links: [{ title: `Help with: ${topic}`, detail: placeName(where), to: topic === 'safety' ? '/services/events/support' : `/services/topic/${topic}` }],
       };
     },
   },

@@ -19,7 +19,7 @@ export const strings: StringTable = {
     'community.works': 'Give or find help',
     'community.works.detail': 'In Local works, where hours are confirmed for your record',
     'community.help': 'Volunteering is in Local works',
-    'community.help.body': 'There, people put themselves down for something that needs doing, and their hours are confirmed. They can use them in a CV.',
+    'community.help.body': 'There, people say they will help with something that needs doing, and their hours are confirmed. They can use them in a CV.',
     'community.help.moved': 'Volunteering has moved to Local works',
     'community.help.post': 'Post a work',
     'community.help.see': 'See local works',

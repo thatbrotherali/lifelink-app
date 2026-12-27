@@ -27,13 +27,13 @@ const module: LifeLinkModule = {
     const where = await whereNow();
     const p = await loadPlace(where ?? { country: '' });
     return [
-      ...topicsOf(p).map((x) => ({ title: t(`services.topic.${x}`), detail: where ? t('services.find', { place: placeName(where) }) : t('services.title'), to: `/services/topic/${x}`, words: TOPIC_WORDS[x], ...(x !== 'start' && { needs: [x] }) })),
+      ...topicsOf(p).map((x) => ({ title: t(`services.topic.${x}`), detail: where ? t('services.find', { place: placeName(where) }) : t('services.title'), to: x === 'safety' ? '/services/events/support' : `/services/topic/${x}`, words: TOPIC_WORDS[x], ...(x !== 'start' && { needs: [x] }) })),
       ...EVENTS.map((e) => ({ title: t(`services.event.${e.id}`), detail: t('services.event.row'), to: `/services/events/${e.id}`, needs: e.needs, event: true })),
       { title: t('services.laws'), detail: where && placeName(where), to: '/services/laws', words: 'law laws act statute legislation constitution parliament rights rules' },
       { title: t('services.near'), detail: t('services.near.row'), to: '/services/near', words: 'nearby closest office hospital police library map' },
       { title: t('services.place'), to: '/services/place', words: 'country state region location' },
       ...p.services.map((s) => ({
-        title: s.name, detail: s.about, to: `/services/topic/${s.topics[0]}`, words: 'government service', needs: s.topics.filter((x) => x !== 'start'),
+        title: s.name, detail: s.about, to: s.topics[0] === 'safety' ? '/services/events/support' : `/services/topic/${s.topics[0]}`, words: 'government service', needs: s.topics.filter((x) => x !== 'start'),
         ...(s.phone && { call: s.phone }), ...(s.phoneFor && { callFor: s.phoneFor }),
       })),
     ];

@@ -51,6 +51,8 @@ export const strings: StringTable = {
     'services.urgent.health': 'Health',
     'services.urgent.legal': 'Free legal help',
 
+    'services.kept.apart': 'Something else is kept. It is not shown here, in case others can see your screen.',
+    'services.kept.show': 'Show it',
     'services.kept': 'Services you keep',
     'services.kept.count.one': '{count} service',
     'services.kept.count.other': '{count} services',
@@ -164,8 +166,6 @@ export const strings: StringTable = {
     'services.event.support.later.money': 'Ask about money of your own',
     'services.event.support.later.papers': 'Ask how to replace papers',
     'services.event.support.device': 'Someone who can open this device may see where you have been on it, and calls you made. If that worries you, use a phone they cannot reach.',
-    'services.leave': 'Leave this page',
-    'services.leave.note': 'This does not clear your browser history.',
 
     'services.event.death': 'Someone has died',
     'services.event.death.intro': 'We are sorry. Few things have to be done today. Let someone help you with them.',

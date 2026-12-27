@@ -1,5 +1,5 @@
 import { PhoneCall } from 'lucide-react';
-import { useEmergencyNumber, useT, type Findable, type Found, type Need } from '@/core';
+import { useEmergencyNumber, useT, type Findable, type Found, type Need, type Urgency } from '@/core';
 import { Banner, ButtonLink, Card, Choice, ListRow, type IconType, type Tint } from '@/ui';
 import '../ask.css';
 
@@ -31,16 +31,16 @@ export function Rows({ rows, look }: { rows: Findable[]; look: LookOf }) {
 export function Topics({ found }: { found: Found }) {
   return <ul className="ll-choices">{found.topics.map((x) => <Choice key={x.to} tint="help-soft" title={x.title} to={x.to} />)}</ul>;
 }
-export function Urgent({ needs }: { needs?: Need[] }) {
+export function Urgent({ needs, kind }: { needs?: Need[]; kind?: Urgency }) {
   const t = useT();
   const number = useEmergencyNumber() ?? '112';
   return (
-    <Banner tone="danger" title={t('ask.urgent')}>
-      <p>{t('ask.urgent.body')}</p>
+    <Banner tone="danger" title={t(kind === 'life' || kind === 'self' ? `ask.urgent.${kind}` : 'ask.urgent')}>
+      <p>{t(kind === 'life' || kind === 'self' ? `ask.urgent.${kind}.body` : 'ask.urgent.body', { number })}</p>
       <div className="ll-row">
         <a className="ll-button ll-button--danger" href={telephone(number)}><PhoneCall size={20} aria-hidden />{t('ask.urgent.call', { number })}</a>
-        <ButtonLink to="/safety">{t('app.sos')}</ButtonLink>
-        <ButtonLink to={`/services/topic/${needs?.includes('safety') ? 'safety' : 'health'}`}>{t('ask.urgent.talk')}</ButtonLink>
+        {kind !== 'self' && <ButtonLink to="/safety">{t('app.sos')}</ButtonLink>}
+        {kind !== 'life' && <ButtonLink to={needs?.includes('safety') ? '/services/events/support' : '/services/topic/health'}>{t('ask.urgent.talk')}</ButtonLink>}
       </div>
     </Banner>
   );

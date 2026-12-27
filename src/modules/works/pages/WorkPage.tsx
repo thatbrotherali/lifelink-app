@@ -1,7 +1,7 @@
 import { Check, FileText, HandHelping, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
-import { useStore, useT } from '@/core';
+import { useStore, useT, useVaultStatus } from '@/core';
 import { Banner, Button, ButtonLink, Card, DemoTag, Dialog, Finish, LinkMark, Listen, PageHeader, useToast, type LinkState } from '@/ui';
 import { EXAMPLE, example } from '../examples';
 import { ConfirmHours } from '../parts/ConfirmHours';
@@ -77,13 +77,14 @@ const More = ({ children }: { children: ReactNode }) => <details className="ll-m
 function Confirmed({ m }: { m: Mine }) {
   const t = useT();
   const arrived = (useLocation().state as { arrived?: boolean } | null)?.arrived;
+  const vault = useVaultStatus();
   const d = readDone(m.done!);
   return (
     <Tracker side="help" step={4}>
       <Finish arrived={arrived} title={t('works.finish', { count: d.hours, org: d.org })} actions={<ButtonLink to="/record/cv" variant="primary" icon={FileText}>{t('works.finish.cv')}</ButtonLink>}>
-        <LinkMark state="linked" size={44}>{t('works.finish.added')}</LinkMark>
+        <LinkMark state="linked" size={44}>{t(vault === 'unset' ? 'works.finish.waiting' : 'works.finish.added')}</LinkMark>
         {d.result && <p className="works-text">{t('works.finish.result', { result: d.result })}</p>}
-        <p>{t('works.finish.good')}</p>
+        <p>{t(vault === 'unset' ? 'works.finish.passcode' : 'works.finish.good')}</p>
       </Finish>
     </Tracker>
   );

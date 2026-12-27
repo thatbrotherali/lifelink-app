@@ -39,7 +39,7 @@ export default function Home() {
         {cards.map((m) => { const HomeCard = m.HomeCard!; return <ModuleBoundary key={m.id} name={t(m.nameKey)} compact><HomeCard /></ModuleBoundary>; })}
         <section aria-labelledby="home-wish" className="ll-stack-s">
           <h2 id="home-wish" className="home__heading">{t('home.wish')}</h2>
-          <ul className="ll-choices">{WISHES.map(([id, icon, tint, to]) => <Choice key={id} icon={icon} tint={tint} title={t(`home.wish.${id}`)} to={to} />)}</ul>
+          <ul className="ll-choices">{WISHES.map(([id, icon, tint, to]) => <Choice key={id} icon={icon} tint={tint} title={t(`home.wish.${id}`)} detail={id === 'buy' ? t('home.wish.buy.detail') : undefined} to={to} />)}</ul>
         </section>
         {next?.[0] && <Next what={next[0]} />}
         {next && next.length > 1 && (

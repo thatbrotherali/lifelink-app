@@ -108,3 +108,5 @@
   .wellbeing-print__table { overflow: visible; }
   .wellbeing-print tr { break-inside: avoid; }
 }
+
+@media (forced-colors: active) { .wellbeing-faces input:checked + span { outline: 4px solid Highlight; text-decoration: underline; } }

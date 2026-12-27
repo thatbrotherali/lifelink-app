@@ -6,6 +6,7 @@ export { DraftNote, useDraft, type Draft, type DraftOf } from './Draft';
 export { BuildingPage } from './BuildingPage';
 export { ColourPicker } from './ColourPicker';
 export { LeaveDialog } from './LeaveDialog';
+export { LeaveNow } from './LeaveNow';
 export { LinkMark, type LinkState } from './LinkMark';
 export { Listen, readableParts } from './Listen';
 export { Finish, Steps } from './Journey';

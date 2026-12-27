@@ -1,16 +1,19 @@
 import { Copy, LockKeyhole, Search, Sparkles, Trash2 } from 'lucide-react';
-import { useT } from '@/core';
+import { useEffect } from 'react';
+import { useT, type Findable } from '@/core';
 import { platform } from '@/platform';
-import { Banner, Button, ButtonLink, Card, IconButton, UnlockForm, useToast } from '@/ui';
-import { forget, type Turn } from '../talk';
+import { Banner, Button, ButtonLink, Card, IconButton, LeaveNow, UnlockForm, useToast } from '@/ui';
+import { forget, isPrivate, turns, type Turn } from '../talk';
 import type { useAsk } from '../useAsk';
 import { Calls, Rows, Topics, Urgent, type LookOf } from './Results';
 
 type State = ReturnType<typeof useAsk>;
 
 /** What was asked and answered, the newest first, right under the field. */
-export function Answers({ state: s, look }: { state: State; look: LookOf }) {
+export function Answers({ state: s, look, places }: { state: State; look: LookOf; places: Findable[] }) {
   const t = useT();
+  // What was asked about danger is gone when this page is left: someone else may open it next.
+  useEffect(() => () => { if (isPrivate(turns.get())) forget(); }, []);
   return (
     <div className="ask ll-stack">
       {s.showLock && (
@@ -26,7 +29,7 @@ export function Answers({ state: s, look }: { state: State; look: LookOf }) {
           <div className="ll-row"><Button variant="primary" onClick={() => s.waiting?.answer(true)}>{t('ask.yes')}</Button><Button onClick={() => s.waiting?.answer(false)}>{t('ask.no')}</Button></div>
         </Banner>
       )}
-      <ol className="ask-turns" aria-live="polite">{[...s.turns].reverse().map((turn, i) => <TurnView key={turn.id} turn={turn} look={look} old={i > 0} />)}</ol>
+      <ol className="ask-turns" aria-live="polite">{[...s.turns].reverse().map((turn, i) => <TurnView key={turn.id} turn={turn} look={look} places={places} old={i > 0} />)}</ol>
       {s.turns.length > 0 && <div><Button variant="quiet" icon={Trash2} onClick={forget}>{t('ask.forget')}</Button></div>}
     </div>
   );
@@ -56,7 +59,7 @@ function Words({ text }: { text: string }) {
 }
 
 const NAMED = ['find_in_lifelink', 'official_services', 'where_the_law_is_written', 'news_headlines'];
-function TurnView({ turn, look, old }: { turn: Turn; look: LookOf; old: boolean }) {
+function TurnView({ turn, look, old, places }: { turn: Turn; look: LookOf; old: boolean; places: Findable[] }) {
   const t = useT();
   const toast = useToast();
   const { own } = turn;
@@ -66,8 +69,9 @@ function TurnView({ turn, look, old }: { turn: Turn; look: LookOf; old: boolean 
   return (
     <li className="ask-turn">
       <p className="ask-turn__question"><span className="ll-visually-hidden">{t('ask.you')} </span>{turn.question}</p>
-      {turn.urgent && <Urgent needs={own?.needs} />}
-      {own && <Calls calls={own.calls} quiet={old || turn.urgent} />}
+      {own?.needs.includes('safety') && !old && <LeaveNow />}
+      {turn.urgent && <Urgent kind={turn.urgent} needs={own?.needs} />}
+      {own && <Calls calls={own.calls} quiet={old || (turn.urgent && turn.urgent !== 'self')} />}
       <div className="ask-turn__answer">
         {turn.status === 'working' && <p className="ask-turn__doing">{t(doing ? `ask.doing.${doing}` : 'ask.working')}</p>}
         {turn.status === 'stopped' && <p>{t('ask.stopped')}</p>}
@@ -75,7 +79,7 @@ function TurnView({ turn, look, old }: { turn: Turn; look: LookOf; old: boolean 
         {turn.answer && <Words text={turn.answer} />}
         {over && turn.links.length > 0 && <p>{turn.answer ? <strong>{t('ask.check')}</strong> : t('ask.found')}</p>}
         {over && <Rows rows={turn.links} look={look} />}
-        {over && !turn.links.length && own && <><p>{t(turn.answer ? 'ask.checkTopics' : 'ask.notFound')}</p><Topics found={own} /></>}
+        {over && !turn.links.length && own && <><p>{t(own.topics.length ? (turn.answer ? 'ask.checkTopics' : 'ask.notFound') : 'ask.nothing')}</p>{own.topics.length ? <Topics found={own} /> : <Rows rows={places} look={look} />}</>}
         {turn.answer && (
           <p className="ask-turn__by">
             <span>{t('ask.by', { name: turn.by ?? '' })}</span>

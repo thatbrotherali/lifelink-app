@@ -22,7 +22,11 @@ export default function WellbeingPage() {
   const [day, setDay] = useState<Day>();
   // Chosen while the private space was not open. Kept in memory only, until it can be written.
   const [waiting, setWaiting] = useState<Mood>();
+  const [kept, setKept] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+  const said = useRef<HTMLParagraphElement>(null);
+  // The passcode form is gone by now: take the member back to what they did.
+  useEffect(() => { if (kept) { said.current?.focus({ preventScroll: true }); window.scrollTo(0, 0); } }, [kept]);
   const shown = day ?? today;
   const go = (d: Day) => {
     setDay(d === today ? undefined : d);
@@ -33,6 +37,7 @@ export default function WellbeingPage() {
       <PageHeader title={t('wellbeing.name')} />
       <div className="wellbeing">
         <div className="wellbeing__journal ll-stack" ref={top}>
+          {kept && <p ref={said} tabIndex={-1} className="wellbeing-kept"><strong>{t('wellbeing.first.kept')}</strong></p>}
           {vault === 'unset' ? <FirstMood mood={waiting} onMood={setWaiting} /> : (
             <>
               {vault === 'locked' && (
@@ -43,7 +48,7 @@ export default function WellbeingPage() {
                   </div>
                 </Card>
               )}
-              <VaultGate>{waiting ? <Keep mood={waiting} day={today} onKept={() => setWaiting(undefined)} /> : <Today day={shown} today={today} onDay={go} />}</VaultGate>
+              <VaultGate>{waiting ? <Keep mood={waiting} day={today} onKept={() => { setWaiting(undefined); setKept(true); }} /> : <Today day={shown} today={today} onDay={go} />}</VaultGate>
             </>
           )}
         </div>

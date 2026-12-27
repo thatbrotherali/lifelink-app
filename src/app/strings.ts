@@ -6,6 +6,7 @@ export const appStrings: StringTable = {
     'app.all': 'All',
     'app.find': 'Ask or find',
     'app.find.label': 'What do you need?',
+    'app.find.hint.own': 'Use your own words.',
     'app.find.hint': 'Use your own words. Nothing you type is sent until you press Enter.',
     'app.find.results': 'Found while you type',
     'app.find.places': 'Everything in LifeLink',

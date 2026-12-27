@@ -1,8 +1,8 @@
 import { LockKeyhole, MessagesSquare, MonitorSmartphone, Phone, UserCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
-import { useT, useVaultStatus, type CirclePerson } from '@/core';
-import { Banner, Button, ButtonLink, Card, DemoTag, EmptyState, VaultGate } from '@/ui';
+import { useCircle, useT, useVaultStatus, type CirclePerson } from '@/core';
+import { Avatar, Banner, Button, ButtonLink, Card, DemoTag, EmptyState, ListRow, VaultGate } from '@/ui';
 import { EXAMPLES } from './examples';
 import { connection, phase, type Phase } from './connection';
 import { MAX_FILE_MB } from './lib/limits';
@@ -93,21 +93,25 @@ function NotConnected({ note }: { note?: 'ended' | 'reset' }) {
   // Other pages that need a server say only why it is missing.
   const front = useLocation().pathname === '/messages';
   const example = search.has('example');
+  const circle = useCircle();
+  const mine = circle.status === 'open' ? circle.people : [];
   const show = (on: boolean) => setSearch(on ? { example: '1' } : {}, { replace: true });
   const people = Object.entries(EXAMPLES).map(([id, e]): CirclePerson => ({ id, name: t(`messages.example.${id}`), to: `/messages/example/${id}`, demo: true, ...e }));
   return (
     <div className="messages-none">
       {front && <section className="messages-ring" aria-label={t('messages.ring')}>
         {example && <div className="messages-ring__note"><DemoTag /><p>{t('messages.example.these')}</p></div>}
-        <PeopleRing people={example ? people : []} addTo="/messages/connect" />
-        <Button variant="quiet" onClick={() => show(!example)}>{t(example ? 'messages.example.hide' : 'messages.example')}</Button>
+        <PeopleRing people={example ? people : mine} addTo="/messages/contact/new" />
+        {(example || mine.length === 0) && <Button variant="quiet" onClick={() => show(!example)}>{t(example ? 'messages.example.hide' : 'messages.example')}</Button>}
       </section>}
       <div className="ll-stack">
+        {front && !example && mine.length === 0 && <p>{t('messages.contact.first')}</p>}
+        {front && !example && mine.length > 6 && <Card flush><ul className="ll-list">{mine.map((p) => <ListRow key={p.id} start={<Avatar name={p.name} colour={p.colour} />} title={p.name} to={p.to} />)}</ul></Card>}
         {note && <Banner tone="warn" live>{t(`messages.none.${note}`)}</Banner>}
         <Card title={t('messages.none.title')}>
           <div className="ll-stack">
             <p>{server ? t('messages.none.bodyServer', { host: server.host }) : t('messages.none.body')}</p>
-            <div><ButtonLink to="/messages/connect" variant="primary">{t('messages.none.connect')}</ButtonLink></div>
+            <div><ButtonLink to="/messages/connect" variant={front ? 'secondary' : 'primary'}>{t('messages.none.connect')}</ButtonLink></div>
           </div>
         </Card>
         <ul className="messages-what">

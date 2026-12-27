@@ -218,9 +218,10 @@ describe('what is shown for it', () => {
     expect(a.rows.map((r) => r.to)).toEqual(['/services/topic/housing', '/services/events/home', '/learn/item/rent']);
   });
   it('offers the help topics when nothing fits, the likeliest first, and never six wrong rows', () => {
-    const b = answerFor(items, 'purple elephants dancing');
+    const b = answerFor(items, 'I need purple elephants');
     expect([b.calls, b.rows]).toEqual([[], []]);
     expect(b.topics.map((x) => x.needs![0])).toEqual([...FIRST_NEEDS]);
+    expect(answerFor(items, 'purple elephants dancing').topics).toEqual([]);
     expect(bestMatches(items, 'the president of the paper factory eats breakfast in the city')).toEqual([]);
   });
   it('works with everything that is really in LifeLink', async () => {

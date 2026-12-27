@@ -253,16 +253,16 @@ would need legal citizenship. Safeguards:
 - Works, answers and confirmations are **signed links** (`src/modules/works/signed.ts`): ECDSA P-256 with a key that cannot leave the device.
   They travel by any messenger or as a code to scan, because there is no shared server yet. A changed link is refused.
 - `public/works/board.json` is the public board: the same signed works, added by hand by whoever runs LifeLink. Empty for now.
-- One page follows a work, the same for both sides. Helper: Chosen, Told them, Done, Confirmed. Organiser: Posted, Someone is down, Done, Confirmed.
+- One page follows a work, the same for both sides. Helper: Chosen, Told them, Done, Confirmed. Organiser: Posted, Someone is helping, Done, Confirmed.
   Each state has one filled button (`helperStage` and `organiserStage` in `store.ts`). Rare acts are under "More".
 - LifeLink notes only what the member pressed: Send, Copy, or showing the code. It says so, and that it cannot see whether anything arrived.
 - "I did it" signs the answer again with `did`, so the organiser confirms in one step. `result` in a confirmation says what the work did.
   Both are optional: older versions open these links, and links of 27 Dec 2026 still open (tested).
-- Hours go into the record without a question only when the member put themselves down for that work on this device and its organiser signed.
+- Hours go into the record without a question only when the member said they would help with that work on this device and its organiser signed.
   Any other confirmation is asked about first.
 - Posting needs what, where and how to reach the organiser; the day may be left out. The form shows what people will also read, such as
   "Voluntary" and "insurance not stated". Drafts save themselves (`useDraft` in `@/ui`).
-- Members put themselves down; nobody is allocated by someone else. Only the organiser's device can confirm hours.
+- Members say "I will help"; nobody is allocated by someone else. Only the organiser's device can confirm hours.
 - A signature proves which device signed, **not who the person is**. One person with two devices can confirm themselves. Community vouching
   and official identity are the answer, and come after the shared server. Until then no Civic Credits are paid for these hours.
 - The key belongs to one device: a new device cannot confirm what the old one posted.

@@ -1,8 +1,8 @@
-import { ArrowRight, IdCard, LogOut, MessageCircle, Phone, UsersRound } from 'lucide-react';
+import { ArrowRight, IdCard, MessageCircle, Phone, UsersRound } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
-import { conversation, useT, useVaultStatus } from '@/core';
-import { Button, ButtonLink, Card, Checkbox, Finish, Listen, ListRow, PageHeader, PasscodeForm, Steps, UnlockForm, useDocumentTitle, useToast } from '@/ui';
+import { Link, useParams } from 'react-router';
+import { useT, useVaultStatus } from '@/core';
+import { Button, ButtonLink, Card, Checkbox, Finish, LeaveNow, Listen, ListRow, PageHeader, PasscodeForm, Steps, UnlockForm, useDocumentTitle, useToast } from '@/ui';
 import { eventOf, PARTS, stepIds, type LifeEvent } from '../events';
 import { useTicks, type Ticks } from '../lists';
 import { Danger } from '../parts/Danger';
@@ -51,19 +51,11 @@ function Open({ event: e }: { event: LifeEvent }) {
 /** "I feel unsafe". Nothing is ticked, kept, read aloud or remembered, and there is always a way out. */
 function Secret({ event: e }: { event: LifeEvent }) {
   const t = useT();
-  const navigate = useNavigate();
-  const leave = () => {
-    conversation.forget();
-    void navigate('/news', { replace: true });
-  };
   return (
     <>
       <PageHeader title={t(`services.event.${e.id}`)} back={back(t)} />
       <PlainTitle />
-      <div className="services-leave">
-        <Button variant="primary" icon={LogOut} onClick={leave}>{t('services.leave')}</Button>
-        <p>{t('services.leave.note')}</p>
-      </div>
+      <LeaveNow />
       <div className="ll-stack ll-measure">
         <Danger question={t(`services.event.${e.id}.danger`)} />
         <p>{t(`services.event.${e.id}.intro`)}</p>
@@ -92,14 +84,14 @@ function Parts({ event: e, ticks, onTick }: { event: LifeEvent; ticks?: Ticks; o
           const done = ticks?.done.includes(id) ?? false;
           return (
             <li key={id} data-done={done || undefined}>
-              <Link to={s.to}><span>{title}</span><ArrowRight size={20} aria-hidden className="ll-flip" /></Link>
+              <Link to={s.to} state={e.secret && { leave: true }}><span>{title}</span><ArrowRight size={20} aria-hidden className="ll-flip" /></Link>
               {s.have && <p className="ll-small">{t('services.event.have', { what: t(`services.event.${e.id}.${id}.have`) })}</p>}
               {onTick && <Checkbox label={<>{t('common.done')}<span className="ll-visually-hidden"> {title}</span></>} checked={done} onChange={() => onTick(id)} />}
             </li>
           );
         })}
       </ol>
-      {p === 'now' && <Card flush><ul className="ll-list"><ListRow icon={IdCard} tint="help-soft" title={t('services.event.papers')} detail={t('services.event.papers.detail')} to="/services/topic/documents" /></ul></Card>}
+      {p === 'now' && !e.secret && <Card flush><ul className="ll-list"><ListRow icon={IdCard} tint="help-soft" title={t('services.event.papers')} detail={t('services.event.papers.detail')} to="/services/topic/documents" /></ul></Card>}
     </section>
   ));
 }

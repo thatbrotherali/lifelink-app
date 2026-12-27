@@ -12,10 +12,39 @@ test('says plainly that there is no server, and contacts nobody before being tol
   await page.getByRole('link', { name: 'Connect to a server' }).click();
   await expect(page.getByText('Messages keeps its keys in your private space')).toBeVisible();
   await page.goto('./#/messages/account');
-  await expect(page.getByText('There is nobody here yet')).toBeVisible();
+  await expect(page.getByText('Chats and calls inside LifeLink')).toBeVisible();
   await page.goto('./#/');
   await page.waitForTimeout(2500); // Front pages are fetched in the background after a moment.
   expect(requests.filter((r) => /messaging-|\.wasm|_matrix/.test(r))).toEqual([]);
+});
+
+test('a person is added, called and texted without any server, and found by name', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await firstRun(page);
+  const main = page.getByRole('main');
+  await main.getByRole('link', { name: 'Contact someone' }).click();
+  await main.getByRole('link', { name: 'Add someone' }).click();
+  await main.getByRole('button', { name: 'Save' }).click();
+  await expect(main.getByText('Type their name.')).toBeVisible();
+  await main.getByLabel('Name').fill('Mary Osei');
+  await main.getByRole('button', { name: 'Save' }).click();
+  await expect(main.getByText('Type a phone number, or an email address below.')).toBeVisible();
+  await main.getByLabel('Phone number').fill('0400 000 001');
+  await main.getByRole('button', { name: 'Save' }).click();
+  await expect(main.getByRole('heading', { level: 1, name: 'Mary Osei' })).toBeVisible();
+  await expect(main.getByRole('link', { name: 'Call' })).toHaveAttribute('href', 'tel:0400000001');
+  await expect(main.getByRole('link', { name: 'Text' })).toHaveAttribute('href', 'sms:0400000001');
+  await expect(main.getByRole('link', { name: 'Email' })).toHaveCount(0);
+  await page.reload();
+  await page.goto('./#/messages');
+  await main.getByRole('link', { name: 'Mary' }).click();
+  await main.getByRole('button', { name: 'Remove' }).click();
+  await expect(main.getByRole('link', { name: 'Mary' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Put back' }).click();
+  await expect(main.getByRole('link', { name: 'Mary' })).toBeVisible();
+  await page.goto('./#/find');
+  await main.getByRole('searchbox').fill('mary');
+  await expect(main.getByRole('link', { name: 'Mary Osei' })).toBeVisible();
 });
 
 test('checks a server address before asking for anything else', async ({ page, context }) => {

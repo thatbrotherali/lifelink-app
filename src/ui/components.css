@@ -233,3 +233,7 @@ textarea.ll-input { field-sizing: content; max-height: 50dvh; }
 .ll-more > summary::-webkit-details-marker { display: none; }
 .ll-more > summary::after { content: ''; width: 8px; height: 8px; margin-block-start: -4px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
 .ll-more[open] > summary::after { margin-block-start: 4px; rotate: 225deg; }
+
+.ll-leave { position: sticky; z-index: 5; inset-block-start: calc(var(--leave-top, 66px) + env(safe-area-inset-top)); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-block-end: var(--s4); padding-block: var(--s2); background: var(--page); }
+.shell--wide .ll-leave { --leave-top: 0px; }
+.ll-leave p { flex: 1 1 12rem; min-width: 0; font-size: var(--text-s); line-height: 1.3; }

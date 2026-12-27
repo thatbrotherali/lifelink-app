@@ -1,14 +1,14 @@
 /** The conversation. It lives in memory only: closing LifeLink forgets it. */
-import { allFindables, allTools, answerFor, conversation, formatDate, type Findable, type Found, type Tool } from '@/core';
+import { allFindables, allTools, answerFor, conversation, formatDate, type Findable, type Found, type Tool, type Urgency } from '@/core';
 import { aiFor, type Link } from './link';
 import { AiError, type Ai, type Message, type Problem } from './model';
 import { Observable } from './observable';
-import { isUrgent } from './urgent';
+import { urgencyOf } from './urgent';
 
 export interface Turn {
   id: number;
   question: string;
-  urgent: boolean;
+  urgent?: Urgency;
   /** Which AI answered; empty for LifeLink's own search. */
   by?: string;
   status: 'working' | 'done' | 'stopped' | 'failed';
@@ -23,7 +23,7 @@ export interface Turn {
 }
 export const turns = new Observable<Turn[]>([]);
 /** About danger or violence: shown only on the page where it was asked. */
-export const isPrivate = (list: Turn[]): boolean => list.some((x) => x.urgent || x.own?.needs.includes('safety'));
+export const isPrivate = (list: Turn[]): boolean => list.some((x) => !!x.urgent || x.own?.needs.includes('safety'));
 /** A question the member must answer before a tool runs. */
 export const pending = new Observable<{ text: string; answer: (yes: boolean) => void } | undefined>(undefined);
 /** Set by the shell part of the module: opens a page of LifeLink. */
@@ -112,7 +112,7 @@ export async function send(question: string, link: Link | undefined): Promise<vo
   const mine = new AbortController();
   stopper = mine;
   const id = ++count;
-  turns.set([...turns.get(), { id, question: text, urgent: isUrgent(text), by: link?.name, status: 'working', links: [] }]);
+  turns.set([...turns.get(), { id, question: text, urgent: urgencyOf(text), by: link?.name, status: 'working', links: [] }]);
   try {
     // First, and at once: whom to call must not wait for an AI, or depend on one.
     const own = await lookUp(text).catch(() => undefined);

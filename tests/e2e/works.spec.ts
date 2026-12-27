@@ -59,11 +59,11 @@ test('from a posted work to a CV that proves it, between two devices', async ({ 
   await press(olu, 'Make it ready to send');
   await h1(olu, 'Clean up the creek');
   await expect(main(olu).getByText('Not stated. Ask before you start.')).toBeVisible();
-  await expect(main(olu).getByRole('heading', { name: 'Nobody is down yet', exact: true })).toBeVisible();
+  await expect(main(olu).getByRole('heading', { name: 'Nobody has joined yet', exact: true })).toBeVisible();
   await calm(olu, 'posted');
   const work = await copied(olu);
   expect(work).toContain('#/works/open/w1.');
-  await expect(main(olu).getByText('You passed it on. Nobody is down yet')).toBeVisible();
+  await expect(main(olu).getByText('You passed it on. Nobody has joined yet')).toBeVisible();
   await expect(main(olu).getByText(/^You copied the link on .* LifeLink cannot see whether you sent it\.$/)).toBeVisible();
 
   const amina = await person(browser, 'Amina Osei');
@@ -76,21 +76,21 @@ test('from a posted work to a CV that proves it, between two devices', async ({ 
   await h1(amina, 'Clean up the creek');
   await calm(amina, 'work from a link');
   // One button keeps it and puts the member down.
-  await press(amina, 'Put me down');
-  await amina.getByRole('dialog').getByRole('button', { name: 'Put me down' }).click();
-  await expect(main(amina).getByText('You are down. Now tell Olu Organiser')).toBeVisible();
+  await press(amina, 'I will help');
+  await amina.getByRole('dialog').getByRole('button', { name: 'I will help' }).click();
+  await expect(main(amina).getByText('You are helping. Now tell Olu Organiser')).toBeVisible();
   await expect(main(amina).getByRole('button', { name: 'I did it' })).toHaveCount(0);
   await calm(amina, 'tell them');
   const claim = await copied(amina);
-  await expect(main(amina).getByRole('heading', { name: 'You are down. Waiting for Olu Organiser' })).toBeVisible();
+  await expect(main(amina).getByRole('heading', { name: 'You are helping. Waiting for Olu Organiser' })).toBeVisible();
   await calm(amina, 'waiting');
 
   await visit(olu, claim);
   await h1(olu, 'Amina Osei wants to help');
   await calm(olu, 'answer');
   await press(olu, 'Add Amina Osei');
-  await expect(main(olu).getByText('Who is down: 1 of 1')).toBeVisible();
-  await expect(main(olu).getByRole('heading', { name: 'Amina Osei is down' })).toBeVisible();
+  await expect(main(olu).getByText('Who is helping: 1 of 1')).toBeVisible();
+  await expect(main(olu).getByRole('heading', { name: 'Amina Osei is helping' })).toBeVisible();
   await calm(olu, 'someone is down');
 
   await press(amina, 'I did it');
@@ -153,37 +153,37 @@ test('hours nobody waited for are asked about first, and a member can step back'
   await press(olu, 'Make it ready to send');
   // Showing the code counts as passing it on, and the code stays.
   await press(olu, 'Show a code to scan');
-  await expect(main(olu).getByText('You passed it on. Nobody is down yet')).toBeVisible();
+  await expect(main(olu).getByText('You passed it on. Nobody has joined yet')).toBeVisible();
   await expect(main(olu).getByRole('img', { name: 'Code for “Paint the shed”' })).toBeVisible();
   const work = await copied(olu);
 
   const amina = await person(browser, 'Amina Osei');
   await visit(amina, work);
   await press(amina, 'Keep for later');
-  await expect(main(amina).getByText('You are not down for this yet')).toBeVisible();
+  await expect(main(amina).getByText('You have not said yes to this yet')).toBeVisible();
   await amina.goto('./#/works');
   await expect(main(amina).getByRole('region', { name: 'Kept for later' }).getByRole('link', { name: /Paint the shed/ })).toBeVisible();
   await main(amina).getByRole('link', { name: /Paint the shed/ }).click();
-  await press(amina, 'Put me down');
-  await amina.getByRole('dialog').getByRole('button', { name: 'Put me down' }).click();
+  await press(amina, 'I will help');
+  await amina.getByRole('dialog').getByRole('button', { name: 'I will help' }).click();
   const claim = await copied(amina);
   await visit(olu, claim);
   await press(olu, 'Add Amina Osei');
   await main(amina).getByText('More', { exact: true }).click();
   await press(amina, 'I cannot come after all');
-  await expect(main(amina).getByText('You are not down any more')).toBeVisible();
+  await expect(main(amina).getByText('You are not helping with this any more')).toBeVisible();
   const off = await copied(amina);
-  await expect(main(amina).getByRole('button', { name: 'Put me down again' })).toBeVisible();
+  await expect(main(amina).getByRole('button', { name: 'I can help after all' })).toBeVisible();
   await visit(olu, off);
   await h1(olu, 'Amina Osei cannot come after all');
   await press(olu, 'Take Amina Osei off the list');
-  await expect(main(olu).getByText('Who is down: 0 of 1')).toBeVisible();
+  await expect(main(olu).getByText('Who is helping: 0 of 1')).toBeVisible();
 
   // The work and the answer were removed from Amina's device, and then hours arrive for it.
   await visit(olu, claim);
   await expect(main(olu).getByText('You already have this, or a newer version.')).toBeVisible();
-  await press(amina, 'Put me down again');
-  await amina.getByRole('dialog').getByRole('button', { name: 'Put me down' }).click();
+  await press(amina, 'I can help after all');
+  await amina.getByRole('dialog').getByRole('button', { name: 'I will help' }).click();
   const again = await copied(amina);
   await visit(olu, again);
   await press(olu, 'Add Amina Osei');
@@ -196,7 +196,7 @@ test('hours nobody waited for are asked about first, and a member can step back'
   await press(amina, 'Take it off my list');
   await visit(amina, done);
   await h1(amina, '2 hours confirmed for you');
-  await expect(main(amina).getByText('You have not put yourself down for this on this device.')).toBeVisible();
+  await expect(main(amina).getByText('You have not said on this device that you will help with this.')).toBeVisible();
   expect(await kept(amina)).not.toContain('confirmed');
   await press(amina, 'Add to my record');
   await expect(main(amina).getByRole('heading', { name: '2 hours, confirmed by Olu Organiser' })).toBeVisible();

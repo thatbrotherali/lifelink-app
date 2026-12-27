@@ -49,6 +49,7 @@ export { LOCK_TIMES, settings, TEXT_SIZES, type Settings } from './settings';
 export { allFindables, allTools, conversation, registerAbilities, type Tool, type ToolResult } from './tools';
 export { memberPlace, type Where } from './place';
 export { RECORD_AREAS, recordFacts, registerRecord, type RecordArea, type RecordFact } from './record';
+export { urgencyOf, type Urgency } from './urgent';
 export { registerResume, resumes, sortResumes, type Resume } from './resume';
 export { answerFor, bestMatches, type Found } from './lookup';
 export { FIRST_NEEDS, NEEDS, type Need } from './needs';

@@ -17,6 +17,7 @@ export const homeStrings: StringTable = {
     'home.wish.enjoy': 'Something to enjoy',
     'home.wish.contact': 'Contact someone',
     'home.wish.buy': 'Buy or sell',
+    'home.wish.buy.detail': 'A demo for now',
     'home.wish.event': 'Something happened',
     'home.next.waiting': 'Someone is waiting for you',
     'home.next.soon': 'Coming up',

@@ -5,9 +5,9 @@ import type { Findable } from '@/core/module';
 import { Answers, Who } from '@/modules/ask/parts/Answers';
 import { Calls, Rows, Topics, Urgent, type LookOf } from '@/modules/ask/parts/Results';
 import { stop } from '@/modules/ask/talk';
-import { isUrgent } from '@/modules/ask/urgent';
+import { urgencyOf } from '@/modules/ask/urgent';
 import { useAsk } from '@/modules/ask/useAsk';
-import { Avatar, Card, IconButton, ListRow, PageHeader, TextField } from '@/ui';
+import { Avatar, Card, IconButton, LeaveNow, ListRow, PageHeader, TextField } from '@/ui';
 import { search } from './findText';
 import { moduleById, modules } from './registry';
 import './find.css';
@@ -29,6 +29,7 @@ const look: LookOf = (to) => {
 export function Find() {
   const t = useT();
   const asking = useAsk();
+  const places = usePlaces();
   const [text, setText] = useState('');
   const typed = useDeferredValue(text).trim();
   const ask = (question: string) => {
@@ -40,14 +41,14 @@ export function Find() {
     <>
       <PageHeader title={t('app.find')}>
         <form role="search" className="find-field" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
-          <TextField type="search" label={t('app.find.label')} hint={t('app.find.hint')} value={text} maxLength={2000} autoComplete="off" autoFocus enterKeyHint="search" onChange={(e) => setText(e.target.value)} />
+          <TextField type="search" label={t('app.find.label')} hint={t(asking.link ? 'app.find.hint' : 'app.find.hint.own')} value={text} maxLength={2000} autoComplete="off" autoFocus enterKeyHint="search" onChange={(e) => setText(e.target.value)} />
           {stopping ? <IconButton icon={Square} label={t('ask.stop')} variant="primary" onClick={stop} /> : <IconButton type="submit" icon={ArrowUp} label={t('ask.send')} variant="primary" />}
         </form>
       </PageHeader>
       <div className="ll-stack find">
         {typed ? <Live typed={typed} /> : <p className="ll-visually-hidden" role="status" />}
         {/* Earlier answers make way while something new is typed, unless one still needs the member. */}
-        {(asking.showLock || (asking.turns.length > 0 && (!typed || asking.working))) && <Answers state={asking} look={look} />}
+        {(asking.showLock || (asking.turns.length > 0 && (!typed || asking.working))) && <Answers state={asking} look={look} places={places} />}
         {!typed && !asking.turns.length && !asking.showLock && <Start ask={ask} />}
         <Who state={asking} />
       </div>
@@ -92,6 +93,8 @@ function Live({ typed }: { typed: string }) {
     const all = [...places, ...rest];
     const answer = answerFor(all, typed);
     const need = answer.needs.length > 0;
+    // In danger of life: nothing but whom to call.
+    if (urgencyOf(typed) === 'life' || urgencyOf(typed) === 'self') return { own: answer, rows: answer.rows, more: false };
     // Words as they are typed: "bre" is the beginning of something.
     const begun = search(all, typed).filter((f) => !need || (!f.call && !f.to.startsWith('/news')));
     const seen = new Set<string>();
@@ -100,14 +103,16 @@ function Live({ typed }: { typed: string }) {
     return { own: answer, rows: list.slice(0, most), more: list.length > most };
   }, [places, rest, typed]);
   const count = persons.length + rows.length;
+  const urgent = urgencyOf(typed);
   return (
     <section className="ll-stack-s ll-measure" aria-label={t('app.find.results')}>
-      {isUrgent(typed) && <Urgent needs={own.needs} />}
-      <Calls calls={own.calls} quiet={isUrgent(typed)} />
-      <p className="find-count" role="status">{count ? t('app.find.found', { count: count + own.calls.length }) : rest.length ? t('app.find.none') : ''}</p>
+      {own.needs.includes('safety') && <LeaveNow />}
+      {urgent && <Urgent kind={urgent} needs={own.needs} />}
+      <Calls calls={own.calls} quiet={!!urgent && urgent !== 'self'} />
+      <p className="find-count" role="status">{count ? t('app.find.found', { count: count + own.calls.length }) : rest.length ? t(own.topics.length ? 'app.find.none' : 'ask.nothing') : ''}</p>
       {persons.length > 0 && <Card flush><ul className="ll-list">{persons.map(({ person: p }) => <ListRow key={p.id} start={<Avatar name={p.name} colour={p.colour} />} title={p.name} to={p.to} />)}</ul></Card>}
       <Rows rows={rows} look={look} />
-      {!count && <Topics found={own} />}
+      {!count && (own.topics.length ? <Topics found={own} /> : rest.length > 0 && <Rows rows={places} look={look} />)}
       {more && <p className="ll-muted">{t('app.find.more')}</p>}
     </section>
   );

@@ -23,6 +23,9 @@ const module: LifeLinkModule = {
     { path: 'person/:roomId', load: () => import('./pages/PersonPage'), preload: true },
     { path: 'example/:id', load: () => import('./pages/ExamplePage'), preload: true },
     { path: 'example/:id/call', load: () => import('./pages/ExampleCallPage') },
+    { path: 'contact/new', load: () => import('./pages/ContactFormPage') },
+    { path: 'contact/:id', load: () => import('./pages/ContactPage'), preload: true },
+    { path: 'contact/:id/edit', load: () => import('./pages/ContactFormPage') },
     { path: 'new', load: () => import('./pages/NewPage') },
     { path: 'connect', load: () => import('./pages/ConnectPage') },
     { path: 'account', load: () => import('./pages/AccountPage') },
@@ -31,7 +34,7 @@ const module: LifeLinkModule = {
   resume: async () => (await import('./resume')).resume(),
   find: async () => [{ title: t('messages.name'), detail: t('messages.description'), to: '/messages', words: 'call phone ring message text write chat talk send photo friend family mum mom dad sister brother contact video' }],
   strings,
-  stores: { account: 'standard', session: 'private', cache: 'private', outbox: 'private' },
+  stores: { contacts: 'standard', account: 'standard', session: 'private', cache: 'private', outbox: 'private' },
   // The access token and keys must not end up in a file that is not encrypted.
   notExported: ['session', 'cache'],
   start() {

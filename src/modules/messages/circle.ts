@@ -1,6 +1,7 @@
 /** Keeps the circle of people up to date, for the ring here and the count on Home: whoever the member was last in touch with. Nothing is stored for it. */
 import { circle, type CirclePerson } from '@/core';
 import { account } from './account';
+import { asPeople, contacts } from './contacts';
 import { phase } from './connection';
 import { colourOf } from './lib/colour';
 import type { Conversation } from './live/model';
@@ -27,7 +28,14 @@ export function provideCircle(): () => void {
       const show = () => circle.set({ status: 'open', people: circleOf([...overview.get().conversations]) });
       stop = overview.subscribe(show);
       show();
-    } else circle.set({ status: p.is === 'none' || (p.is === 'loading' && !account.get()) ? 'none' : 'locked' });
+    } else if (p.is === 'none' || (p.is === 'loading' && !account.get())) {
+      // Without a server: the people the member wrote down.
+      let live = true;
+      const show = () => void contacts.list().then((l) => { if (live) circle.set(l.length ? { status: 'open', people: asPeople(l) } : { status: 'none' }); }, () => { if (live) circle.set({ status: 'none' }); });
+      const off = contacts.subscribe(show);
+      stop = () => { live = false; off(); };
+      show();
+    } else circle.set({ status: 'locked' });
   };
   const stopPhase = phase.subscribe(follow);
   follow();
