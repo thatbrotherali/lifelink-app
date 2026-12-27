@@ -21,6 +21,7 @@ test('radio asks once, plays on through the app, gives way to music, and stops f
   await outside(page, asked);
   await firstRun(page);
   await page.goto('./#/create');
+  await main(page).getByRole('link', { name: /^Listen/ }).click();
   await main(page).getByRole('link', { name: /^Radio/ }).click();
   await expect(main(page).getByText('An hour of radio')).toBeVisible();
   await main(page).getByRole('button', { name: 'Play Radio Swiss Jazz' }).click();

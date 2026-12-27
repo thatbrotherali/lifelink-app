@@ -9,6 +9,11 @@ That ring is Home. In the middle is My record. The two rings of the logo are the
   `broken`: could not be checked. Words always say the same beside it. SOS never uses it, and it never claims to prove who someone is.
 Boldness goes there and nowhere else. The rest is quiet: flat colour, rows and tiles, one filled button per screen.
 
+## What the member chooses comes first (owner, 27 Dec 2026)
+Help is there when it is needed, but nobody should have to have a problem to be welcome. Someone who is bored, wants to reach a friend or
+wants to buy something gets the same care: it is one of four wishes on Home, and that page then has only that in mind. Enjoying,
+contacting and buying never lead through help pages, and help never advertises.
+
 ## Rules for every screen
 1. **One main action**, filled, near the top or where the thumb is. All others outlined or quiet. Never two filled buttons.
 2. **Help before caveats.** What the member came for comes first; limits and disclaimers come after it, short, once.

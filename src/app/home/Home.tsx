@@ -1,10 +1,10 @@
-import { ArrowRight, Download, HardDrive, LifeBuoy, LockKeyhole } from 'lucide-react';
+import { ArrowRight, Download, HardDrive, Headphones, LifeBuoy, LockKeyhole, MessageCircle, ShoppingBag } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { initials, resumes, settings, useCircle, useProfile, useSettings, useStore, useT, useVaultStatus, type Resume } from '@/core';
 import { onCoreEvent } from '@/core/bus';
 import { platform, useInstallState } from '@/platform';
-import { Button, Card, ListRow, Ring, SeatFace, useDocumentTitle, useToast, type Tint } from '@/ui';
+import { Button, Card, Choice, ListRow, Ring, SeatFace, useDocumentTitle, useToast, type Tint } from '@/ui';
 import { ModuleBoundary } from '../ErrorBoundary';
 import { modules, moduleById, ringModules } from '../registry';
 import { prefs } from './data';
@@ -12,6 +12,11 @@ import { SimpleHome } from './SimpleHome';
 import './home.css';
 
 const cards = modules.filter((m) => m.HomeCard && m.status === 'ready');
+/** What a member may simply feel like. It stands beside what they need, not after it. */
+const WISHES = [
+  ['enjoy', Headphones, 'enjoy-soft', '/create'], ['contact', MessageCircle, 'people-soft', '/messages'],
+  ['buy', ShoppingBag, 'health-soft', '/market'], ['event', LifeBuoy, 'help-soft', '/services/events'],
+] as const;
 /** Under "Pick up again", besides the one thing that comes next. */
 const MOST = 3;
 
@@ -32,11 +37,10 @@ export default function Home() {
       </section>
       <div className="home__rest">
         {cards.map((m) => { const HomeCard = m.HomeCard!; return <ModuleBoundary key={m.id} name={t(m.nameKey)} compact><HomeCard /></ModuleBoundary>; })}
-        <Link to="/services/events" className="home__event">
-          <LifeBuoy size={30} aria-hidden />
-          <span><strong>{t('home.event')}</strong><span>{t('home.event.detail')}</span></span>
-          <ArrowRight size={22} aria-hidden className="ll-flip" />
-        </Link>
+        <section aria-labelledby="home-wish" className="ll-stack-s">
+          <h2 id="home-wish" className="home__heading">{t('home.wish')}</h2>
+          <ul className="ll-choices">{WISHES.map(([id, icon, tint, to]) => <Choice key={id} icon={icon} tint={tint} title={t(`home.wish.${id}`)} to={to} />)}</ul>
+        </section>
         {next?.[0] && <Next what={next[0]} />}
         {next && next.length > 1 && (
           <section aria-labelledby="home-again">

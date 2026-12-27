@@ -13,7 +13,7 @@ export const strings: StringTable = {
     'wellbeing.less': 'Show less',
     'wellbeing.tools': 'Your lists, and about this place',
     'wellbeing.record': 'Your health over time',
-    'wellbeing.record.row': 'Goals and next steps, in My record',
+    'wellbeing.record.row': 'Look back, and choose what comes next, in My record',
     'wellbeing.calm': 'A moment of calm',
     'wellbeing.first.before': 'Only you will see your answer. The first time, you choose a passcode to keep it.',
     'wellbeing.first.after': 'You chose “{mood}”. It is not kept yet. A passcode keeps it private on this device.',

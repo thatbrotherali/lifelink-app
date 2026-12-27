@@ -19,7 +19,7 @@ const module: LifeLinkModule = {
     { path: 'join', load: () => import('./pages/JoinPage') },
     { path: 'rules', load: () => import('./pages/RulesPage') },
   ],
-  find: async () => (['credits', 'ledger', 'join', 'rules'] as const).map((p) => ({ title: t(`market.${p}`), detail: t('market.name'), to: `/market/${p}`, words: 'civic credits business sponsor donate volunteer buy sell ads offers' })),
+  find: async () => [{ title: t('market.name'), detail: t('market.description'), to: '/market', words: 'shop shopping buy sell purchase order' }, ...(['credits', 'ledger', 'join', 'rules'] as const).map((p) => ({ title: t(`market.${p}`), detail: t('market.name'), to: `/market/${p}`, words: 'civic credits business sponsor donate volunteer ads offers' }))],
   strings,
   stores: { moves: 'standard', pledges: 'standard', shifts: 'standard', interest: 'standard' },
 };

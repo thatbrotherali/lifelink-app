@@ -58,3 +58,6 @@
 .ll-page-header--band .safety-emergency .ll-button--quiet:hover { background: var(--area-field); color: inherit; }
 .ll-page-header--band .safety-emergency .ll-field__error { color: inherit; }
 .ll-page-header--band .safety-emergency a:focus-visible { outline-color: var(--on-area); }
+
+/* The longest word fits a 360 px screen at 200% text. */
+.safety-emergency__call > span { min-width: 0; font-size: min(1em, 9vw); overflow-wrap: anywhere; }

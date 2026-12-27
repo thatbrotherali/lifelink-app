@@ -1,5 +1,5 @@
 import { UsersRound } from 'lucide-react';
-import { alerts, session, type LifeLinkModule } from '@/core';
+import { alerts, session, t, type LifeLinkModule } from '@/core';
 import { account, accountProvider } from './account';
 import { alertChannel } from './alerts';
 import { provideCircle } from './circle';
@@ -29,6 +29,7 @@ const module: LifeLinkModule = {
     { path: 'recovery', load: () => import('./pages/RecoveryPage') },
   ],
   resume: async () => (await import('./resume')).resume(),
+  find: async () => [{ title: t('messages.name'), detail: t('messages.description'), to: '/messages', words: 'call phone ring message text write chat talk send photo friend family mum mom dad sister brother contact video' }],
   strings,
   stores: { account: 'standard', session: 'private', cache: 'private', outbox: 'private' },
   // The access token and keys must not end up in a file that is not encrypted.
