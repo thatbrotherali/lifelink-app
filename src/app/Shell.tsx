@@ -6,7 +6,7 @@ import { updates, useOnline, useUpdate } from '@/platform';
 import { Avatar, Banner, Button, IconButton, RingsMark, useToast, type IconType } from '@/ui';
 import { ModuleBoundary } from './ErrorBoundary';
 import { barModules } from './nav';
-import { areaOf, dockModules, mainModules, marketModule, meModule, sosModule } from './registry';
+import { areaOf, dockModules, fromHome, mainModules, marketModule, meModule, sosModule } from './registry';
 import type { AreaName } from '@/core/module';
 import './shell.css';
 
@@ -170,7 +170,8 @@ function BareBar() {
 
 function NavItem({ to, icon: Icon, label, end, area }: { to: string; icon: IconType; label: string; end?: boolean; area: AreaName }) {
   // An area can have more than one address: Community is part of People.
-  const here = areaOf(useLocation().pathname) === area && area !== 'home';
+  const { pathname } = useLocation();
+  const here = areaOf(pathname) === area && (area !== 'home' || fromHome(pathname));
   return (
     <li>
       <NavLink to={to} end={end} className="shell__item" data-area={area} data-here={here || undefined}>

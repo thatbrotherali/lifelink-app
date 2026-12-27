@@ -84,7 +84,7 @@ test('a work is posted, taken, done and confirmed between two devices, and becom
 
 test('my record: a look, a goal, a next step, and nothing readable while locked', async ({ page }) => {
   await firstRun(page, { passcode: PASSCODE });
-  await page.getByRole('navigation', { name: 'You and your community' }).getByRole('link', { name: 'My record' }).click();
+  await page.getByRole('navigation', { name: 'What you are linked to' }).getByRole('link', { name: 'My record' }).click();
   await main(page).getByRole('link', { name: 'Take a first look Safety' }).click();
   const answer = (question: string, reply: string) => main(page).getByRole('group', { name: question }).or(main(page).getByRole('radiogroup', { name: question })).getByRole('radio', { name: reply, exact: true }).check();
   await answer('I feel safe where I live', 'Yes');

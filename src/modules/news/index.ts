@@ -1,5 +1,4 @@
 import { Newspaper } from 'lucide-react';
-import { lazy } from 'react';
 import { t, type LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
@@ -16,7 +15,6 @@ const module: LifeLinkModule = {
     { path: 'story/:id', load: () => import('./pages/StoryPage') },
     { path: 'about', load: () => import('./pages/AboutPage') },
   ],
-  HomeRow: lazy(() => import('./pages/HomeRow')),
   async find() {
     const { loadNews } = await import('./stories');
     const stories = await loadNews().then((n) => n.stories, () => []);

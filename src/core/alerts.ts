@@ -64,6 +64,7 @@ export const alerts = {
 declareStores('core', { emergency: 'standard' });
 const numbers = getStore<string>('core', 'emergency');
 let number: string | undefined;
+let suggested: string | undefined;
 let loaded: Promise<void> | undefined;
 const load = async () => {
   number = await numbers.get('number');
@@ -72,8 +73,16 @@ const load = async () => {
 
 /** Not secret, so it is readable while locked and before anything is set up. */
 export const emergencyNumber = {
-  /** undefined until it is loaded, and when the member has not entered one. */
-  get: (): string | undefined => number,
+  /** The member's own, or else the one for the country this device seems to be in. undefined when neither is known. */
+  get: (): string | undefined => number ?? suggested,
+  /** True while the number is a guess, so that pages can say so. */
+  isGuessed: (): boolean => number === undefined && suggested !== undefined,
+  /** Only for a country where one number is certain. Never saved, and never replaces what the member entered. */
+  suggest(next: string | undefined): void {
+    if (suggested === next) return;
+    suggested = next;
+    tell();
+  },
   load: (): Promise<void> => (loaded ??= load().catch(() => { loaded = undefined; })),
   async set(next: string): Promise<void> {
     if (next) await numbers.put('number', next);

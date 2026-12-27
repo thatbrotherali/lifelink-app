@@ -1,6 +1,5 @@
 import { Landmark } from 'lucide-react';
-import { lazy } from 'react';
-import { t, type LifeLinkModule } from '@/core';
+import { emergencyNumber, memberPlace, t, type LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
 const module: LifeLinkModule = {
@@ -20,7 +19,7 @@ const module: LifeLinkModule = {
     { path: 'laws', load: () => import('./pages/LawsPage') },
     { path: 'near', load: () => import('./pages/NearPage') },
   ],
-  HomeRow: lazy(() => import('./parts/HomeRow')),
+  resume: async () => (await import('./resume')).resume(),
   async find() {
     const { loadPlace, placeName, topicsOf, TOPIC_WORDS, whereNow } = await import('./places');
     const where = await whereNow();
@@ -35,6 +34,20 @@ const module: LifeLinkModule = {
   },
   tools: async () => (await import('./tools')).tools,
   strings,
+  /** SOS and Health show the local number before the member has set anything up. */
+  start() {
+    let live = true;
+    const suggest = async () => {
+      const { basicsOf, whereNow } = await import('./places');
+      const where = await whereNow();
+      const numbers = where ? (basicsOf(where.country).emergency ?? []) : [];
+      if (live) emergencyNumber.suggest(numbers.length === 1 ? numbers[0] : undefined);
+    };
+    const run = () => void suggest().catch(() => undefined);
+    run();
+    const stop = memberPlace.subscribe(run);
+    return () => { live = false; stop(); };
+  },
   stores: { place: 'standard', kept: 'standard' },
 };
 

@@ -40,7 +40,7 @@ const fetchPage = async (route: ModuleRoute): Promise<ComponentType> => {
 /** Once the first screen is settled, fetches each module's front page, one at a time. */
 export function preloadFrontPages(modules: LifeLinkModule[]): void {
   const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 500));
-  const queue = modules.flatMap((m) => m.routes.filter((r) => r.path === ''));
+  const queue = modules.flatMap((m) => m.routes.filter((r) => r.path === '' || r.preload));
   const next = () => {
     const route = queue.shift();
     if (route) void fetchPage(route).catch(() => undefined).then(() => idle(next));

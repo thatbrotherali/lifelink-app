@@ -1,5 +1,4 @@
 import { Heart } from 'lucide-react';
-import { lazy } from 'react';
 import { t, type LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
@@ -21,7 +20,6 @@ const module: LifeLinkModule = {
     { path: 'about', load: () => import('./pages/AboutPage') },
   ],
   // Home can be seen by others, so its row is the same whatever the member wrote or did not write.
-  HomeRow: lazy(() => import('./HomeRow')),
   find: async () => (['breathing', 'grounding', 'evening', 'health', 'summary', 'support', 'about'] as const).map((p) => ({
     title: t(`wellbeing.${p}`), detail: t('wellbeing.name'), to: p === 'support' ? '/wellbeing' : `/wellbeing/${p}`, words: 'wellbeing calm journal mood sleep doctor helpline',
   })),

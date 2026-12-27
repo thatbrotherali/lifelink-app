@@ -25,7 +25,7 @@ const module: LifeLinkModule = {
     { path: 'make', load: () => import('./pages/MakePage') },
     { path: 'make/:kind/:id', load: () => import('./pages/WorkPage') },
   ],
-  HomeRow: lazy(() => import('./music/HomeRow')),
+  resume: async () => (await import('./resume')).resume(),
   async find() {
     const [{ albums, albumPath, trackPath, artist }, { default: stations }, { all: films }] = await Promise.all([import('./music/catalogue'), import('./radio/stations.json'), import('./films/films')]);
     return [

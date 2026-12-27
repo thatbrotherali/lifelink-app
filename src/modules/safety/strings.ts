@@ -18,6 +18,7 @@ export const strings: StringTable = {
     'safety.emergency.title': 'Emergency number',
     'safety.emergency.call': 'Call {number}',
     'safety.emergency.real': 'Real emergency: call {number}',
+    'safety.emergency.guessed': 'This is the number for where your device seems to be. Change it if you are somewhere else.',
     'safety.emergency.note': 'In danger? Call first. If this device cannot make calls, use the nearest phone.',
     'safety.emergency.change': 'Change number',
     'safety.emergency.unset': 'If you or someone else is in danger, call your local emergency number now. If you do not know it, try 112.',

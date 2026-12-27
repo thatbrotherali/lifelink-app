@@ -2,6 +2,7 @@ import { registerModuleData } from '@/core/data';
 import { registerStrings } from '@/core/i18n';
 import type { AreaName, LifeLinkModule } from '@/core/module';
 import { registerRecord } from '@/core/record';
+import { registerResume } from '@/core/resume';
 import { registerAbilities } from '@/core/tools';
 import ask from '@/modules/ask';
 import community from '@/modules/community';
@@ -32,10 +33,19 @@ export const tabsOf = (m: LifeLinkModule): LifeLinkModule[] => {
   return same.length > 1 ? same : [];
 };
 export const areaOf = (pathname: string): AreaName => modules.find((m) => m.id === pathname.split('/')[1])?.area ?? 'home';
+/** Local works and My record are opened from Home and have no place of their own in the bar. */
+export const fromHome = (pathname: string): boolean => moduleById(pathname.split('/')[1] ?? '')?.placement === 'home';
 export const sosModule = modules.find((m) => m.placement === 'sos');
 export const marketModule = modules.find((m) => m.placement === 'market');
-/** The parts that LifeLink is for, side by side on Home. */
-export const partModules = ['works', 'record', 'services', 'community'].flatMap((id) => modules.find((m) => m.id === id) ?? []);
+export const moduleById = (id: string): LifeLinkModule | undefined => modules.find((m) => m.id === id);
+/** What the member is linked to, clockwise from the top of the ring on Home. In the middle stands My record. */
+export const ringModules = ([
+  ['services', 'help', 'home.ring.services'], ['works', 'works', 'works.name'], ['learn', 'learn', 'learn.name'],
+  ['wellbeing', 'health', 'wellbeing.name'], ['messages', 'people', 'messages.name'], ['community', 'community', 'community.name'],
+] as const).flatMap(([id, colour, labelKey]) => {
+  const module = moduleById(id);
+  return module ? [{ module, colour, labelKey }] : [];
+});
 export const askModule = modules.find((m) => m.placement === 'ask');
 export const meModule = modules.find((m) => m.placement === 'me');
 
@@ -47,6 +57,7 @@ for (const m of modules) {
   registerModuleData(m);
   registerAbilities(m.id, m.tools, m.find);
   registerRecord(m.id, m.record);
+  registerResume(m.id, m.resume);
 }
 
 /** Runs each module's `start`. One that fails does not stop the others. */

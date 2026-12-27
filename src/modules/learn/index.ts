@@ -1,5 +1,4 @@
 import { BookOpen } from 'lucide-react';
-import { lazy } from 'react';
 import { t, type LifeLinkModule } from '@/core';
 import { pathOf } from './paths';
 import { strings } from './strings';
@@ -35,7 +34,7 @@ const module: LifeLinkModule = {
     { path: 'file/:file', load: () => import('./pages/FilePage') },
     { path: 'file/:file/:page', load: () => import('./pages/ReaderPage') },
   ],
-  HomeRow: lazy(() => import('./parts/HomeRow')),
+  resume: async () => (await import('./resume')).resume(),
   async find() {
     const [{ listCatalogue }, { courses }, { GAMES }] = await Promise.all([import('./adapters'), import('./courses'), import('./games/types')]);
     return [

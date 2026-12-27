@@ -1,0 +1,24 @@
+/* Used on the dark plate only. */
+.ll-orbit { position: relative; width: min(100%, 21rem); aspect-ratio: 1 / 1.06; margin: var(--s3) auto 0; }
+.ll-orbit > svg { position: absolute; inset: 0; width: 100%; height: auto; }
+.ll-orbit > svg path { fill: none; stroke-width: 11; }
+.ll-orbit > svg path[data-open] { stroke: var(--plate-line) !important; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+.ll-orbit ul { padding: 0; margin: 0; list-style: none; }
+.ll-orbit li { position: absolute; inset-inline-start: 0; inset-block-start: 0; width: 100%; aspect-ratio: 1; pointer-events: none; }
+/* Physical, not logical: a ring has no reading direction. */
+.ll-orbit li > * { pointer-events: auto; position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -34px); display: grid; justify-items: center; gap: 3px; width: 33%; color: var(--on-plate); text-decoration: none; line-height: 1.2; }
+.ll-orbit li > a:hover .ll-seat__name { text-decoration: underline; }
+.ll-orbit li > a:active .ll-seat__face { scale: 0.94; }
+.ll-orbit li > a:focus-visible { outline-offset: 3px; border-radius: 16px; }
+.ll-seat__face { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; outline: 5px solid var(--plate); color: #0e2a44; font-size: 23px; font-weight: 800; transition: scale var(--quick); }
+.ll-seat__face[data-initials]::before { content: attr(data-initials); }
+.ll-seat__face[data-group] { border-radius: 20px; background: #ffffff; }
+.ll-seat__name { max-width: 100%; padding: 0 5px; border-radius: 5px; background: var(--plate); font-size: min(0.98rem, 20px); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ll-seat__badge { position: absolute; top: -4px; left: calc(50% + 18px); min-width: 26px; height: 26px; padding-inline: 6px; display: grid; place-items: center; border-radius: 13px; background: #ffffff; color: #0e2a44; font-size: 14px; font-weight: 800; }
+.ll-orbit li > .ll-orbit__empty { width: 60px; height: 60px; transform: translate(-50%, -50%); border: 3px dashed var(--plate-line); border-radius: 50%; background: var(--plate); }
+.ll-orbit__centre { position: absolute; left: 50%; top: calc(50% / 1.06); transform: translate(-50%, -50%); width: min(33%, 108px); aspect-ratio: 1; display: grid; }
+.ll-orbit__centre > * { display: grid; place-content: center; justify-items: center; gap: 2px; border-radius: 50%; background: #ffffff; color: #0e2a44; font-size: min(0.95rem, 17px); font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; }
+.ll-orbit__centre > a:hover { text-decoration: underline; }
+.ll-orbit__centre > a:active { scale: 0.97; }
+:root[data-theme='dark'] .ll-orbit__centre > * { background: var(--plate-ice); color: #12191e; }
+.shell--wide .ll-orbit { width: min(100%, 26rem); }

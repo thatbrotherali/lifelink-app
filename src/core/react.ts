@@ -40,6 +40,10 @@ export function useEmergencyNumber(): string | undefined {
   useEffect(() => void emergencyNumber.load(), []);
   return useSyncExternalStore(emergencyNumber.subscribe, emergencyNumber.get);
 }
+/** The number is a guess from the device's clock or the member's place, not something they entered. */
+export function useEmergencyGuessed(): boolean {
+  return useSyncExternalStore(emergencyNumber.subscribe, emergencyNumber.isGuessed);
+}
 
 export function useVaultStatus(): VaultStatus {
   return useSyncExternalStore(vault.subscribe, vault.getStatus);

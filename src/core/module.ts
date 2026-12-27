@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { StringTable } from './i18n';
 import type { StoreDeclarations } from './storage';
 import type { RecordFact } from './record';
+import type { Resume } from './resume';
 import type { Tool } from './tools';
 
 export interface ModuleRoute {
@@ -10,6 +11,8 @@ export interface ModuleRoute {
   path: string;
   /** Loads the page only when it is opened: `() => import('./pages/FrontPage')`. */
   load: () => Promise<{ default: ComponentType }>;
+  /** Fetched in the background after start-up, like a front page. For pages that are opened from Home. */
+  preload?: boolean;
 }
 
 /** Each area has its own colour. "home" and "sos" are the shell's and SOS's. */
@@ -45,11 +48,8 @@ export interface LifeLinkModule {
   /** The label of the tab, for an area that has more than one module. */
   tabKey?: string;
   routes: ModuleRoute[];
-  /**
-   * Rows under "Pick up again" on Home: `<ListRow>`s for what the member was doing. Real state only; return null when there
-   * is nothing worth saying. Others may see Home, so never put anything private there.
-   */
-  HomeRow?: ComponentType;
+  /** What the member can carry on with, for Home. Real state only, and nothing private: others may see Home. See src/core/resume.ts. */
+  resume?: () => Promise<Resume[]>;
   /** For "Ask or find anything". Loaded when the member opens it, and searched on this device only. */
   find?: () => Promise<Findable[]>;
   /** What an AI may do here, on the member's request. See src/core/tools.ts. Public things only. */

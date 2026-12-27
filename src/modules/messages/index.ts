@@ -1,5 +1,4 @@
 import { UsersRound } from 'lucide-react';
-import { lazy } from 'react';
 import { alerts, session, type LifeLinkModule } from '@/core';
 import { account, accountProvider } from './account';
 import { alertChannel } from './alerts';
@@ -28,7 +27,7 @@ const module: LifeLinkModule = {
     { path: 'account', load: () => import('./pages/AccountPage') },
     { path: 'recovery', load: () => import('./pages/RecoveryPage') },
   ],
-  HomeRow: lazy(() => import('./HomeRow')),
+  resume: async () => (await import('./resume')).resume(),
   strings,
   stores: { account: 'standard', session: 'private', cache: 'private', outbox: 'private' },
   // The access token and keys must not end up in a file that is not encrypted.

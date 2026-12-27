@@ -627,3 +627,10 @@ export function ProgressRing({
     </span>
   );
 }
+
+/** One tile among several to choose from. Put it in `<ul className="ll-choices">`; `data-large` for the few that matter most. */
+export function Choice({ icon: Icon, tint, title, detail, to, onClick }: { icon?: IconType; tint?: Tint; title: string; detail?: string; to?: string; onClick?: () => void }) {
+  const inner = <>{Icon && <Icon size={26} aria-hidden />}<span>{title}{detail && <span className="ll-list-row__detail"><br />{detail}</span>}</span></>;
+  const style = tint && ({ '--tint': `var(--${tint})` } as CSSProperties);
+  return <li>{to ? <Link to={to} className="ll-choice" style={style}>{inner}</Link> : <button type="button" className="ll-choice" style={style} onClick={onClick}>{inner}</button>}</li>;
+}

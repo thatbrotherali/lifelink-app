@@ -115,6 +115,8 @@ export const strings: StringTable = {
     'works.confirmed.body': '{org} signed this for you. It is in your record.',
     'works.toRecord': 'Open my record',
     'works.notVerified': 'Posted under the name “{org}”. LifeLink has not checked who they are.',
+    'works.resume.confirm.one': '{count} person is down. Confirm their hours when it is done',
+    'works.resume.confirm.other': '{count} people are down. Confirm their hours when it is done',
     'works.mine.taken': 'You are down for this',
     'works.mine.finished': 'Waiting for the organiser to confirm',
     'works.mine.confirmed': 'Confirmed',

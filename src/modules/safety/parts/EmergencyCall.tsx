@@ -1,6 +1,6 @@
 import { Phone } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
-import { emergencyNumber, useEmergencyNumber, useT } from '@/core';
+import { emergencyNumber, useEmergencyGuessed, useEmergencyNumber, useT } from '@/core';
 import { Button, TextField } from '@/ui';
 import { callLink, cleanEmergency } from '../message';
 
@@ -11,6 +11,7 @@ import { callLink, cleanEmergency } from '../message';
 export function EmergencyCall({ onCall, brief, test }: { onCall?: () => void; brief?: boolean; test?: boolean }) {
   const t = useT();
   const number = useEmergencyNumber();
+  const guessed = useEmergencyGuessed();
   const [changing, setChanging] = useState(false);
   return (
     <section className="safety-emergency" aria-label={t('safety.emergency.title')}>
@@ -20,7 +21,7 @@ export function EmergencyCall({ onCall, brief, test }: { onCall?: () => void; br
             <Phone size={30} aria-hidden /><span>{t(test ? 'safety.emergency.real' : 'safety.emergency.call', { number })}</span>
           </a>
           {!brief && <div className="safety-emergency__note">
-            <p>{t('safety.emergency.note')}</p>
+            <p>{t(guessed ? 'safety.emergency.guessed' : 'safety.emergency.note')}</p>
             {!changing && <Button variant="quiet" onClick={() => setChanging(true)}>{t('safety.emergency.change')}</Button>}
           </div>}
         </>

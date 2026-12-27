@@ -1,6 +1,6 @@
 import { Accessibility, Baby, BriefcaseBusiness, CloudLightning, FileText, Gavel, GraduationCap, HandCoins, Heart, House, IdCard, Landmark, MapPinned, MessageSquareWarning, Plane, Scale, ShieldAlert, Store, UserRound, Utensils, Vote } from 'lucide-react';
 import { Link } from 'react-router';
-import { emergencyNumber, useEmergencyNumber, useStore, useT } from '@/core';
+import { emergencyNumber, useEmergencyGuessed, useEmergencyNumber, useStore, useT } from '@/core';
 import { Banner, Button, Card, EmptyState, ListRow, PageHeader, useToast } from '@/ui';
 import { PlaceBar } from '../parts/PlaceBar';
 import { ServiceCard } from '../parts/ServiceCard';
@@ -62,6 +62,7 @@ function Emergency({ country }: { country: string }) {
   const t = useT();
   const toast = useToast();
   const own = useEmergencyNumber();
+  const guessed = useEmergencyGuessed();
   const numbers = basicsOf(country).emergency ?? [];
   if (!numbers.length) return null;
   const [one] = numbers;
@@ -71,7 +72,7 @@ function Emergency({ country }: { country: string }) {
       {numbers.length === 1 ? (
         <>
           <a className="ll-button ll-button--danger" href={`tel:${one}`}>{t('services.emergency.call', { number: one! })}</a>
-          {own !== one && <Button onClick={set}>{t('services.emergency.set', { number: one! })}</Button>}
+          {(own !== one || guessed) && <Button onClick={set}>{t('services.emergency.set', { number: one! })}</Button>}
           <p>{t('services.emergency.one')}</p>
         </>
       ) : <p>{t('services.emergency.many', { numbers: numbers.join(', ') })}</p>}

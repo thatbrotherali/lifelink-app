@@ -4,7 +4,7 @@ export const appStrings: StringTable = {
   en: {
     'app.home': 'Home',
     'app.all': 'All',
-    'app.find': 'Ask or find anything',
+    'app.find': 'Ask or find',
     'app.find.label': 'What are you looking for?',
     'app.find.hint': 'One or two words find things as you type, on this device only. For a whole question, press Enter.',
     'app.find.ask': 'Ask: “{text}”',

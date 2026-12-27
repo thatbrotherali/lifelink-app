@@ -1,5 +1,4 @@
 import { Hammer } from 'lucide-react';
-import { lazy } from 'react';
 import { t, type LifeLinkModule } from '@/core';
 import { strings } from './strings';
 
@@ -21,7 +20,7 @@ const module: LifeLinkModule = {
     { path: 'item/:id', load: () => import('./pages/WorkPage') },
     { path: 'item/:id/edit', load: () => import('./pages/FormPage') },
   ],
-  HomeRow: lazy(() => import('./parts/HomeRow')),
+  resume: async () => (await import('./resume')).resume(),
   async find() {
     const { isOver, loadBoard, merge, works } = await import('./store');
     const list = merge((await works.list()).map((e) => e.value), await loadBoard()).filter((k) => !isOver(k.work));

@@ -33,6 +33,12 @@
   --learn: #6cc04a;
   --health: #f0b13c;
   --market: #c3d0da;
+  /* Not areas of their own, but links in the ring on Home. */
+  --help: #5fcbb8;
+  --works: #f29bb6;
+  --community: #a9dbef;
+  --help-soft: #d5f1ec;
+  --works-soft: #fbe0e8;
   --people-soft: #d3eaf4;
   --news-soft: #e6def6;
   --enjoy-soft: #f9ddd5;
@@ -53,6 +59,9 @@
   --warn: #714600;
   --warn-soft: #f7e8c8;
   --scrim: rgb(14 42 68 / 55%);
+  /* The two rings of the link: the member, and whoever or whatever they reach. */
+  --link-you: #0e2a44;
+  --link-other: #2f8db3;
 
   --avatar-ice: #4faed2;
   --avatar-moss: #6cc04a;
@@ -84,6 +93,8 @@
   --r-plate: 30px;
   --target: 48px;
   --quick: 160ms;
+  /* Things that settle into place. The first value is for browsers without linear(). */
+  --settle: cubic-bezier(0.2, 0.9, 0.3, 1.1);
 }
 
 :root[data-theme='dark'] {
@@ -108,6 +119,7 @@
   --sos-soft: #4a2a24;
   --on-sos: #3b0f06;
   --people: #8fd3ee; --news: #8fd3ee; --enjoy: #8fd3ee; --learn: #8fd3ee; --health: #8fd3ee; --market: #435563;
+  --help: #8fd3ee; --works: #8fd3ee; --community: #8fd3ee; --help-soft: #2b3741; --works-soft: #2b3741;
   --people-soft: #2b3741; --news-soft: #2b3741; --enjoy-soft: #2b3741; --learn-soft: #2b3741; --health-soft: #2b3741;
   --on-colour: #12191e;
   --area: #1e272e;
@@ -122,6 +134,8 @@
   --warn: #f1cd86;
   --warn-soft: #46371a;
   --scrim: rgb(5 10 13 / 65%);
+  --link-you: #edf3f6;
+  --link-other: #8fd3ee;
 }
 
 /* Set by the shell on the page, and by each navigation item on itself. */

@@ -164,3 +164,63 @@ a.ll-list-row:focus-visible, button.ll-list-row:focus-visible { outline-offset: 
 
 /* Camera picture while looking for a code */
 .ll-scan { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-panel); background: var(--plate); }
+
+/* Answers a finger at once. */
+.ll-button:active:not(:disabled), .ll-list-row:active, .ll-choice:active { filter: brightness(0.93); }
+textarea.ll-input { field-sizing: content; max-height: 50dvh; }
+
+/* On a phone a dialog comes from below, where the thumb is. */
+@media (max-width: 30rem) {
+  .ll-dialog { width: 100%; max-width: none; max-height: calc(100dvh - 3rem); margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--r-plate) var(--r-plate) 0 0; padding-block-end: env(safe-area-inset-bottom); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ll-dialog { transition: opacity 180ms, translate 220ms ease-out; }
+  @starting-style { .ll-dialog[open] { opacity: 0; translate: 0 2rem; } }
+}
+
+/* The link: two rings, and always the words. */
+.ll-link { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.ll-link > svg { overflow: visible; margin-inline: 8px; }
+.ll-link__words { min-width: 0; font-weight: 700; }
+.ll-link[data-state='open'] svg circle { stroke-dasharray: 7 6; }
+.ll-link[data-state='broken'] { color: var(--danger); --link-other: var(--danger); }
+.ll-link[data-state='broken'] svg g:last-of-type circle { stroke-dasharray: 60 24; }
+
+/* A few steps, and where the member is. */
+.ll-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s1); padding: 0; margin: 0; list-style: none; }
+.ll-steps li { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--s1); min-width: 0; font-size: var(--text-s); line-height: 1.25; text-align: center; color: var(--ink-2); overflow-wrap: anywhere; }
+.ll-steps li + li::before { content: ''; position: absolute; z-index: 0; inset-block-start: 14px; inset-inline: calc(-50% + 16px) calc(50% + 16px); border-block-start: 3px solid var(--line); }
+.ll-steps li:is([data-done], [aria-current])::before { border-color: var(--accent); }
+.ll-steps__dot { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid var(--control-line); border-radius: 50%; background: var(--surface); color: var(--ink-2); font-size: 15px; font-weight: 800; }
+.ll-steps [data-done] .ll-steps__dot { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.ll-steps [aria-current] { color: var(--ink); font-weight: 750; }
+.ll-steps [aria-current] .ll-steps__dot { border-color: var(--accent); color: var(--ink); }
+@container page (max-width: 20rem) {
+  .ll-steps { grid-auto-flow: row; gap: var(--s2); }
+  .ll-steps li { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: start; }
+  .ll-steps li + li::before { display: none; }
+}
+
+/* The end of something real. */
+.ll-finish { display: grid; justify-items: start; gap: var(--s3); padding: var(--s5); border-radius: var(--r-plate); background: var(--ok-soft); color: var(--ink); }
+.ll-finish h2 { font-size: var(--text-xl); }
+.ll-finish h2:focus { outline: none; }
+.ll-finish__tick { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--ok); color: var(--ok-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .ll-finish__tick svg { stroke-dasharray: 30; animation: ll-tick 320ms 120ms ease-out backwards; }
+}
+@keyframes ll-tick { from { stroke-dashoffset: 30; } }
+
+/* One of several things to choose: the same tile everywhere. */
+.ll-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 10px; padding: 0; margin: 0; list-style: none; }
+.ll-choice { display: flex; align-items: center; gap: var(--s3); width: 100%; height: 100%; min-height: 68px; padding: var(--s3) 14px; border: 0; border-radius: 20px; background: var(--tint, var(--ice)); color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.2; text-align: start; text-decoration: none; overflow-wrap: anywhere; }
+.ll-choice > span { min-width: 0; }
+.ll-choice:hover > span { text-decoration: underline; }
+.ll-choices[data-large] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+.ll-choices[data-large] .ll-choice { flex-direction: column; align-items: start; justify-content: space-between; min-height: 104px; }
+
+/* Forced colours take backgrounds away: the chosen thing keeps one. */
+@media (forced-colors: active) {
+  .ll-segments__option input:checked + span, .ll-area-tabs a[aria-current], .shell__item:is([aria-current], [data-here]) .shell__item-icon { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .ll-choice, .ll-steps__dot, .ll-seat__face, .ll-orbit__centre > * { border: 2px solid ButtonBorder; }
+}

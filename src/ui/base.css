@@ -39,3 +39,23 @@ h1:focus, main:focus { outline: none; }
 :root[data-motion='reduced'] *, :root[data-motion='reduced'] *::before, :root[data-motion='reduced'] *::after {
   animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
 }
+
+/* A page arrives gently, once. Nothing moves by itself after that. The bars stay still, so they can be used at once. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .ll-page > * { animation: ll-arrive 160ms ease-out; }
+}
+@keyframes ll-arrive { from { opacity: 0; translate: 0 8px; } }
+
+/* A face or sign travels to the page about it. Only that: a whole page in motion would swallow taps, on SOS too. */
+:root { view-transition-name: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(.travel) { animation-duration: 220ms; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+:root[data-motion='reduced']::view-transition-group(*), :root[data-motion='reduced']::view-transition-old(*), :root[data-motion='reduced']::view-transition-new(*) { animation: none !important; }
+
+@media (prefers-contrast: more) {
+  :root { --line: var(--control-line); --ink-2: var(--ink); }
+}
+@media print { .ll-listen { display: none; } }
