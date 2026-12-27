@@ -30,7 +30,7 @@ export const place = getStore<Where>('services', 'place');
 /** Services the member keeps, by "<country>/<id>". A copy, so that they stay when the list changes. */
 export const kept = getStore<Service & { country: string }>('services', 'kept');
 
-interface Basics { site?: string; parliament?: string; emergency?: string[] }
+interface Basics { iso3?: string; site?: string; parliament?: string; emergency?: string[] }
 const basics = world as Record<string, Basics>;
 export const COUNTRIES = Object.keys(basics);
 export const basicsOf = (iso: string): Basics => basics[iso] ?? {};
@@ -64,24 +64,13 @@ const files = import.meta.glob<{ default: PlaceFile }>('./data/countries/*.json'
 const loadFile = async (name: string): Promise<PlaceFile | undefined> => (await files[`./data/countries/${name}.json`]?.())?.default;
 export const isDetailed = (iso: string): boolean => `./data/countries/${iso}.json` in files;
 
-const ISO3 = new Map<string, string>();
-/** Three-letter codes are only needed for a few addresses, so they come from the location library when asked for. */
-async function iso3Of(iso: string): Promise<string | undefined> {
-  if (!ISO3.size) {
-    const { feature } = await import('@rapideditor/country-coder');
-    for (const c of COUNTRIES) ISO3.set(c, feature(c)?.properties.iso1A3 ?? '');
-  }
-  return ISO3.get(iso) || undefined;
-}
-
 export interface Place extends Where { services: Service[]; laws: Entry[]; worldwide: Service[]; checked?: string }
 const here = (region?: string) => (e: Entry) => !e.region || e.region === region;
 const regionFirst = (a: Entry, b: Entry) => Number(!!b.region) - Number(!!a.region);
 
 export async function loadPlace(w: Where): Promise<Place> {
   const [own, all] = await Promise.all([loadFile(w.country), loadFile('WORLD')]);
-  const needs3 = [...(all?.services ?? []), ...(all?.laws ?? [])].some((e) => /\{iso3\}/i.test((e as WorldEntry).perCountry ?? ''));
-  const iso3 = needs3 ? await iso3Of(w.country).catch(() => undefined) : undefined;
+  const { iso3 } = basicsOf(w.country);
   const local = <E extends Entry>(e: E): E => {
     const pattern = (e as E & WorldEntry).perCountry;
     if (!pattern || (/\{iso3\}/i.test(pattern) && !iso3)) return e;

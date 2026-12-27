@@ -5,6 +5,7 @@
  * countries-and-timezones (MIT), Natural Earth (public domain).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { feature } from '@rapideditor/country-coder';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 const [emergencyFile, zonesFile, regionsFile] = process.argv.slice(2);
@@ -28,6 +29,7 @@ for (const line of readFileSync(new URL('./countries.txt', import.meta.url), 'ut
   if (agreed) one++;
   world[iso] = { ...(site && { site: web(site) }), ...(parliament && { parliament: web(parliament) }), ...(listed.length && { emergency: agreed ? [n] : listed }) };
 }
+for (const iso of Object.keys(world)) world[iso].iso3 = feature(iso)?.properties.iso1A3;
 writeFileSync(new URL('world.json', out), `${JSON.stringify(world)}\n`);
 
 const zones = {};

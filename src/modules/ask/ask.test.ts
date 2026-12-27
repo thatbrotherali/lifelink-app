@@ -112,7 +112,7 @@ describe('without an AI', () => {
     expect(bestMatches(items, 'what is the')).toEqual([]);
   });
   it('sees an emergency, and not in ordinary sentences', () => {
-    for (const s of ['I want to die', 'he is hitting me', 'I can’t breathe', 'my dad is having a heart attack', 'I think about suicide', 'I want to hurt myself']) expect(isUrgent(s), s).toBe(true);
-    for (const s of ['I can’t pay my rent', 'play jazz', 'I killed it at work today', 'how do strokes in swimming work', 'dying to see the news', 'kill the music']) expect(isUrgent(s), s).toBe(false);
+    for (const s of ['I want to die', 'he is hitting me', 'I can’t breathe', 'my dad is having a heart attack', 'I think about suicide', 'I want to hurt myself', 'My husband is hitting me', 'dad beats me', 'he says he will kill me', 'my ex keeps following me']) expect(isUrgent(s), s).toBe(true);
+    for (const s of ['I can’t pay my rent', 'play jazz', 'I killed it at work today', 'how do strokes in swimming work', 'dying to see the news', 'kill the music', 'how to beat the heat', 'the bus hit traffic', 'which law protects me']) expect(isUrgent(s), s).toBe(false);
   });
 });
