@@ -1,0 +1,1 @@
+import{Ir as e}from"./index-D0XtMHGR.js";var t=e(`create`,`recent`);export{t};

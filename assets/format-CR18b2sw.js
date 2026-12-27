@@ -1,0 +1,1 @@
+import{Vr as e}from"./index-D0XtMHGR.js";var t=e=>{let t=Math.floor(e);return`${Math.floor(t/60)}:${String(t%60).padStart(2,`0`)}`},n=(e,t)=>e(`create.time`,{minutes:Math.floor(t/60),seconds:Math.floor(t%60)}),r=t=>`${e(t/1e6,{minimumFractionDigits:1,maximumFractionDigits:1})} MB`;export{r as n,n as r,t};
