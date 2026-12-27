@@ -111,6 +111,8 @@ export const strings: StringTable = {
     'record.reached.body': 'It stands under “What you have done”. Only you can see it.',
     'record.reached.next': 'Set the next goal',
     'record.reached.undo': 'Not reached yet',
+    'record.goal.removed': 'Goal removed',
+    'record.goal.putBack': 'Put it back',
     'record.goal.remove': 'Remove “{title}”',
 
     'record.cv': 'My CV',

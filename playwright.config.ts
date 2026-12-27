@@ -17,6 +17,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}/`,
     locale: 'en-GB',
+    // The emergency number follows the place, so the place must not depend on the machine.
+    timezoneId: 'Australia/Brisbane',
     launchOptions: { executablePath },
     trace: 'retain-on-failure',
   },

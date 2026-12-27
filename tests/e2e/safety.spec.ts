@@ -43,6 +43,7 @@ async function setUp(page: Page, { people = [['Ben Adeyemi', '+1 555 555 0101'],
     await dialog.getByRole('button', { name: 'Save' }).click();
     await expect(dialog).toHaveCount(0);
   }
+  await main(page).getByRole('button', { name: 'Change number' }).click();
   await main(page).getByLabel('Your local emergency number').fill('000 000');
   await main(page).getByRole('button', { name: 'Save number' }).click();
   await expect(main(page).getByRole('link', { name: 'Call 000000' })).toBeVisible();
@@ -56,27 +57,42 @@ const ask = (page: Page) => main(page).getByRole('button', { name: /^Ask for hel
 /** Locks the private space, which also ends any recent confirmation. */
 const lock = (page: Page) => page.getByRole('banner').getByRole('button', { name: 'Lock private space' }).click();
 
-test('before set-up, in the welcome and offline: the emergency number comes first', async ({ page, context }) => {
-  await watchApps(page);
+test.describe('where no number is known', () => {
+  test.use({ timezoneId: 'Etc/UTC' });
+  test('before set-up, in the welcome and offline: the emergency number comes first', async ({ page, context }) => {
+    await watchApps(page);
+    await page.goto('./');
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.reload();
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    await context.setOffline(true);
+    await page.getByRole('link', { name: 'SOS' }).click();
+    const first = main(page).locator('a, button, input').first();
+    await expect(first).toHaveText('Call 112');
+    await expect(main(page).getByText('not everywhere')).toBeVisible();
+    await main(page).getByLabel('Your local emergency number').fill('nobody');
+    await main(page).getByRole('button', { name: 'Save number' }).click();
+    await expect(main(page).getByText('Type the number as you would dial it.')).toBeVisible();
+    await main(page).getByLabel('Your local emergency number').fill('000');
+    await main(page).getByRole('button', { name: 'Save number' }).click();
+    await main(page).getByRole('link', { name: 'Call 000' }).click();
+    expect(await opened(page)).toEqual(['tel:000']);
+    await expect(main(page).getByRole('link', { name: 'Set up SOS' })).toHaveCount(0);
+    await page.reload();
+    await expect(first).toHaveText('Call 000');
+  });
+});
+
+test('the local number is there before any set-up, in the welcome and offline', async ({ page, context }) => {
   await page.goto('./');
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);
-  await page.getByRole('link', { name: 'SOS' }).click();
-  const first = main(page).locator('a, button, input').first();
-  await expect(first).toHaveText('Call 112');
-  await expect(main(page).getByText('not everywhere')).toBeVisible();
-  await main(page).getByLabel('Your local emergency number').fill('nobody');
-  await main(page).getByRole('button', { name: 'Save number' }).click();
-  await expect(main(page).getByText('Type the number as you would dial it.')).toBeVisible();
-  await main(page).getByLabel('Your local emergency number').fill('000');
-  await main(page).getByRole('button', { name: 'Save number' }).click();
-  await main(page).getByRole('link', { name: 'Call 000' }).click();
-  expect(await opened(page)).toEqual(['tel:000']);
-  await expect(main(page).getByRole('link', { name: 'Set up SOS' })).toHaveCount(0);
   await page.reload();
-  await expect(first).toHaveText('Call 000');
+  await page.getByRole('link', { name: 'SOS' }).click();
+  await expect(main(page).locator('a, button, input').first()).toHaveText('Call 000');
+  await expect(main(page).getByText('where your device seems to be')).toBeVisible();
 });
 
 test.describe('with a fingerprint, on Android', () => {
@@ -265,7 +281,7 @@ test.describe('anyone holding the phone', () => {
     await page.getByRole('dialog').getByRole('button', { name: 'Delete everything now' }).click();
     await expect(page.getByRole('button', { name: 'Get started' })).toBeVisible();
     await page.getByRole('link', { name: 'SOS' }).click();
-    await expect(main(page).getByRole('link', { name: 'Call 112' })).toBeVisible();
+    await expect(main(page).getByRole('link', { name: 'Call 000' })).toBeVisible();
   });
 });
 

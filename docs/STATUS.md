@@ -47,7 +47,7 @@ Publishing (25 Dec 2026)
   site or a dead link: NSW legislation, New Brunswick, Yukon and Justice Canada laws, AEC, Fala.BR, FLAC, NHRC India, RGD, NHT and MLSS Jamaica, Work and Income
   (phone), Fiji employment law, Ghana births and legal aid, Kenya GBV page and Boma Yangu, PNG Public Solicitor, Mexico IFDP and Diputados,
   Scotland SDAFMH, ten Philippine sites, six from Trinidad and Tobago, CCMA, NATLEX, FAOLEX, ILO, Refworld, OHCHR.
-- To check first: Healthdirect's number in Queensland (left out), both ombudsman numbers in Australia, New Zealand food help, food and cash help in Fiji and
+- To check first: both ombudsman numbers in Australia, New Zealand food help, food and cash help in Fiji and
   PNG, housing in NG, GH, PG and MX. USA.gov's phone line closes on 29 Dec 2026 and is not listed. "079" in Mexico was left out as unconfirmed.
 - Next: the same lists for more countries; a check of all links every month; Open Referral and 211 data where they are free.
 

@@ -8,7 +8,7 @@ test('says plainly that there is no server, and contacts nobody before being tol
   await page.goto('./#/messages');
   await expect(page.getByText('LifeLink does not have a public messaging server yet.')).toBeVisible();
   // Nothing that pretends to be a conversation: the tabs, an empty ring, and the way to connect.
-  await expect(page.getByRole('main').getByRole('link')).toHaveText(['Chats', 'Community', 'Government', 'Add someone', 'Connect to a server']);
+  await expect(page.getByRole('main').getByRole('link')).toHaveText(['Chats', 'Community', 'Get help', 'Add someone', 'Connect to a server']);
   await page.getByRole('link', { name: 'Connect to a server' }).click();
   await expect(page.getByText('Messages keeps its keys in your private space')).toBeVisible();
   await page.goto('./#/messages/account');

@@ -1,4 +1,4 @@
-import { Eye, Info, Moon, Pill, Printer, Wind } from 'lucide-react';
+import { Eye, Info, Moon, Pill, Printer, Route, Wind } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useStore, useT, useVaultStatus } from '@/core';
 import { Banner, Card, Choice, ListRow, PageHeader, VaultGate } from '@/ui';
@@ -58,6 +58,7 @@ export default function WellbeingPage() {
           <Card flush>
             <h2 className="ll-visually-hidden">{t('wellbeing.tools')}</h2>
             <ul className="ll-list">
+              <ListRow icon={Route} tint="health" title={t('wellbeing.record')} detail={t('wellbeing.record.row')} to="/record/area/health" />
               {MORE.map(([id, icon, tint]) => <ListRow key={id} icon={icon} tint={tint} title={t(`wellbeing.${id}`)} detail={t(`wellbeing.${id}.row`)} to={`/wellbeing/${id}`} />)}
             </ul>
           </Card>

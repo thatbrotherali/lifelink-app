@@ -3,7 +3,7 @@ import type { StringTable } from '@/core';
 export const strings: StringTable = {
   en: {
     'services.name': 'Government and help',
-    'services.tab': 'Government',
+    'services.tab': 'Get help',
     'services.description': 'Public services, aid and laws where you are',
     'services.title': 'Get help',
     'services.find': 'Help in {place}',

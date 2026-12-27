@@ -67,7 +67,7 @@ function Area({ area }: { area: RecordArea }) {
                   {g.steps.map((s, i) => <Checkbox key={i} label={s.text} checked={!!s.done} onChange={(on) => act(goals.put(key, { ...g, steps: g.steps.map((x, j) => (j === i ? { text: x.text, ...(on && { done: true as const }) } : x)) }))} />)}
                   <div className="ll-row">
                     <Button variant={n === 0 && ready && !reached ? 'primary' : 'secondary'} icon={CheckIcon} onClick={() => reach(entry)}>{t('record.goal.reached')}<span className="ll-visually-hidden"> {g.title}</span></Button>
-                    <IconButton icon={Trash2} label={t('record.goal.remove', { title: g.title })} onClick={() => act(goals.delete(key))} />
+                    <IconButton icon={Trash2} label={t('record.goal.remove', { title: g.title })} onClick={() => act(goals.delete(key).then(() => toast(t('record.goal.removed'), { action: { label: t('record.goal.putBack'), run: () => act(goals.put(key, g)) } })))} />
                   </div>
                 </li>
               );

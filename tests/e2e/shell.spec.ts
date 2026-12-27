@@ -99,7 +99,7 @@ test('big buttons: chosen on Home, kept, and undone', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('link', { name: /^Call \d+$/ }).first()).toBeVisible();
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' }).click();
   await page.getByRole('button', { name: 'Show the full Home' }).click();
-  await expect(page.getByRole('heading', { name: 'Pick up again' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Has something happened/ })).toBeVisible();
 });
 
 test('keyboard: skip link, then tab order reaches SOS', async ({ page }) => {

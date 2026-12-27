@@ -7,7 +7,7 @@ test.use({ timezoneId: 'Australia/Brisbane', viewport: { width: 390, height: 844
 test('government: guesses the place, shows services to call and keep, and the law', async ({ page }) => {
   await firstRun(page);
   await page.goto('./#/messages');
-  await page.getByRole('navigation', { name: 'Parts of People' }).getByRole('link', { name: 'Government' }).click();
+  await page.getByRole('navigation', { name: 'Parts of People' }).getByRole('link', { name: 'Get help' }).click();
   await expect(main(page).getByText('Queensland, Australia')).toBeVisible();
   await expect(main(page).getByText('(a guess)')).toBeVisible();
   await expect(main(page).getByRole('link', { name: 'Emergency: call 000' })).toHaveAttribute('href', 'tel:000');
