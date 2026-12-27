@@ -1,0 +1,1 @@
+var e=class extends Error{code;constructor(e,t=``){super(t?`${e}: ${t}`:e),this.code=e,this.name=`ImportError`}},t=1048576,n={fileBytes:60*t,entries:5e3,textBytes:5*t,totalTextBytes:25*t,pictureBytes:8*t,totalPictureBytes:50*t,picturePixels:4e7,pages:1e3,ratio:200,ratioFrom:+t,libraryBytes:150*t};export{n,e as t};

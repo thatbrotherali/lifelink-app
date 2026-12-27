@@ -1,0 +1,1 @@
+import{J as e,Ur as t}from"./index-Bst-t5yD.js";async function n(){let n=e.get();return n?[[`requests`,n.requests],[`unread`,n.unread]].flatMap(([e,n])=>n>0?[{title:t(`messages.home.${e}`,{count:n}),detail:t(`messages.home.open`),to:`/messages`,why:`waiting`}]:[]):[]}export{n as resume};

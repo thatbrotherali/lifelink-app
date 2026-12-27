@@ -1,0 +1,1 @@
+import{Ir as e}from"./index-Bst-t5yD.js";var t=e(`create`,`recent`);export{t};
