@@ -145,13 +145,47 @@ test('examples are marked Demo everywhere, cannot be shared, and go in one step'
   await firstRun(page);
   await page.goto('./#/community');
   await page.getByRole('button', { name: 'Show examples' }).click();
-  await expect(main(page).locator('.community-list .ll-tag--demo')).toHaveCount(4);
+  await expect(main(page).locator('.community-list .ll-tag--demo')).toHaveCount(3);
   await page.getByRole('link', { name: /^Garden morning/ }).click();
   await expect(page.getByText('This is a made-up example.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Pass it on' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Send it on' })).toHaveCount(0);
   await page.goto('./#/');
   await expect(page.getByRole('main').getByRole('link', { name: /^Choir practice/ })).toHaveCount(0);
   await page.goto('./#/community');
   await page.getByRole('button', { name: 'Remove the examples' }).click();
   await expect(page.getByText('Nothing here yet')).toBeVisible();
+});
+
+test('volunteering leads to Local works, and an offer from before still opens and can be changed', async ({ page }) => {
+  await firstRun(page);
+  await page.goto('./#/community');
+  await expect(main(page).getByRole('link', { name: /^Give or find help/ })).toHaveAttribute('href', '#/works');
+  await page.goto('./#/community/new/offer');
+  await expect(main(page).getByRole('link', { name: 'Post a work' })).toHaveAttribute('href', '#/works/new');
+  // As the version before kept it.
+  const id = '3f0c9a52-7c1e-4b8e-9d54-0a1b2c3d4e5f';
+  await page.evaluate((key) => new Promise<void>((done) => {
+    const r = indexedDB.open('lifelink');
+    r.onsuccess = () => { const tx = r.result.transaction('standard', 'readwrite'); tx.objectStore('standard').put({ store: 'community/items', key, value: { content: { kind: 'offer', title: 'Help in the library', direction: 'need' }, addedAt: '2026-12-20T00:00:00.000Z' } }); tx.oncomplete = () => { r.result.close(); done(); }; };
+  }), id);
+  await page.goto(`./#/community/item/${id}`);
+  await h1(page, 'Help in the library');
+  await expect(main(page).getByRole('link', { name: 'Post a work' })).toBeVisible();
+  await page.getByRole('link', { name: 'Edit' }).click();
+  await page.getByLabel('When').fill('Mondays');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(main(page).getByText('Mondays')).toBeVisible();
+});
+
+test('a proposal is not lost when the page is left', async ({ page }) => {
+  await firstRun(page);
+  await page.goto('./#/community/new/proposal');
+  await page.getByLabel('Title').fill('A bench by the bus stop');
+  await main(page).getByRole('link', { name: 'Community' }).click();
+  await main(page).getByRole('link', { name: 'Proposal' }).click();
+  await expect(page.getByLabel('Title')).toHaveValue('A bench by the bus stop');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await h1(page, 'A bench by the bus stop');
+  await page.goto('./#/community/new/proposal');
+  await expect(page.getByLabel('Title')).toHaveValue('');
 });

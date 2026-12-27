@@ -3,16 +3,22 @@
 .works-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .works-facts { display: grid; margin: 0; }
 .works-facts > div { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 2px var(--s3); padding-block: var(--s2); border-block-start: 1px solid var(--line); }
+.works-facts:first-child > div:first-child { border-block-start: 0; padding-block-start: 0; }
 .works-facts dt { color: var(--ink-2); overflow-wrap: anywhere; }
 .works-facts dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
 @container page (max-width: 24rem) { .works-facts > div { grid-template-columns: minmax(0, 1fr); } }
-.works-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--s4); align-items: start; }
+.works-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--s4); align-items: start; }
 .works-steps { display: grid; gap: var(--s2); padding-inline-start: 1.4em; }
 .works-qr { width: min(100%, 22rem); border-radius: var(--r-control); }
 .works-people { list-style: none; padding: 0; display: grid; gap: var(--s4); }
 .works-people li { display: grid; gap: var(--s1); padding-block-start: var(--s3); border-block-start: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
-.works-confirm { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s2); }
-.works-confirm .ll-field { flex: 0 1 14rem; }
 .ll-page-header--band .works-actions .ll-button { background: transparent; color: var(--on-area); border-color: var(--on-area); }
 .ll-page-header--band .works-actions .ll-button--primary { background: var(--on-area); color: var(--area); }
 .ll-page-header--band .works-actions .ll-button:hover { text-decoration: underline; }
+.works-track { padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+.works-track h2 { font-size: var(--text-l); line-height: 1.25; overflow-wrap: anywhere; }
+.works-track h2:focus { outline: none; }
+.works-track .ll-finish h2 { font-size: var(--text-xl); }
+.works-share { gap: var(--s2); }
+.works-hours { max-width: 9rem; }
+.works-invite { margin: 0; padding-inline-start: var(--s3); border-inline-start: 3px solid var(--works); overflow-wrap: anywhere; }

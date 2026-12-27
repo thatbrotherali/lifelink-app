@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useStore, useT } from '@/core';
-import { Banner, Button, PageHeader, SegmentedControl, TextArea, TextField } from '@/ui';
+import { Banner, Button, DraftNote, PageHeader, SegmentedControl, TextArea, TextField, useDraft } from '@/ui';
 import { checkContent } from '../exchange';
-import { addOwn, COUNT, isOwn, items, KINDS, LENGTH, type Content, type Kind } from '../items';
+import { addOwn, COUNT, drafts, isOwn, items, LENGTH, NEW_KINDS, type Content, type FormValues, type Kind } from '../items';
 import { NotHere } from '../parts/common';
 import { hereZone, momentOf } from '../time';
 import '../community.css';
@@ -12,8 +12,8 @@ export default function FormPage() {
   const { id, kind } = useParams();
   const { status, entries } = useStore(items);
   if (!id) {
-    const k = KINDS.find((x) => x === kind);
-    return k ? <Form kind={k} /> : <NotHere />;
+    const k = NEW_KINDS.find((x) => x === kind);
+    return k ? <Form key={k} kind={k} /> : <NotHere />;
   }
   if (status === 'loading') return null;
   const item = entries.find((e) => e.key === id)?.value;
@@ -22,7 +22,7 @@ export default function FormPage() {
   return <Form kind={item.content.kind} id={id} old={item.content} />;
 }
 
-type Values = Record<'title' | 'start' | 'end' | 'place' | 'details' | 'when' | 'contact' | 'pros' | 'cons' | 'questions' | 'options', string> & { direction: 'offer' | 'need' };
+type Values = FormValues;
 type Errors = Partial<Record<keyof Values, string>>;
 
 const toLines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -41,11 +41,15 @@ function valuesOf(old: Content | undefined): Values {
 function Form({ kind, id, old }: { kind: Kind; id?: string; old?: Content }) {
   const t = useT();
   const navigate = useNavigate();
-  const [v, setV] = useState(() => valuesOf(old));
+  const [start] = useState(() => valuesOf(old));
+  const draft = useDraft(drafts, id ?? `new-${kind}`, start);
+  const busy = useRef(false);
   const [errors, setErrors] = useState<Errors>({});
   const [failed, setFailed] = useState(false);
+  if (!draft.ready) return null;
+  const v = draft.value;
   const zone = old?.kind === 'event' ? old.zone : hereZone();
-  const field = (key: Exclude<keyof Values, 'direction'>) => ({ value: v[key], error: errors[key], onChange: (e: { target: { value: string } }) => setV({ ...v, [key]: e.target.value }) });
+  const field = (key: Exclude<keyof Values, 'direction'>) => ({ value: v[key], error: errors[key], onChange: (e: { target: { value: string } }) => draft.change({ [key]: e.target.value }) });
 
   const check = (): Errors => {
     const e: Errors = {};
@@ -70,6 +74,7 @@ function Form({ kind, id, old }: { kind: Kind; id?: string; old?: Content }) {
   };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (busy.current) return;
     const form = event.currentTarget;
     const found = check();
     setErrors(found);
@@ -84,6 +89,7 @@ function Form({ kind, id, old }: { kind: Kind; id?: string; old?: Content }) {
       : kind === 'offer' ? { title, direction, when, place, details, contact }
       : kind === 'proposal' ? { title, details, pros: toLines(v.pros), cons: toLines(v.cons), questions: toLines(v.questions) }
       : { title, details, options: toLines(v.options) };
+    busy.current = true;
     try {
       const content = checkContent({ kind, ...raw });
       if (id) {
@@ -91,18 +97,22 @@ function Form({ kind, id, old }: { kind: Kind; id?: string; old?: Content }) {
         if (!now) throw new Error('It was deleted meanwhile');
         await items.put(id, { ...now, content });
       }
-      await navigate(`/community/item/${id ?? (await addOwn(content))}`, { replace: true });
+      const to = id ?? (await addOwn(content));
+      await draft.finish().catch(() => undefined);
+      await navigate(`/community/item/${to}`, { replace: true });
     } catch {
       setFailed(true);
     }
+    busy.current = false;
   };
   const lines = (key: 'pros' | 'cons' | 'questions' | 'options') => <TextArea label={t(`community.field.${key}`)} hint={t('community.form.lines')} optional={key !== 'options'} {...field(key)} />;
   return (
     <>
       <PageHeader title={t(`community.form.${kind}`)} intro={t(`community.form.${kind}.intro`)} back={id ? { to: `/community/item/${id}`, label: old!.title } : { to: '/community', label: t('community.name') }} />
       <form className="ll-stack community-form" noValidate onSubmit={(e) => void submit(e)}>
+        {draft.returned && <DraftNote draft={draft} onDiscard={() => setErrors({})} />}
         {kind === 'offer' && (
-          <SegmentedControl label={t('community.form.direction')} value={v.direction} onChange={(direction) => setV({ ...v, direction })} options={[{ value: 'offer', label: t('community.offer.offer') }, { value: 'need', label: t('community.offer.need') }]} />
+          <SegmentedControl label={t('community.form.direction')} value={v.direction} onChange={(direction) => draft.change({ direction })} options={[{ value: 'offer', label: t('community.offer.offer') }, { value: 'need', label: t('community.offer.need') }]} />
         )}
         <TextField label={t(kind === 'poll' ? 'community.field.question' : 'community.field.title')} maxLength={LENGTH.title} {...field('title')} />
         {kind === 'event' && (
@@ -119,6 +129,7 @@ function Form({ kind, id, old }: { kind: Kind; id?: string; old?: Content }) {
         {kind === 'offer' && <TextField label={t('community.field.contact')} optional hint={t('community.form.contactHint')} maxLength={LENGTH.short} {...field('contact')} />}
         {failed && <Banner tone="danger" live>{t('community.failed')}</Banner>}
         <div><Button type="submit" variant="primary">{t('common.save')}</Button></div>
+        {!draft.returned && <DraftNote draft={draft} onDiscard={() => setErrors({})} />}
         <p className="ll-muted ll-small">{t('community.form.note')}</p>
       </form>
     </>

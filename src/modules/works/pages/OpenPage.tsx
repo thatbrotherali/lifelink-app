@@ -1,39 +1,62 @@
+import { HandHelping, Plus, UserMinus } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { useT } from '@/core';
-import { Banner, Button, ButtonLink, Card, PageHeader, TextArea } from '@/ui';
+import { useStore, useT } from '@/core';
+import { Button, ButtonLink, Card, LinkMark, PageHeader, TextArea, useToast } from '@/ui';
 import { Scanner } from '@/ui/qr/Scanner';
+import { ConfirmHours } from '../parts/ConfirmHours';
 import { Facts } from '../parts/Facts';
-import { dayText } from '../parts/WorkRow';
-import { openCode, Refused } from '../signed';
-import { accept, misfitOf, works, type Misfit } from '../store';
+import { PutDown } from '../parts/PutDown';
+import { dayText, inShort } from '../parts/WorkRow';
+import { looksLikeOurs, openCode, Refused } from '../signed';
+import { accept, helperKey, helpers, isExpected, isOver, mine, misfitOf, putDown, works, type Misfit } from '../store';
 import type { Opened } from '../types';
 import '../works.css';
 
 type State = { found: Opened; misfit?: Misfit } | { problem: string } | undefined;
 
-/** Opens a link from someone. Nothing is kept until the member has seen it and says so. */
+/** Opens a link from someone. Nothing is kept until the member says so, except hours they are waiting for. */
 export default function OpenPage() {
   const t = useT();
+  const navigate = useNavigate();
   const { code } = useParams();
   const [state, setState] = useState<State>();
   const [text, setText] = useState('');
   const [scanning, setScanning] = useState(false);
   const run = useRef(0);
   const read = async (input: string) => {
-    const mine = ++run.current;
+    const now = ++run.current;
     setState(undefined);
-    const next: State = await openCode(input).then(async (found) => ({ found, misfit: await misfitOf(found) }), (e: unknown) => ({ problem: e instanceof Refused ? e.reason : 'damaged' }));
-    if (mine === run.current) setState(next);
+    let next: State;
+    let go: string | undefined;
+    try {
+      const found = await openCode(input);
+      const misfit = await misfitOf(found);
+      next = { found, misfit };
+      if (misfit === 'own' && found.kind === 'work') go = found.data.id;
+      else if (!misfit && (await alreadyHere(found))) go = found.kind === 'work' ? found.data.id : found.data.work;
+      else if (now === run.current && (await isExpected(found))) go = await accept(found);
+    } catch (e) {
+      next = { problem: e instanceof Refused ? e.reason : 'damaged' };
+    }
+    if (now !== run.current) return;
+    if (go) void navigate(`/works/item/${go}`, { replace: true, state: { arrived: true } });
+    else setState(next);
   };
-  useEffect(() => { if (code) void read(code); }, [code]);
+  useEffect(() => {
+    if (code) void read(code);
+    return () => { run.current++; };
+    // Only the address decides.
+  }, [code]);
+  const back = { to: '/works', label: t('works.name') };
+  if (state && 'found' in state) return <Found found={state.found} misfit={state.misfit} back={back} />;
+  const problem = state?.problem;
   return (
     <>
-      <PageHeader title={t('works.open')} intro={t('works.open.intro')} back={{ to: '/works', label: t('works.name') }} />
+      <PageHeader title={t('works.open')} intro={problem ? undefined : t('works.open.intro')} back={back} />
       <div className="ll-stack ll-measure">
-        {state && 'problem' in state && <Banner tone="warn" live>{t(`works.open.${state.problem}`)}</Banner>}
-        {state && 'found' in state && <Found found={state.found} misfit={state.misfit} />}
-        {(!code || (state && 'problem' in state)) && !(state && 'found' in state) && (
+        {problem && <div className="ll-stack-s" role="status"><LinkMark state="broken">{t('works.open.broken')}</LinkMark><p>{t(`works.open.${problem}`)}</p></div>}
+        {(!code || problem) && (
           <Card>
             <form className="ll-stack" noValidate onSubmit={(e: FormEvent) => { e.preventDefault(); if (text.trim()) void read(text); }}>
               <TextArea label={t('works.open.paste')} rows={3} value={text} autoCapitalize="none" autoComplete="off" spellCheck={false} onChange={(e) => setText(e.target.value)} />
@@ -42,45 +65,100 @@ export default function OpenPage() {
           </Card>
         )}
       </div>
-      {scanning && <Scanner title={t('works.open.scan')} body={t('works.open.scanBody')} denied={t('works.open.denied')} picture={t('works.open.camera')} onClose={() => setScanning(false)} onCode={(c) => { setScanning(false); void read(c); }} />}
+      {scanning && <Scanner title={t('works.open.scan')} body={t('works.open.scanBody')} denied={t('works.open.denied')} picture={t('works.open.camera')} accept={looksLikeOurs} onClose={() => setScanning(false)} onCode={(c) => { setScanning(false); void read(c); }} />}
     </>
   );
 }
 
-function Found({ found: o, misfit }: { found: Opened; misfit?: Misfit }) {
+/** Exactly this was kept before, so there is nothing to ask: the page of the work says how things stand. */
+async function alreadyHere(o: Opened): Promise<boolean> {
+  if (o.kind === 'work') return (await works.get(o.data.id))?.work.at === o.data.at && !!(await mine.get(o.data.id));
+  if (o.kind === 'done') return (await mine.get(o.data.work))?.done?.sig === o.signed.sig;
+  const h = await helpers.get(helperKey(o.data.work, o.key));
+  return !!h && (h.claim.at === o.data.at || (!!h.done && !o.data.off));
+}
+
+function Found({ found: o, misfit, back }: { found: Opened; misfit?: Misfit; back: { to: string; label: string } }) {
   const t = useT();
+  const toast = useToast();
   const navigate = useNavigate();
-  const [failed, setFailed] = useState(false);
-  const [title, setTitle] = useState('');
-  useEffect(() => {
-    if (o.kind === 'claim') void works.get(o.data.work).then((k) => setTitle(k?.work.title ?? ''));
-  }, [o]);
+  const [asking, setAsking] = useState(false);
+  const known = useStore(works);
+  const own = useStore(mine);
+  if (known.status === 'loading' || own.status === 'loading') return null;
   const id = o.kind === 'work' ? o.data.id : o.data.work;
-  const keep = () => void accept(o).then((to) => navigate(`/works/item/${to}`, { replace: true }), () => setFailed(true));
+  const k = known.entries.find((e) => e.key === id)?.value;
+  const failed = () => toast(t('works.failed'));
+  const open = () => void navigate(`/works/item/${id}`, { replace: true, state: { arrived: true } });
+  const keep = () => void accept(o).then(open, failed);
+  const leave = <ButtonLink to="/works" variant="quiet">{t('works.open.no')}</ButtonLink>;
   // Anyone who is shown a record can check it this way: an employer, a school, an office.
   if (o.kind === 'done' && misfit === 'other-person') return (
-    <Card title={t('works.open.genuine')}>
-      <div className="ll-stack-s">
+    <>
+      <PageHeader title={t('works.open.genuine')} back={back} />
+      <div className="ll-stack ll-measure">
+        <LinkMark state="linked">{t('works.finish', { count: o.data.hours, org: o.data.org })}</LinkMark>
         <p>{t('works.open.genuineBody', { name: o.data.name, count: o.data.hours, title: o.data.title, org: o.data.org, date: dayText(o.data.day) })}</p>
+        {o.data.result && <p className="works-text">{t('works.finish.result', { result: o.data.result })}</p>}
         <p className="ll-muted">{t('works.open.genuineNote')}</p>
       </div>
-    </Card>
+    </>
   );
-  if (misfit) return <Banner tone="warn" title={t(`works.open.${misfit}`)} live>{(misfit === 'own' || misfit === 'older') && <ButtonLink to={`/works/item/${id}`}>{t('works.open.see')}</ButtonLink>}</Banner>;
+  if (misfit) return (
+    <>
+      <PageHeader title={t('works.open')} back={back} />
+      <div className="ll-stack ll-measure">
+        {misfit === 'older' || misfit === 'own' ? <p>{t('works.open.older')}</p> : <div className="ll-stack-s" role="status"><LinkMark state="broken">{t('works.open.broken')}</LinkMark><p>{t(`works.open.${misfit}`)}</p></div>}
+        <div><ButtonLink variant="primary" to={misfit === 'older' || misfit === 'own' ? `/works/item/${id}` : '/works'}>{t(misfit === 'older' || misfit === 'own' ? 'works.open.see' : 'works.seeOthers')}</ButtonLink></div>
+      </div>
+    </>
+  );
+  if (o.kind === 'work') {
+    const m = own.entries.find((e) => e.key === id)?.value;
+    const w = o.data;
+    const taken = !!m && m.state !== 'off';
+    return (
+      <>
+        <PageHeader title={w.title} intro={inShort(t, w)} back={back} />
+        <div className="ll-stack ll-measure">
+          {taken && <p><strong>{t('works.open.changedWork')}</strong></p>}
+          <div className="ll-row">
+            {taken ? <Button variant="primary" onClick={keep}>{t('works.open.keepNew')}</Button>
+              : isOver(w) ? <><strong>{t(w.closed ? 'works.closed' : 'works.over')}</strong><ButtonLink variant="primary" to="/works">{t('works.seeOthers')}</ButtonLink></>
+              : <><Button variant="primary" icon={HandHelping} onClick={() => setAsking(true)}>{t('works.putDown')}</Button><Button variant="quiet" onClick={keep}>{t('works.open.later')}</Button></>}
+          </div>
+          <Card><Facts work={w} /></Card>
+          <p className="ll-muted">{t('works.notVerified', { org: w.org })} {t('works.help.free.body', { org: w.org })}</p>
+        </div>
+        {asking && <PutDown work={w} onClose={() => setAsking(false)} onDone={(v) => { setAsking(false); void accept(o).then(() => putDown({ work: w, key: o.key, signed: o.signed, from: 'link' }, v)).then(open, failed); }} />}
+      </>
+    );
+  }
+  if (o.kind === 'claim') {
+    const { name, contact, note, off, did } = o.data;
+    return (
+      <>
+        <PageHeader title={t(off ? 'works.open.claimOff' : did ? 'works.org.saysDone' : 'works.open.claim', { name })} intro={k?.work.title} back={back} />
+        <div className="ll-stack ll-measure">
+          {contact && <p>{contact}</p>}
+          {note && <p className="works-text">{note}</p>}
+          {did && k ? <ConfirmHours k={k} people={[{ person: o.key, name }]} before={() => accept(o)} onDone={open} onFail={failed} /> : (
+            <>
+              {!off && <p>{t('works.open.claim.body')}</p>}
+              <div className="ll-row"><Button variant="primary" icon={off ? UserMinus : Plus} onClick={keep}>{t(off ? 'works.open.takeOff' : 'works.open.add', { name })}</Button>{leave}</div>
+            </>
+          )}
+        </div>
+      </>
+    );
+  }
   return (
     <>
-      {o.kind === 'work' && <Card title={o.data.title}><Facts work={o.data} /></Card>}
-      {o.kind === 'claim' && (
-        <Card title={t(o.data.off ? 'works.open.claimOff' : 'works.open.claim', { name: o.data.name })}>
-          <div className="ll-stack-s"><p>{title}</p>{o.data.contact && <p>{o.data.contact}</p>}{o.data.note && <p className="works-text">{o.data.note}</p>}</div>
-        </Card>
-      )}
-      {o.kind === 'done' && (
-        <Card title={t('works.open.done', { count: o.data.hours })}><p>{t('works.open.doneBody', { title: o.data.title, org: o.data.org })}</p></Card>
-      )}
-      <p className="ll-muted">{t(`works.open.what.${o.kind}`)}</p>
-      {failed && <Banner tone="danger" live>{t('works.failed')}</Banner>}
-      <div className="ll-row"><Button variant="primary" onClick={keep}>{t(`works.open.keep.${o.kind}`)}</Button><ButtonLink to="/works">{t('works.open.no')}</ButtonLink></div>
+      <PageHeader title={t('works.open.done', { count: o.data.hours })} intro={t('works.open.doneBody', { title: o.data.title, org: o.data.org })} back={back} />
+      <div className="ll-stack ll-measure">
+        <p>{t('works.open.unexpected')}</p>
+        <div className="ll-row"><Button variant="primary" onClick={keep}>{t('works.open.addRecord')}</Button>{leave}</div>
+      </div>
     </>
   );
 }

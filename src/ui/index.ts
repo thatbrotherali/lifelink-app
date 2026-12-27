@@ -1,7 +1,8 @@
 export * from './components';
 export { RingsMark } from './RingsMark';
 export { ToastProvider, useToast } from './Toast';
-export { PasscodeForm, UnlockForm, VaultGate } from './Vault';
+export { PasscodeForm, UnlockForm, VaultGate, type Waiting } from './Vault';
+export { DraftNote, useDraft, type Draft, type DraftOf } from './Draft';
 export { BuildingPage } from './BuildingPage';
 export { ColourPicker } from './ColourPicker';
 export { LeaveDialog } from './LeaveDialog';

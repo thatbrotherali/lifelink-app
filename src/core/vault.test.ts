@@ -158,3 +158,77 @@ describe('vault', () => {
     expect(vault.getStatus()).toBe('unlocked');
   });
 });
+
+describe('the device as a second way in', () => {
+  /** Stands for an authenticator: the answer depends on its own secret, on the key asked for, and on the input. */
+  const device = (own = 'secret of this device') => {
+    const answer = async (id: Uint8Array, input: Uint8Array) => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${own}|${[...id]}|${[...input]}`)));
+    const id = new Uint8Array([1, 2, 3]);
+    return { make: async (input: Uint8Array) => ({ id, output: await answer(id, input) }), ask: answer };
+  };
+  it('needs the passcode to be turned on, opens the same records, and leaves the passcode working', async () => {
+    await vault.setUp(PASS);
+    await diary.put('a', { note: 'first' });
+    const d = device();
+    let asked = 0;
+    await expect(vault.addDevice('wrong passcode', (i) => { asked++; return d.make(i); })).rejects.toEqual(code('wrong-passcode'));
+    expect(asked).toBe(0);
+    expect(await vault.deviceKeyId()).toBeUndefined();
+    expect(await vault.addDevice(PASS, d.make)).toBe(true);
+    expect([...(await vault.deviceKeyId())!]).toEqual([1, 2, 3]);
+    vault.lock();
+    expect(await vault.unlockWithDevice(d.ask)).toBe(true);
+    expect(await diary.get('a')).toEqual({ note: 'first' });
+    vault.lock();
+    await vault.unlock(PASS);
+    expect(await diary.get('a')).toEqual({ note: 'first' });
+  });
+  it('stays shut for another device, a refusal, and a changed record', async () => {
+    await vault.setUp(PASS);
+    await vault.addDevice(PASS, device().make);
+    vault.lock();
+    expect(await vault.unlockWithDevice(async () => undefined)).toBe(false);
+    await expect(vault.unlockWithDevice(device('another device').ask)).rejects.toEqual(code('device'));
+    const d = await db();
+    const kept = (await d.get('meta', 'vault-device')) as { wrapped: ArrayBuffer; id: Uint8Array };
+    const bytes = new Uint8Array(kept.wrapped.slice(0));
+    bytes[0]! ^= 1;
+    await d.put('meta', { ...kept, wrapped: bytes.buffer }, 'vault-device');
+    await expect(vault.unlockWithDevice(device().ask)).rejects.toEqual(code('device'));
+    expect(vault.getStatus()).toBe('locked');
+  });
+  it('keeps neither the answer of the device nor the secret', async () => {
+    await vault.setUp(PASS);
+    const answers: string[] = [];
+    await vault.addDevice(PASS, async (i) => { const m = await device().make(i); answers.push(Buffer.from(m.output).toString('base64')); return m; });
+    expect(answers).toHaveLength(1);
+    expect(await dumpDatabase()).not.toContain(answers[0]);
+    const kept = (await (await db()).get('meta', 'vault-device')) as object;
+    expect(Object.keys(kept).sort()).toEqual(['belongsTo', 'id', 'input', 'iv', 'version', 'wrapped']);
+  });
+  it('survives a new passcode, and ends when it is turned off or the vault is replaced', async () => {
+    await vault.setUp(PASS);
+    await vault.addDevice(PASS, device().make);
+    await vault.changePasscode(PASS, 'another passcode');
+    vault.lock();
+    expect(await vault.unlockWithDevice(device().ask)).toBe(true);
+    const old = await (await db()).get('meta', 'vault-device');
+    await vault.destroy();
+    await vault.setUp(PASS);
+    expect(await vault.deviceKeyId()).toBeUndefined();
+    // Left behind by an older version of the app: it must never bring back the keys of the old vault.
+    await (await db()).put('meta', old, 'vault-device');
+    expect(await vault.deviceKeyId()).toBeUndefined();
+    await expect(vault.unlockWithDevice(device().ask)).rejects.toEqual(code('device'));
+    await vault.addDevice(PASS, device().make);
+    await vault.removeDevice();
+    expect(await vault.deviceKeyId()).toBeUndefined();
+  });
+  it('stores nothing when the member stops, or the passcode changes meanwhile', async () => {
+    await vault.setUp(PASS);
+    expect(await vault.addDevice(PASS, async () => undefined)).toBe(false);
+    expect(await vault.deviceKeyId()).toBeUndefined();
+    await expect(vault.addDevice(PASS, async (i) => { await vault.changePasscode(PASS, 'another passcode'); return device().make(i); })).rejects.toEqual(code('unset'));
+    expect(await vault.deviceKeyId()).toBeUndefined();
+  });
+});

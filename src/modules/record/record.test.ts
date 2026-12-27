@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { modules } from '@/app/registry';
 import { allTools, RECORD_AREAS } from '@/core';
 import { asJsonResume, proofsOf } from './cv';
-import { inPlace, latest, nextFrom, QUESTIONS, type Check } from './store';
+import { doneIn, inPlace, latest, nextFrom, nextIn, QUESTIONS, standing, type Check, type Goal } from './store';
 import { strings } from './strings';
 
 const en = strings.en as Record<string, string>;
@@ -26,6 +26,23 @@ describe('the check', () => {
     expect(inPlace(now)).toEqual({ yes: 1, of: 3 });
     expect(nextFrom(now)?.id).toBe('sleep');
     expect(nextFrom(check('2026-12-01', { food: 'yes' }))).toBeUndefined();
+  });
+});
+
+describe('the front page', () => {
+  it('says in words how things are', () => {
+    const of = (...r: ('yes' | 'partly' | 'no')[]) => standing(check('2026-12-01', Object.fromEntries(r.map((x, i) => [`q${i}`, x]))));
+    expect([of('yes'), of('yes', 'no'), of('yes', 'no', 'partly'), of('no')]).toEqual(['all', 'most', 'some', 'none']);
+  });
+  it('has one next step, the member\'s own goal first', () => {
+    const goal: Goal = { area: 'health', title: 'Sleep', steps: [{ text: 'Old', done: true }, { text: 'Bed by ten' }], madeAt: '2026-12-01T08:00:00.000Z' };
+    const facts = [{ area: 'health' as const, kind: 'next' as const, title: 'Write today', to: '/wellbeing' }];
+    const look = [check('2026-12-01', { food: 'no' })];
+    expect(nextIn('health', look, [goal], facts)).toMatchObject({ title: 'Bed by ten' });
+    expect(nextIn('health', look, [{ ...goal, doneAt: '2026-12-02T08:00:00.000Z' }], facts)).toMatchObject({ help: 'food' });
+    expect(nextIn('health', [], [], facts)).toEqual({ title: 'Write today', to: '/wellbeing' });
+    expect(nextIn('safety', look, [goal], facts)).toBeUndefined();
+    expect(doneIn('health', [{ ...goal, doneAt: '2026-12-02T08:00:00.000Z' }], facts).map((f) => f.title)).toEqual(['Sleep']);
   });
 });
 

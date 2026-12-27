@@ -239,6 +239,15 @@ would need legal citizenship. Safeguards:
 - Works, answers and confirmations are **signed links** (`src/modules/works/signed.ts`): ECDSA P-256 with a key that cannot leave the device.
   They travel by any messenger or as a code to scan, because there is no shared server yet. A changed link is refused.
 - `public/works/board.json` is the public board: the same signed works, added by hand by whoever runs LifeLink. Empty for now.
+- One page follows a work, the same for both sides. Helper: Chosen, Told them, Done, Confirmed. Organiser: Posted, Someone is down, Done, Confirmed.
+  Each state has one filled button (`helperStage` and `organiserStage` in `store.ts`). Rare acts are under "More".
+- LifeLink notes only what the member pressed: Send, Copy, or showing the code. It says so, and that it cannot see whether anything arrived.
+- "I did it" signs the answer again with `did`, so the organiser confirms in one step. `result` in a confirmation says what the work did.
+  Both are optional: older versions open these links, and links of 27 Dec 2026 still open (tested).
+- Hours go into the record without a question only when the member put themselves down for that work on this device and its organiser signed.
+  Any other confirmation is asked about first.
+- Posting needs what, where and how to reach the organiser; the day may be left out. The form shows what people will also read, such as
+  "Voluntary" and "insurance not stated". Drafts save themselves (`useDraft` in `@/ui`).
 - Members put themselves down; nobody is allocated by someone else. Only the organiser's device can confirm hours.
 - A signature proves which device signed, **not who the person is**. One person with two devices can confirm themselves. Community vouching
   and official identity are the answer, and come after the shared server. Until then no Civic Credits are paid for these hours.
@@ -248,5 +257,11 @@ would need legal citizenship. Safeguards:
 ## 20. My record (owner, 27 Dec 2026)
 - Four areas: health, learning, safety, work and community. Each has five questions, goals with steps, one next step, and what was done.
 - Encrypted with the passcode. Not on Home, not visible to the AI, not in Find.
+- The passcode is asked for where it is needed, with what waits behind it ("Your 3 hours are safe"), and the page then goes on.
+- The front page has the CV first, then one card for each area with one action, in words. A look is one question at a time, saved after each answer.
+- My record > Health is the longer view; Health in the bar is for today.
+- The private space can also open with the device's own unlock (WebAuthn PRF, `src/core/vault.ts`): off by default, turned on with the passcode
+  in Settings. The same secret is wrapped a second time by a key that only the device can compute. The passcode always keeps working.
+  Whoever can unlock the device, also with its PIN, can then open the private space, and the page says so.
 - Other modules add facts with `record` (MODULE_GUIDE). "2 of 3 in place" counts the member's own answers and is compared only with their own past.
 - The CV takes what the member wrote and what others confirmed. Health, safety and levels cannot go into it (tested). Print, PDF, or JSON Resume.

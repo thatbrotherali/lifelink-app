@@ -41,6 +41,8 @@ export interface Claim {
   at: string;
   /** The member cannot come after all. */
   off?: true;
+  /** The member says that it is done, and asks for the hours. Older versions of LifeLink read it as an ordinary answer. */
+  did?: true;
 }
 /** What the organiser gives the member afterwards. */
 export interface Done {
@@ -54,6 +56,8 @@ export interface Done {
   hours: number;
   skills: string[];
   day: string;
+  /** What the work changed, in the organiser's words. */
+  result?: string;
   at: string;
 }
 export interface Kinds { work: Work; claim: Claim; done: Done }
@@ -62,5 +66,5 @@ export type Kind = keyof Kinds;
 export interface Signed { kind: Kind; body: string; key: string; sig: string }
 export type Opened = { [K in Kind]: { kind: K; data: Kinds[K]; key: string; signed: Signed } }[Kind];
 
-export const LENGTH = { title: 100, about: 1200, short: 120, skill: 40 };
+export const LENGTH = { title: 100, about: 1200, short: 120, skill: 40, note: 300 };
 export const MOST = { skills: 6, people: 500, hours: 40 };

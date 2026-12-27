@@ -3,14 +3,15 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { formatDate, recordFacts, useProfile, useStore, useT, type RecordFact } from '@/core';
 import { platform } from '@/platform';
-import { Button, ButtonLink, Card, Checkbox, Dialog, PageHeader, TextArea, TextField, useToast, VaultGate } from '@/ui';
+import { Button, ButtonLink, Card, Checkbox, Dialog, PageHeader, TextArea, TextField, useToast } from '@/ui';
 import { asJsonResume, proofsOf, SECTIONS, years, type Cv } from '../cv';
+import { RecordGate } from '../parts/RecordGate';
 import { about, entries, type About } from '../store';
 import '../record.css';
 
 export default function CvPage() {
   const t = useT();
-  return <><PageHeader title={t('record.cv')} intro={t('record.cv.intro')} back={{ to: '/record', label: t('record.name') }} /><VaultGate><Editor /></VaultGate></>;
+  return <><PageHeader title={t('record.cv')} intro={t('record.cv.intro')} back={{ to: '/record', label: t('record.name') }} /><RecordGate><Editor /></RecordGate></>;
 }
 
 function Editor() {
@@ -35,13 +36,20 @@ function Editor() {
     name, about: me, entries: e.entries.filter((x) => on(x.key)).map((x) => x.value), learned: learned.filter((l) => on(`l${l.title}`)).map((l) => ({ title: l.title, at: l.at })),
     proofs: proofs.filter((p) => on(p.link)),
   };
+  const empty = e.entries.length === 0 && proofs.length === 0 && learned.length === 0;
   const save = () => platform.files.save('cv.json', new Blob([JSON.stringify(asJsonResume(cv), null, 1)], { type: 'application/json' }));
   return (
     <div className="record-cv">
-      <div className="ll-stack record-noprint">
+      <div className="ll-row record-noprint record-cv__do">
+        {/* An empty CV is no use to anyone yet, so then writing comes first. */}
+        <Button variant={empty ? 'secondary' : 'primary'} icon={Printer} onClick={() => window.print()}>{t('record.cv.print')}</Button>
+        <Button variant="quiet" icon={Download} onClick={save}>{t('record.cv.file')}</Button>
+      </div>
+      <Sheet cv={cv} />
+      <div className="ll-stack record-noprint record-cv__edit">
         <Card title={t('record.cv.write')}>
           <div className="ll-stack-s">
-            <div className="ll-row"><ButtonLink icon={Plus} to="/record/cv/add" variant="primary">{t('record.entry.add')}</ButtonLink><Button icon={Pencil} onClick={() => setEditing(true)}>{t('record.cv.about')}</Button></div>
+            <div className="ll-row"><ButtonLink icon={Plus} to="/record/cv/add" variant={empty ? 'primary' : 'secondary'}>{t('record.entry.add')}</ButtonLink><Button icon={Pencil} onClick={() => setEditing(true)}>{t('record.cv.about')}</Button></div>
             {e.entries.length > 0 && <ul className="record-entries">{e.entries.map((x) => <li key={x.key}>{box(x.key, x.value.title)}<Link to={`/record/cv/entry/${encodeURIComponent(x.key)}`}>{t('record.entry.change')}<span className="ll-visually-hidden"> {x.value.title}</span></Link></li>)}</ul>}
           </div>
         </Card>
@@ -51,10 +59,8 @@ function Editor() {
             {learned.map((l) => box(`l${l.title}`, l.title))}
           </Card>
         )}
-        <div className="ll-row"><Button variant="primary" icon={Printer} onClick={() => window.print()}>{t('record.cv.print')}</Button><Button icon={Download} onClick={save}>{t('record.cv.file')}</Button></div>
         <p className="ll-muted">{t('record.cv.never')}</p>
       </div>
-      <Sheet cv={cv} />
       {editing && <EditAbout me={me} onClose={() => setEditing(false)} />}
     </div>
   );

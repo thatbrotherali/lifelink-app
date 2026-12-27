@@ -1,8 +1,8 @@
-import { FolderInput, UsersRound } from 'lucide-react';
+import { FolderInput, Hammer, UsersRound } from 'lucide-react';
 import { useStore, useT, type StoreEntry } from '@/core';
-import { Banner, Button, ButtonLink, EmptyState, PageHeader, useToast } from '@/ui';
+import { Banner, Button, ButtonLink, Choice, EmptyState, ListRow, PageHeader, useToast } from '@/ui';
 import { addExamples, removeExamples } from '../demo';
-import { items, KINDS, type Item, type Kind } from '../items';
+import { items, NEW_KINDS, type Item, type Kind } from '../items';
 import { ICONS, ItemRow } from '../parts/common';
 import { momentOf } from '../time';
 import '../community.css';
@@ -24,9 +24,10 @@ export default function FrontPage() {
     <div className="ll-stack community-front__side">
       <section className="ll-stack-s">
         <h2>{t('community.new')}</h2>
-        <div className="community-new">
-          {KINDS.map((k) => <ButtonLink key={k} icon={ICONS[k]} to={`/community/new/${k}`}>{t(`community.kind.${k}`)}</ButtonLink>)}
-        </div>
+        <ul className="ll-choices">
+          {NEW_KINDS.map((k) => <Choice key={k} icon={ICONS[k]} tint="people-soft" title={t(`community.kind.${k}`)} to={`/community/new/${k}`} />)}
+        </ul>
+        <ul className="ll-list community-list"><ListRow icon={Hammer} tint="works-soft" title={t('community.works')} detail={t('community.works.detail')} to="/works" /></ul>
       </section>
       <section className="ll-stack-s">
         <h2>{t('community.receive')}</h2>

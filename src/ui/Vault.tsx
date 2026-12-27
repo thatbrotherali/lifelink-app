@@ -1,18 +1,25 @@
-import { LockKeyhole } from 'lucide-react';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { Fingerprint, LockKeyhole } from 'lucide-react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { useT, useVaultStatus } from '@/core/react';
 import { MIN_PASSCODE_LENGTH, vault, VaultError } from '@/core/vault';
+import { platform } from '@/platform';
 import { Banner, Button, Card, Checkbox, EmptyState, TextField } from './components';
 
 const errorKey = (error: unknown) => {
   const code = error instanceof VaultError ? error.code : 'other';
-  return ['wrong-passcode', 'too-short', 'exists', 'unavailable'].includes(code)
+  return ['wrong-passcode', 'too-short', 'exists', 'unavailable', 'device'].includes(code)
     ? `vault.error.${code}`
     : 'vault.error.other';
 };
 
-/** Shows its children only while the private space is open; otherwise helps the member open it. */
-export function VaultGate({ children }: { children: ReactNode }) {
+/** What waits behind the passcode, in the page's own words, such as "Your 3 hours are safe." */
+export interface Waiting { unset: string; locked: string }
+
+/**
+ * Shows its children only while the private space is open; otherwise helps the member open it, here on the page.
+ * With `waiting` it says what is behind it, and a first passcode can be chosen at once.
+ */
+export function VaultGate({ children, waiting }: { children: ReactNode; waiting?: Waiting }) {
   const t = useT();
   const status = useVaultStatus();
   const [settingUp, setSettingUp] = useState(false);
@@ -22,8 +29,14 @@ export function VaultGate({ children }: { children: ReactNode }) {
     return <Banner tone="warn" title={t('vault.unavailable.title')}>{t('vault.unavailable.body')}</Banner>;
   if (status === 'locked')
     return (
-      <Card title={t('vault.locked.title')} className="ll-measure">
+      <Card title={waiting?.locked ?? t('vault.locked.title')} className="ll-measure">
         <UnlockForm />
+      </Card>
+    );
+  if (waiting)
+    return (
+      <Card title={waiting.unset} className="ll-measure">
+        <div className="ll-stack"><p>{t('vault.unset.body')}</p><PasscodeForm /></div>
       </Card>
     );
   return settingUp ? (
@@ -46,6 +59,26 @@ export function UnlockForm({ onDone }: { onDone?: () => void }) {
   const [passcode, setPasscode] = useState('');
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [device, setDevice] = useState(vault.deviceKnown);
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    let current = true;
+    vault.deviceKeyId().then((id) => current && setDevice(!!id), () => undefined);
+    return () => { current = false; };
+  }, []);
+  const withDevice = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      if (await vault.unlockWithDevice((id, input) => platform.deviceSecret.ask(id, input))) onDone?.();
+      else setError('vault.device.stopped');
+    } catch (e) {
+      setError(errorKey(e));
+      setTyping(true);
+    }
+    setBusy(false);
+  };
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -59,6 +92,16 @@ export function UnlockForm({ onDone }: { onDone?: () => void }) {
     }
     setBusy(false);
   };
+  if (device && !typing) return (
+    <div className="ll-stack">
+      <p className="ll-muted">{t('vault.device.body')}</p>
+      {error && <p role="alert" className="ll-field__error">{t(error)}</p>}
+      <div className="ll-row">
+        <Button variant="primary" icon={Fingerprint} disabled={busy} onClick={() => void withDevice()}>{t('vault.device.unlock')}</Button>
+        <Button variant="quiet" onClick={() => { setError(undefined); setTyping(true); }}>{t('vault.device.passcode')}</Button>
+      </div>
+    </div>
+  );
   return (
     <form className="ll-stack" onSubmit={(e) => void submit(e)}>
       <p className="ll-muted">{t('vault.locked.body')}</p>

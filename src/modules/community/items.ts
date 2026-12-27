@@ -3,9 +3,12 @@
  * opened by the member from a file or code. There is no shared server, so nothing arrives by itself.
  */
 import { getStore } from '@/core';
+import type { Draft } from '@/ui';
 
 export const KINDS = ['event', 'offer', 'proposal', 'poll'] as const;
 export type Kind = (typeof KINDS)[number];
+/** Volunteering now lives in Local works, where hours can be confirmed. Offers that exist, or that arrive, still open. */
+export const NEW_KINDS = ['event', 'proposal', 'poll'] as const satisfies readonly Kind[];
 
 /** What the maker writes. This is exactly what is shared. */
 export type Content =
@@ -48,6 +51,10 @@ export interface Answer {
 }
 export const answers = getStore<Answer>('community', 'answers');
 
+/** What the member was writing. By "new-<kind>", or the id of the item. */
+export type FormValues = Record<'title' | 'start' | 'end' | 'place' | 'details' | 'when' | 'contact' | 'pros' | 'cons' | 'questions' | 'options', string> & { direction: 'offer' | 'need' };
+export const drafts = getStore<Draft<FormValues>>('community', 'drafts');
+
 export async function addOwn(content: Content): Promise<string> {
   const id = crypto.randomUUID();
   await items.put(id, { content, addedAt: new Date().toISOString() });
@@ -57,5 +64,6 @@ export async function removeItem(id: string): Promise<void> {
   await items.delete(id);
   await tallies.delete(id);
   await answers.delete(id);
+  await drafts.delete(id);
 }
 export const isOwn = (item: Item): boolean => item.from === undefined;

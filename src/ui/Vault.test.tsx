@@ -32,3 +32,15 @@ it('VaultGate shows its content only after a passcode is set, and again after un
   press('Unlock');
   expect(await screen.findByText('private page')).toBeTruthy();
 });
+
+it('says what waits behind it, and lets a first passcode be chosen at once', async () => {
+  render(<VaultGate waiting={{ unset: 'Your 3 hours are safe. Choose a passcode', locked: 'Your 3 hours are safe' }}><p>private page</p></VaultGate>);
+  expect(screen.getByRole('heading', { name: 'Your 3 hours are safe. Choose a passcode' })).toBeTruthy();
+  type('Passcode', 'one two three');
+  type('Type it again', 'one two three');
+  fireEvent.click(screen.getByLabelText('I understand that nobody can recover it'));
+  press('Set a passcode');
+  expect(await screen.findByText('private page')).toBeTruthy();
+  act(() => vault.lock());
+  expect(screen.getByRole('heading', { name: 'Your 3 hours are safe' })).toBeTruthy();
+});

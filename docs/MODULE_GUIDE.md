@@ -100,6 +100,8 @@ Styling: your own CSS file, class names starting with `<id>-`, colours and sizes
 ## Shared pieces
 - Sound: before playing or recording, `claimSound(stop)` from `@/core`. It stops whatever else was playing, and returns
   `undefined` during a call or an SOS. Calls and SOS use `interruptSound(reason)`. Opening the SOS page does it already.
+- A form that keeps what was typed: `useDraft` and `DraftNote` from `@/ui`, with a store named `drafts`.
+- Acts that are rarely needed: `<details className="ll-more">`.
 - A link out of LifeLink: `LeaveDialog` from `@/ui`. Keep addresses in a `.json` file.
 - A member's own EPUB or course file: `createLibrary`, `FileOpener` and `Reader` in `@/ui/reader/`.
 - QR codes: `QrCode`, `Scanner` and `readPicture` in `@/ui/qr/`.

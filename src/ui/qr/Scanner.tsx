@@ -4,21 +4,23 @@ import { Banner, Button, Dialog } from '../components';
 import { createReader } from './read';
 
 /** Looks for a LifeLink code with the camera. Ignores every other kind of code. */
-export function Scanner({ title, body, denied, picture, onCode, onClose }: {
+export function Scanner({ title, body, denied, picture, accept, onCode, onClose }: {
   title: string;
   body: string;
   /** Shown when the camera cannot be used. */
   denied: string;
   /** Name of the camera picture, for screen readers. */
   picture: string;
+  /** Which codes count. Without it, those that start with "lifelink:". */
+  accept?: (code: string) => boolean;
   onCode: (code: string) => void;
   onClose: () => void;
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
-  const report = useRef(onCode);
-  useEffect(() => { report.current = onCode; });
+  const report = useRef({ onCode, accept });
+  useEffect(() => { report.current = { onCode, accept }; });
   useEffect(() => {
     let live = true;
     let stream: MediaStream | undefined;
@@ -32,7 +34,7 @@ export function Scanner({ title, body, denied, picture, onCode, onClose }: {
       const read = await createReader();
       while (live) {
         const code = await read(el);
-        if (code?.toLowerCase().startsWith('lifelink:') && live) return report.current(code);
+        if (code && live && (report.current.accept?.(code) ?? code.toLowerCase().startsWith('lifelink:'))) return report.current.onCode(code);
         await new Promise((next) => setTimeout(next, 200));
       }
     };
