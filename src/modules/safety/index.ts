@@ -27,6 +27,7 @@ const module: LifeLinkModule = {
   ],
   find: async () => (['practice', 'setup', 'history', 'about'] as const).map((p) => ({ title: t(`safety.${p}.title`), detail: t('safety.name'), to: `/safety/${p}`, words: 'sos emergency help quiet mode' })),
   HomeCard: lazy(() => import('./parts/HomeCard')),
+  record: async () => (await import('./record')).record(),
   strings,
   // Not in the vault, on purpose: see sealed.ts. What they hold is encrypted with "key".
   stores: { key: 'standard', details: 'standard', history: 'standard', prefs: 'standard' },

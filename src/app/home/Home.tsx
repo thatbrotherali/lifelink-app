@@ -5,7 +5,7 @@ import { initials, settings, useCircle, useProfile, useSettings, useStore, useT,
 import { platform, useInstallState } from '@/platform';
 import { Button, Card, DemoTag, ListRow, useDocumentTitle, useToast } from '@/ui';
 import { ModuleBoundary } from '../ErrorBoundary';
-import { modules } from '../registry';
+import { modules, partModules } from '../registry';
 import { examplePeople, prefs } from './data';
 import { SimpleHome } from './SimpleHome';
 import './home.css';
@@ -28,6 +28,11 @@ export default function Home() {
       </section>
       <div className="home__rest">
         {cards.map((m) => { const HomeCard = m.HomeCard!; return <ModuleBoundary key={m.id} name={t(m.nameKey)} compact><HomeCard /></ModuleBoundary>; })}
+        <nav aria-label={t('home.parts')}>
+          <ul className="home__parts">
+            {partModules.map((m) => <li key={m.id} data-part={m.id}><Link to={`/${m.id}`}><m.icon size={28} aria-hidden /><strong>{t(m.nameKey)}</strong></Link></li>)}
+          </ul>
+        </nav>
         <section aria-labelledby="home-again">
           <h2 id="home-again" className="home__heading">{t('home.again')}</h2>
           <ul className="home__rows">

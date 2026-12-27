@@ -28,6 +28,8 @@ export function SimpleHome({ greeting }: { greeting: string }) {
       </ul>
       <div className="home-simple__end">
         <Button variant="quiet" onClick={() => settings.set({ home: 'circle' })}>{t('home.full')}</Button>
+        <Link to="/works">{t('works.name')}</Link>
+        <Link to="/record">{t('record.name')}</Link>
         <Link to="/market">{t('market.name')}</Link>
       </div>
     </div>

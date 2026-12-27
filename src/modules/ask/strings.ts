@@ -115,7 +115,7 @@ export const strings: StringTable = {
 
     'ask.private': 'What the AI can see and do',
     'ask.private.sees': 'It sees what you type to it, and the public things it looks up for you: lessons, music, news, official services, and the country you chose.',
-    'ask.private.never': 'It never sees your messages, contacts, health notes, SOS details, test results or files.',
+    'ask.private.never': 'It never sees your messages, contacts, health notes, SOS details, test results, your record or files.',
     'ask.private.yes': 'It can open pages and change how LifeLink looks. Anything that contacts someone else or makes sound needs your yes first. It cannot send, buy or delete anything.',
     'ask.private.wrong': 'It can be wrong. For law, health and money, check with the people it points you to.',
   },

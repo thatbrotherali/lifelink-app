@@ -46,6 +46,7 @@ const module: LifeLinkModule = {
       ...(await listCatalogue()).map((i) => ({ title: i.title, detail: i.provider, to: pathOf(i.ref), words: `${i.keywords} lesson course ${i.topics.map((x) => t(`learn.topic.${x}`)).join(' ')}` })),
     ];
   },
+  record: async () => (await import('./record')).record(),
   strings,
   stores: { games: 'standard', gamePrefs: 'standard', progress: 'standard', start: 'standard', files: 'standard', pages: 'standard', pictures: 'standard', notes: 'private' },
 };

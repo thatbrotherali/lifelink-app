@@ -2,6 +2,12 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
+    'wellbeing.record.days.one': 'You wrote in your journal on {count} of the last 7 days',
+    'wellbeing.record.days.other': 'You wrote in your journal on {count} of the last 7 days',
+    'wellbeing.record.write': 'Write how you are today',
+    'wellbeing.record.medicines.one': '{count} medicine on your list',
+    'wellbeing.record.medicines.other': '{count} medicines on your list',
+    'wellbeing.record.visit': 'Appointment on {date}',
     'wellbeing.name': 'Health',
     'wellbeing.ask': 'How are you today?',
     'wellbeing.ask.detail': 'Only you can see your answer',

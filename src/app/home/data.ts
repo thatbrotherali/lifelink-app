@@ -27,6 +27,7 @@ export const homeStrings: StringTable = {
     'home.example.garden': 'Garden group',
     'home.example.lena': 'Lena Tran',
     'home.example.joseph': 'Joseph Okoro',
+    'home.parts': 'You and your community',
     'home.again': 'Pick up again',
     'home.simple': 'Use big buttons instead',
     'home.full': 'Show the full Home',

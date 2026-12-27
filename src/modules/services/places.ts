@@ -1,5 +1,7 @@
 /** Official services, laws and numbers by country and state. All of it comes with the app; nothing is looked up elsewhere. */
-import { getStore } from '@/core';
+import { getStore, memberPlace, type Where } from '@/core';
+
+export type { Where };
 import regionNames from './data/regions.json';
 import world from './data/world.json';
 import zones from './data/zones.json';
@@ -24,9 +26,8 @@ export interface Service extends Entry {
 export interface PlaceFile { iso: string; checked: string; services: Service[]; laws: Entry[] }
 /** Worldwide entries may have a page for each country. */
 type WorldEntry = { perCountry?: string };
-export interface Where { country: string; region?: string }
 
-export const place = getStore<Where>('services', 'place');
+export const place = memberPlace;
 /** Services the member keeps, by "<country>/<id>". A copy, so that they stay when the list changes. */
 export const kept = getStore<Service & { country: string }>('services', 'kept');
 

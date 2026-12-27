@@ -6,6 +6,7 @@ export const strings: StringTable = {
   en: {
     ...gameStrings,
     ...startStrings,
+    'learn.record.goOn': 'Go on with it',
     'learn.name': 'Learn',
     'learn.description': 'Free lessons, some without a connection',
     'learn.intro': 'Find free lessons for something you want to do, and keep your place in them.',

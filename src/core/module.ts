@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import type { StringTable } from './i18n';
 import type { StoreDeclarations } from './storage';
+import type { RecordFact } from './record';
 import type { Tool } from './tools';
 
 export interface ModuleRoute {
@@ -37,9 +38,10 @@ export interface LifeLinkModule {
   status: 'building' | 'ready';
   /**
    * "main" (default) is listed in order; "sos", "me" and "market" have their own fixed place in the shell. "tab" stands beside
-   * the main module of the same area, as a tab in its header. "ask" is reached from the search bar on every page.
+   * the main module of the same area, as a tab in its header. "ask" is reached from the search bar on every page, "home" from
+   * Home.
    */
-  placement?: 'main' | 'tab' | 'sos' | 'me' | 'market' | 'ask';
+  placement?: 'main' | 'tab' | 'sos' | 'me' | 'market' | 'ask' | 'home';
   /** The label of the tab, for an area that has more than one module. */
   tabKey?: string;
   routes: ModuleRoute[];
@@ -52,6 +54,8 @@ export interface LifeLinkModule {
   find?: () => Promise<Findable[]>;
   /** What an AI may do here, on the member's request. See src/core/tools.ts. Public things only. */
   tools?: () => Promise<Tool[]>;
+  /** Plain facts for "My record", read on this device only while that page is open. See src/core/record.ts. */
+  record?: () => Promise<RecordFact[]>;
   /** Shown above everything on Home. Only for something that cannot wait, such as an open alert. */
   HomeCard?: ComponentType;
   /**

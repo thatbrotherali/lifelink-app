@@ -25,6 +25,7 @@ const module: LifeLinkModule = {
   find: async () => (['breathing', 'grounding', 'evening', 'health', 'summary', 'support', 'about'] as const).map((p) => ({
     title: t(`wellbeing.${p}`), detail: t('wellbeing.name'), to: p === 'support' ? '/wellbeing' : `/wellbeing/${p}`, words: 'wellbeing calm journal mood sleep doctor helpline',
   })),
+  record: async () => (await import('./record')).record(),
   strings,
   stores: { entries: 'private', medicines: 'private', appointments: 'private', people: 'private' },
 };

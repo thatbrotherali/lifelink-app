@@ -2,6 +2,12 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
+    'safety.record.ready.one': 'SOS reaches {count} person',
+    'safety.record.ready.other': 'SOS reaches {count} people',
+    'safety.record.setup': 'Choose who SOS should reach',
+    'safety.record.number': 'Your emergency number is {number}',
+    'safety.record.practised': 'You practised SOS',
+    'safety.record.practise': 'Practise SOS once',
     'safety.name': 'SOS',
     'safety.description': 'Ask people you trust for help',
     'safety.saveFailed': 'That was not saved on this device. Try again.',

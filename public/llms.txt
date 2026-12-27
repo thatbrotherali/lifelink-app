@@ -14,6 +14,8 @@ Pages have addresses of the form https://app.peopleoftheworld.net/#/<path>. Give
 - [Government and help](https://app.peopleoftheworld.net/#/services): official services and aid by country and state
 - [Laws and parliament](https://app.peopleoftheworld.net/#/services/laws)
 - [Offices and support near the member](https://app.peopleoftheworld.net/#/services/near)
+- [Local works](https://app.peopleoftheworld.net/#/works): what needs doing nearby; the member puts themselves down there
+- [My record](https://app.peopleoftheworld.net/#/record): private; health, learning, safety and work, goals, and [a CV](https://app.peopleoftheworld.net/#/record/cv)
 - [World news](https://app.peopleoftheworld.net/#/news)
 - [Enjoy](https://app.peopleoftheworld.net/#/create): music, [radio](https://app.peopleoftheworld.net/#/create/radio), [free films](https://app.peopleoftheworld.net/#/create/watch), [books](https://app.peopleoftheworld.net/#/create/read), [making things](https://app.peopleoftheworld.net/#/create/make)
 - [Learn](https://app.peopleoftheworld.net/#/learn): free lessons, [find your starting point](https://app.peopleoftheworld.net/#/learn/start), [brain training](https://app.peopleoftheworld.net/#/learn/games), [Digital basics](https://app.peopleoftheworld.net/#/learn/course/digital-basics)

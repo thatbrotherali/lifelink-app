@@ -28,6 +28,13 @@
 .home__examples .ll-button:hover { background: var(--plate-2); color: var(--plate-ice); }
 
 .home__rest { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-content: start; }
+.home__parts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 10px; }
+.home__parts a { display: grid; align-content: space-between; gap: var(--s3); height: 100%; min-height: 104px; padding: 14px; border-radius: 24px; color: var(--ink); font-size: 1.1rem; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
+.home__parts a:hover strong { text-decoration: underline; }
+.home__parts [data-part='works'] a { background: var(--learn-soft); }
+.home__parts [data-part='record'] a { background: var(--health-soft); }
+.home__parts [data-part='services'] a { background: var(--people-soft); }
+.home__parts [data-part='community'] a { background: var(--news-soft); }
 .home__heading { font-size: 1.25rem; font-weight: 800; margin-block-end: var(--s1); }
 .home__rows { display: grid; margin-inline: calc(var(--s3) * -1); }
 .home__rows .ll-list-row { padding: 6px var(--s3); border-radius: 18px; }

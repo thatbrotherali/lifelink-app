@@ -37,7 +37,7 @@ export default defineConfig({
         cacheId: 'lifelink',
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,json,wasm}'],
         // Music never comes with the app. The messaging software and the maps for finding a country are large and only some members use them. They are kept when first used, below.
-        globIgnores: ['sw-*.js', 'media/**', 'news/**', '**/messaging-*', '**/geolibrary-*', '**/regions-map-*', 'llms.txt', '**/*.wasm'],
+        globIgnores: ['sw-*.js', 'media/**', 'news/**', 'works/**', '**/messaging-*', '**/geolibrary-*', '**/regions-map-*', 'llms.txt', '**/*.wasm'],
         runtimeCaching: [
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/assets\/((messaging|geolibrary|regions-map)-[^/]+|[^/]+\.wasm)$/.test(url.pathname),

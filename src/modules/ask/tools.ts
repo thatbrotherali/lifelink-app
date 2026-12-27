@@ -14,7 +14,7 @@ export const tools: Tool[] = [
   },
   {
     name: 'open_page',
-    description: 'Opens a page of LifeLink for the member. Use an address returned by find_in_lifelink, or one of: / (Home), /messages, /community, /services, /news, /create, /create/radio, /create/watch, /learn, /learn/start (find your level), /wellbeing, /wellbeing/breathing, /market, /market/credits, /me/settings, /safety (SOS).',
+    description: 'Opens a page of LifeLink for the member. Use an address returned by find_in_lifelink, or one of: / (Home), /messages, /community, /services, /works (local works), /record (my record, private), /record/cv, /news, /create, /create/radio, /create/watch, /learn, /learn/start (find your level), /wellbeing, /wellbeing/breathing, /market, /market/credits, /me/settings, /safety (SOS).',
     input: { type: 'object', properties: { address: { type: 'string' } }, required: ['address'] },
     async run({ address }) {
       const to = String(address ?? '').replace(/^#/, '');
