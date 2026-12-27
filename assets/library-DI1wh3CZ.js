@@ -1,0 +1,1 @@
+import{Zn as e}from"./index-BcXgFL5A.js";import{t}from"./library-2Y-fCODI.js";var n=e(`create`,`places`),r=t(`create`,`/create/book`,e=>n.delete(e)),{books:i}=r;export{r as n,n as r,i as t};

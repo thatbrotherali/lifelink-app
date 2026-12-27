@@ -1,0 +1,1 @@
+import{Bn as e,Zt as t,un as n,zn as r,zt as i}from"./index-BcXgFL5A.js";import{c as a}from"./places-fgQz1_Jv.js";var o=t();function s(){let t=e(),{entries:s}=r(a);return s.length?o.jsx(i,{icon:n,tint:`people`,title:t(`services.kept`),detail:t(`services.kept.count`,{count:s.length}),to:`/services`}):null}export{s as default};

@@ -1,0 +1,1 @@
+import{Zt as e,cn as t,zt as n}from"./index-BcXgFL5A.js";import{a}from"./stories-DdslQ9mP.js";var i=e();function r(){let e=a(),r=e.status===`ready`?e.news.stories[0]:void 0;return r?i.jsx(n,{icon:t,tint:`news`,title:r.title,detail:r.source,to:`/news/story/${r.id}`}):null}export{r as default};

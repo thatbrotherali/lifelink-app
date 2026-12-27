@@ -1,0 +1,1 @@
+import{t}from"./library-2Y-fCODI.js";import{a}from"./progress-BsjU6Bi9.js";var n=t(`learn`,`/learn/file`,t=>a.delete(`imported:${t}`)),{books:r,pages:i,pictures:e,removeBook:o,removeUnfinished:s}=n;export{o as i,n,i as r,r as t};

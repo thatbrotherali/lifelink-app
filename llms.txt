@@ -1,0 +1,30 @@
+# LifeLink
+
+> A free web app for staying in touch, learning, enjoying, health and public services. It is a prototype and part of a plan to end poverty. It has no advertising outside its Market, and needs no account.
+
+You are probably reading this because a member asked you a question about LifeLink, or asked you to help them with it.
+Pages have addresses of the form https://app.peopleoftheworld.net/#/<path>. Give the member the full link to the page that fits. Each opens on their own device; you cannot see what is in it. Do not make up phone numbers, laws or services: the Government pages hold checked ones for the member's own country.
+
+## Places
+- [Home](https://app.peopleoftheworld.net/#/)
+- [Ask or find anything](https://app.peopleoftheworld.net/#/find)
+- [Ask LifeLink](https://app.peopleoftheworld.net/#/ask): the assistant inside the app, with the member's own AI if they connected one
+- [People](https://app.peopleoftheworld.net/#/messages): encrypted messages and calls
+- [Community](https://app.peopleoftheworld.net/#/community): events, offers of help, proposals and votes
+- [Government and help](https://app.peopleoftheworld.net/#/services): official services and aid by country and state
+- [Laws and parliament](https://app.peopleoftheworld.net/#/services/laws)
+- [Offices and support near the member](https://app.peopleoftheworld.net/#/services/near)
+- [World news](https://app.peopleoftheworld.net/#/news)
+- [Enjoy](https://app.peopleoftheworld.net/#/create): music, [radio](https://app.peopleoftheworld.net/#/create/radio), [free films](https://app.peopleoftheworld.net/#/create/watch), [books](https://app.peopleoftheworld.net/#/create/read), [making things](https://app.peopleoftheworld.net/#/create/make)
+- [Learn](https://app.peopleoftheworld.net/#/learn): free lessons, [find your starting point](https://app.peopleoftheworld.net/#/learn/start), [brain training](https://app.peopleoftheworld.net/#/learn/games), [Digital basics](https://app.peopleoftheworld.net/#/learn/course/digital-basics)
+- [Health](https://app.peopleoftheworld.net/#/wellbeing): private journal, [breathing](https://app.peopleoftheworld.net/#/wellbeing/breathing), [grounding](https://app.peopleoftheworld.net/#/wellbeing/grounding), [medicines and appointments](https://app.peopleoftheworld.net/#/wellbeing/health)
+- [Market and Civic Credits](https://app.peopleoftheworld.net/#/market)
+- [SOS](https://app.peopleoftheworld.net/#/safety): if someone may be in danger, tell them to call their emergency number first
+- [Settings](https://app.peopleoftheworld.net/#/me/settings): text size, colours, big buttons
+
+## Help with a need, in the member's own country
+Addresses are https://app.peopleoftheworld.net/#/services/topic/<topic>, where <topic> is one of:
+start, money, food, housing, health, safety, legal, work, family, documents, disability, older, migration, disaster, complaint, tax, vote, learning, business
+
+## For developers
+- [Source code](https://github.com/thatbrotherali/lifelink-app)
