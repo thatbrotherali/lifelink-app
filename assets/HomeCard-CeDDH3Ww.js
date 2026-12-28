@@ -1,0 +1,1 @@
+import{Er as e,Sn as t,Tr as a,nn as r,rn as i}from"./index-ByGoqZ36.js";import{n}from"./store-dEH0F4bP.js";var o=t();function s(){let t=e(),s=a(n).entries.find(e=>!e.value.end);return s?o.jsx(i,{title:t(`record.helper.now`,{name:s.value.name}),children:o.jsx(r,{to:`/record/helper`,children:t(`record.helper.open`)})}):null}export{s as default};

@@ -1,0 +1,1 @@
+import{Er as e,Hr as t,Sn as n}from"./index-ByGoqZ36.js";var r=n();function i({checked:n}){let i=e();return r.jsxs(`p`,{className:`ll-muted ll-small ll-measure`,children:[n?i(`services.note.checked`,{date:t(n)}):i(`services.note.new`),` `,i(`services.note`)]})}export{i as t};

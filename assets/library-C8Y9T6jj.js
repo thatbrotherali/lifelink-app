@@ -1,0 +1,1 @@
+import{Rr as e}from"./index-ByGoqZ36.js";import{t}from"./library-ISCwOuqt.js";var n=e(`create`,`places`),r=t(`create`,`/create/book`,e=>n.delete(e)),{books:i}=r;export{r as n,n as r,i as t};

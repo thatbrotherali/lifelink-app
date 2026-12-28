@@ -1,0 +1,1 @@
+import{$r as e,Sn as t}from"./index-ByGoqZ36.js";var n=t();function r(){return n.jsx(e,{to:`/find`,replace:!0})}export{r as default};
