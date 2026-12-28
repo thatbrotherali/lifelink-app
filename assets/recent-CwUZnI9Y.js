@@ -1,0 +1,1 @@
+import{Lr as e}from"./index-D9YBa2m2.js";var t=e(`create`,`recent`);export{t};

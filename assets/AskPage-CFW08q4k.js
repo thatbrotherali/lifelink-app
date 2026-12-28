@@ -1,0 +1,1 @@
+import{Qr as e,Sn as t}from"./index-D9YBa2m2.js";var n=t();function r(){return n.jsx(e,{to:`/find`,replace:!0})}export{r as default};
