@@ -1,6 +1,6 @@
 {
  "iso": "US",
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "services": [
   {
    "id": "usa-gov",
@@ -14,6 +14,18 @@
    "seen": "https://www.usa.gov/"
   },
   {
+   "id": "benefit-finder",
+   "name": "Benefit Finder",
+   "topics": [
+    "money",
+    "start"
+   ],
+   "about": "Choose what you need and see government benefits you may be able to get, and how to apply.",
+   "url": "https://www.usa.gov/benefit-finder",
+   "kind": "government",
+   "seen": "https://www.usa.gov/benefit-finder"
+  },
+  {
    "id": "usa-benefits",
    "name": "Government benefits",
    "topics": [
@@ -25,15 +37,27 @@
    "seen": "https://www.usa.gov/"
   },
   {
+   "id": "energy-bills",
+   "name": "Help with energy bills",
+   "topics": [
+    "money",
+    "housing"
+   ],
+   "about": "Help to pay for heating or cooling, through your state (LIHEAP).",
+   "url": "https://www.usa.gov/help-with-energy-bills",
+   "kind": "government",
+   "seen": "https://www.usa.gov/help-with-energy-bills"
+  },
+  {
    "id": "snap",
    "name": "SNAP state directory",
    "topics": [
     "food"
    ],
    "about": "Find the office in your state for food stamps.",
-   "url": "https://www.fns.usda.gov/snap/state-directory",
+   "url": "https://www.fna.usda.gov/snap/state-directory",
    "kind": "government",
-   "seen": "https://www.usa.gov/food-stamps"
+   "seen": "https://www.fna.usda.gov/snap/state-directory"
   },
   {
    "id": "hunger-hotline",
@@ -41,11 +65,23 @@
    "topics": [
     "food"
    ],
-   "about": "Finds food near you, in English or Spanish (1-877-842-6273). Weekdays.",
-   "url": "https://www.fns.usda.gov/national-hunger-hotline",
+   "about": "Finds food near you. Monday to Friday, 8 am to 8 pm Eastern Time.",
+   "url": "https://www.fna.usda.gov/national-hunger-hotline",
    "phone": "1-866-348-6479",
    "kind": "government",
-   "seen": "https://www.usa.gov/emergency-food-assistance"
+   "seen": "https://www.fna.usda.gov/national-hunger-hotline"
+  },
+  {
+   "id": "wic",
+   "name": "WIC",
+   "topics": [
+    "food",
+    "family"
+   ],
+   "about": "Food and support if you are pregnant, a new mother, or raising a child under 5.",
+   "url": "https://www.fna.usda.gov/wic",
+   "kind": "government",
+   "seen": "https://www.fna.usda.gov/wic"
   },
   {
    "id": "211",
@@ -60,6 +96,20 @@
    "phone": "211",
    "kind": "charity",
    "seen": "https://www.usa.gov/emergency-food-assistance"
+  },
+  {
+   "id": "findhelp",
+   "name": "findhelp.org",
+   "topics": [
+    "food",
+    "housing",
+    "money",
+    "health"
+   ],
+   "about": "Search by zip code for free or low-cost help near you.",
+   "url": "https://www.findhelp.org/",
+   "kind": "independent",
+   "seen": "https://alachuacounty.us/News/Article/Pages/Community-Partners-Promote-FindHelp-Resource-Platform.aspx"
   },
   {
    "id": "hud-find-shelter",
@@ -155,6 +205,65 @@
    "seen": "https://988lifeline.org/"
   },
   {
+   "id": "health-centers",
+   "name": "Community health centers",
+   "topics": [
+    "health"
+   ],
+   "about": "Doctors and nurses near you. What you pay depends on your income.",
+   "url": "https://findahealthcenter.hrsa.gov/",
+   "kind": "government",
+   "seen": "https://www.healthcare.gov/community-health-centers/"
+  },
+  {
+   "id": "veterans-crisis",
+   "name": "Veterans Crisis Line",
+   "topics": [
+    "health"
+   ],
+   "about": "For veterans, 24 hours a day. Dial 988, then press 1, or text 838255.",
+   "url": "https://www.veteranscrisisline.net/",
+   "kind": "government",
+   "seen": "https://www.veteranscrisisline.net/"
+  },
+  {
+   "id": "samhsa",
+   "name": "SAMHSA National Helpline",
+   "topics": [
+    "health"
+   ],
+   "about": "Help to find treatment for drugs, alcohol or mental health. English and Spanish, 24 hours a day.",
+   "url": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "kind": "government",
+   "seen": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "phone": "1-800-662-4357",
+   "phoneFor": "Finding treatment"
+  },
+  {
+   "id": "findtreatment",
+   "name": "FindTreatment.gov",
+   "topics": [
+    "health"
+   ],
+   "about": "Search for mental health or substance use treatment. Private.",
+   "url": "https://findtreatment.gov/",
+   "kind": "government",
+   "seen": "https://findtreatment.gov/"
+  },
+  {
+   "id": "healthcare-gov",
+   "name": "HealthCare.gov",
+   "topics": [
+    "health"
+   ],
+   "about": "Apply for health insurance.",
+   "url": "https://www.healthcare.gov/",
+   "kind": "government",
+   "seen": "https://www.healthcare.gov/contact-us/",
+   "phone": "1-800-318-2596",
+   "phoneFor": "Health insurance, 24 hours a day except holidays"
+  },
+  {
    "id": "usa-health",
    "name": "Health",
    "topics": [
@@ -180,6 +289,18 @@
    "seen": "https://eldercare.acl.gov/public/Resources/Federal_Websites.aspx"
   },
   {
+   "id": "eldercare",
+   "name": "Eldercare Locator",
+   "topics": [
+    "older"
+   ],
+   "about": "Finds local services for older people and their families.",
+   "url": "https://eldercare.acl.gov/",
+   "kind": "government",
+   "seen": "https://eldercare.acl.gov/",
+   "phone": "1-800-677-1116"
+  },
+  {
    "id": "usa-disability",
    "name": "Disability services",
    "topics": [
@@ -191,6 +312,19 @@
    "seen": "https://www.usa.gov/"
   },
   {
+   "id": "va",
+   "name": "Veterans Affairs",
+   "topics": [
+    "money",
+    "health",
+    "housing"
+   ],
+   "about": "Health care, payments and housing help for veterans and their families.",
+   "url": "https://www.va.gov/",
+   "kind": "government",
+   "seen": "https://www.va.gov/contact-us/"
+  },
+  {
    "id": "usa-jobs",
    "name": "Jobs, labor laws and unemployment",
    "topics": [
@@ -200,6 +334,18 @@
    "url": "https://www.usa.gov/jobs-labor-laws-unemployment",
    "kind": "government",
    "seen": "https://www.usa.gov/"
+  },
+  {
+   "id": "job-training",
+   "name": "Free job training",
+   "topics": [
+    "work",
+    "learning"
+   ],
+   "about": "Government training programs that cost nothing.",
+   "url": "https://www.usa.gov/job-training",
+   "kind": "government",
+   "seen": "https://www.usa.gov/job-search"
   },
   {
    "id": "usa-complaints",
@@ -266,6 +412,699 @@
    "url": "https://www.usa.gov/voting-and-elections",
    "kind": "government",
    "seen": "https://www.usa.gov/"
+  },
+  {
+   "id": "childcare",
+   "name": "Childcare.gov",
+   "topics": [
+    "family",
+    "money"
+   ],
+   "about": "Find child care in your state, and help to pay for it.",
+   "url": "https://childcare.gov/",
+   "kind": "government",
+   "seen": "https://childcare.gov/"
+  },
+  {
+   "id": "fafsa",
+   "name": "Federal Student Aid",
+   "topics": [
+    "learning"
+   ],
+   "about": "Apply for grants and loans for college with the FAFSA form.",
+   "url": "https://studentaid.gov/h/apply-for-aid/fafsa",
+   "kind": "government",
+   "seen": "https://studentaid.gov/h/apply-for-aid/fafsa"
+  },
+  {
+   "id": "disaster-assistance",
+   "name": "DisasterAssistance.gov",
+   "topics": [
+    "disaster"
+   ],
+   "about": "Check whether your county is covered and apply online after a disaster.",
+   "url": "https://www.disasterassistance.gov/",
+   "kind": "government",
+   "seen": "https://www.disasterassistance.gov/"
+  },
+  {
+   "id": "identity-theft",
+   "name": "IdentityTheft.gov",
+   "topics": [
+    "complaint",
+    "documents"
+   ],
+   "about": "Report identity theft and get a plan to recover from it.",
+   "url": "https://www.identitytheft.gov/",
+   "kind": "government",
+   "seen": "https://www.identitytheft.gov/"
+  },
+  {
+   "id": "vita",
+   "name": "Free tax help (VITA and TCE)",
+   "topics": [
+    "tax"
+   ],
+   "about": "Volunteers prepare tax returns for free for many people on lower incomes, with a disability, or aged 60 and over.",
+   "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+   "kind": "government",
+   "seen": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers",
+   "phone": "1-800-906-9887",
+   "phoneFor": "Finding a site near you"
+  },
+  {
+   "id": "absentee",
+   "name": "Voting from outside the US",
+   "topics": [
+    "vote"
+   ],
+   "about": "How citizens abroad and in the military get a ballot.",
+   "url": "https://www.usa.gov/absentee-voting",
+   "kind": "government",
+   "seen": "https://www.usa.gov/absentee-voting"
+  },
+  {
+   "id": "sba",
+   "name": "Small Business Administration",
+   "topics": [
+    "business"
+   ],
+   "about": "Free or low-cost advice and training to start or run a business.",
+   "url": "https://www.sba.gov/local-assistance",
+   "kind": "government",
+   "seen": "https://www.sba.gov/local-assistance"
+  },
+  {
+   "id": "state-al",
+   "name": "Alabama government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/alabama",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-AL"
+  },
+  {
+   "id": "state-ak",
+   "name": "Alaska government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/alaska",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-AK"
+  },
+  {
+   "id": "state-az",
+   "name": "Arizona government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/arizona",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-AZ"
+  },
+  {
+   "id": "state-ar",
+   "name": "Arkansas government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/arkansas",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-AR"
+  },
+  {
+   "id": "state-ca",
+   "name": "California government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/california",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-CA"
+  },
+  {
+   "id": "state-co",
+   "name": "Colorado government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/colorado",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-CO"
+  },
+  {
+   "id": "state-ct",
+   "name": "Connecticut government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/connecticut",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-CT"
+  },
+  {
+   "id": "state-de",
+   "name": "Delaware government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/delaware",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-DE"
+  },
+  {
+   "id": "state-fl",
+   "name": "Florida government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/florida",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-FL"
+  },
+  {
+   "id": "state-ga",
+   "name": "Georgia government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/georgia",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-GA"
+  },
+  {
+   "id": "state-hi",
+   "name": "Hawaii government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/hawaii",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-HI"
+  },
+  {
+   "id": "state-id",
+   "name": "Idaho government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/idaho",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-ID"
+  },
+  {
+   "id": "state-il",
+   "name": "Illinois government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/illinois",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-IL"
+  },
+  {
+   "id": "state-in",
+   "name": "Indiana government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/indiana",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-IN"
+  },
+  {
+   "id": "state-ia",
+   "name": "Iowa government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/iowa",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-IA"
+  },
+  {
+   "id": "state-ks",
+   "name": "Kansas government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/kansas",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-KS"
+  },
+  {
+   "id": "state-ky",
+   "name": "Kentucky government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/kentucky",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-KY"
+  },
+  {
+   "id": "state-la",
+   "name": "Louisiana government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/louisiana",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-LA"
+  },
+  {
+   "id": "state-me",
+   "name": "Maine government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/maine",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-ME"
+  },
+  {
+   "id": "state-md",
+   "name": "Maryland government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/maryland",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MD"
+  },
+  {
+   "id": "state-ma",
+   "name": "Massachusetts government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/massachusetts",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MA"
+  },
+  {
+   "id": "state-mi",
+   "name": "Michigan government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/michigan",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MI"
+  },
+  {
+   "id": "state-mn",
+   "name": "Minnesota government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/minnesota",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MN"
+  },
+  {
+   "id": "state-ms",
+   "name": "Mississippi government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/mississippi",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MS"
+  },
+  {
+   "id": "state-mo",
+   "name": "Missouri government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/missouri",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MO"
+  },
+  {
+   "id": "state-mt",
+   "name": "Montana government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/montana",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-MT"
+  },
+  {
+   "id": "state-ne",
+   "name": "Nebraska government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/nebraska",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NE"
+  },
+  {
+   "id": "state-nv",
+   "name": "Nevada government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/nevada",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NV"
+  },
+  {
+   "id": "state-nh",
+   "name": "New Hampshire government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/new-hampshire",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NH"
+  },
+  {
+   "id": "state-nj",
+   "name": "New Jersey government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/new-jersey",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NJ"
+  },
+  {
+   "id": "state-nm",
+   "name": "New Mexico government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/new-mexico",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NM"
+  },
+  {
+   "id": "state-ny",
+   "name": "New York government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/new-york",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NY"
+  },
+  {
+   "id": "state-nc",
+   "name": "North Carolina government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/north-carolina",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-NC"
+  },
+  {
+   "id": "state-nd",
+   "name": "North Dakota government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/north-dakota",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-ND"
+  },
+  {
+   "id": "state-oh",
+   "name": "Ohio government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/ohio",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-OH"
+  },
+  {
+   "id": "state-ok",
+   "name": "Oklahoma government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/oklahoma",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-OK"
+  },
+  {
+   "id": "state-or",
+   "name": "Oregon government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/oregon",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-OR"
+  },
+  {
+   "id": "state-pa",
+   "name": "Pennsylvania government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/pennsylvania",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-PA"
+  },
+  {
+   "id": "state-ri",
+   "name": "Rhode Island government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/rhode-island",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-RI"
+  },
+  {
+   "id": "state-sc",
+   "name": "South Carolina government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/south-carolina",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-SC"
+  },
+  {
+   "id": "state-sd",
+   "name": "South Dakota government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/south-dakota",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-SD"
+  },
+  {
+   "id": "state-tn",
+   "name": "Tennessee government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/tennessee",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-TN"
+  },
+  {
+   "id": "state-tx",
+   "name": "Texas government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/texas",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-TX"
+  },
+  {
+   "id": "state-ut",
+   "name": "Utah government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/utah",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-UT"
+  },
+  {
+   "id": "state-vt",
+   "name": "Vermont government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/vermont",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-VT"
+  },
+  {
+   "id": "state-va",
+   "name": "Virginia government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/virginia",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-VA"
+  },
+  {
+   "id": "state-dc",
+   "name": "District of Columbia government",
+   "topics": [
+    "start"
+   ],
+   "about": "Official website, mayor and agencies.",
+   "url": "https://www.usa.gov/states/district-of-columbia",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-DC"
+  },
+  {
+   "id": "state-wa",
+   "name": "Washington government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/washington",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-WA"
+  },
+  {
+   "id": "state-wv",
+   "name": "West Virginia government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/west-virginia",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-WV"
+  },
+  {
+   "id": "state-wi",
+   "name": "Wisconsin government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/wisconsin",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-WI"
+  },
+  {
+   "id": "state-wy",
+   "name": "Wyoming government",
+   "topics": [
+    "start"
+   ],
+   "about": "State website, governor and agencies.",
+   "url": "https://www.usa.gov/states/wyoming",
+   "kind": "government",
+   "seen": "https://www.usa.gov/state-governments",
+   "region": "US-WY"
   }
  ],
  "laws": [
@@ -288,87 +1127,360 @@
    "kind": "independent"
   },
   {
+   "name": "Alabama law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/alabama",
+   "region": "US-AL",
+   "kind": "independent"
+  },
+  {
+   "name": "Alaska law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/alaska",
+   "region": "US-AK",
+   "kind": "independent"
+  },
+  {
+   "name": "Arizona law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/arizona",
+   "region": "US-AZ",
+   "kind": "independent"
+  },
+  {
+   "name": "Arkansas law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/arkansas",
+   "region": "US-AR",
+   "kind": "independent"
+  },
+  {
    "name": "California law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/california.html",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/california",
    "region": "US-CA",
    "kind": "independent"
   },
   {
-   "name": "Texas law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/texas.html",
-   "region": "US-TX",
+   "name": "Colorado law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/colorado",
+   "region": "US-CO",
+   "kind": "independent"
+  },
+  {
+   "name": "Connecticut law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/connecticut",
+   "region": "US-CT",
+   "kind": "independent"
+  },
+  {
+   "name": "Delaware law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/delaware",
+   "region": "US-DE",
    "kind": "independent"
   },
   {
    "name": "Florida law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/florida.html",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/florida",
    "region": "US-FL",
    "kind": "independent"
   },
   {
-   "name": "New York law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/ny.html",
-   "region": "US-NY",
-   "kind": "independent"
-  },
-  {
-   "name": "Pennsylvania law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/pennsylvania.html",
-   "region": "US-PA",
-   "kind": "independent"
-  },
-  {
-   "name": "Illinois law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/illinois.html",
-   "region": "US-IL",
-   "kind": "independent"
-  },
-  {
-   "name": "Ohio law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/ohio.html",
-   "region": "US-OH",
-   "kind": "independent"
-  },
-  {
    "name": "Georgia law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/georgia.html",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/georgia",
    "region": "US-GA",
    "kind": "independent"
   },
   {
-   "name": "North Carolina law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/nc.html",
-   "region": "US-NC",
+   "name": "Hawaii law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/hawaii",
+   "region": "US-HI",
+   "kind": "independent"
+  },
+  {
+   "name": "Idaho law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/idaho",
+   "region": "US-ID",
+   "kind": "independent"
+  },
+  {
+   "name": "Illinois law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/illinois",
+   "region": "US-IL",
+   "kind": "independent"
+  },
+  {
+   "name": "Indiana law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/indiana",
+   "region": "US-IN",
+   "kind": "independent"
+  },
+  {
+   "name": "Iowa law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/iowa",
+   "region": "US-IA",
+   "kind": "independent"
+  },
+  {
+   "name": "Kansas law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/kansas",
+   "region": "US-KS",
+   "kind": "independent"
+  },
+  {
+   "name": "Kentucky law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/kentucky",
+   "region": "US-KY",
+   "kind": "independent"
+  },
+  {
+   "name": "Louisiana law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/louisiana",
+   "region": "US-LA",
+   "kind": "independent"
+  },
+  {
+   "name": "Maine law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/maine",
+   "region": "US-ME",
+   "kind": "independent"
+  },
+  {
+   "name": "Maryland law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/maryland",
+   "region": "US-MD",
+   "kind": "independent"
+  },
+  {
+   "name": "Massachusetts law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/massachusetts",
+   "region": "US-MA",
    "kind": "independent"
   },
   {
    "name": "Michigan law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/michigan.html",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/michigan",
    "region": "US-MI",
    "kind": "independent"
   },
   {
+   "name": "Minnesota law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/minnesota",
+   "region": "US-MN",
+   "kind": "independent"
+  },
+  {
+   "name": "Mississippi law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/mississippi",
+   "region": "US-MS",
+   "kind": "independent"
+  },
+  {
+   "name": "Missouri law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/missouri",
+   "region": "US-MO",
+   "kind": "independent"
+  },
+  {
+   "name": "Montana law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/montana",
+   "region": "US-MT",
+   "kind": "independent"
+  },
+  {
+   "name": "Nebraska law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/nebraska",
+   "region": "US-NE",
+   "kind": "independent"
+  },
+  {
+   "name": "Nevada law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/nevada",
+   "region": "US-NV",
+   "kind": "independent"
+  },
+  {
+   "name": "New Hampshire law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/new_hampshire",
+   "region": "US-NH",
+   "kind": "independent"
+  },
+  {
    "name": "New Jersey law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/nj.html",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/new_jersey",
    "region": "US-NJ",
    "kind": "independent"
   },
   {
+   "name": "New Mexico law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/new_mexico",
+   "region": "US-NM",
+   "kind": "independent"
+  },
+  {
+   "name": "New York law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/new_york",
+   "region": "US-NY",
+   "kind": "independent"
+  },
+  {
+   "name": "North Carolina law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/north_carolina",
+   "region": "US-NC",
+   "kind": "independent"
+  },
+  {
+   "name": "North Dakota law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/north_dakota",
+   "region": "US-ND",
+   "kind": "independent"
+  },
+  {
+   "name": "Ohio law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/ohio",
+   "region": "US-OH",
+   "kind": "independent"
+  },
+  {
+   "name": "Oklahoma law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/oklahoma",
+   "region": "US-OK",
+   "kind": "independent"
+  },
+  {
+   "name": "Oregon law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/oregon",
+   "region": "US-OR",
+   "kind": "independent"
+  },
+  {
+   "name": "Pennsylvania law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/pennsylvania",
+   "region": "US-PA",
+   "kind": "independent"
+  },
+  {
+   "name": "Rhode Island law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/rhode_island",
+   "region": "US-RI",
+   "kind": "independent"
+  },
+  {
+   "name": "South Carolina law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/south_carolina",
+   "region": "US-SC",
+   "kind": "independent"
+  },
+  {
+   "name": "South Dakota law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/south_dakota",
+   "region": "US-SD",
+   "kind": "independent"
+  },
+  {
+   "name": "Tennessee law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/tennessee",
+   "region": "US-TN",
+   "kind": "independent"
+  },
+  {
+   "name": "Texas law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/texas",
+   "region": "US-TX",
+   "kind": "independent"
+  },
+  {
+   "name": "Utah law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/utah",
+   "region": "US-UT",
+   "kind": "independent"
+  },
+  {
+   "name": "Vermont law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/vermont",
+   "region": "US-VT",
+   "kind": "independent"
+  },
+  {
    "name": "Virginia law",
-   "about": "Links to state codes, from Cornell Legal Information Institute.",
-   "url": "https://www.law.cornell.edu/states/virginia.html",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/virginia",
    "region": "US-VA",
+   "kind": "independent"
+  },
+  {
+   "name": "District of Columbia law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/dc",
+   "region": "US-DC",
+   "kind": "independent"
+  },
+  {
+   "name": "Washington law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/washington",
+   "region": "US-WA",
+   "kind": "independent"
+  },
+  {
+   "name": "West Virginia law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/west_virginia",
+   "region": "US-WV",
+   "kind": "independent"
+  },
+  {
+   "name": "Wisconsin law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/wisconsin",
+   "region": "US-WI",
+   "kind": "independent"
+  },
+  {
+   "name": "Wyoming law",
+   "about": "Links to the statutes and codes, from Cornell Legal Information Institute.",
+   "url": "https://www.law.cornell.edu/states/wyoming",
+   "region": "US-WY",
    "kind": "independent"
   }
  ]
