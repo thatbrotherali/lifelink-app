@@ -9,6 +9,8 @@ import zones from './data/zones.json';
 export const TOPICS = ['start', 'money', 'food', 'housing', 'health', 'safety', 'legal', 'work', 'family', 'documents', 'disability', 'older', 'migration', 'disaster', 'complaint', 'tax', 'vote', 'learning', 'business'] as const;
 export type Topic = (typeof TOPICS)[number];
 /** The most urgent, as large tiles. */
+/** All that is offered first: what is urgent, then papers, work, and a person to ask. */
+export const FIRST: readonly Topic[] = ['housing', 'food', 'money', 'safety', 'health', 'legal', 'documents', 'work', 'start'];
 export const URGENT: readonly Topic[] = ['housing', 'food', 'money', 'safety', 'health', 'legal'];
 export interface Entry {
   name: string;

@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { formatDate, useT } from '@/core';
 import { ButtonLink, Card, ListRow, PageHeader } from '@/ui';
 import { RecordGate } from '../../parts/RecordGate';
@@ -15,36 +16,38 @@ function List() {
   const t = useT();
   const { ready, started, me, where, marks, dues } = useStand();
   if (!ready) return <p>{t('common.loading')}</p>;
-  if (!started) return <Card title={t('record.due.first')}><p>{t('record.stand.start')}</p><ButtonLink variant="primary" to="/record/stand/tell">{t('record.stand.tell')}</ButtonLink></Card>;
-  if (!where) return <Card title={t('record.stand.noPlace')}><p>{t('record.stand.noPlace.body')}</p><ButtonLink variant="primary" to="/services/place">{t('record.stand.choosePlace')}</ButtonLink></Card>;
+  const tell = !started && <Card title={t('record.due.first')}><p>{t('record.stand.start')}</p><ButtonLink variant="primary" to="/record/stand/tell">{t('record.stand.tell')}</ButtonLink></Card>;
+  const place = started && !where && <Card title={t('record.stand.noPlace')}><p>{t('record.stand.noPlace.body')}</p><ButtonLink variant="primary" to="/services/place">{t('record.stand.choosePlace')}</ButtonLink></Card>;
   const day = (d: string) => formatDate(`${d}T12:00:00`);
   const about = (d: Due) => {
     const mark = marks[d.id];
-    if (mark?.state === 'asked') { const by = answerBy(d, mark); return t(by < dayKey() ? 'record.due.chase.short' : d.answer ? 'record.due.answerBy' : 'record.due.askAgain.short', { date: day(by) }); }
+    if (mark?.state === 'asked') { const by = answerBy(d, mark); return t(by < dayKey() ? 'record.due.chase.short' : mark.stage === 'needs' ? 'record.due.needs.short' : d.answer || mark.by ? 'record.due.answerBy' : 'record.due.askAgain.short', { date: day(by) }); }
     const last = lastDay(d, me);
     return last ? t(last < dayKey() ? 'record.due.was' : 'record.due.by', { date: day(last) }) : undefined;
   };
   const group = (state: DueState | 'open', list: Due[]) => list.length > 0 && (
     <section key={state} className="ll-stack-s" aria-labelledby={`due-${state}`}>
       <h2 id={`due-${state}`}>{t(`record.due.group.${state}`)}</h2>
-      <Card flush><ul className="ll-list">{list.map((d) => <ListRow key={d.id} title={d.title} detail={<>{d.owner}{about(d) && <strong className="stand-day"> {about(d)}</strong>}</>} to={`/record/due/${d.id}`} />)}</ul></Card>
+      <Card flush><ul className="ll-list">{list.map((d) => <ListRow key={d.id} title={d.title} detail={<>{d.owner}{marks[d.id]?.ref && <span className="stand-day">{t('record.track.refIs', { ref: marks[d.id]!.ref! })}</span>}{about(d) && <strong className="stand-day"> {about(d)}</strong>}</>} to={`/record/due/${d.id}`} />)}</ul></Card>
     </section>
   );
   const nothing = Object.values(dues).every((l: Due[]) => l.length === 0);
   return (
     <div className="ll-stack">
-      {me.who === 'other' && <p className="ll-measure">{t('record.due.other')}</p>}
-      {me.who === 'resident' && <p className="ll-measure">{t('record.due.resident')}</p>}
-      {!me.who && <p className="ll-measure">{t('record.due.unsaid')}</p>}
+      {tell}{place}
+      {started && where && me.who === 'other' && <p className="ll-measure">{t('record.due.other')}</p>}
+      {started && where && me.who === 'resident' && <p className="ll-measure">{t('record.due.resident')}</p>}
+      {started && where && !me.who && <p className="ll-measure">{t('record.due.unsaid')}</p>}
       {/* What is waited for comes before what could still be asked for: someone owes an answer. */}
       {group('asked', dues.asked)}{group('open', dues.open)}{group('no', dues.no)}{group('came', dues.came)}{group('notMine', dues.apart)}
-      {nothing && (
+      <div><ButtonLink icon={Plus} to="/record/due/add">{t('record.track.add')}</ButtonLink></div>
+      {started && where && nothing && (
         <Card title={t(where.country === COUNTRY ? 'record.due.none' : 'record.due.noCountry', { country: countryName(where.country) })}>
           <p>{t('record.due.none.body')}</p>
           <ul className="stand-links">{PARTS.filter((p) => me.parts[p] !== 'ok').map((p) => <li key={p}><ButtonLink variant="quiet" to={PART_HELP[p]}>{t(`record.help.part.${p}`)}</ButtonLink></li>)}</ul>
         </Card>
       )}
-      {where.country === COUNTRY && where.region !== 'AU-QLD' && <p className="ll-muted ll-measure">{t('record.due.region')}</p>}
+      {started && where?.country === COUNTRY && where.region !== 'AU-QLD' && <p className="ll-muted ll-measure">{t('record.due.region')}</p>}
       {!nothing && <p className="ll-muted ll-measure">{t('record.due.checked', { date: day(CHECKED) })}</p>}
     </div>
   );

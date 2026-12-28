@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { strings } from '../strings';
-import { addDays, DUES, EMPTY, FACTS, focusOf, lastDay, mayBeDue, PARTS, reviewBy, SITUATION, sorted, WHO, type Stand } from './dues';
+import { addDays, DUES, EMPTY, FACTS, answerBy, focusOf, lastDay, mayBeDue, PARTS, reviewBy, SITUATION, sorted, WHO, type Stand } from './dues';
 
 const QLD = { country: 'AU', region: 'AU-QLD' };
 const en = strings.en as Record<string, string>;
@@ -75,5 +75,18 @@ describe('what comes first', () => {
   it('keeps what was asked for, even when the situation has changed', () => {
     const s = sorted(me({ parts: { money: 'ok' } }), QLD, { jobseeker: { state: 'asked', day: '2026-12-20' } });
     expect(s.asked.map((d) => d.id)).toEqual(['jobseeker']);
+  });
+});
+
+describe('a request of the member’s own', () => {
+  const own = { state: 'asked' as const, day: '2026-12-28', title: 'A new lock', owner: 'My landlord' };
+  it('is tracked beside the rest, in any country', () => {
+    const s = sorted(EMPTY, { country: 'KE', region: '' }, { 'own-1': own, 'own-2': { ...own, title: undefined }, other: own });
+    expect(s.asked.map((d) => [d.id, d.title, d.owner])).toEqual([['own-1', 'A new lock', 'My landlord']]);
+  });
+  it('waits for the day the office gave, and otherwise two weeks', () => {
+    const d = sorted(EMPTY, QLD, { 'own-1': own }).asked[0]!;
+    expect(answerBy(d, own)).toBe('2027-01-11');
+    expect(answerBy(d, { ...own, by: '2027-02-01' })).toBe('2027-02-01');
   });
 });

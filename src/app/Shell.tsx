@@ -24,7 +24,7 @@ function useWide(): boolean {
   return wide;
 }
 
-/** `bare` (SOS opened during the welcome): no navigation, only a way back. */
+/** `bare` (SOS or Get help opened during the welcome): no navigation, only a way back, and SOS. */
 export function Shell({ bare, children }: { bare?: boolean; children: ReactNode }) {
   const t = useT();
   const wide = useWide();
@@ -164,6 +164,7 @@ function BareBar() {
   return (
     <header className="shell__top">
       <Link to="/" className="shell__brand"><ChevronLeft aria-hidden className="ll-flip" />{t('app.welcome.return')}</Link>
+      {!useLocation().pathname.startsWith(`/${sosModule?.id}`) && <SosLink />}
     </header>
   );
 }

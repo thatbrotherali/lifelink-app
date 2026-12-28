@@ -50,6 +50,9 @@ export const strings: StringTable = {
     'services.urgent.safety': 'Feeling unsafe',
     'services.urgent.health': 'Health',
     'services.urgent.legal': 'Free legal help',
+    'services.urgent.documents': 'My papers',
+    'services.urgent.work': 'Work',
+    'services.urgent.start': 'Someone to ask',
 
     'services.kept.apart': 'Something else is kept. It is not shown here, in case others can see your screen.',
     'services.kept.show': 'Show it',

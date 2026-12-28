@@ -33,7 +33,18 @@ export interface Due {
   limit?: { from: string; days: number; text: string }; answer?: { days: number; text: string };
 }
 export type DueState = 'asked' | 'came' | 'no' | 'notMine';
-export interface Kept { state: DueState; day: string }
+/** How far a request is, as the office told the member. */
+export const STAGES = ['sent', 'checking', 'needs'] as const;
+export interface Kept {
+  state: DueState; day: string;
+  /** What the office gave or said: its number for the case, who the member spoke to, and when it will answer. */
+  ref?: string; person?: string; by?: string; note?: string; stage?: (typeof STAGES)[number];
+  /** Something that is not on our list, in the member's own words. Its key starts with "own-". */
+  title?: string; owner?: string;
+}
+export const OWN = 'own-';
+export const ownDue = (id: string, k: Kept | undefined): Due | undefined =>
+  k?.title && id.startsWith(OWN) ? { id, area: 'own', rank: 9, title: k.title, about: '', owner: k.owner ?? '', url: '', who: [], when: [], papers: [] } : undefined;
 
 export const stand = getStore<Stand>('record', 'stand');
 export const kept = getStore<Kept>('record', 'dues');
@@ -66,14 +77,15 @@ export const lastDay = (d: Due, s: Stand): string | undefined => {
 };
 /** No office says so: two weeks is when LifeLink suggests asking again. */
 export const ASK_AGAIN = 14;
-export const answerBy = (d: Due, k: Kept): string => addDays(k.day, d.answer?.days ?? ASK_AGAIN);
+export const answerBy = (d: Due, k: Kept): string => k.by || addDays(k.day, d.answer?.days ?? ASK_AGAIN);
 export const reviewBy = (d: Due, k: Kept): string | undefined => (d.owner === REVIEW.owner ? addDays(k.day, REVIEW.days) : undefined);
 
 export interface Sorted { open: Due[]; asked: Due[]; came: Due[]; no: Due[]; apart: Due[] }
 /** Open ones with a day that is near come first, then what matters most. What was asked for stays, even if the situation has changed. */
 export function sorted(s: Stand, where: Where | undefined, marks: Record<string, Kept | undefined>, today = dayKey()): Sorted {
   const now = mayBeDue(s, where);
-  const by = (state: DueState) => DUES.filter((d) => marks[d.id]?.state === state);
+  const all = [...DUES, ...Object.entries(marks).flatMap(([id, k]) => ownDue(id, k) ?? [])];
+  const by = (state: DueState) => all.filter((d) => marks[d.id]?.state === state);
   const near = (d: Due) => { const last = lastDay(d, s); return last && last >= today ? last : '9999'; };
   return {
     open: now.filter((d) => !marks[d.id]).sort((a, b) => (a.rank === 0 ? 0 : 1) - (b.rank === 0 ? 0 : 1) || near(a).localeCompare(near(b)) || a.rank - b.rank),

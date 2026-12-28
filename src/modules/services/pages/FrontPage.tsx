@@ -1,25 +1,27 @@
 import { LifeBuoy, UserRoundCheck, MapPinned } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { emergencyNumber, useEmergencyGuessed, useEmergencyNumber, useStore, useT } from '@/core';
+import { emergencyNumber, useEmergencyGuessed, useEmergencyNumber, useProfile, useStore, useT } from '@/core';
 import { Banner, Button, Card, Choice, ListRow, PageHeader, useToast } from '@/ui';
 import { Note } from '../parts/Note';
 import { PlaceBar } from '../parts/PlaceBar';
 import { ServiceCard } from '../parts/ServiceCard';
 import { LAWS_ICON, TOPIC_ICONS } from '../parts/topics';
 import { usePlace, useWhere } from '../parts/usePlace';
-import { basicsOf, isDetailed, kept, topicsOf, URGENT } from '../places';
+import { basicsOf, isDetailed, kept, topicsOf, FIRST } from '../places';
 import '../services.css';
 
 export default function FrontPage() {
   const t = useT();
+  // Also open before there is a name; what is private needs one.
+  const profile = useProfile();
   const { status, where, guessed } = useWhere();
   const p = usePlace(where);
   const mine = useStore(kept).entries;
   // Kept before violence services could no longer be kept.
   const [all, setAll] = useState(false);
   const shown = mine.filter((e) => all || !e.value.topics.includes('safety'));
-  const others = p && p !== 'failed' ? topicsOf(p).filter((x) => !URGENT.includes(x)) : [];
+  const others = p && p !== 'failed' ? topicsOf(p).filter((x) => !FIRST.includes(x)) : [];
   return (
     <>
       <PageHeader title={t('services.title')} />
@@ -31,10 +33,10 @@ export default function FrontPage() {
           </div>
           <section aria-label={t('services.urgent')}>
             <ul className="ll-choices services-six" data-large>
-              {URGENT.map((x) => <Choice key={x} icon={TOPIC_ICONS[x]} tint="help-soft" title={t(`services.urgent.${x}`)} to={x === 'safety' ? '/services/events/support' : `/services/topic/${x}`} />)}
+              {FIRST.map((x) => <Choice key={x} icon={TOPIC_ICONS[x]} tint="help-soft" title={t(`services.urgent.${x}`)} to={x === 'safety' ? '/services/events/support' : `/services/topic/${x}`} />)}
             </ul>
           </section>
-          <Card flush><ul className="ll-list"><ListRow icon={LifeBuoy} tint="help" title={t('services.events')} detail={t('services.events.row')} to="/services/events" /><ListRow icon={UserRoundCheck} tint="help" title={t('services.due')} detail={t('services.due.row')} to="/record/due" /></ul></Card>
+          <Card flush><ul className="ll-list"><ListRow icon={LifeBuoy} tint="help" title={t('services.events')} detail={t('services.events.row')} to="/services/events" />{profile && <ListRow icon={UserRoundCheck} tint="help" title={t('services.due')} detail={t('services.due.row')} to="/record/due" />}</ul></Card>
           {mine.length > 0 && (
             <section className="ll-stack-s" aria-labelledby="services-kept">
               <h2 id="services-kept">{t('services.kept')}</h2>

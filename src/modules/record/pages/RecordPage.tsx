@@ -1,6 +1,6 @@
-import { FileText, GraduationCap, Hammer, Heart, ShieldCheck, UserRound, type LucideIcon } from 'lucide-react';
+import { FileText, GraduationCap, Hammer, Heart, HandHelping, ShieldCheck, UserRound, type LucideIcon } from 'lucide-react';
 import { RECORD_AREAS, useT, type RecordArea } from '@/core';
-import { ButtonLink, Card, PageHeader } from '@/ui';
+import { ButtonLink, Card, PageHeader, ListRow } from '@/ui';
 import { RecordGate } from '../parts/RecordGate';
 import { useRecord } from '../parts/useRecord';
 import { doneIn, latest, nextIn, standing } from '../store';
@@ -55,6 +55,7 @@ function Overview() {
           );
         })}
       </ul>
+      <Card flush><ul className="ll-list"><ListRow icon={HandHelping} title={t('record.helper')} detail={t('record.helper.row')} to="/record/helper" /></ul></Card>
       <Card title={t('record.private')}><p>{t('record.private.body')}</p></Card>
     </div>
   );

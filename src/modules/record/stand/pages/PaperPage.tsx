@@ -33,7 +33,7 @@ function Paper() {
         {who && !off.has('who') && <p>{t(`record.who.${me.who}.in`, { country: countryName(where.country) })}</p>}
         <p>{formatDate(new Date().toISOString())}</p>
         {shown.length > 0 && <section><h3>{t('record.paper.now')}</h3><ul>{shown.map((p) => <li key={p}><strong>{t(`record.part.${p}`)}:</strong> {t(`record.part.${p}.${me.parts[p]!}`)}</li>)}</ul></section>}
-        {!off.has('asked') && asked.length > 0 && <section><h3>{t('record.paper.askedFor')}</h3><ul>{asked.map((d) => <li key={d.id}>{t(`record.paper.${marks[d.id]!.state}`, { title: d.title, owner: d.owner, date: day(marks[d.id]!.day) })}</li>)}</ul></section>}
+        {!off.has('asked') && asked.length > 0 && <section><h3>{t('record.paper.askedFor')}</h3><ul>{asked.map((d) => <li key={d.id}>{t(`record.paper.${marks[d.id]!.state}`, { title: d.title, owner: d.owner, date: day(marks[d.id]!.day) })}{marks[d.id]!.ref && ` (${t('record.track.refIs', { ref: marks[d.id]!.ref! })})`}</li>)}</ul></section>}
         {!off.has('open') && dues.open.length > 0 && <section><h3>{t('record.paper.open')}</h3><ul>{dues.open.map((d) => <li key={d.id}>{d.title}, {d.owner}</li>)}</ul></section>}
         <p className="record-sheet__note">{t('record.paper.own')}</p>
       </article>

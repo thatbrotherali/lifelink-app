@@ -68,3 +68,13 @@
 .stand-links { list-style: none; padding: 0; }
 .record-take--quiet { border: 1px solid var(--line); }
 .record-take__do { grid-column: 1 / -1; }
+.stand-levels { list-style: none; padding: 0; display: grid; gap: var(--s3); }
+.stand-levels li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); overflow-wrap: anywhere; }
+.stand-levels li > div { display: grid; gap: var(--s1); justify-items: start; }
+.stand-levels__dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--accent); border-radius: 50%; font-weight: 700; }
+.stand-levels [data-state='open'] .stand-levels__dot { background: var(--accent); color: var(--on-accent, var(--surface)); }
+.stand-levels [data-state='later'] .stand-levels__dot { border-style: dashed; }
+.stand-choose { border: 0; padding: 0; margin: 0; min-width: 0; }
+.stand-choose legend { font-weight: 700; padding: 0; }
+.stand-past { list-style: none; padding: 0; display: grid; gap: var(--s2); }
+.stand-past li { display: flex; gap: var(--s2); justify-content: space-between; align-items: start; overflow-wrap: anywhere; }

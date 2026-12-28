@@ -4,6 +4,7 @@ import { formatDate, useProfile, useT } from '@/core';
 import { ButtonLink, Card, PageHeader } from '@/ui';
 import { RecordGate } from '../../parts/RecordGate';
 import { focusOf, lastDay, PART_HELP, PARTS, reasons, type Due } from '../dues';
+import { Levels } from '../Levels';
 import { countryName, useStand } from '../useStand';
 import '../../record.css';
 
@@ -70,6 +71,7 @@ function Mine() {
             </ul>
             <p className="ll-muted">{t('record.stand.set', { date: formatDate(me.at) })}</p>
           </section>
+          <Levels me={me} country={country} />
           <div className="ll-row"><ButtonLink icon={FileText} to="/record/stand/paper">{t('record.paper')}</ButtonLink><ButtonLink variant="quiet" to="/record/stand/tell">{t('record.stand.again')}</ButtonLink></div>
         </>
       )}

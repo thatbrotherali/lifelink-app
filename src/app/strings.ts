@@ -38,6 +38,7 @@ export const appStrings: StringTable = {
     'app.welcome.promise': 'Ads and selling stay in Market, apart from everything else.',
     'app.welcome.prototype': 'This is an early test version. Parts still being built say so.',
     'app.welcome.start': 'Get started',
+    'app.welcome.help': 'I need help now',
     'app.welcome.nameTitle': 'What should we call you?',
     'app.welcome.name': 'Your name',
     'app.welcome.nameHint': 'A first name or nickname is fine. No email or phone number is needed. You can change this later.',

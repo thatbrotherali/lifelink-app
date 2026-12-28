@@ -18,11 +18,14 @@ export function App() {
   const [welcoming, setWelcoming] = useState(!profile);
   const onSos = sosModule !== undefined && pathname.startsWith(`/${sosModule.id}`);
 
+  // Help comes before a name: whoever needs food or a bed today should not have to introduce themselves first.
+  const outside = onSos || /^\/services(\/|$)/.test(pathname);
+
   return (
     <>
-      {/* Kept mounted behind SOS, so nothing typed is lost by looking at it. */}
-      {welcoming && <div hidden={onSos}><Welcome onDone={() => setWelcoming(false)} /></div>}
-      {(!welcoming || onSos) && (
+      {/* Kept mounted behind SOS and Get help, so nothing typed is lost by looking at them. */}
+      {welcoming && <div hidden={outside}><Welcome onDone={() => setWelcoming(false)} /></div>}
+      {(!welcoming || outside) && (
         <Shell bare={welcoming}>
           <Routes>
             <Route index element={<ModuleBoundary name={t('app.home')}><Home /></ModuleBoundary>} />

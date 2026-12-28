@@ -47,9 +47,9 @@ describe('the front page', () => {
 });
 
 describe('privacy', () => {
-  it('keeps everything encrypted, and offers nothing to an AI', async () => {
+  it('keeps everything encrypted except who helped, and offers nothing to an AI', async () => {
     const m = modules.find((x) => x.id === 'record')!;
-    expect(new Set(Object.values(m.stores!))).toEqual(new Set(['private']));
+    expect(new Set(Object.entries(m.stores!).filter(([k]) => k !== 'helpers').map(([, v]) => v))).toEqual(new Set(['private']));
     expect(m.tools).toBeUndefined();
     for (const x of await allTools()) expect(x.name).not.toMatch(/record|cv|goal/);
   });

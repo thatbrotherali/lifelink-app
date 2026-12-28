@@ -1,4 +1,4 @@
-import { ArrowRight, Download, HardDrive, Headphones, LifeBuoy, LockKeyhole, MessageCircle, ShoppingBag } from 'lucide-react';
+import { ArrowRight, Download, HandHelping, HardDrive, Headphones, LifeBuoy, LockKeyhole, MessageCircle, ShoppingBag } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { initials, resumes, settings, useCircle, useProfile, useSettings, useStore, useT, useVaultStatus, type Resume } from '@/core';
@@ -34,6 +34,7 @@ export default function Home() {
       <section className="home__circle">
         <h1 tabIndex={-1}>{greeting}</h1>
         <LinkRing />
+        <Link to="/services" className="home__help"><LifeBuoy size={24} aria-hidden /><span>{t('home.help')}</span><ArrowRight size={20} className="ll-flip" aria-hidden /></Link>
       </section>
       <div className="home__rest">
         {cards.map((m) => { const HomeCard = m.HomeCard!; return <ModuleBoundary key={m.id} name={t(m.nameKey)} compact><HomeCard /></ModuleBoundary>; })}
@@ -159,6 +160,7 @@ function SetupCard() {
       action={<Button variant="quiet" onClick={() => void prefs.put('setupHidden', true)}>{t('home.setup.hide')}</Button>}
     >
       <ul className="ll-list">
+        <ListRow icon={HandHelping} title={t('home.setup.together')} detail={t('home.setup.togetherDetail')} to="/record/helper" />
         {vaultStatus === 'unset' && (
           <ListRow icon={LockKeyhole} title={t('home.setup.passcode')} detail={t('home.setup.passcodeDetail')} to="/me/settings" />
         )}

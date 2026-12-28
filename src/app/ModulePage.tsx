@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
-import { useT } from '@/core';
+import { useProfile, useT } from '@/core';
 import type { LifeLinkModule, ModuleRoute } from '@/core/module';
 import { ModuleBoundary, PageLoading } from './ErrorBoundary';
 import { AreaTabs } from '@/ui';
@@ -10,7 +10,8 @@ import { tabsOf } from './registry';
 export function ModulePage({ module: m }: { module: LifeLinkModule }) {
   const t = useT();
   const { pathname } = useLocation();
-  const tabs = tabsOf(m);
+  // Before there is a name, the other tabs would only lead back to the welcome.
+  const tabs = useProfile() ? tabsOf(m) : [];
   return (
     <AreaTabs value={tabs.length > 0 && (
       <nav className="ll-area-tabs" aria-label={t('app.tabs', { name: t(tabs[0]!.nameKey) })}>

@@ -290,3 +290,11 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 - Four rules: rights belong to the person, not the device; missing papers are the first thing to put right; nobody can switch off someone's standing; the member holds the record.
 - Only Australia and Queensland have a list. `checked` is the day it was compared with the official pages: do so again at least every three months, since amounts change on 1 January, 20 March, 1 July and 20 September.
 - Needs a government partner: confirmed status, answers and payments inside LifeLink, and counting unmet needs without names.
+
+## 22. Help first (owner's notes, 28 Dec 2026)
+"Help first, prove citizenship with assistance, allocate only to verified citizens, make every decision trackable."
+- **Before a name.** `I need help now` on the welcome opens Get help and SOS with no profile (`App.tsx`, `outside`). What is private is not offered there.
+- **Four steps** (`stand/Levels.tsx`): look around, get help now, show who I am, confirmed citizen. The first two are open to everyone, always. The fourth is never shown as reached: only a government that takes part can confirm a citizen.
+- **Any request can be tracked** (`own-` keys in the `dues` store): what, whom, since when, the office's own case number, who said what, when they will answer. LifeLink gives out no number of its own, because no office would know it.
+- **Someone is helping me** (`record/helper`): who, from where, what with. A note, not a key: helpers get no access. Finishing locks the private space. This one list is not encrypted, so that it works before there is a passcode; the page says so.
+- **Left for partners or later:** centres, appointments and queue tickets; one case across app, phone and paper; verified messages from offices; recovery of a lost device; guardians; published response times; a second language, translated by people; offline downloads with their size, in the media stage.

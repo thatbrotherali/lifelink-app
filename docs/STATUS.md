@@ -77,3 +77,6 @@ Publishing (25 Dec 2026)
 ## Stage 7: Where I stand, and what I am due (published 27 Dec 2026)
 - See SPEC section 21. 23 entries for Australia and Queensland; missing housing, food and energy listings added to Get help.
 - Not reviewed by a social worker, a community legal centre or a settlement service. Do this before a wide launch.
+
+## Stage 8: Help first (built 28 Dec 2026, not published)
+- See SPEC section 22.
