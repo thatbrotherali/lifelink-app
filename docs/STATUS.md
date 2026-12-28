@@ -82,6 +82,6 @@ Publishing (25 Dec 2026)
 - Code licence: AGPL-3.0-only, with `NOTICE.md` for what it does not cover.
 - See SPEC section 22.
 
-## Stage 9: the plan, and the United States (branch portal, not published)
+## Stage 9: the plan, and the United States (published 28 Dec 2026)
 - See SPEC sections 23 and 24. US services: 42 national, every state's government and laws.
 - Some US facts come from official pages as shown in search results, because the pages themselves could not be opened: unemployment, wages, SSI, Lifeline, Medicaid's 45 days. A person should open each once.
