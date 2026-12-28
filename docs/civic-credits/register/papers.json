@@ -1,0 +1,426 @@
+[
+ {
+  "id": "law",
+  "name": "Charter, law and decisions",
+  "read": [
+   "5 (Charter, 5.1, 5.5, 5.29, 5.33)",
+   "appendices B, G, H",
+   "chapter 8.7",
+   "national-integration",
+   "civic-charter-for-resources"
+  ],
+  "papers": [
+   {
+    "id": "L1",
+    "title": "Model Civic Credits Act"
+   },
+   {
+    "id": "L2",
+    "title": "Rules of the Civic Credit Authority: board, votes, minutes, removal"
+   },
+   {
+    "id": "L3",
+    "title": "Who may do what: separation of duties"
+   },
+   {
+    "id": "L4",
+    "title": "What today's law allows in Australia and the United States"
+   },
+   {
+    "id": "L5",
+    "title": "Agreements: worker, shop, public body"
+   },
+   {
+    "id": "L6",
+    "title": "Common resources: the clause and the licence"
+   }
+  ],
+  "data": [
+   "duties.json: [{task,responsible,accountable,consulted,informed,never}]"
+  ]
+ },
+ {
+  "id": "rates",
+  "name": "Jobs and rates",
+  "read": [
+   "5.9 to 5.13",
+   "ending-poverty-by-2050 Parts IV and V",
+   "chapter 6 roles",
+   "chapter 9.1"
+  ],
+  "papers": [
+   {
+    "id": "R1",
+    "title": "Register of civic roles"
+   },
+   {
+    "id": "R2",
+    "title": "Credit schedule: what each job pays"
+   },
+   {
+    "id": "R3",
+    "title": "How a rate is worked out (Social Value Benchmark)"
+   },
+   {
+    "id": "R4",
+    "title": "Adding a job or changing a rate"
+   },
+   {
+    "id": "R5",
+    "title": "Unpaid and undervalued work: what earns, what does not"
+   },
+   {
+    "id": "R6",
+    "title": "Moving a public job to credits, step by step (Civic Payroll Board)"
+   }
+  ],
+  "data": [
+   "roles.json: {as_of,country,currency,method,roles:[{id,name,domain,plain,does:[..],needs:[tickets or licences],unit:'hour',legal_floor:{amount,source_name,source_url,date},market:{pay,billed|null,source_name,source_url,date}|null,rate,working:'sum in words',level:'entry'|'skilled'|'licensed'|'professional',proofs:[proof ids],risk:'low'|'medium'|'high',replaces_paid_job_check:'text'}]} at least 40 roles over all 12 areas of 5.13, Queensland 2026-27 figures from official pay guides"
+  ]
+ },
+ {
+  "id": "verification",
+  "name": "Proof of work",
+  "read": [
+   "5.9 annex",
+   "5.14 verification layer",
+   "5.31 B",
+   "8.5",
+   "appendix D and J",
+   "chapter 6 verification and staffing"
+  ],
+  "papers": [
+   {
+    "id": "V1",
+    "title": "How work is confirmed, step by step"
+   },
+   {
+    "id": "V2",
+    "title": "What counts as one unit of work, by area"
+   },
+   {
+    "id": "V3",
+    "title": "Supervisor's handbook"
+   },
+   {
+    "id": "V4",
+    "title": "When work cannot be confirmed, or is disputed"
+   },
+   {
+    "id": "V5",
+    "title": "Matching people to work without forcing anyone"
+   }
+  ],
+  "data": [
+   "verification.json: {proofs:[{id,name,plain,who,keeps,never_keeps}],rules:[{id,rule,why}],units:[{area,unit,evidence}],limits:{max_hours_day,max_hours_week,late_entry_days,sample_rate,supervisor_max_per_day,pair_repeat_limit}}"
+  ]
+ },
+ {
+  "id": "treasury",
+  "name": "Treasury and value",
+  "read": [
+   "5.3, 5.4, 5.8, 5.16",
+   "chapter 8.1 to 8.4",
+   "funding-and-operations",
+   "technical white paper",
+   "appendix I.5"
+  ],
+  "papers": [
+   {
+    "id": "T1",
+    "title": "How credits are created and retired"
+   },
+   {
+    "id": "T2",
+    "title": "Reserve, 1:1 value and swapping for cash"
+   },
+   {
+    "id": "T3",
+    "title": "Work and common resources: how the two sources of value join"
+   },
+   {
+    "id": "T4",
+    "title": "Prices and inflation: what the rules can and cannot promise"
+   },
+   {
+    "id": "T5",
+    "title": "The books: how each event is entered, and debt or not"
+   },
+   {
+    "id": "T6",
+    "title": "The yearly limit and the stop rules"
+   }
+  ],
+  "data": [
+   "parameters.json: {unit,parity,cash_cover_min:{pilot,later},full_cover_min,wallet_cap,town_cap,shop_swap:{daily_free,max_days},tax_share,fee,expiry,throttle:[{when,then}],resource_split,resource_prices:[..],each:{value,source:'plan'|'public'|'group',why}}",
+   "journal_examples.json: [{event,entries:[{account,debit,credit}],plain}] every one balances"
+  ]
+ },
+ {
+  "id": "clearinghouse",
+  "name": "Clearinghouse and payments",
+  "read": [
+   "5.4.1, 5.14",
+   "funding-and-operations Part II",
+   "national-integration",
+   "8.3",
+   "appendix I.5",
+   "lifelink interoperability plan"
+  ],
+  "papers": [
+   {
+    "id": "P1",
+    "title": "The clearinghouse day: cut-off, checks, creation, settlement"
+   },
+   {
+    "id": "P2",
+    "title": "The ledger"
+   },
+   {
+    "id": "P3",
+    "title": "Gateway for employers, shops and public bodies (API)"
+   },
+   {
+    "id": "P4",
+    "title": "The wallet"
+   },
+   {
+    "id": "P5",
+    "title": "Fitting into today's payment systems"
+   },
+   {
+    "id": "P6",
+    "title": "Shop handbook"
+   },
+   {
+    "id": "P7",
+    "title": "Paying without internet or without a phone"
+   }
+  ],
+  "data": [
+   "day.json: [{time,step,who,checks,if_it_fails}]",
+   "openapi.yaml: valid OpenAPI 3.1 for the practice gateway"
+  ]
+ },
+ {
+  "id": "security",
+  "name": "Security",
+  "read": [
+   "5.14 security",
+   "5.30 to 5.34",
+   "8.2 resilience",
+   "8.5",
+   "appendix J",
+   "lifelink-crisis-management-and-security"
+  ],
+  "papers": [
+   {
+    "id": "S1",
+    "title": "Threat model"
+   },
+   {
+    "id": "S2",
+    "title": "Security baselines: devices, apps, servers, people"
+   },
+   {
+    "id": "S3",
+    "title": "Keys: who holds them and how they are used"
+   },
+   {
+    "id": "S4",
+    "title": "Finding fraud: signals, limits and human review"
+   },
+   {
+    "id": "S5",
+    "title": "When something goes wrong: incident plan"
+   },
+   {
+    "id": "S6",
+    "title": "Keeping going: back-ups, outages and disasters"
+   },
+   {
+    "id": "S7",
+    "title": "Rules for attacking the system, and the first practice attack"
+   }
+  ],
+  "data": [
+   "threats.json: [{id,name,plain,who,how,target,likelihood:1-5,harm:1-5,stops:[control ids],left_over,practice_test}]",
+   "controls.json: [{id,name,plain,stage,owner,evidence}]",
+   "flags.json: [{id,signal,threshold,why,then,false_alarm_risk}]"
+  ]
+ },
+ {
+  "id": "ethics",
+  "name": "Privacy, fairness and dignity",
+  "read": [
+   "5.15",
+   "5.28, 5.35",
+   "8.7 data",
+   "appendix D ethics",
+   "appendix H.3",
+   "lifelink-ethical-ai, legal-and-ethical-safeguards"
+  ],
+  "papers": [
+   {
+    "id": "E1",
+    "title": "Privacy impact assessment"
+   },
+   {
+    "id": "E2",
+    "title": "Equity and ethics charter"
+   },
+   {
+    "id": "E3",
+    "title": "Proving who you are without face or finger scans"
+   },
+   {
+    "id": "E4",
+    "title": "Encouragement without pressure: design rules"
+   },
+   {
+    "id": "E5",
+    "title": "Skills badges that belong to the person"
+   },
+   {
+    "id": "E6",
+    "title": "Register of automatic rules, and the impact form"
+   },
+   {
+    "id": "E7",
+    "title": "Everyone can use it: access and inclusion"
+   }
+  ],
+  "data": [
+   "privacy.json: [{item,why,where,who_sees,kept_for,never}]",
+   "design_rules.json: [{id,do,dont,why}]"
+  ]
+ },
+ {
+  "id": "audit",
+  "name": "Integrity, audit and putting things right",
+  "read": [
+   "5.27 to 5.29, 5.33 to 5.37",
+   "8.5",
+   "appendix D, F, H.5, J",
+   "5.6"
+  ],
+  "papers": [
+   {
+    "id": "A1",
+    "title": "Integrity rulebook"
+   },
+   {
+    "id": "A2",
+    "title": "Audit plan and sample sizes"
+   },
+   {
+    "id": "A3",
+    "title": "What the public can see: open figures"
+   },
+   {
+    "id": "A4",
+    "title": "Speaking up safely"
+   },
+   {
+    "id": "A5",
+    "title": "Disputes, appeals and putting things right"
+   },
+   {
+    "id": "A6",
+    "title": "Citizen oversight council handbook"
+   }
+  ],
+  "data": [
+   "public_figures.json: [{id,name,plain,how_counted,how_often,smallest_group_shown}]",
+   "ladder.json: {gaps:[{from,to,then}],sanctions:[{step,for,then,appeal}],times:[{thing,days}]}"
+  ]
+ },
+ {
+  "id": "evidence",
+  "name": "Evidence and economics",
+  "read": [
+   "5.17 to 5.26",
+   "5.38 to 5.42",
+   "8.4, 8.6",
+   "appendix E, K",
+   "editor's notes in chapter 5"
+  ],
+  "papers": [
+   {
+    "id": "X1",
+    "title": "The practice model: equations, code and results"
+   },
+   {
+    "id": "X2",
+    "title": "Stress tests"
+   },
+   {
+    "id": "X3",
+    "title": "What other places tried: checked facts"
+   },
+   {
+    "id": "X4",
+    "title": "Register of the plan's claims: shown, arguable, not shown"
+   },
+   {
+    "id": "X5",
+    "title": "How a pilot would be judged"
+   }
+  ],
+  "data": [
+   "model/ : Python (standard library only) that runs, with results.json",
+   "precedents.json: [{name,country,years,what,how_backed,result,checked_with,lesson}]",
+   "claims.json: [{id,claim,where,finding:'supported'|'partly'|'not shown'|'error',why,repair}]"
+  ]
+ },
+ {
+  "id": "pilot",
+  "name": "Pilot and people",
+  "read": [
+   "appendix C, F, I",
+   "chapter 9.1 to 9.4",
+   "chapter 6 operations",
+   "civic-credits-simply",
+   "poverty-elimination-centers/the-integration"
+  ],
+  "papers": [
+   {
+    "id": "B1",
+    "title": "Riverbend: a twelve-month pilot design"
+   },
+   {
+    "id": "B2",
+    "title": "Ready or not: gates before anyone earns a credit"
+   },
+   {
+    "id": "B3",
+    "title": "Guide for people who earn"
+   },
+   {
+    "id": "B4",
+    "title": "Guide for shops"
+   },
+   {
+    "id": "B5",
+    "title": "Guide for public bodies"
+   },
+   {
+    "id": "B6",
+    "title": "Results form"
+   },
+   {
+    "id": "B7",
+    "title": "Risks, and how to close it down without anyone losing"
+   },
+   {
+    "id": "B8",
+    "title": "What it would cost"
+   }
+  ],
+  "data": [
+   "pilot.json: {town,people:[invented persona],shops,public_bodies,months:[{month,what}],budget:[{item,amount,why}]}",
+   "gates.json: [{id,question,evidence,who_signs,status:'not met'}]",
+   "results.schema.json"
+  ]
+ }
+]

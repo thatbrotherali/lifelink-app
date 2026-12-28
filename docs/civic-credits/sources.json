@@ -1,0 +1,448 @@
+{
+ "author": "Shareef Ali Rashada",
+ "copied": "2026-12-29",
+ "from_": "github.com/thatbrotherali/pow-website docs/plan-to-end-poverty",
+ "documents": [
+  {
+   "id": "appendices",
+   "title": "Appendices",
+   "file": "sources/appendices.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/appendices/",
+   "words": 9999,
+   "mentions": 113,
+   "sha256": "451c6c036872a387479f208a17232569075fdcb878f68f82bd43ec3229868c76"
+  },
+  {
+   "id": "chapter-01-the-end-of-evolutionary-economics-enter-the-designed-era",
+   "title": "The End of Evolutionary Economics: Enter the Designed Era",
+   "file": "sources/chapter-01-the-end-of-evolutionary-economics-enter-the-designed-era.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-01-the-end-of-evolutionary-economics-enter-the-designed-era/",
+   "words": 3431,
+   "mentions": 3,
+   "sha256": "0b395af3a78670417062e31d31cdd06b10aafaf6d694ed11057693ea7d176008"
+  },
+  {
+   "id": "chapter-02-poverty-through-the-eyes-of-women-the-hidden-architecture-of",
+   "title": "Poverty Through the Eyes of Women: The Hidden Architecture of Inequality",
+   "file": "sources/chapter-02-poverty-through-the-eyes-of-women-the-hidden-architecture-of.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-02-poverty-through-the-eyes-of-women-the-hidden-architecture-of/",
+   "words": 830,
+   "mentions": 2,
+   "sha256": "4d0d6bcf854a98d5483d871714e663d2de34ff24045a86b095111a7171e7eb51"
+  },
+  {
+   "id": "chapter-03-women-in-the-new-civic-economy-capability-safety-and-full-pa",
+   "title": "Women in the New Civic Economy: Capability, Safety, and Full Participation",
+   "file": "sources/chapter-03-women-in-the-new-civic-economy-capability-safety-and-full-pa.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-03-women-in-the-new-civic-economy-capability-safety-and-full-pa/",
+   "words": 985,
+   "mentions": 8,
+   "sha256": "30e71bfb82d990464848d0b63ff507bbc557675aed31bb0583351afd56c90e50"
+  },
+  {
+   "id": "chapter-04-introduction-the-scope-of-the-problem-and-the-path-to-human-",
+   "title": "Introduction: The Scope of the Problem and the Path to Human Capability",
+   "file": "sources/chapter-04-introduction-the-scope-of-the-problem-and-the-path-to-human-.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-04-introduction-the-scope-of-the-problem-and-the-path-to-human-/",
+   "words": 1478,
+   "mentions": 16,
+   "sha256": "e8653a38d315c15227fab1cd16b843a61811946b82d6ab9cc519bce09ec72646"
+  },
+  {
+   "id": "chapter-05-the-civic-charter-and-civic-credits",
+   "title": "The Civic Charter and Civic Credits",
+   "file": "sources/chapter-05-the-civic-charter-and-civic-credits.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-05-the-civic-charter-and-civic-credits/",
+   "words": 16443,
+   "mentions": 313,
+   "sha256": "b30b9d002a0f25cb8199d614a76ca1fe30eb926dcff1bf31360ea6d9636cddbc"
+  },
+  {
+   "id": "chapter-06-poverty-elimination-centers-pecs",
+   "title": "Poverty Elimination Centers (PECs)",
+   "file": "sources/chapter-06-poverty-elimination-centers-pecs.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-06-poverty-elimination-centers-pecs/",
+   "words": 16202,
+   "mentions": 212,
+   "sha256": "78ee8141056a9804d7b56520da5b821f32b55eaee9bd11fec080de6069dde52c"
+  },
+  {
+   "id": "chapter-07-lifelink-tablets-the-capability-and-verification-rail",
+   "title": "LifeLink Tablets: The Capability and Verification Rail",
+   "file": "sources/chapter-07-lifelink-tablets-the-capability-and-verification-rail.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-07-lifelink-tablets-the-capability-and-verification-rail/",
+   "words": 12731,
+   "mentions": 104,
+   "sha256": "9355a177d0119012038d011ca5019d7c39af85ff766f068f5dbda32b2f6a67ed"
+  },
+  {
+   "id": "chapter-08-the-civic-credit-treasury-and-global-economic-framework",
+   "title": "The Civic Credit Treasury and Global Economic Framework",
+   "file": "sources/chapter-08-the-civic-credit-treasury-and-global-economic-framework.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-08-the-civic-credit-treasury-and-global-economic-framework/",
+   "words": 8502,
+   "mentions": 135,
+   "sha256": "0aff2a43b5ae91f5c4efe37a200feb96c4319486eccfb6ceaa5ca8bef380d15d"
+  },
+  {
+   "id": "chapter-09-implementation",
+   "title": "Implementation",
+   "file": "sources/chapter-09-implementation.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/chapter-09-implementation/",
+   "words": 5924,
+   "mentions": 78,
+   "sha256": "42f302494de3f31b31d3271be70567be7ca8ca2adc2943c06cd36ea375aa793d"
+  },
+  {
+   "id": "civic-charter-for-resources",
+   "title": "Civic Charter for Resources",
+   "file": "sources/civic-credits__civic-charter-for-resources.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/civic-charter-for-resources/",
+   "words": 671,
+   "mentions": 3,
+   "sha256": "aef285aac6c31b4922877c5612239db09a16628c6a13f08de204f152431976ae"
+  },
+  {
+   "id": "civic-credits-a-debt-free-employment-and-settlement-system-f",
+   "title": "Civic Credits: A Debt-Free Employment and Settlement System for Essential Work",
+   "file": "sources/civic-credits__civic-credits-a-debt-free-employment-and-settlement-system-f.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/civic-credits-a-debt-free-employment-and-settlement-system-f/",
+   "words": 1720,
+   "mentions": 54,
+   "sha256": "85d032818c7ec3b75fffaa661d8640e8c19113288985469c04fdba12a044aff0"
+  },
+  {
+   "id": "civic-credits-simply",
+   "title": "Civic Credits, Simply",
+   "file": "sources/civic-credits__civic-credits-simply.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/civic-credits-simply/",
+   "words": 925,
+   "mentions": 20,
+   "sha256": "491a6d821e00150bbf754f3ab6ed155d1413b29bdeaabe8483ffc6b0f5d3f538"
+  },
+  {
+   "id": "civic-credits-system-proposal",
+   "title": "Civic Credits System Proposal",
+   "file": "sources/civic-credits__civic-credits-system-proposal.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/civic-credits-system-proposal/",
+   "words": 4119,
+   "mentions": 106,
+   "sha256": "7b609923547a704cc595b55f045c271038d8d606fa508c070f0a0d59f704fec4"
+  },
+  {
+   "id": "ending-poverty-by-2050-civic-credits-explained",
+   "title": "Ending Poverty by 2050: Civic Credits, Explained",
+   "file": "sources/civic-credits__ending-poverty-by-2050-civic-credits-explained.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/ending-poverty-by-2050-civic-credits-explained/",
+   "words": 1708,
+   "mentions": 41,
+   "sha256": "17297165b9a60bea5c614b07f8c735652598c182fbe8414f923e3aedd4e1d16d"
+  },
+  {
+   "id": "funding-and-operations-for-civic-credits",
+   "title": "Funding and Operations for Civic Credits",
+   "file": "sources/civic-credits__funding-and-operations-for-civic-credits.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/funding-and-operations-for-civic-credits/",
+   "words": 1309,
+   "mentions": 21,
+   "sha256": "990c1f362d58142f0a6b96d10aefbfc4d288b0d190be9dc10841bf7f66ac9a03"
+  },
+  {
+   "id": "national-integration-of-civic-credits-into-existing-payment-",
+   "title": "National Integration of Civic Credits into Existing Payment Systems",
+   "file": "sources/civic-credits__national-integration-of-civic-credits-into-existing-payment-.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/civic-credits/national-integration-of-civic-credits-into-existing-payment-/",
+   "words": 705,
+   "mentions": 37,
+   "sha256": "74d98bc312143beaf71776ab42a5491c4d2bcd84ae2fda92f285db0abebec29a"
+  },
+  {
+   "id": "introduction",
+   "title": "Introduction – People of the World: Ending Poverty by 2050",
+   "file": "sources/introduction.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/introduction/",
+   "words": 847,
+   "mentions": 2,
+   "sha256": "6ee80e3c48c772f11d0c3def49b11942cd237557a249dd02fbb94f9c3d75207d"
+  },
+  {
+   "id": "lifelink-civic-credits-and-poverty-elimination-centers-syner",
+   "title": "LifeLink, Civic Credits and Poverty Elimination Centers: Synergy Proposal",
+   "file": "sources/lifelink__lifelink-civic-credits-and-poverty-elimination-centers-syner.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-civic-credits-and-poverty-elimination-centers-syner/",
+   "words": 893,
+   "mentions": 27,
+   "sha256": "7c636cc6ee0b1657b2652e49dca435f3fd3ca78e327f9ebd6b56a3729fb789e8"
+  },
+  {
+   "id": "lifelink-community-and-social-impact-strategy",
+   "title": "LifeLink Community and Social Impact Strategy",
+   "file": "sources/lifelink__lifelink-community-and-social-impact-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-community-and-social-impact-strategy/",
+   "words": 754,
+   "mentions": 10,
+   "sha256": "8919fbf93883ba13786487f73f651c3ac1c2bee65a41aa33c02937415ee3c9ac"
+  },
+  {
+   "id": "lifelink-core-specification",
+   "title": "LifeLink Core Specification",
+   "file": "sources/lifelink__lifelink-core-specification.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-core-specification/",
+   "words": 926,
+   "mentions": 7,
+   "sha256": "dd20a6423635f7ca42419cec21bf37715daa6328953342dd2933bd8a34b50e38"
+  },
+  {
+   "id": "lifelink-cultural-and-ethical-adoption-strategy",
+   "title": "LifeLink Cultural and Ethical Adoption Strategy",
+   "file": "sources/lifelink__lifelink-cultural-and-ethical-adoption-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-cultural-and-ethical-adoption-strategy/",
+   "words": 818,
+   "mentions": 4,
+   "sha256": "bb6bde720975a67e68aadc7d5fe0801d709a0ff36fc5cac4671d6b3f367760a4"
+  },
+  {
+   "id": "lifelink-daily-implementation-and-quality-of-life",
+   "title": "LifeLink Daily Implementation and Quality of Life",
+   "file": "sources/lifelink__lifelink-daily-implementation-and-quality-of-life.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-daily-implementation-and-quality-of-life/",
+   "words": 993,
+   "mentions": 11,
+   "sha256": "9136cfce108a989f89bd66a3c6185bad7187197ebc975012d3d1e80f30853d73"
+  },
+  {
+   "id": "lifelink-development-and-execution-plan",
+   "title": "LifeLink Development and Execution Plan",
+   "file": "sources/lifelink__lifelink-development-and-execution-plan.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-development-and-execution-plan/",
+   "words": 684,
+   "mentions": 6,
+   "sha256": "b91ecaef36a9f392bbd29a0b3e03a586ca077117a9e57a4694ddb897bbb15ee4"
+  },
+  {
+   "id": "lifelink-economic-and-market-integration-strategy",
+   "title": "LifeLink Economic and Market Integration Strategy",
+   "file": "sources/lifelink__lifelink-economic-and-market-integration-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-economic-and-market-integration-strategy/",
+   "words": 874,
+   "mentions": 25,
+   "sha256": "3c266ef1b5145ded744dbb6c24dc2ed824481c095d3b6ca2edc356163d76b269"
+  },
+  {
+   "id": "lifelink-education-and-digital-literacy-strategy",
+   "title": "LifeLink Education and Digital Literacy Strategy",
+   "file": "sources/lifelink__lifelink-education-and-digital-literacy-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-education-and-digital-literacy-strategy/",
+   "words": 861,
+   "mentions": 11,
+   "sha256": "e9232f5009ec1e04158c2caf0b9772b31aea8d5e7853efa9cb68723959fe22a6"
+  },
+  {
+   "id": "lifelink-environmental-sustainability-and-climate-action-pla",
+   "title": "LifeLink Environmental Sustainability and Climate Action Plan",
+   "file": "sources/lifelink__lifelink-environmental-sustainability-and-climate-action-pla.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-environmental-sustainability-and-climate-action-pla/",
+   "words": 765,
+   "mentions": 11,
+   "sha256": "458db0cee17fc8837c3619e8c12311f3c7f34de5bbe0d5933a2226e27f5f3db6"
+  },
+  {
+   "id": "lifelink-funding-and-sustainability-model",
+   "title": "LifeLink Funding and Sustainability Model",
+   "file": "sources/lifelink__lifelink-funding-and-sustainability-model.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-funding-and-sustainability-model/",
+   "words": 635,
+   "mentions": 6,
+   "sha256": "549d3b2e48d5aab95ba8fcc4bb157141590962c2bbd154debf2ef7841787692b"
+  },
+  {
+   "id": "lifelink-global-civic-adoption-plan",
+   "title": "LifeLink Global Civic Adoption Plan",
+   "file": "sources/lifelink__lifelink-global-civic-adoption-plan.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-global-civic-adoption-plan/",
+   "words": 846,
+   "mentions": 8,
+   "sha256": "4096ba8d9db84a5a2dff3d85a9a9933d08931237652b5f983e43ea99a938ed90"
+  },
+  {
+   "id": "lifelink-global-expansion-and-strategic-scaling-plan",
+   "title": "LifeLink Global Expansion and Strategic Scaling Plan",
+   "file": "sources/lifelink__lifelink-global-expansion-and-strategic-scaling-plan.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-global-expansion-and-strategic-scaling-plan/",
+   "words": 903,
+   "mentions": 7,
+   "sha256": "d1c6e516026e5f58a91b3e39b8efb0d8b35e0e597f84af025e4c83ed5662ac17"
+  },
+  {
+   "id": "lifelink-hardware-and-infrastructure-deployment-plan",
+   "title": "LifeLink Hardware and Infrastructure Deployment Plan",
+   "file": "sources/lifelink__lifelink-hardware-and-infrastructure-deployment-plan.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-hardware-and-infrastructure-deployment-plan/",
+   "words": 734,
+   "mentions": 2,
+   "sha256": "17bdfcd8ddf00460cb01f00caa9355772cb8bed6abe7e641ed3d3dadc0f3cf8f"
+  },
+  {
+   "id": "lifelink-health-and-wellness-strategy",
+   "title": "LifeLink Health and Wellness Strategy",
+   "file": "sources/lifelink__lifelink-health-and-wellness-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-health-and-wellness-strategy/",
+   "words": 769,
+   "mentions": 8,
+   "sha256": "4ed97f221a6e279dc7e02581acdf2a6f42daa9925be8cc6607992c361a9d959c"
+  },
+  {
+   "id": "lifelink-hear-buds",
+   "title": "LifeLink Hear Buds",
+   "file": "sources/lifelink__lifelink-hear-buds.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-hear-buds/",
+   "words": 1685,
+   "mentions": 10,
+   "sha256": "20983ed699c2d808c4342224f2c41291cd10f17adf1aebcd453e495b28f83212"
+  },
+  {
+   "id": "lifelink-humanitarian-and-global-aid-strategy",
+   "title": "LifeLink Humanitarian and Global Aid Strategy",
+   "file": "sources/lifelink__lifelink-humanitarian-and-global-aid-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-humanitarian-and-global-aid-strategy/",
+   "words": 788,
+   "mentions": 7,
+   "sha256": "7d5258e3969c807f6cc41c8bc8ca52b13e5646456e9ae4c00d94f9f4404d477e"
+  },
+  {
+   "id": "lifelink-impact-assessment-and-measurement-plan",
+   "title": "LifeLink Impact Assessment and Measurement Plan",
+   "file": "sources/lifelink__lifelink-impact-assessment-and-measurement-plan.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-impact-assessment-and-measurement-plan/",
+   "words": 581,
+   "mentions": 6,
+   "sha256": "03b64e2cc901610125a66ce1be404e349eb2af86667b39dd3542fb12d3db338e"
+  },
+  {
+   "id": "lifelink-interoperability-and-cross-platform-integration-pla",
+   "title": "LifeLink Interoperability and Cross-Platform Integration Plan",
+   "file": "sources/lifelink__lifelink-interoperability-and-cross-platform-integration-pla.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-interoperability-and-cross-platform-integration-pla/",
+   "words": 833,
+   "mentions": 5,
+   "sha256": "59aaf57020f24de4cc6d0d24410d997ab78c9a6b50f5a7f5553bdfba3fd135d4"
+  },
+  {
+   "id": "lifelink-legal-and-ethical-safeguards-framework",
+   "title": "LifeLink Legal and Ethical Safeguards Framework",
+   "file": "sources/lifelink__lifelink-legal-and-ethical-safeguards-framework.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-legal-and-ethical-safeguards-framework/",
+   "words": 864,
+   "mentions": 3,
+   "sha256": "8e75164a4f379a3bd68bc92eef76cece73114254df71fda4055a79c900431e77"
+  },
+  {
+   "id": "lifelink-look-smart-glasses",
+   "title": "LifeLink Look Smart Glasses",
+   "file": "sources/lifelink__lifelink-look-smart-glasses.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-look-smart-glasses/",
+   "words": 1215,
+   "mentions": 11,
+   "sha256": "0913b53f090bd53b5785a6018cf45834b6884686174f0b8cdd7ee8b781133bd8"
+  },
+  {
+   "id": "lifelink-policy-and-regulatory-compliance-framework",
+   "title": "LifeLink Policy and Regulatory Compliance Framework",
+   "file": "sources/lifelink__lifelink-policy-and-regulatory-compliance-framework.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-policy-and-regulatory-compliance-framework/",
+   "words": 826,
+   "mentions": 6,
+   "sha256": "3e9336619877b3c45a497c6c2e610a304cb4e83cad305a9ecba4912e2bcc3ddb"
+  },
+  {
+   "id": "lifelink-public-communications-and-media-strategy",
+   "title": "LifeLink Public Communications and Media Strategy",
+   "file": "sources/lifelink__lifelink-public-communications-and-media-strategy.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-public-communications-and-media-strategy/",
+   "words": 800,
+   "mentions": 1,
+   "sha256": "6fb1f3c7eb0c79fb60429e11efccb179a1739a7ecde0b59d0a1f445cf4d99948"
+  },
+  {
+   "id": "lifelink-smartwatch",
+   "title": "LifeLink Smartwatch",
+   "file": "sources/lifelink__lifelink-smartwatch.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-smartwatch/",
+   "words": 1298,
+   "mentions": 13,
+   "sha256": "e6e3065caa90b51867711d6c1e4a874afb4d4ba3cb495d5a3fc41484752e6206"
+  },
+  {
+   "id": "lifelink-strategic-partnership-and-outreach-plan",
+   "title": "LifeLink Strategic Partnership and Outreach Plan",
+   "file": "sources/lifelink__lifelink-strategic-partnership-and-outreach-plan.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-strategic-partnership-and-outreach-plan/",
+   "words": 877,
+   "mentions": 8,
+   "sha256": "eaa6f39f0b841d5bb363d9cf498d483785176f4ebfd73a6db2721661fff6e15c"
+  },
+  {
+   "id": "lifelink-technical-development-roadmap",
+   "title": "LifeLink Technical Development Roadmap",
+   "file": "sources/lifelink__lifelink-technical-development-roadmap.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-technical-development-roadmap/",
+   "words": 921,
+   "mentions": 5,
+   "sha256": "d53c0a9b2e09fcaa1c0b6041e4f223cad588c298e0206b8bd6f030c7286c0987"
+  },
+  {
+   "id": "lifelink-touch-smart-ring",
+   "title": "LifeLink Touch Smart Ring",
+   "file": "sources/lifelink__lifelink-touch-smart-ring.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-touch-smart-ring/",
+   "words": 1224,
+   "mentions": 11,
+   "sha256": "d9e4bb15f333de39e1fcfe380a36971f757049fc42ca297b8cd9eb62f5fa79b3"
+  },
+  {
+   "id": "lifelink-user-experience-and-public-training-guide",
+   "title": "LifeLink User Experience and Public Training Guide",
+   "file": "sources/lifelink__lifelink-user-experience-and-public-training-guide.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/lifelink-user-experience-and-public-training-guide/",
+   "words": 660,
+   "mentions": 7,
+   "sha256": "375bbbd55fd335464fc55c67622569544315a1da07d1e3687f7435e3e15ed9ab"
+  },
+  {
+   "id": "the-future-begins-with-lifelink",
+   "title": "The Future Begins with LifeLink",
+   "file": "sources/lifelink__the-future-begins-with-lifelink.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/the-future-begins-with-lifelink/",
+   "words": 645,
+   "mentions": 2,
+   "sha256": "b97388a280b28a8af189b01f1e061103cc68ac2f4e6373ace66ce2598e35a21f"
+  },
+  {
+   "id": "the-lifelink-tablet",
+   "title": "The LifeLink Tablet",
+   "file": "sources/lifelink__the-lifelink-tablet.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/lifelink/the-lifelink-tablet/",
+   "words": 1874,
+   "mentions": 4,
+   "sha256": "d2acf81aab86b157a7e4c02025848917d0b71dc87aee19caacd4e3efcda968a0"
+  },
+  {
+   "id": "poverty-elimination-centers",
+   "title": "Poverty Elimination Centers",
+   "file": "sources/poverty-elimination-centers__poverty-elimination-centers.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/poverty-elimination-centers/poverty-elimination-centers/",
+   "words": 4173,
+   "mentions": 1,
+   "sha256": "6ab6268575be0b51bc4f05be83e0b6d3fe4c4f43265994cbd8ba45db186a32e2"
+  },
+  {
+   "id": "the-integration-of-civic-credits-and-poverty-elimination-cen",
+   "title": "The Integration of Civic Credits and Poverty Elimination Centers",
+   "file": "sources/poverty-elimination-centers__the-integration-of-civic-credits-and-poverty-elimination-cen.md",
+   "url": "https://peopleoftheworld.net/plan-to-end-poverty/poverty-elimination-centers/the-integration-of-civic-credits-and-poverty-elimination-cen/",
+   "words": 1525,
+   "mentions": 36,
+   "sha256": "a4525d3fc052ad16fc935a46dbbaa4bdb3bf3925a4fb4b03ad1ec2ae4e3c32b7"
+  }
+ ]
+}
