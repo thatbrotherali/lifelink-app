@@ -37,7 +37,7 @@ All three fit route B in paper L4: pay in money, then choose.
 
 **W8. Lost card or phone.** Tell us. We block it. Credits still there go to your new card.
 
-**W9. Your shift record.** Two people confirm your shift. You can see what they wrote. If they disagree or are late, **you are still paid on the usual day** for the work you did.
+**W9. Your shift record.** Two people confirm your shift. You can see what they wrote. Hours that everyone agrees on are paid **on the usual day**. If some hours are disputed, only those wait. Two people who had no part in it decide within 5 working days. If they do not, you are paid for those hours in dollars. If nobody disputes your hours but a confirmer is late, you are paid within 5 working days at the latest.
 
 **W10. Your information.** We keep what we need to pay you and fix mistakes. The town sees totals. Your history is yours: you can have a copy.
 
@@ -47,7 +47,7 @@ All three fit route B in paper L4: pay in money, then choose.
 
 *Tick one:* I want to try credits [ ] I do not [ ] Ask me later [ ]
 
-**Pay example (practice).** 10 hours x 40 dollars = 400. Example tax held back 60. You get 340 dollars. You swap 100. You now have 240 dollars and 100 credits. 240 + 100 = 340. You have lost nothing.
+**Pay example (practice).** 10 hours x 46.90 dollars = 469. Example tax held back 69. You get 400 dollars. You swap 100. You now have 300 dollars and 100 credits. 300 + 100 = 400. You have lost nothing.
 
 ## Agreement 2. Shop
 
@@ -59,7 +59,7 @@ All three fit route B in paper L4: pay in money, then choose.
 
 **S4. Not for sale with credits:** alcohol, tobacco, gambling, gift cards and cash back.
 
-**S5. Swapping.** Ask any day. Dollars reach your bank by the next business day, one for one, with no fee in the pilot. We swap for you before you pass 1,000 credits.
+**S5. Swapping.** Ask any day. Dollars reach your bank by the next business day, one for one, with no fee in the pilot. If you swap over 2,000 in a day, or twice your usual, someone may look first. Then 2,000 comes on time, and the rest within 2 more business days with a written reason. When a sale takes you past 1,000 credits, we swap the part above at once.
 
 **S6. Refunds.** Paid with credits, refunded in credits, unless the law gives the customer money.
 

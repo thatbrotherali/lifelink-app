@@ -17,11 +17,12 @@ plan: Chapter 5, 5.6; Chapter 5, 5.28; Chapter 5, 5.36; Chapter 8, 8.5; Appendix
 - The plan's public search by transaction number is not built. In a small town it would show who worked where.
 
 ## 1. The figures
-The full list is in `data/public_figures.json`: 19 figures, with how each is counted.
+The full list is in `data/public_figures.json`: 20 figures, with how each is counted.
 
 | About | Shown | How often |
 |---|---|---|
 | Money | Credits created, retired, outstanding; cash cover; full cover | Weekly; full cover monthly |
+| Books | The ledger's fingerprint | Daily |
 | Books | Largest unexplained gap, even if zero, and hours to explain it | Monthly |
 | Checks | Shifts checked; band of wrong records, with its margin | Monthly |
 | Work | People who earned; hours by kind of work | Monthly |
@@ -49,7 +50,7 @@ The figure 10 is our choice. The national statistics office uses 10 in one resea
 3.5 Print the margin beside any estimate, in words: "Our best guess is 1.6%. The true figure is probably between 1.2% and 2.1%." (That is 48 wrong in 3,000 checks.)
 
 ## 4. What we changed from the plan
-4.1 **Daily to weekly.** The plan publishes created credits daily (5.6). On a quiet day in Riverbend a handful of people might work. Weekly is safer. The books are still checked daily.
+4.1 **Daily to weekly (council-11).** The plan publishes created credits daily (5.6). On a quiet day in Wattlemere a handful of people might work. Weekly is safer. The books are still checked daily, and the ledger's fingerprint is published daily. It is a code that says nothing about anyone. A stop is announced the same day.
 4.2 **Transaction search dropped.** Section 8.5 offers a public address that returns the time and "anonymized location" of one record. A time and a place are often enough to name a neighbour. Instead a person can look up **their own** records, and the auditor can look up any.
 4.3 **Rankings dropped.** Appendix F ranks regions. A town with honest checks finds more mistakes and would rank lower.
 4.4 **One integrity score dropped** (8.5 and Appendix J.8). A single score lets a good mark in one place cover a bad one in another.

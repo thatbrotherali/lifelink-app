@@ -23,7 +23,7 @@ This is a practice version. No shop has joined and there is nothing to join yet.
 
 1.1 Read the shop agreement (paper L5, from the law group). Check three things: no fee, cash by the next business day, and how to leave.
 
-1.2 Set up your shop account and your payout bank account. A change of bank account takes 24 hours and sends you a notice.
+1.2 Set up your shop account and your payout bank account. A change of bank account takes 2 days. You get a notice and a call to the number on file.
 
 1.3 Put the QR card by the till, or open the shop page on a phone or tablet. Your card terminal stays as it is.
 
@@ -96,7 +96,7 @@ Do not pay staff in credits. The law group's reading is that wages cannot lawful
 
 **A big swap gets a look.** If you swap over 2,000 in a day, or twice your usual, a person looks before the cash run. If it is still unclear, 2,000 is paid on time. You get a written reason and a date for the rest, at most 2 business days later. It is not an accusation.
 
-**Do not hold more than 1,000.** That is the limit for every holder, shops too (council-1). You can still take payments during a busy day. At the end of the day, anything above 1,000 is swapped for you, free, and paid in the next cash run. Takings of 1,240 become 1,000 credits kept and 240 dollars on the way.
+**Do not hold more than 1,000.** That is the limit for every holder, shops too (council-1). You can still take payments during a busy day. When a sale takes you past 1,000, the part above is swapped for you at once, free, and paid in the next cash run. Takings of 1,240 become 1,000 credits kept and 240 dollars on the way.
 
 ### Example day
 
@@ -146,7 +146,7 @@ Only the amount in dispute can be held. The rest of your account carries on.
 
 ## 10. Leaving
 
-10.1 Tell the desk. You may stop taking credits the same day.
+10.1 Tell the desk. The agreement asks for 14 days' notice (paper L5, S1). If waiting would harm your shop, say so and a person will help you stop sooner.
 
 10.2 Swap everything you hold. The account stays open until refunds and swaps are done.
 
@@ -156,7 +156,7 @@ Only the amount in dispute can be held. The rest of your account carries on.
 
 ## Where the group disagreed
 
-- **Talia** thinks 1,000 is low for a busy shop, but likes that it keeps the owner's risk small. The council chose it over 10,000. The chair of Treasury said a grocer may be swapping every evening, and that work should be counted.
+- **Talia** thinks 1,000 is low for a busy shop, but likes that it keeps the owner's risk small. The council chose it over 10,000. The part above is now swapped by itself, at once. The chair of Treasury still wants the shop's extra bookkeeping counted.
 - **Wayne** wanted shops told that public bodies may stop taking credits in a new budget year. The group agreed to tell them here: **they may, with notice.**
 - Not being able to pay a supplier is a real weakness. The plan's idea of credits going round and round does not happen in this version.
 

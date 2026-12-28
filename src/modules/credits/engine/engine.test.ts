@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { apply, cashCover, circles, created, DAY, decide, emptyState, faults, held, outstanding, retired, worth, type Command } from './rules';
+import { apply, cashCover, circles, created, DAY, decide, due, emptyState, faults, held, outstanding, retired, type Command } from './rules';
 import { firstBroken, practiceKeys, seal, type Sealed } from './chain';
 import type { Config, Entry, State } from './types';
 
 const config: Config = {
   cashCoverMin: 1, fullCoverMin: 1, walletCap: 100_000, townCap: 80_000_000, swapLook: 200_000, maxHoursDay: 12, maxHoursWeek: 38,
-  lateDays: 7, gapMinutes: 15, pairLimit: 8, pairDays: 28, confirmsPerDay: 20, confirmsNeeded: 2, resourceSplit: { reserve: 0.6, upkeep: 0.2, community: 0.2 },
+  lateCardHours: 24, lateDays: 7, gapMinutes: 15, pairLimit: 8, pairDays: 28, confirmsPerDay: 20, confirmsNeeded: 2, resourceSplit: { reserve: 0.6, upkeep: 0.2, community: 0.2 },
 };
 const H = 60;
 const by = (role: Entry['by']['role'], id: string) => ({ role, id });
@@ -21,10 +21,10 @@ function run(s: State, ...cs: Command[]): State {
 const rule = (s: State, c: Command) => { const r = decide(s, c); return r.ok ? 'ok' : r.rule; };
 const start = () => run(emptyState(config, { council: 100_000 }), { do: 'fund', at: 0, by: by('treasury', 't'), amount: 1_000_000 });
 const times = (day = 0, from = 9, to = 17) => ({ start: day * DAY + from * H, end: day * DAY + to * H, breakMinutes: 30 });
-const book = (id: string, worker = 'ana', ...when: number[]): Command => ({ do: 'book', at: 0, by: by('site', 'centre'), id, worker, job: 'aide', rate: 3_000, ...times(...when) });
+const book = (id: string, worker = 'ana', ...when: number[]): Command => ({ do: 'book', at: (when[0] ?? 0) * DAY, by: by('site', 'centre'), id, worker, job: 'aide', rate: 3_000, ...times(...when) });
 const record = (id: string, worker = 'ana', ...when: number[]): Command => ({ do: 'record', at: ((when[0] ?? 0) + 1) * DAY - 2 * H, by: by('worker', worker), shift: id, ...times(...when) });
 const confirm = (shift: string, who: string, at = DAY - H): Command => ({ do: 'confirm', at, by: by('confirmer', who), shift });
-const pay = (shift: string, at = DAY): Command => ({ do: 'pay', at, by: by('clearinghouse', 'c'), second: 'council', shift });
+const pay = (shift: string, at = DAY): Command => ({ do: 'pay', at, by: by('clearinghouse', 'clearinghouse'), second: 'council', shift });
 const done = (s: State, id: string, worker = 'ana', day = 0) => run(s, book(id, worker, day), record(id, worker, day), confirm(id, 'sue', (day + 1) * DAY - H), confirm(id, 'tom', (day + 1) * DAY - H), pay(id, (day + 1) * DAY));
 const paid = () => done(start(), 'a');
 
@@ -45,7 +45,7 @@ describe('the life of a credit', () => {
     expect(rule(s, { do: 'refund', at: DAY, by: by('shop', 'grocer'), spend: 'p', amount: 301 })).toBe('refund_limit');
   });
   it('takes back a wrong payment without taking anyone below nothing', () => {
-    const s = run(paid(), { do: 'spend', at: DAY, by: by('member', 'ana'), id: 'p', shop: 'grocer', amount: 20_000 }, { do: 'correct', at: DAY, by: by('clearinghouse', 'c'), shift: 'a' });
+    const s = run(paid(), { do: 'spend', at: DAY, by: by('member', 'ana'), id: 'p', shop: 'grocer', amount: 20_000 }, { do: 'correct', at: DAY, by: by('clearinghouse', 'clearinghouse'), second: 'integrity', shift: 'a' });
     expect(held(s, 'person:ana')).toBe(0);
     expect(rule(s, pay('a'))).toBe('needs_confirming');
   });
@@ -95,18 +95,22 @@ describe('what it refuses', () => {
     const s = run(paid(), { do: 'spend', at: DAY, by: by('member', 'ana'), id: 'p', shop: 'grocer', amount: 22_500 });
     expect(rule(s, { do: 'spend', at: DAY, by: by('member', 'ana'), id: 'q', shop: 'cafe', amount: 1 })).toBe('balance');
     const low: State = { ...s, config: { ...config, swapLook: 10_000 } };
-    expect(rule(low, { do: 'swap', at: DAY, by: by('shop', 'grocer'), amount: 10_001 })).toBe('swap_look');
+    const some = run(low, { do: 'swap', at: DAY, by: by('shop', 'grocer'), amount: 10_001 });
+    expect(held(some, 'shop:grocer')).toBe(22_500 - 10_000);
+    expect(rule(some, { do: 'swap', at: DAY, by: by('shop', 'grocer'), amount: 1 })).toBe('swap_look');
   });
-  it('one person alone stopping, restarting, or taking from the reserve', () => {
-    let s = run(start(), { do: 'stop', at: 0, by: by('authority', 'x') }, { do: 'stop', at: 0, by: by('authority', 'x') });
-    expect(s.stopped).toBe(false);
-    s = run(s, { do: 'stop', at: 0, by: by('authority', 'y') });
+  it('one key alone starting again or taking from the reserve, while any one can stop', () => {
+    let s = run(start(), { do: 'stop', at: 0, by: by('authority', 'integrity') });
     expect(s.stopped).toBe(true);
-    const take = (who: string, amount: number): Command => ({ do: 'take', at: 0, by: by('authority', who), amount });
+    s = run(s, { do: 'restart', at: 0, by: by('authority', 'council') }, { do: 'restart', at: 0, by: by('authority', 'council') });
+    expect(s.stopped).toBe(true);
+    expect(run(s, { do: 'restart', at: 0, by: by('authority', 'integrity') }).stopped).toBe(false);
+    expect(rule(start(), { do: 'stop', at: 0, by: by('authority', 'x') })).toBe('wrong_role');
+    const take = (who: string, amount: number, at = 0): Command => ({ do: 'take', at, by: by('authority', who), amount });
     s = run(start(), take('x', 5_000), take('x', 5_000), take('y', 6_000));
     expect(held(s, 'reserve', 'cash')).toBe(1_000_000);
     expect(held(run(s, take('x', 6_000)), 'reserve', 'cash')).toBe(994_000);
-    expect(rule(paid(), take('x', 977_501))).toBe('cover');
+    expect(rule(paid(), take('x', 977_501, DAY))).toBe('cover');
   });
   it('the wrong role', () => {
     expect(rule(start(), { do: 'fund', at: 0, by: by('worker', 'ana'), amount: 1 })).toBe('wrong_role');
@@ -116,8 +120,7 @@ describe('what it refuses', () => {
 
 it('creates nothing with one key', () => {
   const s = run(start(), book('a'), record('a'), confirm('a', 'sue'), confirm('a', 'tom'));
-  expect(rule(s, { do: 'pay', at: DAY, by: by('clearinghouse', 'c'), shift: 'a' })).toBe('two_keys');
-  expect(rule(s, { do: 'pay', at: DAY, by: by('clearinghouse', 'c'), second: 'c', shift: 'a' })).toBe('two_keys');
+  for (const second of [undefined, 'clearinghouse', 'ana', 'sue', 'anyone']) expect(rule(s, { do: 'pay', at: DAY, by: by('clearinghouse', 'clearinghouse'), second, shift: 'a' } as Command)).toBe('two_keys');
 });
 
 describe('what it never does to people', () => {
@@ -140,6 +143,73 @@ describe('what it never does to people', () => {
   });
 });
 
+describe('what the reviewer found', () => {
+  const settle = (one: string, two: string | undefined, forWorker = true): Command => ({ do: 'settle', at: DAY, by: by('checker', one), second: two, shift: 'a', forWorker } as Command);
+  const argued = () => run(start(), book('a'), record('a'), { do: 'dispute', at: DAY, by: by('worker', 'ana'), shift: 'a' });
+  it('a dispute needs two people with no part in it, and they are the two confirmations', () => {
+    expect(rule(argued(), settle('jo', undefined))).toBe('different_people');
+    expect(rule(argued(), settle('jo', 'ana'))).toBe('different_people');
+    expect(rule(argued(), settle('jo', 'centre'))).toBe('different_people');
+    const s = run(argued(), settle('jo', 'kai'), pay('a'));
+    expect(s.shifts.a!.confirmedBy).toEqual(['jo', 'kai']);
+    expect(created(s)).toBe(22_500);
+  });
+  it('a site cannot cancel a shift that has begun, or confirm its own booking', () => {
+    const s = run(start(), book('a'));
+    expect(rule(s, { do: 'unbook', at: 9 * H, by: by('site', 'centre'), shift: 'a' })).toBe('started');
+    expect(rule(run(s, record('a')), confirm('a', 'centre'))).toBe('different_people');
+  });
+  it('a correction needs two keys, can be appealed, and gives back only what was taken', () => {
+    const wrong = (second?: string): Command => ({ do: 'correct', at: DAY, by: by('clearinghouse', 'clearinghouse'), second, shift: 'a' } as Command);
+    expect(rule(paid(), wrong())).toBe('two_keys');
+    const s = run(paid(), { do: 'spend', at: DAY, by: by('member', 'ana'), id: 'p', shop: 'grocer', amount: 20_000 }, wrong('integrity'),
+      { do: 'dispute', at: DAY, by: by('worker', 'ana'), shift: 'a' }, settle('jo', 'kai'), pay('a'));
+    expect(held(s, 'person:ana')).toBe(2_500);
+    expect(rule(s, pay('a'))).toBe('already_paid');
+  });
+  it('pays in dollars for work that was done when new credits are stopped', () => {
+    const backup: Command = { do: 'backup', at: DAY, by: by('clearinghouse', 'clearinghouse'), second: 'council', shift: 'a' };
+    let s = run(start(), book('a'), record('a'), confirm('a', 'sue'), confirm('a', 'tom'));
+    expect(rule(s, backup)).toBe('unknown');
+    s = run(s, { do: 'stop', at: DAY, by: by('authority', 'council') });
+    expect(rule(s, pay('a'))).toBe('stopped');
+    s = run(s, backup);
+    expect(created(s)).toBe(0);
+    expect(held(s, 'reserve', 'cash')).toBe(1_000_000 - 22_500);
+    expect(rule(s, backup)).toBe('needs_confirming');
+  });
+  it('time only moves forward', () => {
+    expect(rule(paid(), { do: 'swap', at: DAY - 1, by: by('member', 'ana'), amount: 1 })).toBe('time');
+    expect(rule(paid(), { do: 'swap', at: NaN, by: by('member', 'ana'), amount: 1 })).toBe('time');
+    expect(rule(start(), { ...book('a'), at: 9 * DAY } as Command)).toBe('booked_late');
+    expect(run(start(), { ...book('a'), at: 12 * H } as Command).shifts.a!.look).toBe('no_job_card');
+  });
+  it('two long shifts cannot meet at midnight', () => {
+    const s = run(start(), book('a', 'ana', 0, 13, 24));
+    expect(rule(s, book('b', 'ana', 1, 0, 8))).toBe('too_long');
+    expect(rule(s, book('b', 'ana', 1, 13, 24))).toBe('ok');
+  });
+  it('someone\'s twenty a day are counted on the day they gave them', () => {
+    const k = { ...config, confirmsPerDay: 1 };
+    let s = run({ ...start(), config: k }, book('a'), book('b', 'ben'), record('a'), record('b', 'ben'), confirm('a', 'sue'));
+    expect(rule(s, confirm('b', 'sue'))).toBe('too_many_confirms');
+    s = run(s, confirm('a', 'tom', DAY + H));
+    expect(rule(s, confirm('b', 'sue', DAY + H))).toBe('ok');
+  });
+  it('a shop never holds more than the limit, and nothing is lost', () => {
+    let s = start();
+    for (const d of [0, 1, 2, 3]) s = done(s, `d${d}`, 'ana', d);
+    s = done(s, 'e', 'ben', 0 + 4);
+    s = run(s, { do: 'spend', at: 5 * DAY, by: by('member', 'ana'), id: 'p', shop: 'x', amount: 90_000 }, { do: 'spend', at: 5 * DAY, by: by('member', 'ben'), id: 'q', shop: 'x', amount: 22_500 });
+    expect(held(s, 'shop:x')).toBe(100_000);
+    expect(s.spends.q!.amount).toBe(22_500);
+    expect(held(s, 'reserve', 'cash')).toBe(1_000_000 - 12_500);
+  });
+  it('odd names of public bodies are not promises', () => {
+    expect(rule(paid(), { do: 'bill', at: DAY, by: by('member', 'ana'), body: 'toString', amount: 1 })).toBe('promise');
+  });
+});
+
 it('points at credits going in a circle between shops', () => {
   let s = done(start(), 'a');
   const buy = (id: string, from: Entry['by'], shop: string): Command => ({ do: 'spend', at: DAY, by: from, id, shop, amount: 20_000 });
@@ -154,34 +224,44 @@ it('always adds up, whatever people try, in 20,000 random attempts', () => {
   const r = (n: number) => { seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648; return Math.floor((seed / 2_147_483_648) * n); };
   let s = start();
   let done = 0;
-  const people = ['ana', 'ben', 'cy', 'sue', 'tom'];
+  let madeFor = 0;
+  const people = ['ana', 'ben', 'cy', 'dee', 'eve'];
   for (let i = 0; i < 20_000; i++) {
-    const at = i * 20;
+    const at = i * 20 + 1_000;
     const who = people[r(5)]!;
     const ids = Object.keys(s.shifts);
     const shift = ids[Math.max(0, ids.length - 1 - r(4))] ?? 'none';
+    // Half the time a shift that is ready for the step, otherwise any recent one.
+    const ready = (status: string) => (r(2) && Object.values(s.shifts).findLast((w) => w.status === status && w.end <= at)?.id) || shift;
+    const toRecord = ready('booked');
+    const toConfirm = ready('recorded');
+    const toPay = ready('confirmed');
     const amount = r(9_000) - 10;
     const c = ([
-      { do: 'book', at, by: by('site', 'centre'), id: `s${i}`, worker: who, job: 'aide', rate: 2_500 + r(3_000), start: at + 5, end: at + r(400), breakMinutes: r(40) },
-      { do: 'record', at: at + 400, by: by('worker', s.shifts[shift]?.worker ?? who), shift, start: (s.shifts[shift]?.start ?? 0) - r(30), end: (s.shifts[shift]?.end ?? 0) + r(30), breakMinutes: r(40) },
+      { do: 'book', at, by: by('site', 'centre'), id: `s${i}`, worker: who, job: 'aide', rate: 2_500 + r(3_000), start: at + 5 - r(200), end: at + r(400), breakMinutes: r(40) },
+{ do: 'record', at, by: by('worker', s.shifts[toRecord]?.worker ?? who), shift: toRecord, start: (s.shifts[toRecord]?.start ?? 0) - r(30), end: (s.shifts[toRecord]?.end ?? 0) + r(30), breakMinutes: r(40) },
+      { do: 'fund', at, by: by('treasury', 't'), amount: 5_000 }, { do: 'dispute', at, by: by('worker', s.shifts[shift]?.worker ?? who), shift }, { do: 'settle', at, by: by('checker', 'jo'), second: 'kai', shift, forWorker: r(2) > 0 },
       { do: 'check', at, by: by('checker', 'jo'), shift, ok: r(3) > 0 },
-      { do: 'confirm', at, by: by('confirmer', who), shift }, { do: 'confirm', at, by: by('confirmer', who), shift },
-      { do: 'pay', at, by: by('clearinghouse', 'c'), second: 'council', shift }, { do: 'spend', at, by: by('member', who), id: `p${i}`, shop: 'grocer', amount },
+      { do: 'confirm', at, by: by('confirmer', ['sue', 'tom', 'kai', 'lee', 'ana', 'moe'][r(6)]!), shift: toConfirm }, { do: 'confirm', at, by: by('confirmer', ['sue', 'tom', 'kai', 'lee', 'ana', 'moe'][r(6)]!), shift: toConfirm },
+      { do: 'pay', at, by: by('clearinghouse', 'clearinghouse'), second: 'council', shift: toPay }, { do: 'spend', at, by: by('member', who), id: `p${i}`, shop: 'grocer', amount },
       { do: 'swap', at, by: by('shop', 'grocer'), amount }, { do: 'bill', at, by: by('member', who), body: 'council', amount },
-      { do: 'refund', at, by: by('shop', 'grocer'), spend: Object.keys(s.spends).at(-1) ?? 'none', amount }, { do: 'correct', at, by: by('clearinghouse', 'c'), shift },
-    ] as Command[])[r(11)]!;
+      { do: 'refund', at, by: by('shop', 'grocer'), spend: Object.keys(s.spends).at(-1) ?? 'none', amount }, { do: 'correct', at, by: by('clearinghouse', 'clearinghouse'), second: 'integrity', shift },
+    ] as Command[])[r(14)]!;
     const d = decide(s, c);
     if (!d.ok) continue;
     done++;
+    if (c.do === 'pay' && d.entries[0]!.type === 'created') madeFor += due(s.shifts[c.shift]!);
     for (const e of d.entries) s = apply(s, e);
     const wrong = faults(s);
     if (wrong.length) throw new Error(`${c.do}: ${wrong.join()}`);
     if (c.do === 'book') expect(cashCover(s)).toBeGreaterThanOrEqual(1);
   }
-  expect(done).toBeGreaterThan(500);
+  expect(done).toBeGreaterThan(2_000);
+  expect(Object.values(s.shifts).filter((w) => w.status === 'paid').length).toBeGreaterThan(100);
   expect(created(s)).toBeGreaterThan(0);
-  const work = Object.values(s.shifts).filter((w) => w.status === 'paid' || w.status === 'corrected').reduce((n, w) => n + worth(w), 0);
-  expect(created(s)).toBe(work);
+  // Every credit ever created belongs to a shift that two people confirmed.
+  expect(created(s)).toBe(madeFor);
+  expect(Object.values(s.shifts).filter((w) => w.status === 'paid').every((w) => new Set(w.confirmedBy).size >= 2 && !w.confirmedBy.includes(w.worker))).toBe(true);
 });
 
 it('shows any change to the record', async () => {

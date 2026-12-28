@@ -32,12 +32,12 @@ plan: Chapter 5, 5.34; Chapter 6, cybersecurity framework; Chapter 7, 7.8; Appen
 | Stop | One person may stop it | Two must restart it | Longest without a public decision |
 |---|---|---|---|
 | New credits | Any key seat or duty person | Two seats | 2 days |
-| Swaps for cash | Duty person or trustee | Trustee and one other | 2 days (audit ladder) |
+| Swaps for cash. **Open:** council-12 says swapping goes on when new credits are stopped, and the agreements promise next-day dollars (paper A1) | Duty person or trustee | Trustee and one other | 2 days (audit ladder) |
 | Recovery and new sign-ups | Desk lead | Desk lead and one other | 2 days |
 | One phone, login or shop account | Desk or duty person | The person after a check, or two staff | 2 days |
 | All payments | Duty person, **only** if payments themselves are being stolen or are wrong | Two seats | 4 hours, then a public notice |
 
-2.1 While new credits or swaps are stopped, confirmed work gets backup pay by noon the next working day (audit group).
+2.1 While new credits or swaps are stopped, confirmed work is paid in dollars by noon the next working day. The trustee pays it from the money set aside for the shift, when two keys say so (council-10).
 2.2 A stop never touches food, a bed, care, SOS or information.
 2.3 The plan's "automatic lockdown" (Appendix J.5) becomes the first row, by the audit ladder. A machine may hold a batch. It may not close the shops.
 
@@ -59,7 +59,7 @@ If the person in charge is the suspect, call the auditor and the trustee instead
 4.1 Find how far it went: which records, which people, how many credits.
 4.2 Compare the ledger with the other two keepers' copies and the last seal.
 4.3 Tell each person affected, by their safe contact. Think first: could this message put someone in danger?
-4.4 Put money right. Use correcting entries, never deleted lines. A shop that took credits in good faith keeps them (audit decision 9). The fund for our own mistakes pays first.
+4.4 Put money right. Use correcting entries, never deleted lines. Taking credits back needs two keys, and the person can appeal. A shop that took credits in good faith keeps them (audit decision 9). The fund for our own mistakes pays first.
 4.5 Call the lawyer about who must be told, and by when. The plan promises 72 hours for privacy breaches (Appendix D). Treat that as our outer limit. The law may ask for something different.
 4.6 If it may be a crime, the auditor or integrity officer passes facts to the police. We do not name suspects in public.
 
@@ -91,7 +91,7 @@ At 08:40 on Tuesday a worker calls. Their record shows a shift they never did. A
 | 09:30 | List of all that login confirmed: 12 shifts of 3 hours at 46.90 | 12 x 3 x 46.90 = 1,688.40 credits |
 | 10:15 | Second confirmer asked. The same laptop was used for both | Both confirmers reset |
 | 11:00 | 9 shifts were real, 3 were false | False: 3 x 3 x 46.90 = 422.10 credits |
-| 12:00 | Real work is paid. One wallet still has 200 of the 422.10 | Reversed after the person is told and heard |
+| 12:00 | Real work is paid. One wallet still has 200 of the 422.10 | Reversed after the person is told and heard. Two keys approve. The person can appeal |
 | 14:00 | 222.10 was already spent. The shop keeps it | The fund for our own mistakes puts 222.10 in the reserve |
 | 17:00 | Books agree. Two seats restart | Creation runs that night |
 

@@ -24,6 +24,7 @@ describe('the practice town', () => {
   });
   it('takes its limits from the papers', () => {
     expect(config).toMatchObject({ cashCoverMin: 1, fullCoverMin: 1, walletCap: 100_000, maxHoursDay: 12, maxHoursWeek: 38, pairLimit: 8 });
+    expect(config.walletCap).toBe(100_000);
   });
 });
 

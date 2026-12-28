@@ -53,7 +53,7 @@ plan: Civic Credits, Simply; national integration of Civic Credits; chapter 9.1,
 3.4 Overpaid? Send credits back. Do not hold them as a deposit.
 
 ## 4. Worked example
-Riverbend Town Council signs a ceiling of 100,000. A rates bill for the half year is $950. A resident pays 200 credits and $750.
+Wattlemere Town Council signs a ceiling of 100,000. A rates bill for the half year is $950. A resident pays 200 credits and $750.
 
 | In the council's books | Dollars |
 |---|---|
@@ -74,7 +74,7 @@ If the council had chosen to swap, it would have 950 in cash, no cost line, and 
 
 **Can we move our staff on to credits?** Not in this pilot. Chapter 9.1 describes council wallets starting by themselves on day 1 and more than half of wages in credits within a year. Chapter 9.2 says taking part must be voluntary. We follow 9.2.
 
-**Can credits workers do jobs our staff do now?** No. If a task is in someone's job, or was cut in the last two years, it is not eligible. Two years is the group's choice.
+**Can credits workers do jobs our staff do now?** No. If a task is in someone's job, or was cut in the last two years, it is not eligible. Two years is the group's choice, and the Rates group's papers R4 and R6 use the same.
 
 **Can we ask who has credits and chase debts from them?** No. You cannot see wallets, and the pilot does not help collect debts.
 

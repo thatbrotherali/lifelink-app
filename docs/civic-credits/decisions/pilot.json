@@ -232,7 +232,7 @@
    "The body always ends the credit and goes without",
    "Each body chooses, with a signed ceiling"
   ],
-  "decided": "Each body chooses 'end it' up to a signed ceiling, or 'swap it' like a shop. In Riverbend the two ceilings add up to the Treasury group's 150,000.",
+  "decided": "Each body chooses 'end it' up to a signed ceiling, or 'swap it' like a shop. In Wattlemere the two ceilings add up to the Treasury group's 150,000.",
   "why": "Ending a credit without cash is the only step here that lowers the need for cash. It is a gift from the public body, so it needs a limit and a vote.",
   "votes": {
    "for": 7,
@@ -290,7 +290,7 @@
    "Practice only, credits worth nothing"
   ],
   "decided": "Practice only: 20 people, 10 hours a month, three months. Pay is either legal or it is not pay.",
-  "why": "A small real version needs about $50,933. Paying volunteers a token under the legal rate would undercut wages, which the plan's own rules forbid.",
+  "why": "A small real version needs about $118,111. Paying volunteers a token under the legal rate would undercut wages, which the plan's own rules forbid.",
   "votes": {
    "for": 8,
    "against": 0,
@@ -332,7 +332,7 @@
    "1,000 for anyone, shops included (Law)"
   ],
   "decided": "1,000 for every holder at any moment. Confirmed by the council of groups (council-1).",
-  "why": "The Law group set it to stay inside a small-scheme limit. Pay is in the bank, so a low limit costs nobody any pay. A shop's takings above it are swapped at the end of the day.",
+  "why": "The Law group set it to stay inside a small-scheme limit. Pay is in the bank, so a low limit costs nobody any pay. When a shop's takings pass it, the part above is swapped at once.",
   "votes": {
    "for": 7,
    "against": 1,

@@ -1,11 +1,11 @@
 [
  {
   "time": "06:00",
-  "step": "The new day opens. Pay created overnight can be seen and spent. Yesterday's totals and closing seal are published.",
+  "step": "The new day opens. Pay created overnight can be seen and spent. Yesterday's fingerprint, the closing seal, is published. On Mondays last week's totals are published too.",
   "who": "Morning clerk",
   "checks": [
    "Night run is marked finished",
-   "Published totals match the ledger"
+   "On Mondays: the week's totals match the ledger, and no figure stands on fewer than 10 people"
   ],
   "if_it_fails": "Put up a plain notice by 06:30 saying what is late, how many people it affects and when the next notice comes. Help services carry on as normal."
  },
@@ -22,7 +22,7 @@
  },
  {
   "time": "All day",
-  "step": "People spend. Shops refund. People pay public bills. Shops and people ask to swap.",
+  "step": "People spend. Shops refund. People pay public bills. Shops and people ask to swap. When a sale takes a shop past 1,000 credits, the part above is swapped in the same step and paid in the next cash run.",
   "who": "Wallet holders, shops and public bodies",
   "checks": [
    "The account has enough",
@@ -38,7 +38,7 @@
   "checks": [
    "Each request has already retired its credits",
    "Bank details belong to the account holder",
-   "A shop swap over 2,000 in a day, or twice the shop's usual, or over 1,000 by a person, gets a look before the 15:30 cash run"
+   "A shop swap over 2,000 in a day, or twice the shop's usual, gets a look before the 15:30 cash run"
   ],
   "if_it_fails": "Leave the request in the queue, tell the person why, and keep the cash marked as owed to them. If a large swap is still unclear, pay 2,000 on time and give a written reason and a date for the rest, 2 business days at most."
  },
@@ -97,11 +97,11 @@
    "The yearly and pilot limits are not passed",
    "No open incident"
   ],
-  "if_it_fails": "Do not create credits. If two holders cannot be reached, nobody lends a key. Write a stopped entry. Tell workers tonight, and use the pilot's back-up to pay in national currency."
+  "if_it_fails": "Do not create credits. Any one holder can stop the run, and two are needed to start again. If two holders cannot be reached, nobody lends a key. Write a stopped entry. Tell workers tonight, and the trustee pays confirmed work in dollars by noon the next working day, from the money set aside for the shifts, when two keys say so."
  },
  {
   "time": "23:59",
-  "step": "The civic day closes. A shop's takings above 1,000 credits are swapped and paid in the next cash run. Entries after this belong to the next day. Late offline payments keep their true time but are booked when they arrive.",
+  "step": "The civic day closes. Entries after this belong to the next day. Late offline payments keep their true time but are booked when they arrive.",
   "who": "Clearinghouse system",
   "checks": [
    "Every request received has an answer"
@@ -120,7 +120,7 @@
  },
  {
   "time": "00:30",
-  "step": "Creation run. Credits are created for each cleared work record, one entry for each. Pay above a wallet's 1,000 is swapped at once and sent to the bank the same night.",
+  "step": "Creation run. Credits are created for each cleared work record, one entry for each. Pay above a wallet's 1,000 is swapped in the same step and sent to the bank.",
   "who": "Clearinghouse system, started by the 22:00 decision",
   "checks": [
    "The entry carries both 22:00 approvals",
@@ -170,7 +170,7 @@
   "checks": [
    "What failed, and whether it is safe to repeat"
   ],
-  "if_it_fails": "Go to the 06:30 notice. If pay is not in wallets by 12:00, use the pilot's back-up to pay in national currency."
+  "if_it_fails": "Go to the 06:30 notice. If pay is not in wallets by 12:00, the trustee pays it in dollars from the money set aside for the shifts, when two keys say so."
  },
  {
   "time": "During the next day",
@@ -180,6 +180,6 @@
    "Work was done",
    "Hours and job are right"
   ],
-  "if_it_fails": "A random draw never delays pay. A mistake is put right with a new correcting entry after the worker has been heard."
+  "if_it_fails": "A random draw never delays pay. A mistake is put right with a new correcting entry after the worker has been heard. If it takes credits back, two keys approve it and the worker can appeal."
  }
 ]

@@ -26,7 +26,7 @@ plan: 5.14 (gateway and API documentation); White paper, Interoperability with E
 | Shop | Payment requests, refunds, offline sales, swaps | Its own sales | Who the shopper is |
 | Public body | Bills | Whether its bills are paid | How the person earned |
 | Person | Payments, bills, swaps, disputes | Everything on their own account | Other people's accounts |
-| Anyone | Nothing | Daily totals, seals, system status | Single lines |
+| Anyone | Nothing | Weekly totals, daily seals, system status | Single lines, one day's totals |
 
 ## 2. Rules for every message
 
@@ -68,7 +68,7 @@ plan: 5.14 (gateway and API documentation); White paper, Interoperability with E
 2. `POST /work-records/{ref}/confirmations`, twice, by two different people. State: `confirmed`.
 3. The night run. State: `created`. Or `held`, with a reason and a date for an answer.
 
-Example: 10 hours at 40 credits is 400 credits, sent back as `40000`.
+Example: 10 hours at 46.90 credits is 469 credits, sent back as `46900`.
 
 ### 3.2 A sale
 
@@ -127,6 +127,6 @@ Example: 10 hours at 40 credits is 400 credits, sent back as `40000`.
 ## Sources
 
 - Plan section 5.14; White paper, Interoperability with Existing Rails; Funding and Operations 2.2; LifeLink Interoperability Plan 3.1, 4.1, 4.2, 5.1.
-- The 40 credits an hour and 10 hours: White paper, A Nurse's Day. Other amounts: invented examples.
+- 46.90 an hour: council decision 2. Other amounts: invented examples.
 - `data/openapi.yaml` was checked as valid OpenAPI 3.1 with the tool openapi-spec-validator on 29 December 2026. That checks its form, not whether it is safe.
 - Six months of overlap: chosen by the group.

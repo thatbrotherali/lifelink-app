@@ -27,16 +27,17 @@ export const usePractice = () => useSyncExternalStore(subscribe, get);
 
 /** Does several things in order. Stops at the first refusal and says which rule it was. */
 export function act(...list: Command[]): Rule | undefined {
+  let refused: Rule | undefined;
   for (const c of list) {
     const { world: next, result } = step(get().world, c);
-    if (!result.ok) return result.rule;
+    if (!result.ok) { refused = result.rule; break; }
     world = next;
     commands = [...commands, c];
     snapshot = { world, ready };
   }
   tell();
   void saved.put(KEY, { commands }).catch(() => undefined);
-  return undefined;
+  return refused;
 }
 export function startAgain() {
   commands = [];

@@ -27,7 +27,7 @@ plan: Chapter 5, 5.6, 5.29 and 5.35; Appendix J.7; Chapter 6 (citizen juries)
 ## 2. Pay and help
 2.1 Members are paid for meeting and reading time. They choose ordinary money or credits.
 2.2 Travel, child care, an interpreter and easy-to-read papers are paid for.
-2.3 **Example cost:** 12 members x 5 hours a month x 12 months = 720 hours. At an example 30 dollars an hour that is 21,600 dollars, before 2.2 and a note-taker.
+2.3 **Example cost:** 12 members x 5 hours a month x 12 months = 720 hours. At 46.90 dollars an hour that is 33,768 dollars, before 2.2 and a note-taker. The pilot budget (paper B8) has a line for it, with a note-taker and travel.
 2.4 The money is set aside before the pilot begins. Nobody the council watches can cut it.
 2.5 Attendance is confirmed by the note-taker and the auditor's office. Members do not confirm each other.
 
@@ -39,6 +39,8 @@ plan: Chapter 5, 5.6, 5.29 and 5.35; Appendix J.7; Chapter 6 (citizen juries)
 3.5 **Call an urgent public notice:** 8 votes. It says what is known and not known. It names nobody.
 3.6 Visit a workplace with one day's notice. Never a home.
 3.7 Roll the dice for the weekly random draw (A2). Approve the list of reviewers (A5).
+3.8 Choose the paid duty person who holds the council's approval key at 22:00, and that person's deputy (paper S3). This is a hired person, not a member. Any one key holder can stop new credits; pay for confirmed work still goes out.
+3.9 Keep the council's own copy of the ledger and sign the daily seal, through a keeper with its own machine (paper P2). The copy has numbers, not names.
 
 ## 4. What it may not do
 4.1 See a named person's wallet, work history or health. Try to work out who a case is about.
@@ -96,8 +98,9 @@ plan: Chapter 5, 5.6, 5.29 and 5.35; Appendix J.7; Chapter 6 (citizen juries)
 
 ## What a real expert must check
 - Lawyer: legal power, privacy duties, and whether members are protected if someone sues them.
+- Security: how 12 people who change every 6 months can choose a key holder and look after a ledger copy (3.8 and 3.9). Who trains and pays the keeper is not settled.
 - Someone who has run a citizens' panel: whether 12 people and four stand-ins are enough, and how to keep people for 6 months.
 
 ## Sources
 - From the plan: 5.6, 5.29, 5.35; Appendix J.2 and J.7; Chapter 6, Governance and Integrity Resilience.
-- Chosen by the group: 12 members, drawing lots, 6 months, monthly meetings, all vote numbers, 30 dollars, 5 hours. A practice council would change these first.
+- Chosen by the group: 12 members, drawing lots, 6 months, monthly meetings, all vote numbers, 5 hours. The rate of 46.90 is council decision 2. A practice council would change these first.

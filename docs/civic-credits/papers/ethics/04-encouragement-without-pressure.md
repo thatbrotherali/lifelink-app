@@ -39,7 +39,7 @@ plan: Chapter 5, section 5.14 (behavioural interface) and 5.15; Chapter 6, dashb
 ## The rules
 
 ### May show
-6. What was confirmed, by whom, and what it pays: "Your 3 hours at the garden are confirmed. 96 credits arrive tonight." (Example rate of 32 credits an hour: 3 x 32 = 96.)
+6. What was confirmed, by whom, and what it pays: "Your 3 hours at the garden are confirmed. 124.80 credits arrive tonight." (The practice casual rate for land care, 41.60 an hour: 3 x 41.60 = 124.80.)
 7. A thank-you, typed by the person who was helped or the organiser. It is private. It never mentions amount, speed or how often.
 8. Town results, for groups of 10 people or more: "41 ramps repaired since March."
 9. The person's own history, in a list, when the person opens it. No graph appears unasked.
@@ -75,7 +75,7 @@ plan: Chapter 5, section 5.14 (behavioural interface) and 5.15; Chapter 6, dashb
    5. Does it still make sense with no colour, no sound and at double text size?
 
 ### Example
-27. Draft: "Great work, Sam! 4-week streak! You are in the top 20% of Riverbend. Do 2 more hours to reach Silver." It fails questions 1, 3 and 4, and rules 13, 14, 17, 18 and 19. New text: "Confirmed: 2 hours, footpath repair, Tuesday. 64 credits arrive tonight. Something wrong? Tell us." (2 x 32 = 64.)
+27. Draft: "Great work, Sam! 4-week streak! You are in the top 20% of Wattlemere. Do 2 more hours to reach Silver." It fails questions 1, 3 and 4, and rules 13, 14, 17, 18 and 19. New text: "Confirmed: 2 hours, footpath repair, Tuesday. 83.20 credits arrive tonight. Something wrong? Tell us." (2 x 41.60 = 83.20.)
 
 ## Where the group disagreed
 - Rule 24 passed 5 to 3. Yusuf: "It is my pay. I am not ashamed of it, and I do not want to tap for it." This is why the person can switch it.
@@ -90,4 +90,4 @@ plan: Chapter 5, section 5.14 (behavioural interface) and 5.15; Chapter 6, dashb
 ## Sources
 - From the plan: 5.14, 5.15, and the Chapter 6 and 7 passages on levels and leaderboards.
 - From LifeLink: SPEC, section 2, principle 1 (no streaks, endless feeds or nudges).
-- From the group: all rules, the limits in rule 19, and the example rate of 32 credits. Groups of 10: audit group, audit-6.
+- From the group: all rules, the limits in rule 19, and the examples. The rate of 41.60 is from paper R2. Groups of 10: audit group, audit-6.

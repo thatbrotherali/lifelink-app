@@ -73,7 +73,7 @@
       "rung": 1,
       "from": 0,
       "to": 0.0001,
-      "then": "Fault. Find it the same day. Hold the affected batch, or the whole night's batch if nobody can yet say which entries are affected. Spending goes on. Backup pay covers confirmed work.",
+      "then": "Fault. Find it the same day. Hold the affected batch, or the whole night's batch if nobody can yet say which entries are affected. Spending goes on. Confirmed work is paid in dollars by noon the next working day, from the money set aside for it.",
       "hold_creation": "affected batch",
       "hold_swaps": false,
       "tell_public": false
@@ -173,7 +173,7 @@
     {
       "step": 1,
       "for": "An honest mistake",
-      "then": "Put the entry right with an opposite entry. No warning and no mark.",
+      "then": "Put the entry right with an opposite entry. If it takes credits back, two keys must approve it and the person is told first. No warning and no mark.",
       "max_days": null,
       "decided_by": "clerk",
       "appeal": "Ask for a second look within 28 days."
@@ -232,8 +232,15 @@
   "times": [
     {
       "id": "backup_pay",
-      "thing": "Backup pay when creation is held",
+      "thing": "Pay in dollars when new credits are stopped, from the money set aside for the shift, by noon",
       "days": 1,
+      "kind": "working",
+      "paid_by": "Reserve trustee, when two keys say so (council-10)"
+    },
+    {
+      "id": "shift_dispute",
+      "thing": "Disputed hours of a shift: two uninvolved people decide, or the hours are paid in dollars (council-9)",
+      "days": 5,
       "kind": "working"
     },
     {

@@ -10,8 +10,8 @@ plan: Chapter 8, 8.5; Chapter 5, 5.9; Chapter 5, 5.36; Appendix D; Appendix J.2
 ---
 
 ## In short
-- The example pilot has about 5,000 shifts a month. We check 5% at random: 250 a month, 3,000 a year.
-- If the pilot is smaller, check at least 200 a month. If there are fewer than 200, check them all.
+- With 250 people in full-time work there would be about 5,000 shifts a month. We check 5% at random: 250 a month, 3,000 a year.
+- The pilot group plans far fewer (1.3). Then check at least 200 a month. If there are fewer than 200, check them all.
 - The plan's formula gives 753, not 1,500, with its own numbers.
 - One month's sample can spot a big problem. It cannot show that errors are under 0.5%, and it can easily miss a few fake shifts.
 - Random checks measure. Targeted checks hunt. Keep the two lists apart.
@@ -19,7 +19,7 @@ plan: Chapter 8, 8.5; Chapter 5, 5.9; Chapter 5, 5.36; Appendix D; Appendix J.2
 ## 1. How many shifts are there?
 1.1 250 workers x 5 shifts a week x 48 working weeks / 12 months = **5,000 shifts a month**. With no holidays it would be 5,417. This assumes everyone is full time.
 1.2 The plan's Appendix C expects 100 credits a person a month, which is only a few hours. Then there would be far fewer shifts, and rule 2.2 matters.
-1.3 **The smaller pilot.** The pilot group's draft budget (29 December 2026) plans 13,050 shifts of 4 hours in the year, or about 1,088 a month. That is much closer to what may be tried first. There, 5% is only 55 checks, with a margin of 3.6 points, so the floor applies: 200 a month, margin 1.8 points, and 2,400 in the year, margin 0.5 points. At 30 minutes each that is 100 hours a month. The draw is then 46 or 47 a week, not 58, and the limits in 6 become 6 wrong records to investigate and 17 to stop bookings.
+1.3 **The smaller pilot.** The pilot group's draft budget (29 December 2026) plans 13,050 shifts of 4 hours in the year, or about 1,088 a month on average. That is much closer to what may be tried first. There, 5% is only 55 checks, with a margin of 3.6 points, so the floor applies: 200 a month, margin 1.8 points. Work runs for 10 months: about 150 shifts a month in the first two, so all are checked, and up to 1,875 in the last six. That makes about 1,900 checks in all, margin 0.6 points. At 30 minutes each that is 100 hours a month. The draw is then 46 or 47 a week, not 58, and the limits in 6 become 6 wrong records to investigate and 17 to stop bookings.
 
 ## 2. How many to check
 2.1 Check 5% of shifts, picked at random (starting position S8, and 5.9 of the plan).

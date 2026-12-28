@@ -14,8 +14,8 @@ plan: Chapter 5, 5.16, 5.20 and 5.31; Chapter 8, 8.3 and 8.4; Appendix D
 ## In short
 - **Cash decides.** In the pilot, no test made anyone wait for a swap while the rules were on.
 - **The plan's 25% cash rule is not enough alone.** When half the income failed, cash was late in 50 of 60 months.
-- The treasury group's 90-day cash test stopped the late payments. The price was 25 months with no new shifts.
-- A gentler form of that test did better in our model: some work every month, more work in all, and cash late in 1 month.
+- In that test, the treasury group's 90-day cash rule stopped the late payments. The price was 25 months with no new shifts.
+- A gentler form gave some work every month and more work in all. Cash was late in 1 month in the run shown, and in 1 to 5 months over 50 runs. Which form to use is an open question in T2 and T6.
 - Random checks catch careless cheating. They are weak when the people who confirm are part of it.
 
 ## The tests
@@ -63,7 +63,7 @@ We assumed a check sees through a false shift 7 times in 10, or 2 in 10 when con
 
 ## Rules we suggest
 1. **Never go below full cash on the 25% rule alone.** Keep the 90-day cash test.
-2. **Make that test a slope.** When it fails, book only the work that one month of incoming cash can pay for. In test 4 this gave 1.21 million more in pay than the switch did, and work in every month.
+2. **Make that test a slope.** When it fails, book only the work that one month of incoming cash can pay for. In test 4 this gave 1.21 million more in pay than the switch did, and work in every month. The cost is late cash: 1 to 5 months of 60 over 50 runs, with up to 40,615 credits waiting. The switch had 0 or 1.
 3. **Tell people early.** Any rule that can cut booking needs a warning a month before.
 4. **Count a promise only up to the bills people really owe.** Signing for a million means little if residents owe 200,000.
 5. **Do not take tidy books for success.** In test 7 the books are perfect and not one credit was spent. Publish how many credits are spent, and how often each is used before it ends.
@@ -76,6 +76,8 @@ We assumed a check sees through a false shift 7 times in 10, or 2 in 10 when con
 2. From month 7 half fails: 141,000 arrives. The gap is about 132,000 a month.
 3. The reserve held 540,100 at the end of month 6. That lasts about four months.
 4. Creation must fall by about half, or cash runs out. No formula changes that.
+
+**What this does not test.** In our later stage the reserve starts at 400,000 and holds about 5 times the credits still held at a month's end. Even in the months when the switch shut booking, it held 4 times or more. So the switch and the slope have not been tried where cash is near 25%. That must be done before either is chosen.
 
 ## About the price test
 Only things that are hard to make more of were counted, such as a barber's hours: 30% of spending. In the later stage these prices doubled over five years. That comes from our guessed values and from piling up small rises. **Do not quote it as a forecast.** The useful part is the direction, and that people who earn no credits pay the higher price too.
@@ -92,6 +94,6 @@ Only things that are hard to make more of were counted, such as a barber's hours
 - A treasury official: how quickly missing public income is noticed.
 
 ## Sources
-- `data/model/results.json`, run with seed 20261229. Rules G1 to G8: `data/parameters.json`. Checks: `decisions/audit.json`.
+- `data/model/results.json`, run with seed 20261229. Rules SR1 to SR8: `data/parameters.json`. Checks: `decisions/audit.json`.
 - Plan: 5.16, 5.20, 5.31; 8.3, 8.4; Appendix D.
 - Real cases of the same troubles: paper X3, especially Argentina.

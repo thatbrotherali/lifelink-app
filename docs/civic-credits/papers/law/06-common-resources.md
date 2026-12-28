@@ -82,7 +82,7 @@ An invented quarry takes 50,000 tonnes in a year. The charge is 2 dollars a tonn
 - 20% for upkeep of shared things: **20,000**
 - 20% shared with everybody: **20,000**. In a town of 30,000 that is **67 cents each** for the year
 
-**4.1** How much work is that? At 40 dollars an hour, 60,000 / 40 = **1,500 hours**, or about one full-time job for ten months at 150 hours a month. A small quarry does not end poverty in a town. Large national resources may matter far more. The Treasury and Evidence groups should put real numbers on it.
+**4.1** How much work is that? At 46.90 dollars an hour, 60,000 / 46.90 = about **1,279 hours**, or one full-time job for eight and a half months at 150 hours a month. A small quarry does not end poverty in a town. Large national resources may matter far more. The Treasury and Evidence groups should put real numbers on it.
 
 **4.2** Saving for people not yet born has no share in 60/20/20. **This is a gap in the plan**, because Article II.4 promises it. Our proposal for things that never renew: take 20% off the top first. Here that is 20,000 saved. The other 80,000 splits into 48,000, 16,000 and 16,000. Total: 20,000 + 48,000 + 16,000 + 16,000 = 100,000. The Treasury group decides.
 
@@ -101,7 +101,7 @@ A town or council usually cannot do steps 2 to 4 alone. In Australia mining and 
 
 - **Jedda** would not support any clause without number 4. "Common to all" was once said about land that already had people. It passed 8 to 0.
 - **Walter** thinks a charge on each unit scares off weak projects. **Jedda:** "Good."
-- **Dolores** wanted the 20% paid to people in cash, never through an app. Agreed: any payment to everyone is in money or credits, as the person chooses.
+- **Dolores** wanted the 20% paid to people in cash, never through an app. Agreed: any payment to everyone is made in money. A person who wants credits may then swap some, because only confirmed work creates credits.
 - **Saving off the top** passed 6 to 1, with 1 not voting. **Colm** wanted the money used now, while need is great.
 
 ## What a real expert must check

@@ -13,7 +13,7 @@ CAP = 1000                   # council-1, every holder
 HOURS = [150] * 8 + [600] * 10 + [1800] * 25 + [0] * 9          # per week, pilot paper B1
 GROUPS = [(20, 0, 150), (80, 8, 450), (150, 18, 1200)]           # people, first week, hours a week together
 SHOPS = [(15, 0), (25, 18)]                                      # shops, first week
-DEPOSITS = {0: 1200, 4: 6000, 14: 45000}                         # week: hours paid for, 4 weeks ahead of each step
+DEPOSITS = {0: 1200, 4: 6000, 14: 45000}                         # week: hours paid for. First step on day 1, the others 4 weeks ahead
 BILL_SHARE = 0.04
 PROMISES = 150000            # council 100,000 + water service 50,000, as in pilot papers B5 and B8
 LAST_EARNING_DAY, PAYOUT_DAY = 43 * 7, 43 * 7 + 45               # council-3
@@ -135,14 +135,14 @@ def parameters(runs):
         box[key] = dict(value=value, source=source, why=why)
     why = ("Council decision 1. The law group found this limit in the present Australian exemption for small payment "
            "schemes (paper L4). ")
-    put(p["wallet_cap"], "person", CAP, why + "Pay over it goes on as cash the same night and is never refused.")
-    put(p["wallet_cap"], "shop", CAP, why + "Takings over it are swapped at the end of the day.")
+    put(p["wallet_cap"], "person", CAP, why + "Pay over it goes on as cash in the same step and is never refused.")
+    put(p["wallet_cap"], "shop", CAP, why + "When a sale takes a shop past it, the part above is swapped at once.")
     put(p["town_cap"], "outstanding", HOLDERS * CAP, "250 people and 40 shops at 1,000 each. The wallet cap makes this the most there can be.")
     put(p["town_cap"], "created_12_months", CREATED, "52,200 hours (pilot paper B1) x 46.90. The most there could be, if everyone chooses credits for all their pay.")
     put(p["pilot_assumptions"], "average_rate", RATE, "Council decision 2: the middle casual rate in the jobs list (paper R2).")
     put(p["pilot_assumptions"], "share_used_for_public_bills", BILL_SHARE, "A guess, kept under the 150,000 signed. Many workers rent and get no rates bill.")
     p["pilot_sponsor_deposits"] = dict(value=[dict(week=w + 1, amount=round(h * RATE)) for w, h in DEPOSITS.items()], source="group",
-                                      why="Pay for each step of pilot paper B1, in the bank 4 weeks before the step starts.")
+                                      why="Pay for each step of pilot paper B1. The first is there when the pilot starts, the others 4 weeks before their step.")
     put(p, "public_body_promises_pilot", PROMISES, "Council 100,000 and water service 50,000, as in pilot papers B5 and B8: the most they accept without being repaid.")
     p["final_swap"] = {}
     put(p["final_swap"], "pay_out_by_day", 45, "Council decision 3. Everybody who can be reached is paid by then.")
@@ -151,7 +151,7 @@ def parameters(runs):
     put(p["expiry"], "unclaimed_at_close", "held in cash by the trustee, then the public unclaimed money office, in the owner's name", "Council decision 3. Nobody loses a credit.")
     put(p, "offline_loss_fund", 10000, "Council decision 4. A line in running costs, never the reserve.")
     for t in p["throttle"]:
-        if t["id"] == "G7":
+        if t["id"] == "SR7":
             t.update(when="Later stage: credits held reach 90% of the area cap",
                      why="In the pilot the wallet cap already keeps the total at or under 290,000.")
     p["pilot_model"] = dict(note="Model results, not a trial. Daily steps, everyone in a group treated as average. "

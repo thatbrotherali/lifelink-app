@@ -4,7 +4,7 @@ title: What today's law allows in Australia and the United States
 group: law
 version: 0.1
 status: Draft by a simulated working group
-summary: Wages cannot be paid in credits under today's general wage law. A pilot can still run now if every wage is paid in money first and the worker then chooses to swap some for credits.
+summary: Wages cannot be paid in credits under today's general wage law. On our reading, a pilot could run if every wage is paid in money first and the worker then chooses to swap some for credits. A lawyer and the regulators must say so first.
 audience: Anyone planning a pilot, and the lawyer who must check it
 plan: National Integration 1.2, 4 and 5; White paper, Legal and Regulatory Framework; 5.5.1; 5.16; Civic Credits System Proposal section 8; Conflicts C13 and C15
 ---
@@ -13,9 +13,9 @@ plan: National Integration 1.2, 4 and 5; White paper, Legal and Regulatory Frame
 
 1. **Australia: a wage must be paid in money.** Credits do not count. The plan's sentence "wages will be paid in CC" needs a new Act.
 2. **United States: credits cannot meet the federal minimum wage or overtime.** The federal rule names scrip, tokens and coupons as not good enough.
-3. **A pilot can run now by one route we recommend: pay in money, then choose.** The full wage lands in the worker's bank account. Later, if they want, the worker swaps some of it for credits.
+3. **One route looks open for a pilot, once a lawyer and the regulators agree: pay in money, then choose.** The full wage lands in the worker's bank account. Later, if they want, the worker swaps some of it for credits.
 4. Volunteers' thank-you credits and extras on top of a full wage may also be possible, with small limits and more tax and benefit questions.
-5. **The lawful pilot tests the tools, not the big idea.** In it, money buys credits. It does not show that work alone can create them.
+5. **Such a pilot tests the tools, not the big idea.** In it, money buys credits. It does not show that work alone can create them.
 
 This is a map for a lawyer, not legal advice. Nobody should start on the strength of this page.
 
@@ -78,20 +78,20 @@ This is a map for a lawyer, not legal advice. Nobody should start on the strengt
 
 **5.4** The worker's dollars go to an independent trustee. The same number of credits appears in the wallet.
 
-**5.5** Nobody holds more than 1,000 credits at any moment, **shops included**. A shop's credits are swapped to dollars before it passes 1,000.
+**5.5** Nobody holds more than 1,000 credits at any moment, **shops included**. When a sale would take a shop past 1,000, the part above is swapped to dollars in the same step (council-1).
 
 **5.6** The worker may change their mind and swap back at no cost when they leave, when the pilot ends, or sooner if AUSTRAC and the lawyer say everyday cash-out is fine.
 
-**Worked example (practice).** Rate 40 dollars an hour, the planning rate in the pilot papers.
+**Worked example (practice).** Rate 46.90 dollars an hour, the planning rate in the pilot papers (council-2).
 
 | Step | Dollars | Credits |
 |---|---|---|
-| 10 hours at 40 | 400 before tax | 0 |
-| Example tax held back (not a real tax table) | 60 | 0 |
-| Lands in the bank | 340 | 0 |
-| Worker swaps 100 | 240 in the bank, 100 with the trustee | 100 |
-| Spends 35 at a shop | 240 and 100 | 65 worker, 35 shop |
-| Shop swaps 35 | 240 and 65 with the trustee | 65 |
+| 10 hours at 46.90 | 469 before tax | 0 |
+| Example tax held back (not a real tax table) | 69 | 0 |
+| Lands in the bank | 400 | 0 |
+| Worker swaps 100 | 300 in the bank, 100 with the trustee | 100 |
+| Spends 35 at a shop | 300 and 100 | 65 worker, 35 shop |
+| Shop swaps 35 | 300 and 65 with the trustee | 65 |
 
 Trustee holds 65 dollars. Credits outstanding are 65. Cash cover is 65 / 65 = 100%.
 
@@ -100,11 +100,11 @@ Trustee holds 65 dollars. Credits outstanding are 65. Cash cover is 65 / 65 = 10
 ## 6. Questions to send before anyone starts
 
 1. **Wage lawyer:** does route B meet s 323, and may the app ask the question on payday?
-2. **ASIC or a licensing lawyer:** does Instrument 2026/167 cover it, shops included? What are today's limits?
+2. **ASIC or a licensing lawyer:** does Instrument 2026/167 cover it, shops included? What are today's limits? Is it enough that the part above 1,000 is swapped in the same step as the sale?
 3. **AUSTRAC:** are we a reporting business? Does cash-out change the answer?
 4. **ATO or tax agent:** is a swap from net pay only a purchase? How do shops record a sale and GST?
 5. **Services Australia:** does a swap change anyone's payment? Could routes C or D be approved?
-6. **Lawyer:** are the cards safe under Currency Act s 22? Is the trust deed sound?
+6. **Lawyer:** are the cards, and the paper vouchers in paper P7, safe under Currency Act s 22? Is the trust deed sound?
 
 **6.1 Limit for route C, if used:** a flat thank-you of at most 50 credits a month, the same for one shift or ten. No law gives that number. We chose half the plan's 100 a month (Appendix C) so that it cannot look like a wage. A lawyer may cut it to zero.
 

@@ -85,3 +85,8 @@ Publishing (25 Dec 2026)
 ## Stage 9: the plan, and the United States (published 28 Dec 2026)
 - See SPEC sections 23 and 24. US services: 42 national, every state's government and laws.
 - Some US facts come from official pages as shown in search results, because the pages themselves could not be opened: unemployment, wages, SSI, Lifeline, Medicaid's 45 days. A person should open each once.
+
+## Stage 10: Civic Credits, in practice (built 29 Dec 2026, not yet published)
+- Ten simulated working groups, 63 draft papers, 142 decisions; practice town with jobs, two confirmations, reserve, book and eleven ways to cheat.
+- Checked at the source by us: Fair Work Act s 323 (wages in money); the BIS working papers 943 and 972 that chapter 8 cites are not about local currencies.
+- Not checked by any real lawyer, accountant, economist, payroll officer or security tester. Most award pages would not open, so 47 of 55 jobs rest on the national minimum wage and broad market pay.

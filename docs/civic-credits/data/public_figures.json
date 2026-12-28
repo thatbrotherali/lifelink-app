@@ -45,6 +45,15 @@
     "hide_if": "Not about people: always shown."
   },
   {
+    "id": "fingerprint",
+    "name": "The ledger's daily fingerprint",
+    "plain": "A short code made from the whole ledger. If anyone changed the past, the code would no longer fit.",
+    "how_counted": "The last hash of the day, signed by the three keepers. No totals and no number of entries (council-11).",
+    "how_often": "daily",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  },
+  {
     "id": "books_gap",
     "name": "Do the books agree?",
     "plain": "The largest unexplained difference found, in credits, even if it is zero, and how many hours it took to explain.",

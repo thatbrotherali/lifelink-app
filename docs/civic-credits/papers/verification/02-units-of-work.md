@@ -29,7 +29,7 @@ The repair keeps the plan's aim. The hour creates the credit. The result is the 
 3. **These do not:** the trip from home to the first job, and unpaid meal breaks that were really free. An award may be more generous. Then the award counts.
 4. **Breaks.** The app suggests a break of 30 minutes in every 5 hours. A missed break is counted as work, and the leader gets a note.
 5. **Overtime.** Agree on it first. If the organisation asked for the hours, or knew and let them happen, they are owed. This group hands over the hours. The rate group and the award decide the higher rate.
-6. **Long hours.** Over 12 in a day or 38 in a week, a person looks before pay (VR-10). The system never cuts the hours. If someone also has another job, we cannot see it and do not ask for proof. The app only reminds them to rest.
+6. **Long hours.** Over 12 in any 24 hours, or 38 in a week, a person looks before pay (VR-10). The system never cuts the hours. If someone also has another job, we cannot see it and do not ask for proof. The app only reminds them to rest.
 7. **Teams.** Each person gets their own hours. The count is for the team.
 8. **Long tasks without a shift** (a report, a mural): agree on the hours first, in stages of at most 38 hours. Each stage ends with something handed over. More hours need a new yes from both sides.
 9. **Not in version 0.1:** use of police powers, and the work of judges. If someone else must confirm a judge's day, that person has a hold over the judge. A lawyer has to solve that first.
@@ -65,7 +65,7 @@ Public figure: for casual pickers at level 1, Fair Work gives a floor of **32.18
 The two days are not added together first. A good Wednesday cannot pay for a bad Tuesday.
 
 ## Worked example: home care
-A carer visits three clients: 60, 45 and 60 minutes, with 20 and 15 minutes of travel between them. That is 165 + 35 = 200 minutes. At an example rate of 35 an hour: 200 / 60 x 35 = **116.67 credits**. We store "travel between jobs, 35 minutes". We do not store the streets. The minutes go too after 90 days, or when a dispute ends. The amount, the job and the date stay.
+A carer visits three clients: 60, 45 and 60 minutes, with 20 and 15 minutes of travel between them. That is 165 + 35 = 200 minutes. At the casual rate for a home helper, 52.00 (paper R2): 200 / 60 x 52.00 = **173.33 credits**. We store "travel between jobs, 35 minutes". We do not store the streets. The minutes go too after 90 days, or when a dispute ends. The amount, the job and the date stay.
 
 ## Where the group disagreed
 - Fenella says an hour can be slow on purpose. Tobiah answered that a leader notices this by lunch, and that a rate for each metre of path gives you bad path. The vote for hours was 8 to 0.

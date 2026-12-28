@@ -27,7 +27,7 @@ The hygiene and health credits on day 1 do not count as work here. The rate grou
 1. **Everything is on the table.** Anyone can see every open job without signing in. No job is hidden from a person "because it does not suit them".
 2. **You say what you can do.** You tick it yourself. You need not explain what you leave out, such as a gap in work, an illness or a conviction. If the law asks for a check, the job card says which.
 3. **Only four things sort the list:** whether you have the licence, the distance from a suburb you chose, the times you ticked, and the newest first. Not on the list: past refusals, speed, age, gender, health, home address, credits earned.
-4. **The reason is shown.** For example: "First, because it is on Tuesday and near Riverbend North." You can turn sorting off.
+4. **The reason is shown.** For example: "First, because it is on Tuesday and near Wattlemere North." You can turn sorting off.
 5. **AI may suggest. It cannot decide, hide, rank people or fill a place.**
 6. **A no is a no.** No reason is asked. It is deleted when the job is filled or closed (VR-27). At most one reminder for a job, and you can switch reminders off.
 7. **Help is separate.** Staff who arrange food, beds, care or money advice do not offer jobs, and do not see who took one. The poster with the jobs does not hang in the bed office.
@@ -39,9 +39,9 @@ The hygiene and health credits on day 1 do not count as work here. The rate grou
 
 ## The job card
 > **What:** Paint the benches in the river park
-> **Where:** Riverbend North, by the boat ramp
+> **Where:** Wattlemere North, by the boat ramp
 > **When:** Tuesday 9:00 to 13:00, with a paid 10 minute rest
-> **Pays:** 35 credits an hour (example), so 140 for 4 hours
+> **Pays:** 46.90 credits an hour (practice casual rate), so 187.60 for 4 hours
 > **You need:** Nothing. We show you how. Old clothes.
 > **Good to know:** Paint smell, bending down, a toilet 200 metres away, shade
 > **Access:** Flat path. Tell us what would help

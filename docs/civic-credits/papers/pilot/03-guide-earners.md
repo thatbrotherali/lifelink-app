@@ -9,7 +9,7 @@ audience: Anyone thinking of earning credits
 plan: Civic Credits, Simply; chapter 9.1; chapter 9.2, voluntary taking part; chapter 6.2
 ---
 
-> **Practice.** Riverbend is an invented town. No one can earn, spend or swap a real credit today. This guide shows what the real one is meant to say.
+> **Practice.** Wattlemere is an invented town. No one can earn, spend or swap a real credit today. This guide shows what the real one is meant to say.
 
 ## In short
 - You do a shift. Two people confirm it. You are paid in dollars, into your bank account.
@@ -63,7 +63,7 @@ So $600 of income leaves this person $340.60 better off, before tax and travel. 
 
 **What if a shop will not take credits?** Shops can say no. Swap the credits for dollars and pay that way.
 
-**What if my shift is not confirmed?** If a confirmer is late or the two disagree, you are still paid on the usual day for the work you did. If someone says the work did not happen, a person tells you why, in words. You can show your own note, a photo of the finished job, or ask someone who was there. If you still disagree, the appeals panel decides. You get a written answer within 10 days.
+**What if my shift is not confirmed?** Hours that everyone agrees on are paid on the usual day. Only the disputed part waits. If a confirmer is just late, you are paid within 5 working days at the latest. If someone says the work did not happen, a person tells you why, in words. You can show your own note, a photo of the finished job, or ask someone who was there. Two people who had no part in it decide within 5 working days and write down why. If they are late, you are paid for those hours in dollars. If you still disagree, you can appeal.
 
 **What if I lose my phone or card?** Call or visit the desk. The old one is stopped and the balance moves to a new one.
 

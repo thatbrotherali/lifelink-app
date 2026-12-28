@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useT } from '@/core';
 import { Button, ButtonLink, Finish, SegmentedControl, Select, Steps } from '@/ui';
-import { DAY, worth, type Command, type Rule } from '../engine/rules';
+import { DAY, decide, due, worth, type Command, type Rule } from '../engine/rules';
 import { amount, Header, PaperLink, Refused } from '../parts';
 import { act, usePractice } from '../practice';
-import { actor, areas, bookFor, FIRST, jobById, jobs, ME, SECOND, START_DAY, shiftTimes } from '../town';
+import { actor, areas, bookFor, confirmersFor, jobById, jobs, ME, START_DAY, shiftTimes } from '../town';
 
 const PARTS = ['book', 'work', 'first', 'second', 'night'] as const;
 
@@ -23,29 +23,38 @@ export default function ShiftPage() {
   const at = !current ? 0 : current.status === 'booked' ? 1 : current.status === 'recorded' ? 2 + current.confirmedBy.length : 4;
   const chosen = jobById(current?.job ?? job)!;
   const done = paid ? world.state.shifts[paid] : undefined;
+  const [first, second] = confirmersFor(all.length - (current ? 1 : 0));
+  const asCash = paid ? Number(world.entries.findLast((e) => e.ref === paid && (e.type === 'created' || e.type === 'paid_in_cash'))?.facts?.asCash ?? 0) : 0;
+  const later = (at_: number) => Math.max(world.now, at_);
   const run = (...c: Command[]) => { const r = act(...c); setRule(r); return r === undefined; };
 
   const go = () => {
     if (!current) {
-      // One shift a day, after the last. The engine says when a week is full.
-      const day = all.reduce((n, s) => Math.max(n, Math.floor(s.start / DAY) + 1), START_DAY);
-      run(bookFor(`me-${all.length + 1}`, ME, job, day, hours, Math.max(world.now, day * DAY)));
+      // The next free morning. When that week is full, the Monday after it.
+      const last = all.reduce((n, s) => Math.max(n, Math.floor(s.start / DAY) + 1), START_DAY);
+      let day = Math.max(last, Math.ceil((world.now - 8 * 60) / DAY));
+      const booking = (d: number) => bookFor(`me-${all.length + 1}`, ME, job, d, hours, later(d * DAY));
+      const full = decide(world.state, booking(day));
+      if (!full.ok && full.rule === 'too_many_hours') day = (Math.floor(day / 7) + 1) * 7;
+      run(booking(day));
       return;
     }
     const day = Math.floor(current.start / DAY);
-    const end = current.end;
-    if (at === 1) run({ do: 'record', at: end + 5, by: actor('worker', ME), shift: current.id, ...shiftTimes(day, (current.end - current.start - current.breakMinutes) / 60) });
-    else if (at === 2) run({ do: 'confirm', at: end + 10, by: actor('confirmer', FIRST), shift: current.id });
-    else if (at === 3) run({ do: 'confirm', at: end + 20, by: actor('confirmer', SECOND), shift: current.id });
-    else if (run({ do: 'pay', at: (day + 1) * DAY, by: actor('clearinghouse', 'night'), second: 'council', shift: current.id })) setPaid(current.id);
+    const { end } = current;
+    if (at === 1) run({ do: 'record', at: later(end + 5), by: actor('worker', ME), shift: current.id, start: current.start, end, breakMinutes: current.breakMinutes });
+    else if (at === 2) run({ do: 'confirm', at: later(end + 10), by: actor('confirmer', first), shift: current.id });
+    else if (at === 3) run({ do: 'confirm', at: later(end + 20), by: actor('confirmer', second), shift: current.id });
+    else if (run({ do: 'pay', at: later((day + 1) * DAY), by: actor('clearinghouse', 'clearinghouse'), second: 'council', shift: current.id })) setPaid(current.id);
   };
+  const inDollars = () => { if (current && run({ do: 'backup', at: later(0), by: actor('clearinghouse', 'clearinghouse'), second: 'council', shift: current.id })) setPaid(current.id); };
   if (done && !current) {
     return (
       <>
         <Header title={t('credits.shift')} />
         <div className="ll-stack credits ll-measure">
-          <Finish arrived title={t('credits.shift.done', { amount: amount(worth(done)) })} actions={<><ButtonLink variant="primary" to="/credits/spend">{t('credits.spend')}</ButtonLink><Button onClick={() => setPaid(undefined)}>{t('credits.shift.another')}</Button></>}>
-            <p>{t('credits.shift.done.body', { job: chosenName(done.job) })}</p>
+          <Finish arrived title={done.status === 'paid_cash' ? t('credits.shift.cash', { amount: amount(due(done)) }) : t('credits.shift.done', { amount: amount(worth(done) - asCash) })} actions={<><ButtonLink variant="primary" to="/credits/spend">{t('credits.spend')}</ButtonLink><Button onClick={() => setPaid(undefined)}>{t('credits.shift.another')}</Button></>}>
+            <p>{t(done.status === 'paid_cash' ? 'credits.shift.cash.body' : 'credits.shift.done.body', { job: chosenName(done.job) })}</p>
+            {asCash > 0 && <p>{t('credits.shift.over', { amount: amount(asCash) })}</p>}
           </Finish>
           <PaperLink id="V1" /><PaperLink id="P1" />
         </div>
@@ -61,7 +70,7 @@ export default function ShiftPage() {
         <Steps label={t('credits.shift')} steps={PARTS.map((p) => t(`credits.step.${p}`))} current={at} />
         <section className="credits-step" aria-live="polite">
           <h2>{t(`credits.step.${key}.title`)}</h2>
-          <p>{t(`credits.step.${key}.body`)}</p>
+          <p>{t(`credits.step.${key}.body`, { first, second })}</p>
           {!current && <>
             <Select label={t('credits.job')} value={job} onChange={(e) => setJob(e.target.value)} options={areas.flatMap((a) => jobs.filter((j) => j.domain === a).map((j) => ({ value: j.id, label: `${j.name} (${a})` })))} />
             <SegmentedControl label={t('credits.hours')} value={hours} onChange={setHours} options={[2, 4, 6, 8].map((n) => ({ value: n, label: t('credits.hours.n', { count: n }) }))} />
@@ -71,6 +80,8 @@ export default function ShiftPage() {
             <div><dt>{t('credits.shift.worth')}</dt><dd>{amount(pay)}</dd></div>
           </dl>
           {rule && <Refused rule={rule} />}
+          {rule === 'stopped' && at === 4 && <div><Button onClick={inDollars}>{t('credits.backup')}</Button></div>}
+          {rule === 'stopped' && at === 0 && <div><ButtonLink to="/credits/town">{t('credits.try.restart')}</ButtonLink></div>}
           {rule === 'cover' && <div><ButtonLink to="/credits/town">{t('credits.cover.go')}</ButtonLink></div>}
           <div><Button variant="primary" onClick={go}>{t(`credits.step.${key}.go`)}</Button></div>
         </section>

@@ -84,7 +84,7 @@ plan: Chapter 5, 5.3 to 5.51; chapter 6; chapter 8; chapter 9, Appendix A; Appen
 | K34 | 250,000 centres give 144 million jobs. | 8.6 | No, a slip | Use '30 million direct jobs' as the firm number: 250,000 x 120. |
 | K35 | A centre costs 1.5 million USD a year to run and has 120 to 180 staff. | Appendix E, 8.6 | Yes, changes the argument | Give a cost for each country group, and show pay apart from other costs. |
 | K36 | The audit sample needs 1,500 records in a million. | 8.5 | No, a slip | Keep 1,500 and give a reason: records in one centre are alike, so doubling is a sensible allowance. Or say the margin is 0.7. |
-| K38 | The two-year pilot fits in 7.5 million USD. | Appendix C with Appendix E | Yes, changes the argument | Add both lines, or start smaller. The pilot group's Riverbend budget does this. |
+| K38 | The two-year pilot fits in 7.5 million USD. | Appendix C with Appendix E | Yes, changes the argument | Add both lines, or start smaller. The pilot group's Wattlemere budget does this. |
 | K39 | The pilot can detect a 10% change in income with 90% power. | Appendix C | No, a slip | Use a lottery for places and a comparison town, and say what one town cannot show. See X5. |
 | K41 | Global median output per hour is 23 USD, from World Bank series NY.GDP.PCAP.PP.CD. | 8.1.1, 8.4 | No, a slip | Say 'a yardstick of about 23 USD an hour, our estimate', and show the division. It is not the unit, so nothing else moves. |
 | K47 | 1% of GDP spent on centres gives a net gain of about 1.95%. | Chapter 6, impact section | Yes, changes the argument | Give a range that starts at zero, and name the source of each multiplier. |

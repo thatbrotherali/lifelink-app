@@ -84,7 +84,7 @@ Likelihood is 1 (rare) to 5 (expect it in a pilot). Harm is 1 (a nuisance) to 5 
 | `double_spend` | A payment number works once, and a balance cannot go below zero |
 | `edit_ledger` | One changed line breaks every check number after it |
 | `create_without_work` | A new credit must point to a confirmed work record |
-| `too_many_hours` | Over 12 in a day or 38 in a week, a person looks. Real hours are still owed |
+| `too_many_hours` | Over 12 in any 24 hours, or 38 in a week, a person looks. Real hours are still owed |
 | `late_padding` | More than 7 days late goes to the desk |
 | `circle_trading` | The circle is shown to a person. No new credits were made |
 | `over_swap` | You cannot swap more than you hold. A large swap gets a look |

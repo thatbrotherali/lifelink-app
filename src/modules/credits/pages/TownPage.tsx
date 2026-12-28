@@ -5,7 +5,7 @@ import { cash, cashCover, committed, created, DAY, faults, fullCover, outstandin
 import type { Entry } from '../engine/types';
 import { amount, Header, PaperLink, Refused } from '../parts';
 import { act, startAgain, usePractice } from '../practice';
-import { actor, bookFor, cents, config, shopHolds, step } from '../town';
+import { actor, bookFor, cents, shopHolds, step } from '../town';
 
 const TRIES = ['shops', 'resource', 'toomuch', 'stop'] as const;
 
@@ -23,7 +23,7 @@ export default function TownPage() {
     let list: Command[] = [];
     let text = '';
     if (what === 'shops') {
-      list = shopHolds(s).map((x) => ({ do: 'swap', at, by: actor('shop', x.id), amount: Math.min(x.holds, config.swapLook) }));
+      list = shopHolds(s).map((x) => ({ do: 'swap', at, by: actor('shop', x.id), amount: x.holds }));
       text = list.length ? t('credits.try.shops.done', { amount: amount(list.reduce((n, c) => n + ('amount' in c ? c.amount : 0), 0)) }) : t('credits.try.shops.none');
     } else if (what === 'resource') {
       list = [{ do: 'resource', at, by: actor('treasury', 'trustee'), amount: cents(1_000) }];
@@ -41,11 +41,11 @@ export default function TownPage() {
       setSaid({ what, text: t('credits.try.toomuch.done', { count: n }), rule });
       return;
     } else {
-      list = [{ do: s.stopped ? 'restart' : 'stop', at, by: actor('authority', 'integrity') }, { do: s.stopped ? 'restart' : 'stop', at, by: actor('authority', 'council') }];
+      list = s.stopped ? [{ do: 'restart', at, by: actor('authority', 'integrity') }, { do: 'restart', at, by: actor('authority', 'council') }] : [{ do: 'stop', at, by: actor('authority', 'integrity') }];
       text = t(s.stopped ? 'credits.try.restart.done' : 'credits.try.stop.done');
     }
     const rule = act(...list);
-    setSaid({ what, text, ...(rule ? { rule } : {}) });
+    setSaid(rule ? { what, rule } : { what, text });
   };
   const wrong = faults(s);
   const { entries } = world;
@@ -71,6 +71,7 @@ export default function TownPage() {
             <div><dt>{t('credits.town.cover')}<span>{t('credits.town.cover.body')}</span></dt><dd>{percent(cashCover(s))}</dd></div>
             <div><dt>{t('credits.town.full')}</dt><dd>{percent(fullCover(s))}</dd></div>
           </dl>
+          {cashCover(s) < 1 && <p className="credits-refused">{t('credits.town.short')}</p>}
         </Card>
         <section className="ll-stack-s ll-measure" aria-labelledby="town-try">
           <h2 id="town-try">{t('credits.try')}</h2>
@@ -80,7 +81,7 @@ export default function TownPage() {
               <li key={k}>
                 <p>{t(k === 'stop' && s.stopped ? 'credits.try.restart.body' : `credits.try.${k}.body`)}</p>
                 <Button onClick={() => attempt(k)}>{t(k === 'stop' && s.stopped ? 'credits.try.restart' : `credits.try.${k}`)}</Button>
-                {said?.what === k && <div role="status">{said.text && <p className="credits-ok">{said.text}</p>}{said.rule && <Refused rule={said.rule} />}</div>}
+                <div role="status">{said?.what === k && <>{said.text && <p className="credits-ok">{said.text}</p>}{said.rule && <Refused rule={said.rule} />}</>}</div>
               </li>
             ))}
           </ul>

@@ -5,7 +5,7 @@ import verification from './content/verification.json';
 import { apply, DAY, decide, emptyState, outstanding, held, type Command, type Result } from './engine/rules';
 import type { Actor, Cents, Config, Entry, State } from './engine/types';
 
-/** Riverbend: the invented town, set up from the working groups' own numbers. Changing a paper's number changes the practice. */
+/** Wattlemere: the invented town, set up from the working groups' own numbers. Changing a paper's number changes the practice. */
 export interface Job {
   id: string; name: string; domain: string; plain: string; does: string[]; needs: string[]; rate: number; casual_rate: number; working: string; level: string;
   proofs: string[]; replaces_paid_job_check: string; status: string; floor_is_general?: boolean;
@@ -31,6 +31,7 @@ export const config: Config = {
   swapLook: cents(2_000),
   maxHoursDay: limits.max_hours_day,
   maxHoursWeek: limits.max_hours_week,
+  lateCardHours: more.emergency_card_hours,
   lateDays: limits.late_entry_days,
   gapMinutes: more.roster_gap_minutes,
   pairLimit: limits.pair_repeat_limit,
@@ -43,9 +44,11 @@ export const config: Config = {
 const H = 60;
 export const ME = 'you';
 export const SITE = 'centre';
-/** The two people who confirm. Both invented. */
-export const FIRST = 'priya';
-export const SECOND = 'sam';
+/** People at the centre who can confirm. All invented. They take turns, because the same two may not always sign for the same person. */
+export const CONFIRMERS = ['Priya', 'Sam', 'Noor', 'Ellis'] as const;
+export const FIRST: string = CONFIRMERS[0];
+export const SECOND: string = CONFIRMERS[1];
+export const confirmersFor = (n: number): [string, string] => { const i = n % CONFIRMERS.length; return [CONFIRMERS[i]!, CONFIRMERS[(i + 1) % CONFIRMERS.length]!]; };
 export const actor = (role: Actor['role'], id: string): Actor => ({ role, id });
 /** The bodies that end the credits they receive. The others swap them, like a shop. */
 export const acceptors = bodies.filter((b) => b.handling === 'retire');
@@ -72,7 +75,7 @@ const whole = (id: string, worker: string, job: string, day: number, hours: numb
     { do: 'record', at: t.end + 5, by: actor('worker', worker), shift: id, ...t },
     { do: 'confirm', at: t.end + 10, by: actor('confirmer', FIRST), shift: id },
     { do: 'confirm', at: t.end + 20, by: actor('confirmer', SECOND), shift: id },
-    { do: 'pay', at: (day + 1) * DAY, by: actor('clearinghouse', 'night'), second: 'council', shift: id },
+    { do: 'pay', at: (day + 1) * DAY, by: actor('clearinghouse', 'clearinghouse'), second: 'council', shift: id },
   ];
 };
 const buy = (id: string, who: string, shop: string, amount: number, at: number): Command => ({ do: 'spend', at, by: actor('member', who), id, shop, amount: cents(amount) });
@@ -82,13 +85,15 @@ export function newTown(): World {
   const empty: World = { state: emptyState(config, Object.fromEntries(acceptors.map((b) => [b.id, cents((b.ceiling_12_months ?? 0) / 100)]))), entries: [], now: 0 };
   const workers = people.filter((p) => p.earns && p.role_id && jobById(p.role_id)).slice(0, 3);
   const [a, b, c] = workers.map((p) => ({ id: p.id, job: p.role_id! }));
-  return play(empty, [
+  const list: Command[] = [
     { do: 'fund', at: 0, by: actor('treasury', 'trustee'), amount: STARTING_RESERVE },
     ...whole('w1', a!.id, a!.job, 0, 4), ...whole('w2', b!.id, b!.job, 0, 6), ...whole('w3', c!.id, c!.job, 1, 3),
     buy('p1', a!.id, 's1', 62.4, DAY + 10 * H), buy('p2', b!.id, 's2', 16, DAY + 12 * H), buy('p3', b!.id, 's5', 18, DAY + 13 * H), buy('p4', c!.id, 's1', 41.9, 2 * DAY + 9 * H),
     { do: 'bill', at: 2 * DAY + 10 * H, by: actor('member', b!.id), body: 'b1', amount: cents(45) },
     { do: 'swap', at: 2 * DAY + 17 * H, by: actor('shop', 's1'), amount: cents(80) },
-  ]);
+  ];
+  // As they would have happened: in the order of the clock.
+  return play(empty, list.map((x, i) => ({ x, i })).sort((p, q) => p.x.at - q.x.at || p.i - q.i).map(({ x }) => x));
 }
 export const START_DAY = 3;
 export const mine = (s: State) => held(s, `person:${ME}`);

@@ -12,7 +12,7 @@ plan: appendix F; appendix C, Data Collection; appendix I, I.7
 ## In short
 - One form a month. Totals only. No names, wallets, places visited or scores.
 - It is built from the variables in appendix F. Five measures were left out because they would break the safeguards. Two were added in their place, and two more about free choice and help.
-- Any count of people from 1 to 9 is written "hidden".
+- Any count that stands on fewer than 10 people is written "hidden", even when it is none. So "hidden" may mean 0.
 - Bad news has its own box, and the box may not be empty.
 - The computer version is `data/results.schema.json` (JSON Schema 2020-12). It refuses extra fields.
 
@@ -59,7 +59,7 @@ plan: appendix F; appendix C, Data Collection; appendix I, I.7
 - **R3** Credits created this month equal the dollars that people handed over for them this month.
 - **R4** The people who prepare and check are different.
 - **R5** If one hidden number could be worked out from the others, hide a second one.
-- **R6** "Paid jobs replaced" and "help refused over credits" must be 0. If either is 1 or more, new work stops until it is put right. These two are never hidden, because they count events, not people.
+- **R6** "Paid jobs replaced" and "help refused over credits" must be 0. If either is 1 or more, new work stops until it is put right. These two are never hidden, because they are alarms and count events, not people.
 
 ## 5. Worked example (practice figures, month 5)
 In this example people swapped 30 dollars in every 100 of pay for credits.
@@ -80,7 +80,7 @@ In this example people swapped 30 dollars in every 100 of pay for credits.
 | For each earner | 105,525 / 250 | 422.10 |
 | For each resident | 105,525 / 30,000 | 3.52 |
 
-The schema file holds this whole month as its example. The example, like everything here, is made up. In it one person or a few felt pushed, so the line says "hidden". The chair must still act on it.
+The schema file holds this whole month as its example. The example, like everything here, is made up. In it one person or a few felt pushed, so the line says "hidden". It would say the same if nobody had. The chair must still act on it.
 
 ## 6. A short written page goes with it
 6.1 At most one page: what we learned, what went wrong, what we changed.
@@ -94,7 +94,7 @@ The schema file holds this whole month as its example. The example, like everyth
 - **Gus** wanted a line for each shop's sales. Other shopkeepers might not. It stays a total.
 
 ## What a real expert must check
-- A statistician: whether "1 to 9 hidden" is enough in a town this size, and rule R5.
+- A statistician: whether hiding everything under 10 is enough in a town this size, and rule R5.
 - A privacy adviser: storage times.
 - An evaluator: that the monthly form is not mistaken for proof. The surveys and the comparison town do that work.
 

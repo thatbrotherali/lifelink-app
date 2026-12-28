@@ -33,7 +33,7 @@ export default function SpendPage() {
       <Header title={t('credits.spend')} intro={t('credits.spend.intro')} />
       <div className="ll-stack credits ll-measure">
         <p className="credits-have" aria-live="polite">{t('credits.have')} <strong>{amount(have)}</strong></p>
-        {have === 0 && <Banner title={t('credits.wallet.none')}><ButtonLink variant="primary" to="/credits/shift">{t('credits.shift')}</ButtonLink></Banner>}
+        {have === 0 && <Banner title={t(world.state.shifts['me-1'] ? 'credits.wallet.spent' : 'credits.wallet.none')}><ButtonLink variant="primary" to="/credits/shift">{t('credits.shift')}</ButtonLink></Banner>}
         <SegmentedControl label={t('credits.way')} value={way} onChange={(w) => { setWay(w); setRefused(undefined); }} options={WAYS.map((w) => ({ value: w, label: t(`credits.way.${w}`) }))} />
         <p>{t(`credits.way.${way}.body`)}</p>
         {way === 'shop' && shops.slice(0, 7).map((s) => (

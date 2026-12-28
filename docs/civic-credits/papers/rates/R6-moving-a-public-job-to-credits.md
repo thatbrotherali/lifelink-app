@@ -12,7 +12,7 @@ plan: Chapter 5, 5.10 to 5.13; Chapter 9, 9.1; Chapter 6, municipal employee pat
 
 ## In short
 - In the pilot, every present worker keeps their full wage in money.
-- Credits pay only for extra hours that people choose.
+- Only extra hours that people choose are linked to credits. In a real pilot those hours are paid in money too. Then the person may swap some for credits (paper L4, route B).
 - Any later step needs a change in law, a vote of the workers, and full cover for the credits.
 - Anyone can go back to money, without giving a reason.
 - The plan has not yet shown who carries the cost in money. This must be answered first.
@@ -28,7 +28,7 @@ The plan gives two timetables:
 
 They cannot both be followed. Chapter 9.1 also starts by itself, with a wallet linked to payroll. Chapter 6 says something different again: credits are *added* to the wage. We follow chapter 6 for the pilot, because nobody can lose by it.
 
-Swapping part of a wage for credits may not be lawful today. The law group leads on that question.
+Paying part of a wage in credits is not lawful today, on the law group's reading (paper L4). So the worked example below shows the plan's full design, for practice.
 
 ## Who sits on the Civic Payroll Board
 1. Section 5.13 names Treasury, the centres' authority and unions. We suggest equal numbers from employers and from workers, with one independent chair. No step passes without a majority on the workers' side.
@@ -42,7 +42,7 @@ Swapping part of a wage for credits may not be lawful today. The law group leads
 **Step 1. Extra hours only (the pilot).**
 5. Present wages stay in money, in full and on time.
 6. Extra work is offered to present part-time staff first, in money, if there is a budget. Only work with no budget goes on the credit list.
-7. Credits are chosen in writing, for each block of shifts. Saying no has no effect on anyone's job.
+7. The extra hours are paid in money first. Swapping some of that pay for credits is a separate choice, made after it lands. The employer is not told. Saying no has no effect on anyone's job.
 8. The employer signs the paid job check in rule 14.
 
 **Step 2. A small share, by choice. Not in the pilot.**
@@ -64,10 +64,10 @@ Swapping part of a wage for credits may not be lawful today. The law group leads
 
 ## The paid job check
 14. The employer answers these before a job opens, and every three months:
-   - Paid hours in this kind of work, 12 months ago and now.
+   - Paid hours in this kind of work, two years ago, 12 months ago and now.
    - Posts left empty, and why.
    - Contracts ended or made smaller.
-   - Did anyone do these same tasks for pay in the last 12 months?
+   - Did anyone do these same tasks for pay in the last two years?
    - Do the workers' representatives agree with the answers?
 15. If paid hours fell and credit hours rose in the same kind of work, credit bookings stop. The employer then has to show another cause.
 

@@ -22,7 +22,7 @@ plan: Chapter 5, sections 5.6, 5.13, 5.14, 5.28, 5.31 A; Chapter 7, enrolment; C
 1.1 Yes. The pilot would hold names, work and spending for up to 250 workers, and records on 40 shops. The plan also asks for scans and location, which raises the risk. The OAIC tells government agencies to do an assessment for any high-risk project, and encourages other bodies to do the same.
 
 ### Step 2. Plan
-2.1 This version covers the example pilot, Riverbend, and the practice app. It is a desk exercise by invented members.
+2.1 This version covers the example pilot, Wattlemere, and the practice app. It is a desk exercise by invented members.
 2.2 A real one needs an independent privacy adviser, and must finish before contracts for software are signed.
 
 ### Step 3. The project in plain words
@@ -44,7 +44,7 @@ plan: Chapter 5, sections 5.6, 5.13, 5.14, 5.28, 5.31 A; Chapter 7, enrolment; C
 
 5.2 A payroll clerk must join a name to pay. That join is limited to one employer's own workers, and every look is written in a log that the worker can read.
 5.3 The person's own app shows the person everything held about them.
-5.4 Example of size: the pilot group plans on about 5,000 shifts a month and 10 earning months. That is 5,000 x 10 = **50,000 work records**. In one town, that is a detailed picture of 250 lives. This is why the stores are split.
+5.4 Example of size: the pilot group plans 52,200 hours in shifts of 4 hours. That is 52,200 / 4 = **13,050 work records**. With full-time work it would be about 50,000. In one town, that is a detailed picture of 250 lives. This is why the stores are split.
 
 ### Step 6. Risks, and the check against the Australian Privacy Principles (APPs)
 "Left over" means after the repair. Ratings are the group's own judgement.
@@ -80,7 +80,7 @@ plan: Chapter 5, sections 5.6, 5.13, 5.14, 5.28, 5.31 A; Chapter 7, enrolment; C
 7.2 **Open books (C22).** Open to all: every job, its rate, the sum behind the rate, town totals and audit results. Closed: every person's lines. "Every wage ledger open" (5.13) becomes "every wage *rule* open".
 7.3 **How a person checks the books.** Each night the ledger makes one short code from all of that night's lines. The code is published. Each line has a random number in it, known to the person's app. The app can show that the person's own line is inside the published code. If anyone later changes a line, the code no longer fits. The **auditor**, not the public, checks that all lines add up. That is a real limit: the public must trust the auditor for the total.
 7.4 **Document numbers** are not stored as written. A keyed code is stored, to notice the same paper being used twice. The key is held by a different body. Whoever holds both could work the number out, so a lawyer must approve this under APP 9.
-7.5 **Place.** The plan stores coordinates with each record (8.5). We do not. A confirmer says "this was done". The work site and shift times are kept for 90 days after pay, or until a dispute or audit ends, then removed. Kind of work, day and hours remain.
+7.5 **Place.** The plan stores coordinates with each record (8.5). We do not. A confirmer says "this was done". The work site and shift times are kept for 90 days after pay, or until a dispute or check ends, then removed. The job, the date and the amount remain (council-7).
 7.6 **The public lookup** in 8.5, where anyone types a transaction number and sees its status and place, is dropped. The person can show a receipt to whom they choose.
 7.7 **Small groups.** Example: 23 people did care work this month and 15 of them worked in the north. If "23" and "15" are printed, anyone can see that 8 worked in the south. So the "15" is hidden too.
 

@@ -33,7 +33,7 @@ plan: 5.28 (3 and 4); 5.29; 5.31; Appendix B; Appendix H.1 and H.2
 
 **2.2** A worker never confirms their own shift, or a relative's. The two confirmers are two different people.
 
-**2.3** To create credits two people from different teams must each unlock a key. Each checks two things: confirmed work and the trustee's cover notice for that day. No notice, no credits.
+**2.3** To create credits two people from two different organisations must each unlock a key (paper S3). Each checks two things: confirmed work and the trustee's cover notice for that day. No notice, no credits.
 
 **2.4** The person who writes a software change does not approve it alone.
 
@@ -62,17 +62,17 @@ plan: 5.28 (3 and 4); 5.29; 5.31; Appendix B; Appendix H.1 and H.2
 | 5 | Do the work and enter the shift | Worker | Worker | First confirmer, Second confirmer |
 | 6 | Confirm the shift the first time | First confirmer | Employer | Worker, Close family of the worker, Clearinghouse operator, Second confirmer |
 | 7 | Confirm the shift the second time | Second confirmer | Employer | Worker, Close family of the worker, Clearinghouse operator, First confirmer |
-| 8 | Check 5% of shifts at random | Random checker | Integrity office | First confirmer, Second confirmer, Worker, Clearinghouse operator |
+| 8 | Check 5% of shifts at random, at least 200 a month | Random checker | Integrity office | First confirmer, Second confirmer, Worker, Clearinghouse operator |
 | 9 | Run the nightly checks and create credits | Clearinghouse operator | Clearinghouse chief | Authority board, Employer, First confirmer, Second confirmer, Reserve trustee, Audit office |
-| 10 | Unlock the key that creates credits | Two key holders from different teams | Clearinghouse chief | Any one person alone, Authority board, Reserve trustee |
+| 10 | Unlock the key that creates credits | Two key holders from different organisations | Clearinghouse chief | Any one person alone, Authority board, Reserve trustee |
 | 11 | Confirm in writing each day that the cover is there | Reserve trustee | Reserve trustee | Clearinghouse operator, Authority board, Employer |
 | 12 | Hold the reserve money | Reserve trustee | Reserve trustee | Clearinghouse operator, Authority board, Ministry of finance, Employer |
 | 13 | Pay cash for swapped credits | Reserve trustee | Reserve trustee | Authority board, Employer |
 | 14 | Retire credits handed in for bills or cash | Clearinghouse operator | Clearinghouse chief | Shop, Authority board |
 | 15 | Sign a promise to accept credits for bills | Public body | Public body | Clearinghouse operator, Employer |
 | 16 | Compare the books every night | Clearinghouse books team | Clearinghouse chief | Clearinghouse team that creates credits |
-| 17 | Pause new credits | Clearinghouse chief | Authority board | Software acting alone, Shop |
-| 18 | Pay confirmed work in money when credits are paused | Employer | Employer | Worker, First confirmer |
+| 17 | Stop new credits, and start them again | Any one key holder to stop. Two from different organisations to start again (council-12) | Authority board | Software acting alone, Shop |
+| 18 | Pay confirmed work in money when credits are stopped, from the money set aside for the shift | Reserve trustee, when two key holders say so | Reserve trustee | Worker, First confirmer, Second confirmer, Any one key holder alone |
 | 19 | Look into a warning flag about a person | Integrity case worker | Integrity office | Software acting alone, First confirmer, Second confirmer, Employer |
 | 20 | Decide a penalty | Integrity office | Integrity office | Integrity case worker on the same case, Authority board, Employer, Clearinghouse operator |
 | 21 | Hear an appeal | Appeals tribunal | Appeals tribunal | Integrity office, Authority board, Clearinghouse operator, Employer |
@@ -82,13 +82,13 @@ plan: 5.28 (3 and 4); 5.29; 5.31; Appendix B; Appendix H.1 and H.2
 | 25 | Change the software in use | Software team | Clearinghouse chief | The person who wrote the change, as its only approver |
 | 26 | Try to break in, under agreed rules | Outside security testers | Security lead | Software team, Clearinghouse operator |
 | 27 | Run the vote for elected governors | Public election office | Public election office | Authority board, Clearinghouse operator, LifeLink |
-| 28 | Publish totals each day | Clearinghouse operator | Clearinghouse chief | Anyone wanting to publish a named person's record |
+| 28 | Publish the daily fingerprint, and the totals each week | Clearinghouse operator | Clearinghouse chief | Anyone wanting to publish a named person's record |
 | 29 | Give food, a bed, care, safety or information | The help service | The help service | Anyone who asks to see credits, work or checks first |
 | 30 | Close the system and pay holders out | Reserve trustee | Authority board | Clearinghouse operator, Employer |
 
 ## 4. Worked example: three false shifts (practice)
 
-A supervisor invents 3 shifts of 4 hours at 40 credits. That is 3 x 4 x 40 = **480** credits.
+A supervisor invents 3 shifts of 4 hours at 46.90 credits. That is 3 x 4 x 46.90 = **562.80** credits.
 
 1. The supervisor can confirm once only. A second person must agree (tasks 6 and 7).
 2. If the second person is in on it, the 5% random check may catch it. For any one shift the chance is 5%. For three shifts it is 1 - 0.95 x 0.95 x 0.95 = **14.3%**. So this control alone is weak.
@@ -114,7 +114,7 @@ A supervisor invents 3 shifts of 4 hours at 40 credits. That is 3 x 4 x 40 = **4
 
 ## What a real expert must check
 
-Trust law and who may be a trustee; whether the national audit office may audit such a body before an Act; employment law for people who may not hold two posts; whether two key holders are enough.
+Trust law and who may be a trustee; whether the national audit office may audit such a body before an Act; employment law for people who may not hold two posts; whether two key holders are enough; whether the integrity office, which sits in the Checks house, may also hold one of the three approval keys (paper S3 gives it one).
 
 ## Sources
 

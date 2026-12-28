@@ -49,12 +49,13 @@ The size of a gap is the unexplained difference divided by credits outstanding.
 
 3.1 The size decides how hard to brake. It never decides whether to look.
 3.2 Spending in shops goes on at every rung.
-3.3 **Backup pay.** If creation is held, each person with confirmed work gets the same amount as an advance in ordinary money by noon on the next working day. When the credits are later created, they repay the advance.
-3.4 Nobody closes a gap with a "balancing entry". The cause is found, written down, and put right with an opposite entry. Old entries are never deleted.
+3.3 **Backup pay.** If creation is held, each person with confirmed work gets the same amount in ordinary money by noon on the next working day. The trustee pays it from the money set aside when the shift was booked, when two key holders say so (council-10). That shift is then closed and creates no credits.
+3.4 **Taking credits back.** An entry that takes credits away from anyone needs two keys, the same as creating them. The person is told first, may answer, and can appeal under paper A5.
+3.5 Nobody closes a gap with a "balancing entry". The cause is found, written down, and put right with an opposite entry. Old entries are never deleted.
 
-**Example.** Suppose 1,000,000 credits are outstanding. Rung 2 starts at 100 credits and rung 3 at 1,000. One morning the wallets add up to 1,000,240. The gap is 240, or 0.024%: rung 2. New credits are held and the auditor is told. The clerk finds one 8-hour shift at 30 credits an hour entered twice: 8 x 30 = 240. An opposite entry of 240 is made and the books agree.
+**Example.** Suppose 1,000,000 credits are outstanding. Rung 2 starts at 100 credits and rung 3 at 1,000. One morning the wallets add up to 1,000,375.20. The gap is 375.20, or about 0.038%: rung 2. New credits are held and the auditor is told. The clerk finds one 8-hour shift at 46.90 credits an hour entered twice: 8 x 46.90 = 375.20. An opposite entry of 375.20 is made and the books agree. (1,000,000 is a round example. Wattlemere can never hold more than 290,000.)
 
-**What backup pay needs.** Say 250 people work 5 shifts a week, 8 hours a shift, at an example rate of 30 dollars. Over 48 working weeks that is 60,000 shifts a year, or about 5,000 a month. One working day is about 60,000 / 260 = 231 shifts, or about 55,400 dollars. The pilot budget should be able to advance two days: about 111,000 dollars. This is an advance, not a cost, but the cash must be there. The pilot group's smaller draft (52,200 hours at 40 dollars) needs about 8,031 dollars a day, or about 16,062 for two days.
+**What backup pay needs.** In its busiest months Wattlemere's pay is 84,420 dollars a week (paper T6). One working day is 84,420 / 5 = 16,884 dollars, and two days are 33,768. No new money has to be found. It was set aside when the shifts were booked, in the pay account (paper B1, rule 3.7).
 
 ## 4. The ladder for the work
 
@@ -98,8 +99,8 @@ These are repairs to numbers. The plan's argument, that every credit should be t
 6.1 **Never touched, at any step:** food, bed, care, SOS, information, a vote, credits honestly earned, and credits a shop took in good faith.
 6.2 A computer signal can ask a person to look. It cannot start step 3 by itself.
 6.3 Officials and confirmers face the same steps as workers. A confirmer who signs for work they did not see has made a false record.
-6.4 **Who bears the loss.** If false credits have already been spent, the shop keeps its money. A named loss line in the budget pays, by putting cash into the reserve equal to the false credits. The amount is then recovered from whoever gained. If 0.5% of a 1,200,000 credit month were false, the loss line would need 6,000 dollars that month.
-6.5 The plan's first step is "automatic reversal" (5.33). It is kept only for entries nobody has relied on yet. After that a person decides.
+6.4 **Who bears the loss.** If false credits have already been spent, the shop keeps its money. A named loss line in the budget pays, by putting cash into the reserve equal to the false credits. The amount is then recovered from whoever gained. If 0.5% of a 351,750 credit month were false, the loss line would need about 1,759 dollars that month.
+6.5 The plan's first step is "automatic reversal" (5.33). It is not used. A person decides, two keys approve, and there is an appeal (3.4).
 
 ## 7. Who may not check
 7.1 Nobody audits work they planned, confirmed, paid for or did.
@@ -112,11 +113,12 @@ These are repairs to numbers. The plan's argument, that every credit should be t
 
 ## What a real expert must check
 - Lawyer: whether repayment may be taken from pay or a wallet, and how. Until then nothing is taken without consent or a court order.
-- Lawyer and accountant: whether backup pay counts as wages, a loan or an advance, and its tax.
+- Lawyer and accountant: how backup pay is taxed and shown on the payslip.
 - Accountant: the size of the loss line. 0.5% is the plan's aim, not something measured.
 - Bank: whether it can send statements directly to an auditor every day.
+- **Still open.** Rung 3 can hold swaps for up to 2 days. The agreements promise dollars by the next business day, and council-12 says that swapping goes on when new credits are stopped. A lawyer, the trustee and shops must settle whether swaps may ever be held.
 
 ## Sources
 - From the plan: Chapter 5, 5.9, 5.27 to 5.37; Appendices D, F and J.5.
-- Chosen by the group: the rungs' actions, the 14 and 180 days, the 30 dollar example rate, 48 working weeks. A real pilot's own figures would change them.
+- Chosen by the group: the rungs' actions, the 14 and 180 days, two days of backup pay. A real pilot's own figures would change them. The rate of 46.90 is council decision 2.
 - Data: `data/ladder.json`.

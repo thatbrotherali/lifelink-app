@@ -4,7 +4,7 @@ import { ButtonLink, Card, ListRow } from '@/ui';
 import { decisions, groups, papers } from '../content';
 import { amount, Header, PaperLink } from '../parts';
 import { usePractice } from '../practice';
-import { jobs, mine } from '../town';
+import { jobs, ME, mine } from '../town';
 
 export default function FrontPage() {
   const t = useT();
@@ -18,7 +18,7 @@ export default function FrontPage() {
         <section className="credits-wallet" aria-labelledby="credits-wallet">
           <h2 id="credits-wallet">{t('credits.wallet')}</h2>
           <p className="credits-big">{amount(have)}</p>
-          <p>{t(have > 0 ? 'credits.wallet.some' : 'credits.wallet.none')}</p>
+          <p>{t(have > 0 ? 'credits.wallet.some' : world.entries.some((e) => e.type === 'created' && e.lines.some((l) => l.account === `person:${ME}`)) ? 'credits.wallet.spent' : 'credits.wallet.none')}</p>
           <div className="ll-row">
             <ButtonLink variant="primary" icon={have > 0 ? ShoppingBasket : BriefcaseBusiness} to={have > 0 ? '/credits/spend' : '/credits/shift'}>{t(have > 0 ? 'credits.spend' : 'credits.shift')}</ButtonLink>
             {have > 0 && <ButtonLink to="/credits/shift">{t('credits.shift.another')}</ButtonLink>}

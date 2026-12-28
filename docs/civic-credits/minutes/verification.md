@@ -67,3 +67,11 @@ Lots for short jobs were harder. Fenella, Oyelaran and Tobiah were against. Mari
 2. A fair way to agree on doing poor work again. (law, rates)
 3. How often a check sees through a false shift. Nobody knows until it is tried. (audit, security)
 4. Whether three minutes for each confirmation is true.
+
+## Note after the council of groups met
+The talks above are kept as they were. These rules have changed since:
+- **Long hours (VR-10).** We counted by the day a shift starts. A reader found the hole: 12 hours before midnight and 12 after are two days, so 24 hours in a row passed without a look. It is now 12 hours in any 24 hours in a row.
+- **Disputes (council-9).** Agreed hours are paid on the usual day and only the disputed part waits. Two people who had no part in it decide within 5 working days, and if they decide for the worker they count as the two confirmations. If they are late, the hours are paid in dollars.
+- **Who pays (council-10).** Stuck hours are paid by the trustee, from the money set aside when the shift was booked.
+- **Taking credits back** needs two keys and can be appealed.
+- **Examples** use real rates from the jobs list, not 35.

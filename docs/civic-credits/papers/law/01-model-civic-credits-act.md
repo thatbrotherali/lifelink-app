@@ -79,7 +79,7 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **24.** Every resident adult has one vote in elections under this Act. Credits earned, held or spent make no difference.
 
-**25.** The Authority publishes totals every day, all rules, all decisions with reasons, and nothing about a named person.
+**25.** The Authority publishes totals every week and the ledger's fingerprint every day, all rules, all decisions with reasons, and nothing about a named person.
 
 ### Part 6. Privacy and automatic decisions
 
@@ -95,13 +95,13 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **30.** Before any penalty a person gets written notice, the evidence, time to answer, help to answer, and an appeal to a tribunal outside the Authority. The Authority may freeze disputed credits. It may not freeze help, wages for other work, or the whole wallet.
 
-**31.** The Authority may take back credits only if they were created by mistake or fraud, only from the person who gained, and never so fast that the person cannot buy food or pay rent.
+**31.** The Authority may take back credits only if they were created by mistake or fraud, only from the person who gained, only with two approvals from different organisations and a right of appeal, and never so fast that the person cannot buy food or pay rent.
 
 ### Part 8. Stopping
 
 **32.** If full cover falls below 100%, or swaps are late by 2 business days, creation stops that night. The minister tells Parliament within 3 sitting days. Spending and swaps go on as far as they safely can.
 
-**33.** To close: creation stops, a date at least 6 months ahead is set for final swaps, and every holder is told in plain words. Holders are paid before anyone else. Unclaimed money is kept for 7 years.
+**33.** To close: creation stops, a date at least 6 months ahead is set for final swaps, and every holder is told in plain words. Holders are paid before anyone else. Unclaimed money is kept for 7 years, then goes to the public unclaimed money office in the holder's name. Nobody loses a credit.
 
 **34.** If the reserve is still short, the national budget pays holders the rest. This makes the promise real. **It also makes it a cost the public carries.**
 

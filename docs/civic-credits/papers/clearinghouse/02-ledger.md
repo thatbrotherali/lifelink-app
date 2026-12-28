@@ -72,7 +72,7 @@ plan: 5.4.1; 5.4.2; 5.13; 5.14 Transaction Layer; 8.3 Redemption and Burn; Appen
 
 3.3 `hash` = SHA-256 of the RFC 8785 form of the whole entry **without** the `hash` field, written as 64 small letters and digits. The signatures are inside the hash.
 
-3.4 **Two approvals.** Every `created` entry must have `approvals`. No other type has them, except a `corrected` entry that adds credits (rule 6.4).
+3.4 **Two approvals.** Every `created` entry must have `approvals`. No other type has them, except a `corrected` entry that adds credits or takes them back (rules 6.2 and 6.4).
 
 - `run` is `{run_ref, date, count, total, list_hash}`. `total` is in hundredths.
 - `list_hash` is the SHA-256 of the RFC 8785 form of the night's list: `[work_ref, account, amount]` for each piece of work, sorted by `work_ref`.
@@ -111,7 +111,7 @@ Its hash is `ddb96c780f03e6b4456a9ae51e200249f0f85ffeeba1f682a6dcdf7952e8d17a`. 
 | `resource_income` | reserve officer | outside -X, reserve +60%, upkeep +20%, community +20% | Matches a bank line |
 | `dispute_opened` | any party | Memo, or account -X, hold +X | Only the sum in dispute is held |
 | `dispute_closed` | dispute officer | Memo, or hold -X, winner +X | A person decided and gave reasons |
-| `corrected` | clearinghouse and a second signer | Whatever puts it right | Names the entry in `corrects` |
+| `corrected` | clearinghouse and a second signer. If it adds credits or takes them back: two approvals from different seats | Whatever puts it right | Names the entry in `corrects` |
 | `stopped` | any one key holder | Memo, with what is stopped | |
 | `restarted` | two key holders from different seats | Memo | Follows a `stopped` |
 
@@ -119,9 +119,11 @@ Its hash is `ddb96c780f03e6b4456a9ae51e200249f0f85ffeeba1f682a6dcdf7952e8d17a`. 
 
 4.2 If a real pilot pays wages in dollars first (the law group's route B), `created` must also carry a `cash_ref`. It points to the `reserve_in` that holds the person's own dollars. The credits may not pass the pay for that work.
 
-4.3 A hold ends with a `corrected` entry signed by a person. Its reason is either `hold_lifted`, and the work can then be paid, or `work_refused`. If the pilot's back-up paid the worker in ordinary money, the reason is `paid_in_aud`.
+4.3 A hold ends with a `corrected` entry signed by a person. Its reason is either `hold_lifted`, and the work can then be paid, or `work_refused`. If the trustee paid the worker in ordinary money (council-10), the reason is `paid_in_aud`.
 
-4.4 In the 60/20/20 split, any odd cent goes to the reserve. Only the 60% counts as cover. The treasury group's books do the same.
+4.4 **The 1,000 limit holds after every entry.** If a `created`, `spent` or `refunded` entry would leave a holder above 1,000, the same step also writes a `swapped` entry for the part above. The entries are accepted together or not at all.
+
+4.5 In the 60/20/20 split, any odd cent goes to the reserve. Only the 60% counts as cover. The treasury group's books do the same.
 
 ## 5. Always true
 
@@ -139,7 +141,7 @@ Its hash is `ddb96c780f03e6b4456a9ae51e200249f0f85ffeeba1f682a6dcdf7952e8d17a`. 
 
 6.1 A mistake stays visible. A `corrected` entry reverses it, and a new entry does it properly.
 
-6.2 If the system paid too much and the person still has it, the extra may be reversed after the person has been told and heard. Only what is there can be taken.
+6.2 If the system paid too much and the person still has it, the extra may be reversed after the person has been told and heard. Taking credits back needs two approvals from different seats, the same as `created`, and the person can appeal (paper A5). Only what is there can be taken.
 
 6.3 If it is already spent, those credits are now a shop's and stay good. The project pays the same sum into the reserve. It may ask the person for it. It may not take it from later pay without agreement or a proper decision.
 
@@ -149,13 +151,13 @@ Its hash is `ddb96c780f03e6b4456a9ae51e200249f0f85ffeeba1f682a6dcdf7952e8d17a`. 
 
 7.1 Three keepers hold full copies: the clearinghouse, the auditor and the citizens' council. Each uses its own staff, machines and keys.
 
-7.2 At 04:00 each keeper checks every hash, then signs `{date, last_seq, last_hash, totals}`. This is the **seal**. It is published at 06:00.
+7.2 At 04:00 each keeper checks every hash and the day's totals, then signs `{date, last_hash}`. This is the **seal**, or daily fingerprint. It is published at 06:00 every day. It shows that nothing was changed and says nothing about anyone. The day's totals and the number of entries are not published. Totals come out once a week, and never for fewer than 10 people (council-11).
 
 7.3 Each person gets a signed receipt for each request. If the entry is missing later, the receipt proves it.
 
 7.4 To rewrite last month unseen, someone would have to change three copies and every published seal that other people have saved.
 
-7.5 The public sees totals and seals, not lines. In a small town, a number with shops and times can point to a person. Section 5.13 of the plan wants every ledger open. This is the safer repair.
+7.5 The public sees weekly totals and daily seals, not lines. In a small town, a number with shops and times can point to a person. Section 5.13 of the plan wants every ledger open. This is the safer repair.
 
 ## 8. Why not a blockchain?
 

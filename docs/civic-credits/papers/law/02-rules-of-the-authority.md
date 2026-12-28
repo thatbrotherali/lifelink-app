@@ -47,7 +47,7 @@ In a pilot there is no Act and no Authority. A pilot board can use the same rule
 
 **B5. Never by the board:** going below the cover floors, going above Parliament's yearly limit, making credits compulsory, creating credits without confirmed work, refusing help, scoring people, or giving extra votes. Only Parliament could change these.
 
-**B6. Urgent stop.** The chief of the clearinghouse may pause new credits for up to 48 hours and must tell the board within one hour. The board may extend this to 7 days with five votes. Wages for confirmed work are still paid.
+**B6. Urgent stop.** Any one key holder may stop new credits at once and must tell the board within one hour. Starting again needs two (council-12). Spending and swapping go on. The stop lasts 48 hours at most. The board may extend this to 7 days with five votes. Wages for confirmed work are still paid.
 
 **Worked example.** Eight governors attend. Four vote yes, three no, one does not vote. Four is more than three, but the rule needs five. The answer is **no**. If a fifth says yes, an ordinary decision passes. A big decision still does not.
 

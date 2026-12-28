@@ -68,7 +68,7 @@ A7.2 A table-top talk like part B every three months. It costs a morning.
 
 > **This is a discussion by simulated members. No app, server, person or account was touched. "Stopped" means only that the written rule, if it is built and followed, should stop it.**
 
-**Present:** Marnie (leads the attack), Osric, Corinne, Barry (attack side). Tevita, Ilse, Nadira, Wen (defence side). **Setting:** the invented town of Riverbend, full size, 250 workers.
+**Present:** Marnie (leads the attack), Osric, Corinne, Barry (attack side). Tevita, Ilse, Nadira, Wen (defence side). **Setting:** the invented town of Wattlemere, full size, 250 workers.
 **How it worked:** the attack side says what it wants and who it pretends to be. The defence may use only what is written in S1 to S6. No making up rules on the spot.
 
 ## B1. "The app is down and people are hungry"
@@ -84,7 +84,7 @@ A7.2 A table-top talk like part B every three months. It costs a morning.
 **Osric:** I have a month to prepare false records that match.
 **Ilse:** Then your confirmers lie too, and the ceiling is 20,000. The random checks see 5% of your shifts.
 **Osric:** So you find out next week. The credits have been swapped by then.
-**Ilse:** Over twelve hours in a day gets a look before pay. Twelve hours at 46.90 is 562.80. For one night's shifts you need at least 36 people.
+**Ilse:** Over twelve hours in any 24 gets a look before pay. Twelve hours at 46.90 is 562.80. For one night's shifts you need at least 36 people.
 **Osric:** You said "36 people" as if it were impossible. I have worked on cases with sixty.
 **Result: partly stopped.** Loss is limited to one ceiling a night. A patient group could do smaller sums for weeks. **Change:** key holders now declare close ties, and may not hold keys at the same time as a friend or relative.
 

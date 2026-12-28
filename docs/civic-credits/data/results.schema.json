@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://example.invalid/civic-credits/results.schema.json",
  "title": "Monthly results of a Civic Credits pilot",
- "description": "Totals only. Built from the core variables of appendix F of the plan. Any count of people from 1 to 9 is written as 'hidden'. null means not measured. Extra fields are refused, so names, wallet numbers, places visited and scores of people cannot be added. A schema cannot check sums: see rules R1 to R6 in paper B6.",
+ "description": "Totals only. Built from the core variables of appendix F of the plan. Any count that stands on fewer than 10 people is written as 'hidden', even when it is none. null means not measured. Extra fields are refused, so names, wallet numbers, places visited and scores of people cannot be added. A schema cannot check sums: see rules R1 to R6 in paper B6.",
  "type": "object",
  "additionalProperties": false,
  "$comment": "Left out on purpose from appendix F: preventive_attendance (health compliance), lifelink_proficiency_score (test score of a person, replaced by could_use_without_help), Equity Distribution Ratio on earnings of persons (replaced by rate_gap_same_job), Capability Growth Rate and Sustainability Balance Index (built from the left-out scores), heat map of compliance and regional rankings.",
@@ -177,9 +177,6 @@
      "description": "People with at least one confirmed shift this month",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -225,9 +222,6 @@
     "shifts_not_confirmed": {
      "description": "Shifts turned down or still in dispute",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -284,9 +278,6 @@
      "description": "People asked",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -301,9 +292,6 @@
     "said_no": {
      "description": "People who said no. A no is a good answer",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -320,9 +308,6 @@
      "description": "People who stopped",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -337,9 +322,6 @@
     "swapped_some_pay_for_credits": {
      "description": "Earners who swapped at least part of their pay for credits",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -356,9 +338,6 @@
      "description": "Said in a private survey that they felt pushed",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -373,9 +352,6 @@
     "people_asked_felt_pushed": {
      "description": "How many answered that question",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -404,9 +380,6 @@
      "description": "People who got any help",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -421,9 +394,6 @@
     "people_helped_with_no_wallet": {
      "description": "Of those, people with no wallet",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -462,9 +432,6 @@
      "description": "People who started",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -479,9 +446,6 @@
     "finished": {
      "description": "People who finished",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -511,9 +475,6 @@
      "description": "People using a paper card",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -528,9 +489,6 @@
     "asked_could_use_without_help": {
      "description": "People asked",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -547,9 +505,6 @@
      "description": "Said they could do what they came to do",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -564,9 +519,6 @@
     "interpreter_used": {
      "description": "Times",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -617,9 +569,6 @@
      "description": "Appeals where the person was right",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -661,9 +610,6 @@
      "description": "How many answered",
      "oneOf": [
       {
-       "const": 0
-      },
-      {
        "type": "integer",
        "minimum": 10
       },
@@ -683,9 +629,6 @@
     "shops_that_stopped": {
      "description": "Shops",
      "oneOf": [
-      {
-       "const": 0
-      },
       {
        "type": "integer",
        "minimum": 10
@@ -745,7 +688,7 @@
   {
    "form_version": "0.1",
    "practice": true,
-   "place": "Riverbend",
+   "place": "Wattlemere",
    "month": 5,
    "prepared_by_role": "Bookkeeper",
    "checked_by_role": "Outside auditor",

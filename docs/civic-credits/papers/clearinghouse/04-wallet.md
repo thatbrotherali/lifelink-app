@@ -51,7 +51,7 @@ plan: 5.14 (Lifelink Wallet Specifications, User Layer); National Integration 2.
 
 3.1 Type an amount or press "All of it". The wallet shows the credits, the fee (0) and the cash, and the last day it should arrive.
 
-3.2 The bank account is set up in advance, in person or through a proper bank check. Changing it sends a notice and takes 24 hours, so that a thief cannot empty a wallet in a minute.
+3.2 The bank account is set up in advance, in person or through a proper bank check. Changing it sends a notice and takes 2 days, with a call to the number on file, so that a thief cannot empty a wallet in a minute.
 
 3.3 A swap needs no reason. The wallet does not ask "Are you sure you want to leave?"
 
@@ -59,12 +59,12 @@ plan: 5.14 (Lifelink Wallet Specifications, User Layer); National Integration 2.
 
 | Limit | Amount | Why |
 |---|---|---|
-| Kept in one wallet | 1,000 (council-1) | Keeps any one loss small |
+| Kept by one holder, with offline money and vouchers counted in | 1,000 (council-1) | Keeps any one loss small, and stays inside the limit the law group found |
 | One payment without the code again | 50 | Speed at the till |
 | Offline, one payment | 20 | See P7 |
 | Offline, whole wallet | 50 for 24 hours | See P7 |
 
-4.1 **A limit never blocks earned pay.** At the plan's example of 400 credits a day for a nurse, a limit of 1,000 is passed on the third day (400, 800, 1,200). Nothing is refused. The part above, here 200, goes to the person's bank account as cash the same night, and the wallet says so.
+4.1 **A limit never blocks earned pay.** At the plan's example of 400 credits a day for a nurse, a limit of 1,000 is passed on the third day (400, 800, 1,200). Nothing is refused. The part above, here 200, goes to the person's bank account as cash in the same step, and the wallet says so.
 
 4.2 The person may set lower limits for themselves, and may undo them.
 

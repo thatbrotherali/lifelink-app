@@ -30,7 +30,7 @@ def dc(n,q,o,d,y,v,ds,s,st): return dict(id=f'rates-{n}',question=q,options=o,de
 dec=[
 dc(1,'C9. What is an hour of work worth?',['The full billed price','Market pay','The weighted benchmark in 5.9','The median hour of the country'],'The higher of the legal floor and market pay, plus the profit share. The full billed price is shown beside it, split into parts.','The billed price also pays for leave, super, insurance, travel and office costs. If all of it were paid as wages, those costs would still be there, and the true price would pass the market price.',(6,1,0),[('teuila','People will hear that 40 became 20 again. We should show the full split to every worker, each time.')],[NDIS,'Ending Poverty by 2050, Part V','Chapter 5, 5.9'],'expert'),
 dc(2,'What happens to the profit in a billed price?',['Stays with the host','Goes to the worker','Goes to the reserve'],'It goes to the worker: 3.9% on top of pay, from 1.56 / 40.01 in the one official cost model we opened.','This keeps the promise in Part V to remove the profit skim, at the size the evidence shows. It would change when a job has its own cost model.',(5,2,0),[('costa','One care sector is being used for electricians and artists. That is a guess with a decimal point.'),('dougal','My margin also covers bad debts and quiet weeks.')],[NDIS],'expert'),
-dc(3,'C10. Same pay everywhere, or adjusted by region?',['One rate','A regional factor in the rate','One rate and a separate place top-up'],'One rate for the country. A dear or remote place can add a separate top-up. The top-up is never below zero. Riverbend: zero.','5.13 promises the same value across regions. 5.7 worries about living costs. A separate line serves both and stops poor towns getting lower pay for the same work.',(6,0,1),[],['Chapter 5, 5.9 (formula 5.7) and 5.13'],'expert'),
+dc(3,'C10. Same pay everywhere, or adjusted by region?',['One rate','A regional factor in the rate','One rate and a separate place top-up'],'One rate for the country. A dear or remote place can add a separate top-up. The top-up is never below zero. Wattlemere: zero.','5.13 promises the same value across regions. 5.7 worries about living costs. A separate line serves both and stops poor towns getting lower pay for the same work.',(6,0,1),[],['Chapter 5, 5.9 (formula 5.7) and 5.13'],'expert'),
 dc(4,'C11. What earns credits?',['Any good act','Only listed work','Listed work and paid training for it'],'Listed work, and training that a listed job requires. Not hygiene, treatment, health results, votes, attendance at meetings, or reporting fraud.','9.1 pays for hygiene and "health compliance" on day 1. That turns care into a test. Paying for reports of fraud gives a reason to accuse.',(7,0,0),[],['Chapter 9, 9.1','Ending Poverty by 2050, Part XI'],'settled'),
 dc(5,'Does care for your own family earn credits?',['Yes, by the hour','No','Not in 0.1; pay for respite and ask the owner'],'Not in 0.1. Respite carers earn, so the family carer gets a rest. The question goes to the owner.','Two people cannot confirm private care without watching a home. The work is real, so this is a gap and not a judgement.',(4,2,1),[('odette','The largest unpaid job in the country is left out because it is hard to count.'),('teuila','A flat allowance after an assessed need would need no watching. We should have voted for that.')],['Civic Credits system proposal (names caregiving)','Chapter 5, 5.13'],'owner'),
 dc(6,'What if we could not open the award rate for a job?',['Leave the job out','Guess the award','Use the minimum wage, mark it, and lock the job'],'Use the national minimum wage as a general floor, mark it, and allow practice only. No real work until the exact award is checked.','A guess could underpay someone. 47 of 55 jobs are in this state.',(7,0,0),[],[FWC],'law'),
@@ -191,7 +191,7 @@ A clinic cleaner works as a casual. The rate is 33.25.
 ## Two warnings about size
 11. Appendix C expects about 100 credits a person each month. At 33.25 that is only about 3 hours a month. So the figure in Appendix C describes a very small trial, not a living income. It should be corrected, but the argument stands.
 12. An example for the budget: 250 workers x 4 hours a week x 50 weeks = 50,000 hours. At a casual rate of 41.60 that is 2,080,000 credits. The pilot group sets the hours and the cap. This sum shows why the cap must come first.
-13. The pilot group plans with 40 credits an hour. Every casual rate in this schedule is higher: 41.60 for entry work, and 46.90 for the middle job. Their 52,200 hours would cost 2,448,180 credits at 46.90, not 2,088,000. They need fewer hours, more money, or mostly entry jobs.
+13. The pilot group first planned with 40 credits an hour. That was under every casual rate in this schedule. The council of groups changed it to 46.90, the middle casual rate (council-2). So 52,200 hours cost 2,448,180 credits. Evening and weekend extras are not in that sum. If they are worked, fewer hours fit inside it.
 
 ## Where the group disagreed
 - Nirmala, Teuila and Odette voted to raise the nursing assistant from 34.45 to match the disability support worker at 41.60. They lost, 4 to 3. A review comes first.
@@ -276,7 +276,7 @@ With only the two dollar parts, for disability support: (0.40 x 79.60 + 0.25 x 4
 
 ## Regions
 17. Section 5.13 promises the same value in every region. Formula 5.7 adjusts by region. We keep one rate, and leave the adjustment out.
-18. If living in a place costs much more, the board may add a **place top-up**. It is a separate line, the same for every job there, and never below zero. In Riverbend it is zero.
+18. If living in a place costs much more, the board may add a **place top-up**. It is a separate line, the same for every job there, and never below zero. In Wattlemere it is zero.
 19. "Uniform across roles" in 5.13 cannot mean the same rate for each role, since 5.9 gives different values. We read it as: the same *method* for each role.
 20. Each country needs its own schedule. The yardstick of 23 US dollars an hour in 8.1.1 compares countries. It sets no wage.
 21. LifeLink's local works credits stay separate. There, one hour is the same for everyone and has no money value.
@@ -320,7 +320,7 @@ w('papers/rates/R4-adding-or-changing-a-job.md',fm('R4','Adding a job or changin
 11. **Benefit.** Who is better off, and how would they know? A business that gains must pay for the work in the normal way.
 12. **Proof.** Can two people confirm the work without watching anyone's private life?
 13. **Safety.** Are tickets, training, insurance and a supervisor in place?
-14. **Paid jobs.** Did anyone do this for pay in the last 12 months? If so, the answer is no, unless the paid hours stay and this adds to them.
+14. **Paid jobs.** Did anyone do this for pay in the last two years? If so, the answer is no, unless the paid hours stay and this adds to them.
 
 All four must be met. A high score on one does not make up for another.
 
@@ -461,7 +461,7 @@ Someone arrives at a centre on Monday. They shower, eat, see a nurse and sleep. 
 w('papers/rates/R6-moving-a-public-job-to-credits.md',fm('R6','Moving a public job to credits, step by step (Civic Payroll Board)','Sets gates and stop rules for paying public work in credits. In the pilot, no present wage moves.','Public employers, workers and their unions, the Civic Payroll Board','Chapter 5, 5.10 to 5.13; Chapter 9, 9.1; Chapter 6, municipal employee pathway')+'''
 ## In short
 - In the pilot, every present worker keeps their full wage in money.
-- Credits pay only for extra hours that people choose.
+- Only extra hours that people choose are linked to credits. In a real pilot those hours are paid in money too. Then the person may swap some for credits (paper L4, route B).
 - Any later step needs a change in law, a vote of the workers, and full cover for the credits.
 - Anyone can go back to money, without giving a reason.
 - The plan has not yet shown who carries the cost in money. This must be answered first.
@@ -477,7 +477,7 @@ The plan gives two timetables:
 
 They cannot both be followed. Chapter 9.1 also starts by itself, with a wallet linked to payroll. Chapter 6 says something different again: credits are *added* to the wage. We follow chapter 6 for the pilot, because nobody can lose by it.
 
-Swapping part of a wage for credits may not be lawful today. The law group leads on that question.
+Paying part of a wage in credits is not lawful today, on the law group's reading (paper L4). So the worked example below shows the plan's full design, for practice.
 
 ## Who sits on the Civic Payroll Board
 1. Section 5.13 names Treasury, the centres' authority and unions. We suggest equal numbers from employers and from workers, with one independent chair. No step passes without a majority on the workers' side.
@@ -491,7 +491,7 @@ Swapping part of a wage for credits may not be lawful today. The law group leads
 **Step 1. Extra hours only (the pilot).**
 5. Present wages stay in money, in full and on time.
 6. Extra work is offered to present part-time staff first, in money, if there is a budget. Only work with no budget goes on the credit list.
-7. Credits are chosen in writing, for each block of shifts. Saying no has no effect on anyone's job.
+7. The extra hours are paid in money first. Swapping some of that pay for credits is a separate choice, made after it lands. The employer is not told. Saying no has no effect on anyone's job.
 8. The employer signs the paid job check in rule 14.
 
 **Step 2. A small share, by choice. Not in the pilot.**
@@ -513,10 +513,10 @@ Swapping part of a wage for credits may not be lawful today. The law group leads
 
 ## The paid job check
 14. The employer answers these before a job opens, and every three months:
-   - Paid hours in this kind of work, 12 months ago and now.
+   - Paid hours in this kind of work, two years ago, 12 months ago and now.
    - Posts left empty, and why.
    - Contracts ended or made smaller.
-   - Did anyone do these same tasks for pay in the last 12 months?
+   - Did anyone do these same tasks for pay in the last two years?
    - Do the workers' representatives agree with the answers?
 15. If paid hours fell and credit hours rose in the same kind of work, credit bookings stop. The employer then has to show another cause.
 

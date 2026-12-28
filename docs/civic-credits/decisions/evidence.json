@@ -106,7 +106,7 @@
    "Treasury and pilot groups to choose"
   ],
   "decided": "Show both. Advise a slope with an early warning, and send the choice to the treasury group.",
-  "why": "In the test where half the income fails, the switch closed all booking in 25 of 60 months. The slope closed none, paid for more work in all, and cash was late in 1 month.",
+  "why": "In the test where half the income fails, the switch closed all booking in 25 of 60 months. The slope closed none, paid for more work in all, and cash was late in 1 month (1 to 5 over 50 runs).",
   "votes": {
    "for": 5,
    "against": 2,

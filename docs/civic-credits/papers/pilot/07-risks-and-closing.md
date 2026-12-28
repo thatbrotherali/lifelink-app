@@ -10,7 +10,7 @@ plan: appendix C, Risk Management; appendix I, I.8; chapter 9.4, Contingency
 ---
 
 ## In short
-- Closing is planned before opening. The money for it is kept apart from day one: $60,000 in the Riverbend budget.
+- Closing is planned before opening. The money for it is kept apart from day one: $60,000 in the Wattlemere budget.
 - Work already done is always paid, even if it is not yet confirmed. So is work already booked for the next four weeks.
 - People can swap credits for dollars from the first day to the last. By day 45 everyone who can be reached is paid out without asking. Anyone we could not find can claim for at least 6 months.
 - The same steps are used for an early stop and for the planned end.
@@ -33,7 +33,7 @@ plan: appendix C, Risk Management; appendix I, I.8; chapter 9.4, Contingency
 | K12 | The person running it is hurt, leaves or goes broke | Missed calls | Spare for every role. The trust account is held by someone else | Trustee |
 
 ## 2. When to stop
-2.1 **Stop at once, no vote needed.** The trustee, the auditor or the lawyer can each order this alone: money short; a gap in the books that reaches the "stop" step on the Audit group's ladder; a regulator says stop; help was refused over credits; a serious leak.
+2.1 **Stop at once, no vote needed.** The trustee, the auditor or the lawyer can each order this alone: money short; a gap in the books that reaches rung 3 on the Audit group's ladder (paper A1); a regulator says stop; help was refused over credits; a serious leak.
 
 2.2 **Stop by vote.** The board or the residents' meeting may vote to end it at any time.
 

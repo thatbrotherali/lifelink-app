@@ -1,6 +1,6 @@
 ---
 id: B1
-title: Riverbend: a twelve-month pilot design
+title: Wattlemere: a twelve-month pilot design
 group: pilot
 version: 0.1
 status: Draft by a simulated working group
@@ -11,7 +11,7 @@ plan: appendix C; appendix I, I.1; chapter 9.1; chapter 9.2; chapter 9.4; Ending
 
 ## In short
 - **What this can prove: only that the machinery works.** That means booking, confirming, paying, swapping, checking and putting right. It cannot prove the plan's main claim, that confirmed work can be paid for without somebody else's dollars first. That needs a public body with the power to take credits for its own bills, and a law.
-- One town of 30,000 people, up to 250 earners, up to 40 shops, twelve months. Riverbend is invented.
+- One town of 30,000 people, up to 250 earners, up to 40 shops, twelve months. Wattlemere is invented.
 - It grows in three steps: 20, then 100, then 250 earners. Each has gates (paper B2). Earning stops after month 10.
 - Pay is in dollars, into the bank. After that, a person may swap some of it for credits. Every credit has its dollar in a trust account.
 - Nobody has to earn, pay in or accept credits. Help never depends on them.
@@ -26,7 +26,7 @@ plan: appendix C; appendix I, I.1; chapter 9.1; chapter 9.2; chapter 9.4; Ending
 | Step | Who | How long | What it is for |
 |---|---|---|---|
 | 0 | 20 people, practice credits worth nothing | 3 months | Find the mistakes |
-| 1 | Riverbend: 20, then 100, then 250 earners | 12 months | Do the parts work with real money and real choice? |
+| 1 | Wattlemere: 20, then 100, then 250 earners | 12 months | Do the parts work with real money and real choice? |
 | 2 | Appendix I: 25,000 to 50,000 residents, more earners | 18 months | Does it hold through a full year of seasons and budgets? |
 | 3 | Appendix C: 50,000 to 75,000 residents, with a centre | 24 months | Does the whole plan, with its centres, help? |
 
@@ -40,7 +40,7 @@ plan: appendix C; appendix I, I.1; chapter 9.1; chapter 9.2; chapter 9.4; Ending
 ## 3. Rules of the pilot
 3.1 **Work.** Only new work that no paid worker does now. Each job has a rate at or above its legal floor. The average used for planning is 46.90 dollars an hour, before tax: the middle casual rate in the Rates group's list of 55 jobs. Each person is paid the rate for their own job.
 
-3.2 **Pay.** The full wage goes to the worker's bank account in dollars, with tax and superannuation handled as usual. This is route B in the Law group's paper L4, because wages cannot lawfully be paid in credits today. Only after the pay has landed may the person swap some of it for credits. No choice made means dollars. The employer is not told.
+3.2 **Pay.** The full wage goes to the worker's bank account in dollars, with tax and superannuation handled as usual. This is route B in the Law group's paper L4, because on their reading wages cannot lawfully be paid in credits today. Only after the pay has landed may the person swap some of it for credits. No choice made means dollars. The employer is not told.
 
 3.3 **Where the dollars go.** There are two accounts. The **pay account** holds the funder's money for wages. The **trust account** holds the dollars people handed over for credits. When a person swaps 100 dollars, 100 dollars go into the trust account and 100 credits appear. An independent trustee looks after both.
 
@@ -48,7 +48,7 @@ plan: appendix C; appendix I, I.1; chapter 9.1; chapter 9.2; chapter 9.4; Ending
 
 3.5 **Spending.** One credit buys what one dollar buys. Anyone may swap credits back for dollars, free, by the next business day. A lawyer must confirm that everyday swapping back is allowed. This goes further than the plan's guides, which mention only businesses.
 
-3.6 **Limits.** Most hours: an average of 30 a month for each person. Most pay, and so the most credits there could ever be: 2,448,180. Most in one wallet at any moment, shops included: 1,000. The council of groups set this to stay inside a small-scheme limit found by the Law group. Pay is never refused because of it: anything above goes on as cash. A shop's takings above it are swapped at the end of the day.
+3.6 **Limits.** Most hours: an average of 30 a month for each person. Most pay, and so the most credits there could ever be: 2,448,180. This is a ceiling in dollars. Evening and weekend extras and dearer jobs come out of it, so if they are worked, fewer hours are booked. Most in one wallet at any moment, shops included: 1,000. The council of groups set this to stay inside a small-scheme limit found by the Law group. Pay is never refused because of it: anything above goes on as cash in the same step. When a shop's takings pass it, the part above is swapped at once.
 
 3.7 **What must be there each night.** In the trust account: one dollar for every credit held. In the pay account: wages for all work done and not yet paid, and for all work booked in the next four weeks.
 

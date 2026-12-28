@@ -252,7 +252,7 @@
    "Refuse the pay",
    "Let pay through"
   ],
-  "decided": "A wallet cap never blocks earned pay. The part above 1,000 goes on as cash the same night. A shop's takings above 1,000 are swapped at the end of the day.",
+  "decided": "A wallet cap never blocks earned pay. The part above 1,000 goes on as cash in the same step. When a shop's takings pass 1,000, the part above is swapped at once (changed after council-1).",
   "why": "At the plan's 400 a day for a nurse, the cap of 1,000 (council-1) is passed on the third day.",
   "votes": {
    "for": 8,

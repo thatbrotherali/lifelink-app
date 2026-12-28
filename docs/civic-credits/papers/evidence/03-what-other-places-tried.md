@@ -83,7 +83,7 @@ The ordinary economy also recovered and people needed the clubs less. That part 
 5.5 **Lesson for the plan.** A right to work is a bill without a top. Before opening, say who pays when more people come.
 
 ## 6. Words the plan can use now
-> Each part of this plan has been tried somewhere. Cash-backed local money has run for twenty years in Bavaria and Massachusetts. Marica in Brazil pays for one with oil income. Firms in Switzerland have used a second money since 1934, and use it more when times are hard. Steady payments cut deep poverty in Brazil and Alaska. Nobody has joined these parts, or paid for public work this way at scale. That is why we ask for a test.
+> Each part of this plan has been tried somewhere. Cash-backed local money has run for twenty years in Bavaria and Massachusetts. Marica in Brazil pays for one with oil income. Firms in Switzerland have used a second money since 1934, and use it more when times are hard. Studies link steady payments to lower poverty in Brazil and Alaska. Nobody has joined these parts, or paid for public work this way at scale. That is why we ask for a test.
 
 ## Where the group disagreed
 - Kavita wanted Worgl in the main text. Anselm said there was no comparison town and too many versions of the story. It stays, marked "story, not a test".

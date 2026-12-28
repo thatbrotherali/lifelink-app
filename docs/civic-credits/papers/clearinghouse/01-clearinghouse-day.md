@@ -15,7 +15,7 @@ plan: Funding and Operations Part II; National Integration 2 and 6; Civic Credit
 - At 22:00, two people from two different organisations must approve the night's credits. One alone can make nothing.
 - In the pilot, each credit needs one dollar of cash behind it **before** it is created. Somebody has to put that dollar in.
 - A swap for cash is paid by the end of the next business day. There is no fee.
-- A failed night means pay in ordinary money by noon, not a wait.
+- A failed night means pay in ordinary money by noon on the next working day.
 
 ## 1. The promise on pay
 
@@ -31,20 +31,20 @@ Times are Queensland time. The full list, with every check, is in `data/day.json
 
 | Time | Step | Who |
 |---|---|---|
-| 06:00 | Pay can be spent. Yesterday's totals and seal are published | Morning clerk |
+| 06:00 | Pay can be spent. Yesterday's fingerprint is published. On Mondays, last week's totals too | Morning clerk |
 | 06:00 to 20:00 | Work recorded, then confirmed by two people | Employer, confirmers |
-| All day | Spending, refunds, bills, swap requests | Everyone |
+| All day | Spending, refunds, bills, swap requests. When a shop's takings pass 1,000, the part above is swapped at once | Everyone |
 | 14:00 business days | Cut-off for same-day cash | Cash clerk |
 | 15:30 business days | Cash paid out through the bank | Cash clerk and a second person |
 | 20:00 | Cut-off for confirmed work | System, duty clerk |
 | 20:15 | Automatic checks | System |
 | 21:00 | A person looks at each held record | Duty clerk |
 | 22:00 | Go or stop | Two of three key holders: clearinghouse, integrity office, citizens' council |
-| 23:59 | Civic day closes. A shop's takings above 1,000 are swapped | System |
+| 23:59 | Civic day closes | System |
 | 00:15 | Credits taken for bills are retired | System |
 | 00:30 | Credits are created. Pay above a wallet's 1,000 goes on as cash | System |
-| 03:00 | Place and times of shifts older than 90 days are deleted | System |
 | 02:00 | Sums are matched | System, bookkeeper on call |
+| 03:00 | Place and times of shifts older than 90 days are deleted | System |
 | 04:00 | Three keepers sign the day's seal | Clearinghouse, auditor, citizens' council |
 | 05:00 | Spare hour | Duty clerk |
 
@@ -54,7 +54,7 @@ Times are Queensland time. The full list, with every check, is in `data/day.json
 
 3.2 Retire first, create second. This keeps the total right at every moment.
 
-3.3 Two of the three key holders must approve, each with their own key on their own device. They come from different organisations: the clearinghouse, the integrity office, the citizens' council. The auditor holds no key, but its own program adds up the night's total. If the two totals differ by even 0.01 credit, nobody can approve. If two holders cannot be reached, nothing is created and back-up pay covers confirmed work. Any one holder may stop creation; it takes two to start again. Every `created` entry carries both approvals (security paper S3).
+3.3 Two of the three key holders must approve, each with their own key on their own device. They come from different organisations: the clearinghouse, the integrity office, the citizens' council. The auditor holds no key, but its own program adds up the night's total. If the two totals differ by even 0.01 credit, nobody can approve. If two holders cannot be reached, nothing is created and back-up pay covers confirmed work. Any one holder may stop creation; it takes two to start again. Spending and swapping go on (council-12). Every `created` entry carries both approvals (security paper S3).
 
 The go-or-stop check also asks: after tonight's run, will reserve cash be at least the credits outstanding? If not, no credits are created. The treasury group also counts work already booked for the next four weeks; that is checked when a shift is booked. The law group wants the reserve's trustee to send a notice of the balance each day. No notice, no new credits.
 
@@ -74,9 +74,9 @@ The go-or-stop check also asks: after tonight's run, will reserve cash be at lea
 
 4.2 When a request is accepted, three things happen in one entry: the credits are retired, the reserve goes down, and the cash is marked as owed to that person. The credits cannot then be spent as well.
 
-4.3 Cash is paid by the end of the next business day. If asked for by 14:00 on a business day, the aim is the same day. A shop swap over 2,000 in a day, or twice the shop's usual, or over 1,000 by a person, gets a look before the 15:30 cash run. If it is still unclear, 2,000 is paid on time. The person gets a written reason and a date for the rest, at most 2 business days later. The rest stays owed and is shown in public totals as held with a reason (security paper S4).
+4.3 Cash is paid by the end of the next business day. If asked for by 14:00 on a business day, the aim is the same day. A shop swap over 2,000 in a day, or twice the shop's usual, gets a look before the 15:30 cash run. If it is still unclear, 2,000 is paid on time. The person gets a written reason and a date for the rest, at most 2 business days later. The rest stays owed and is shown in the weekly public totals as held with a reason (security paper S4).
 
-4.4 No holder keeps more than 1,000 credits (council-1). Pay above it is swapped in the creation run and sent to the bank the same night. The reserve's cash officer and a second person release it. They are not the 22:00 key holders: whoever makes credits must not also move the cash. It is never refused. A shop's takings above 1,000 are swapped at the end of the day and paid in the next cash run. If the bank cannot pay at night, the cash stays owed and goes out the next business day.
+4.4 No holder keeps more than 1,000 credits (council-1). Pay above it is swapped in the creation run and sent to the bank in the same step. The reserve's cash officer and a second person release it. They are not the 22:00 key holders: whoever makes credits must not also move the cash. It is never refused. A refund that would take a person above 1,000 goes the same way. When a shop's takings pass 1,000, the part above is swapped at once, in the same step as the sale, and paid in the next cash run. If the bank cannot pay at night, the cash stays owed and goes out the next business day.
 
 4.5 If the bank sends the money back, it stays owed to the person until it is paid.
 
@@ -122,7 +122,7 @@ Now suppose cash had started at 20,000. After swaps there is 17,850. Cover after
 
 8.1 By 06:30, a notice says what is late, how many people it affects, and when the next notice comes.
 
-8.2 If pay is not in wallets by 12:00, the pilot pays the same amount in ordinary money from a back-up in its own budget. The unpaid work records are then closed so that they cannot also create credits.
+8.2 If pay is not in wallets by 12:00, the work is paid in ordinary money by noon on the next working day at the latest. The trustee pays it from the money set aside when the shifts were booked, when two keys say so (council-10). Those work records are then closed so that they cannot also create credits.
 
 8.3 Food, beds, care and SOS do not depend on this system and carry on.
 

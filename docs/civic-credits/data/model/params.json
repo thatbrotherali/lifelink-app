@@ -1,5 +1,5 @@
 {
-  "about": "Practice model of one invented town, Riverbend. 'from' says where each value comes from. 'group' means the evidence group chose it and a real pilot would have to measure it. Change a value, run run.py, read results.json.",
+  "about": "Practice model of one invented town, Wattlemere. 'from' says where each value comes from. 'group' means the evidence group chose it and a real pilot would have to measure it. Change a value, run run.py, read results.json.",
   "seed": 20261229,
   "runs_for_ranges": 50,
   "town": {
@@ -21,15 +21,15 @@
   },
   "rules": {
     "unit": {"value": "1 credit = 1 AUD", "from": "brief S1"},
-    "full_cover_min": {"value": 1.0, "from": "treasury group, rule G1"},
+    "full_cover_min": {"value": 1.0, "from": "treasury group, rule SR1"},
     "sample_rate": {"value": 0.05, "from": "brief S8, plan 5.9"},
     "sample_least_a_month": {"value": 200, "from": "audit group, decision 3"},
     "false_work_pause": {"value": 0.05, "from": "audit group, decision 4: pause new shifts when the low end of the range is 5% or more"},
     "past_review_finds": {"value": 0.8, "from": "group: when one false shift is found, all past shifts of that account are looked at and this share of the false ones is found"},
     "check_spots_false": {"value": 0.7, "from": "group: guess. A random check looks at a false shift and sees that it is false 7 times in 10"},
-    "wallet_cap": {"value": 1000, "from": "council of groups, decision 1: pay above it goes on as cash the same night"},
-    "price_gap_3_months": {"value": 0.02, "from": "treasury group, rule G8: hold booking at last month's level"},
-    "cash_test_months": {"value": 3, "from": "treasury group, rule G4: cash for the biggest 90 days of swaps in the last year"}
+    "wallet_cap": {"value": 1000, "from": "council of groups, decision 1: pay above it goes on as cash at once"},
+    "price_gap_3_months": {"value": 0.02, "from": "treasury group, rule SR8: hold booking at last month's level"},
+    "cash_test_months": {"value": 3, "from": "treasury group, rule SR4: cash for the biggest 90 days of swaps in the last year"}
   },
   "bases": {
     "pilot": {
@@ -41,7 +41,7 @@
       "cash_paid_in_per_credit": 1.0,
       "sponsor_ceiling": 2448180,
       "start_reserve": 0, "resource_income_month": 0, "income_share_for_swaps": 0.6,
-      "why": "The plan's full design at the size of the pilot group's Riverbend, with all pay in credits: 20, then 100, then 250 people, ten months of earning, two months to finish. A sponsor puts a dollar in the reserve for every credit. Public bodies take up to 100,000 credits a year for bills and go without those dollars."
+      "why": "The plan's full design at the size of the pilot group's Wattlemere, with all pay in credits: 20, then 100, then 250 people, ten months of earning, two months to finish. A sponsor puts a dollar in the reserve for every credit. Public bodies take up to 100,000 credits a year for bills and go without those dollars."
     },
     "later": {
       "months": 60,

@@ -8,6 +8,7 @@ must offer them your changed source under the same licence. There is no warranty
 
 ## Not covered by it
 - **The owner's music, artwork and recordings.** They are not in this source, and stay his. Listening in the app is free.
+- **The Plan to End Poverty.** The documents copied in `docs/civic-credits/sources` are by Shareef Ali Rashada and stay his.
 - **Learning material, films, news lines and lists from others.** Each keeps the licence shown with it in the app and in
   its data file.
 - **LifeLink's own lessons** whose file says that the licence is still to be decided.

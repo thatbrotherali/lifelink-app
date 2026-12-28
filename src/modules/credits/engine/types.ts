@@ -11,7 +11,7 @@ export type Account = `person:${string}` | `shop:${string}` | `public:${string}`
 export interface Line { account: Account; unit: Unit; amount: Cents }
 
 export const EVENT_TYPES = [
-  'booked', 'booking_ended', 'work_recorded', 'confirmed', 'held', 'checked', 'created', 'spent', 'refunded', 'swapped', 'bill_paid', 'corrected',
+  'booked', 'booking_ended', 'work_recorded', 'confirmed', 'held', 'checked', 'created', 'spent', 'refunded', 'swapped', 'bill_paid', 'corrected', 'paid_in_cash',
   'resource_income', 'reserve_in', 'reserve_out', 'dispute_opened', 'dispute_closed', 'stopped', 'restarted',
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
@@ -34,7 +34,7 @@ export interface Entry {
   facts?: Record<string, string | number | boolean>;
 }
 
-export type ShiftStatus = 'booked' | 'ended' | 'recorded' | 'confirmed' | 'held' | 'paid' | 'refused' | 'disputed' | 'corrected';
+export type ShiftStatus = 'booked' | 'ended' | 'recorded' | 'confirmed' | 'held' | 'paid' | 'paid_cash' | 'refused' | 'disputed' | 'corrected';
 export interface Shift {
   id: string;
   worker: string;
@@ -44,14 +44,19 @@ export interface Shift {
   breakMinutes: number;
   rate: Cents;
   recordedAt: number;
+  /** Who booked it. That person cannot confirm it. */
+  bookedBy: string;
   confirmedBy: string[];
-  confirmedAt?: number;
+  /** When each of them said yes, in the same order. */
+  confirmedAt: number[];
   status: ShiftStatus;
   /** Why a person must look before it is paid. The hours are never cut by the system. */
   look?: Look;
   checked: boolean;
+  /** What was taken back by a correction. Given again if the person who appealed was right. */
+  owed?: Cents;
 }
-export type Look = 'no_job_card' | 'more_than_booked' | 'long_day' | 'long_week' | 'late';
+export type Look = 'no_job_card' | 'more_than_booked' | 'other_day' | 'long_day' | 'long_week' | 'late';
 
 export interface Config {
   /** Share of credits held and work booked that must be there in cash. 1 = all of it. */
@@ -63,8 +68,11 @@ export interface Config {
   townCap: Cents;
   /** Above this in one day a person looks before the rest is swapped. */
   swapLook: Cents;
+  /** In any 24 hours, so that two long shifts cannot meet at midnight. */
   maxHoursDay: number;
   maxHoursWeek: number;
+  /** A job card may be made this long after the start, in an emergency. A person then looks. */
+  lateCardHours: number;
   /** After this many days a person looks. A late entry is not refused. */
   lateDays: number;
   /** How far recorded time may pass booked time before a person looks. */
@@ -86,7 +94,9 @@ export interface State {
   spends: Record<string, { from: Account; shop: string; amount: Cents; refunded: Cents; at: number }>;
   swaps: { who: Account; amount: Cents; at: number }[];
   stopped: boolean;
+  /** The time of the last entry. Nothing can be written down before it. */
+  clock: number;
   /** Who has asked for something that is waiting for a second person. */
-  waitingKey?: { what: 'stop' | 'restart' | 'take'; amount?: Cents; by: string };
+  waitingKey?: { what: 'restart' | 'take'; amount?: Cents; by: string };
   count: number;
 }

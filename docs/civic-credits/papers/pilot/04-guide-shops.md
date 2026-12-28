@@ -9,13 +9,13 @@ audience: Shop owners, staff and their bookkeepers
 plan: Civic Credits, Simply, How it works for a shop; appendix I, I.5; chapter 9.4
 ---
 
-> **Practice.** Riverbend is an invented town. No shop takes real credits today. This guide shows what the real one is meant to say.
+> **Practice.** Wattlemere is an invented town. No shop takes real credits today. This guide shows what the real one is meant to say.
 
 ## In short
 - You choose. Say yes, say no, or set a limit. Stop with 14 days' notice.
 - One credit pays for one dollar of goods. Same price for everyone.
 - Swap credits for dollars on any business day, free. The dollars are meant to reach your bank by the next business day.
-- You can hold up to 1,000 credits at a time. Anything above that is swapped for you at the end of the day. A busy shop would swap every evening, so count that time too.
+- You can hold up to 1,000 credits at a time. When a sale takes you past that, the part above is swapped for you at once. Matching those payouts to your books takes time, so count it.
 - A credit sale is a sale. GST and income tax work as for a cash sale, and you pay them in dollars.
 - It would cost you some staff time. See the honest sum below.
 
@@ -38,7 +38,7 @@ plan: Civic Credits, Simply, How it works for a shop; appendix I, I.5; chapter 9
 Please do not ask customers how they got their credits, or talk about it in front of others. Treat them like anyone paying by card.
 
 ## Getting your dollars
-- **Swap:** press Swap, or call the desk. Ask before 2 pm on a business day and the aim is the same day. The latest is the end of the next business day.
+- **Swap:** press Swap, or call the desk. Ask before 2 pm on a business day and the aim is the same day. The latest is the end of the next business day. If you swap over 2,000 in a day, or twice your usual, a person may look first. Then 2,000 comes on time, and the rest within 2 more business days with a written reason. Tell the desk before a busy day and this is less likely.
 - **Keep:** you may hold up to 1,000 credits and use them at any shop or public body that takes them.
 - The dollars are in a trust account before the credits exist. Ask to see the latest auditor's note. You are entitled to it.
 
@@ -56,7 +56,7 @@ The numbers match the way the tax office treats [business barter credits where o
 
 ## Straight answers
 
-**What does it cost me?** No fee. But time is money. Say two staff get one hour of paid training each, and closing up takes 10 minutes more on 26 days a month. These are your own staff on your own pay rates, not the pilot's job rates. At the lowest legal casual rate of [$33.05 an hour](https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/july-2026/20260701-minimum-wage-increase-media-release):
+**What does it cost me?** No fee. But time is money. Say two staff get one hour of paid training each, and closing up takes 10 minutes more on 26 days a month. These are your own staff on your own pay rates, not the pilot's job rates. At the national minimum casual rate of [$33.05 an hour](https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/july-2026/20260701-minimum-wage-increase-media-release):
 
 | | |
 |---|---|
@@ -64,7 +64,7 @@ The numbers match the way the tax office treats [business barter credits where o
 | Closing up: 26 x 10 minutes = 4 hours 20 minutes | $143.22 |
 | First month | **$209.32** |
 
-If you keep 25 cents of each dollar you sell, you need about $837 of **extra** sales that month to cover it. Customers who would have come anyway do not count. If you do not see extra sales, stop. That is a fair result.
+Your award may be higher, and super comes on top, so use your own figure. If you keep 25 cents of each dollar you sell, you need about $837 of **extra** sales that month to cover it. Customers who would have come anyway do not count. If you do not see extra sales, stop. That is a fair result.
 
 **Can I pay my staff in credits?** No. Pay wages as you do now.
 

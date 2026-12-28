@@ -47,7 +47,7 @@ This changes a claim that the plan leans on. It does not change the design. A re
 
 1. The Authority's books and each public body's books are kept apart. Both sides of a promise must match.
 2. The reserve account, the running costs account, upkeep and the dividend are separate bank accounts.
-3. Nothing is erased. A mistake gets a second, opposite entry.
+3. Nothing is erased. A mistake gets a second, opposite entry. One that takes credits back needs two keys and can be appealed.
 4. Each night three numbers must agree: credits owed in the books, credits in all wallets, and credits created less credits ended.
 5. "Held for future civic work" is sponsors' money until work is confirmed. If the pilot stops, it goes back.
 

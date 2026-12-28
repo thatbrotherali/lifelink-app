@@ -11,7 +11,7 @@
   "why": "The middle casual rate of the 55 jobs in roles.json. Each person is paid the rate for their own job"
  },
  "town": {
-  "name": "Riverbend",
+  "name": "Wattlemere",
   "invented": true,
   "population": 30000,
   "rules": "Queensland, Australia",
@@ -298,7 +298,7 @@
  "shops": [
   {
    "id": "s1",
-   "name": "Riverbend Corner Grocer",
+   "name": "Wattlemere Corner Grocer",
    "kind": "Food shop",
    "prices": [
     {
@@ -322,7 +322,7 @@
      "price": 85.0
     }
    ],
-   "note": "Takes credits for everything except alcohol, tobacco, gambling and gift cards. Swaps every evening because of the 1,000 limit."
+   "note": "Takes credits for everything except alcohol, tobacco, gambling and gift cards. When takings pass 1,000, the part above is swapped at once."
   },
   {
    "id": "s2",
@@ -402,7 +402,7 @@
   },
   {
    "id": "s6",
-   "name": "Riverbend Bikes and Repairs",
+   "name": "Wattlemere Bikes and Repairs",
    "kind": "Repairs",
    "prices": [
     {
@@ -460,7 +460,7 @@
  "public_bodies": [
   {
    "id": "b1",
-   "name": "Riverbend Town Council",
+   "name": "Wattlemere Town Council",
    "invented": true,
    "bills": [
     {
@@ -482,7 +482,7 @@
   },
   {
    "id": "b2",
-   "name": "Riverbend Water",
+   "name": "Wattlemere Water",
    "invented": true,
    "bills": [
     {
@@ -496,7 +496,7 @@
   },
   {
    "id": "b3",
-   "name": "Riverbend Community Housing",
+   "name": "Wattlemere Community Housing",
    "invented": true,
    "bills": [
     {
@@ -588,7 +588,7 @@
   {
    "month": 10,
    "earners_up_to": 250,
-   "what": "Last month of earning. The last shift is on the last day."
+   "what": "Last month of earning. The last shift is on the last day. Fourth outside check of the books."
   },
   {
    "month": 11,
@@ -609,13 +609,13 @@
   },
   {
    "item": "Superannuation",
-   "amount": 314217,
-   "why": "12% of pay, planning figure, with confirmers, checkers and key holders included"
+   "amount": 325439,
+   "why": "12% of pay, planning figure, for everyone paid by the hour"
   },
   {
    "item": "Work injury insurance",
-   "amount": 78554,
-   "why": "3% of pay, planning figure, with confirmers, checkers and key holders included"
+   "amount": 81360,
+   "why": "3% of pay, planning figure, for everyone paid by the hour"
   },
   {
    "item": "Pilot manager",
@@ -640,12 +640,47 @@
   {
    "item": "Time for the two people who confirm each shift",
    "amount": 102008,
-   "why": "13,050 shifts of 4 hours, 10 minutes each, is 2,175 hours at 46.90. Confirming is work too"
+   "why": "13,050 shifts of 4 hours, 10 minutes a shift for the two together, is 2,175 hours at 46.90. Confirming is work too"
   },
   {
    "item": "Checkers' hours for random checks",
    "amount": 46900,
    "why": "200 checks a month for 10 months, 30 minutes each, is 1,000 hours at 46.90"
+  },
+  {
+   "item": "Extra checks on new trios",
+   "amount": 11725,
+   "why": "500 checks, 30 minutes each, is 250 hours at 46.90"
+  },
+  {
+   "item": "Reviewers and appeal panel",
+   "amount": 36207,
+   "why": "Guess: 261 disputed shifts (1 in 50), two people for an hour each, is 522 hours; 20 other cases, 100 hours; 10 appeals, 150 hours. 772 hours at 46.90"
+  },
+  {
+   "item": "Citizens' council",
+   "amount": 40902,
+   "why": "12 members, 5 hours a month, 12 months, and a note-taker, is 780 hours at 46.90, plus 4,320 for travel"
+  },
+  {
+   "item": "Independent trustee",
+   "amount": 47500,
+   "why": "19 months at $2,500, to the end of the claim time. Group's guess. No firm was asked"
+  },
+  {
+   "item": "Access testers",
+   "amount": 9005,
+   "why": "12 testers, two rounds of 8 hours, is 192 hours at 46.90"
+  },
+  {
+   "item": "Security testers after a large change",
+   "amount": 18000,
+   "why": "10 days at $1,800. The first test and retest are in the software line. Group's guess"
+  },
+  {
+   "item": "Second hosting supplier and restore drills",
+   "amount": 11600,
+   "why": "14 months at $600, plus 32 drill hours at $100. Group's guess"
   },
   {
    "item": "Loss fund for payments made without internet",
@@ -680,7 +715,7 @@
   {
    "item": "Outside audit",
    "amount": 40000,
-   "why": "Four checks and a final audit"
+   "why": "Four checks (months 2, 4, 7 and 10) and a final audit in month 12"
   },
   {
    "item": "Work checks and safety gear",
@@ -719,11 +754,11 @@
   },
   {
    "item": "Unplanned costs",
-   "amount": 218035,
+   "amount": 236931,
    "why": "10% of everything except pay"
   }
  ],
- "budget_total": 4846562,
+ "budget_total": 5054425,
  "budget_versions": [
   {
    "id": "practice",
@@ -774,7 +809,7 @@
    "name": "Small and real: 20 people, 10 hours a month, 3 months, fully cash-backed",
    "hours": 600,
    "pay": 28140.0,
-   "total": 50933,
+   "total": 118111,
    "rows": [
     {
      "item": "Pay, in dollars. The only money that can stand behind credits",
@@ -783,13 +818,63 @@
     },
     {
      "item": "Superannuation",
-     "amount": 3377,
-     "why": "12% of pay, planning figure"
+     "amount": 5417,
+     "why": "12% of pay, planning figure, for everyone paid by the hour"
     },
     {
      "item": "Work injury insurance",
-     "amount": 844,
-     "why": "3% of pay, planning figure"
+     "amount": 1354,
+     "why": "3% of pay, planning figure, for everyone paid by the hour"
+    },
+    {
+     "item": "Independent trustee",
+     "amount": 5000,
+     "why": "Group's guess. No firm was asked. Many have a lowest fee, so it may be more"
+    },
+    {
+     "item": "Time for the two people who confirm each shift",
+     "amount": 1172,
+     "why": "150 shifts, 10 minutes a shift for the two together, is 25 hours at 46.90"
+    },
+    {
+     "item": "Checkers' hours",
+     "amount": 3518,
+     "why": "All 150 shifts, 30 minutes each, is 75 hours at 46.90"
+    },
+    {
+     "item": "Key holders",
+     "amount": 6402,
+     "why": "3 paid seats, 30 minutes a night for 91 nights, is 136.5 hours at 46.90"
+    },
+    {
+     "item": "Residents who watch over it",
+     "amount": 1126,
+     "why": "4 people, 2 hours a month, 3 months, is 24 hours at 46.90. Stands in for the council of twelve"
+    },
+    {
+     "item": "Reviewers for disputed shifts",
+     "amount": 281,
+     "why": "Guess: 3 disputed shifts, two people for an hour each, is 6 hours at 46.90"
+    },
+    {
+     "item": "Access testers",
+     "amount": 4502,
+     "why": "12 testers, 8 hours each, is 96 hours at 46.90"
+    },
+    {
+     "item": "Security testers",
+     "amount": 18000,
+     "why": "One outside test and a retest: 10 days at $1,800. Group's guess"
+    },
+    {
+     "item": "Two hosting suppliers and a restore drill",
+     "amount": 7600,
+     "why": "5 months at $600 each, plus 16 drill hours at $100. Group's guess"
+    },
+    {
+     "item": "Staff on call for security",
+     "amount": 10920,
+     "why": "2 people, 91 nights at $60 each. Group's guess"
     },
     {
      "item": "Lawyer and tax adviser",
@@ -809,7 +894,7 @@
     {
      "item": "Bookkeeper",
      "amount": 2000,
-     "why": "50 hours at $40, everything else run by volunteers"
+     "why": "50 hours at $40"
     },
     {
      "item": "Printing and cards",
@@ -823,17 +908,17 @@
     },
     {
      "item": "Unplanned costs",
-     "amount": 2072,
+     "amount": 8179,
      "why": "10% of everything except pay"
     }
    ]
   },
   {
    "id": "full",
-   "name": "Riverbend: up to 250 people, 30 hours a month, 10 earning months, fully cash-backed",
+   "name": "Wattlemere: up to 250 people, 30 hours a month, 10 earning months, fully cash-backed",
    "hours": 52200,
    "pay": 2448180.0,
-   "total": 4846562,
+   "total": 5054425,
    "rows": [
     {
      "item": "Pay, in dollars. The only money that can stand behind credits",
@@ -842,13 +927,13 @@
     },
     {
      "item": "Superannuation",
-     "amount": 314217,
-     "why": "12% of pay, planning figure, with confirmers, checkers and key holders included"
+     "amount": 325439,
+     "why": "12% of pay, planning figure, for everyone paid by the hour"
     },
     {
      "item": "Work injury insurance",
-     "amount": 78554,
-     "why": "3% of pay, planning figure, with confirmers, checkers and key holders included"
+     "amount": 81360,
+     "why": "3% of pay, planning figure, for everyone paid by the hour"
     },
     {
      "item": "Pilot manager",
@@ -873,12 +958,47 @@
     {
      "item": "Time for the two people who confirm each shift",
      "amount": 102008,
-     "why": "13,050 shifts of 4 hours, 10 minutes each, is 2,175 hours at 46.90. Confirming is work too"
+     "why": "13,050 shifts of 4 hours, 10 minutes a shift for the two together, is 2,175 hours at 46.90. Confirming is work too"
     },
     {
      "item": "Checkers' hours for random checks",
      "amount": 46900,
      "why": "200 checks a month for 10 months, 30 minutes each, is 1,000 hours at 46.90"
+    },
+    {
+     "item": "Extra checks on new trios",
+     "amount": 11725,
+     "why": "500 checks, 30 minutes each, is 250 hours at 46.90"
+    },
+    {
+     "item": "Reviewers and appeal panel",
+     "amount": 36207,
+     "why": "Guess: 261 disputed shifts (1 in 50), two people for an hour each, is 522 hours; 20 other cases, 100 hours; 10 appeals, 150 hours. 772 hours at 46.90"
+    },
+    {
+     "item": "Citizens' council",
+     "amount": 40902,
+     "why": "12 members, 5 hours a month, 12 months, and a note-taker, is 780 hours at 46.90, plus 4,320 for travel"
+    },
+    {
+     "item": "Independent trustee",
+     "amount": 47500,
+     "why": "19 months at $2,500, to the end of the claim time. Group's guess. No firm was asked"
+    },
+    {
+     "item": "Access testers",
+     "amount": 9005,
+     "why": "12 testers, two rounds of 8 hours, is 192 hours at 46.90"
+    },
+    {
+     "item": "Security testers after a large change",
+     "amount": 18000,
+     "why": "10 days at $1,800. The first test and retest are in the software line. Group's guess"
+    },
+    {
+     "item": "Second hosting supplier and restore drills",
+     "amount": 11600,
+     "why": "14 months at $600, plus 32 drill hours at $100. Group's guess"
     },
     {
      "item": "Loss fund for payments made without internet",
@@ -913,7 +1033,7 @@
     {
      "item": "Outside audit",
      "amount": 40000,
-     "why": "Four checks and a final audit"
+     "why": "Four checks (months 2, 4, 7 and 10) and a final audit in month 12"
     },
     {
      "item": "Work checks and safety gear",
@@ -952,7 +1072,7 @@
     },
     {
      "item": "Unplanned costs",
-     "amount": 218035,
+     "amount": 236931,
      "why": "10% of everything except pay"
     }
    ]

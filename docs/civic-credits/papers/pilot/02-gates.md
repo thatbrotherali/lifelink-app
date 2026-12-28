@@ -84,7 +84,7 @@ If the statement shows 124,721 the gate is not met. Staff and running costs for 
 ## 4. How this differs from the plan
 4.1 Chapter 9.3 adds up scores and lets a country in at 65 out of 100. With an average, good roads could make up for weak privacy. A safety question should not work that way. **Repair:** use pass or fail for anything that can hurt a person. Keep a score, if wanted, only for deciding who gets help to prepare. This changes the method, not the aim. Chapter 9.2 already says that all thresholds must be met, and we follow that.
 
-4.2 Appendix C asks for a place where more than 30% of people are poor. Riverbend is not chosen that way. A first trial should not test its mistakes on the people who can least afford them.
+4.2 Appendix C asks for a place where more than 30% of people are poor. Wattlemere is not chosen that way. A first trial should not test its mistakes on the people who can least afford them.
 
 ## Where the group disagreed
 - **Douglas** voted against the pause for people on Centrelink payments (G5). They need paid hours most. **Moana** said an unexpected debt does more harm. The pause stays, and ordinary paid work in dollars under ordinary rules is still open to them.

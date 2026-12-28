@@ -11,7 +11,8 @@ plan: Chapter 5, 5.33; Chapter 5, 5.35 and 5.36; Chapter 8, 8.5; Appendix H.5; A
 
 ## In short
 - You keep being paid for confirmed work while a dispute is open.
-- You get an answer with reasons within 10 days and a decision within 30.
+- A dispute about the hours of a shift is decided within 5 working days, by two people who had no part in it.
+- For anything else you get an answer with reasons within 10 days and a decision within 30.
 - An independent person decides. It is never the person who made the first decision.
 - Food, bed, care, SOS and information are never part of a dispute.
 - If we were wrong, we pay what was owed, say sorry and fix the cause.
@@ -24,12 +25,14 @@ plan: Chapter 5, 5.33; Chapter 5, 5.35 and 5.36; Chapter 8, 8.5; Appendix H.5; A
 ## 2. What stays paid
 2.1 Every shift with two confirmations is paid on the normal day, even if you are in dispute about something else.
 2.2 If two people confirmed a shift and it is questioned later, the credits stay with you until a decision.
-2.3 If a shift was never confirmed, paper V4 says how to look for other proof. If we miss the 10-day answer, the disputed amount is advanced in ordinary money from the backup pay account. The delay is ours, so the cost of waiting is ours. If the decision then goes against you, the advance is repaid by an agreed plan.
+2.3 If part of a shift is disputed, the agreed hours are paid on the usual day and only the disputed part waits (council-9). Two people who had no part in it decide within 5 working days. If they decide for you, they count as the two confirmations. If they do not decide in time, the trustee pays the disputed hours in dollars from the money set aside for the shift. Paper V4 has each step.
 2.4 Only the disputed amount is in question. The rest of the wallet is never frozen.
 2.5 A pause (A1, step 3) lasts 14 days at most. If there is no decision by then, it ends by itself. Shifts you were already booked for and lost are paid if the finding clears you.
 2.6 A shop in dispute is still paid for every sale it took in good faith.
 
 ## 3. The steps and the days
+
+The hours of a shift have the shorter road in rule 2.3. This table is for everything else, and for appeals.
 
 | Step | By when | Who |
 |---|---|---|
@@ -48,7 +51,7 @@ plan: Chapter 5, 5.33; Chapter 5, 5.35 and 5.36; Chapter 8, 8.5; Appendix H.5; A
 
 ## 4. Who decides
 4.1 **The reviewer** comes from outside the scheme. They do not work for the Authority, the public body or any shop in it. They have no family, money or friendship tie to either side.
-4.2 The oversight council approves a list of at least three reviewers before the pilot starts. Cases go in turn. Nobody picks a reviewer for a case. Either side can object once, with a reason.
+4.2 The oversight council approves a list of at least three reviewers before the pilot starts. The two people who decide a disputed shift come from this list, and neither may hear the appeal. So the pilot needs at least four names, and more is better. Cases go in turn. Nobody picks a reviewer for a case. Either side can object once, with a reason.
 4.3 Reviewers are paid by the hour, the same whoever wins.
 4.4 **The appeal panel** has three people who have not seen the case: one reviewer and two people drawn by lot. Oversight council members do not sit on it.
 4.5 A computer may show why something was flagged. It gives no opinion on what is fair, and "the system says so" is not a reason.
@@ -67,13 +70,13 @@ plan: Chapter 5, 5.33; Chapter 5, 5.35 and 5.36; Chapter 8, 8.5; Appendix H.5; A
 6.4 Records of a case that cleared you are marked "cleared", and only the auditor can open them.
 
 ## 7. Worked example (invented)
-A gardener has 18 shifts of 8 hours at 30 credits: 18 x 8 x 30 = 4,320. On 1 June one shift is questioned. It is worth 240.
-- All 18 shifts were confirmed, so all 4,320 stay in the wallet.
+A gardener has 18 shifts of 8 hours at 46.90: 18 x 8 x 46.90 = 6,753.60. The wallet holds 1,000 at most, so the rest has gone to the bank as cash. On 1 June one shift is questioned. It is worth 8 x 46.90 = 375.20.
+- All 18 shifts were confirmed, so all 6,753.60 stays with the gardener, in the wallet and in the bank.
 - 4 June: re-check finds the confirmer wrote the wrong date.
-- 8 June: written answer. The shift was real. The date is corrected with a new entry.
+- 8 June, the fifth working day: two people who had no part in it decide. The shift was real. The date is corrected with a new entry.
 - No sanction for anyone: step 1, an honest mistake.
 
-If the shift had not happened, the amount at stake would be 240, not 4,320.
+If the shift had not happened, the amount at stake would be 375.20, not 6,753.60.
 
 ## 8. Outside help
 8.1 These steps never replace your right to go to a court, tribunal, regulator or union. You can go there first.
@@ -90,11 +93,11 @@ If the shift had not happened, the amount at stake would be 240, not 4,320.
 > The person deciding is [name]. They do not work for us. If you think they should not decide this, tell us why by [date].
 
 ## Where the group disagreed
-- Rule 2.3, paying when we are late. Noreen: "You will pay for work nobody saw." Tomasz: "Then answer in ten days. That is the point of it." Noreen agreed once it became an advance that can be recovered.
-- Joel wanted free advocates paid for by the scheme. The group agreed they are needed but has no budget for them. **This is a gap.**
+- Paying when we are late. Noreen: "You will pay for work nobody saw." Tomasz: "Then answer in ten days. That is the point of it." Noreen agreed once it became an advance that could be recovered. The council later made it 5 working days and a plain payment, not an advance.
+- Joel wanted free advocates paid for by the scheme. The group agreed they are needed but has no budget for them. **This is a gap.** Reviewers and the appeal panel now have a line in the pilot budget (paper B8). Advocates do not.
 
 ## What a real expert must check
-- Lawyer: the deadlines, the standard of proof, whether an advance can be recovered, and any employment law steps that must come first.
+- Lawyer: the deadlines, the standard of proof, and any employment law steps that must come first.
 - Lawyer: who can hear an appeal by law. The plan's tribunal (H.5) does not exist, and rules made by agreement cannot create a court.
 
 ## Sources

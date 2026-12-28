@@ -65,3 +65,11 @@ The two wallet limits were compared: 2,000 from Treasury, 1,000 from Law. *Vote 
 - **What it proves.** Only that the machinery works. **Gus** asked for it to be the first line of paper B1. It is.
 
 *Vote to accept all of these: 8 for.*
+
+## Second note, after the independent review and council decisions 9 to 13
+The talks above are kept as they were. These things have changed since:
+- **Name.** The town is now Wattlemere. The first name belonged to a real place.
+- **Totals.** The full budget goes from 4,846,562 to 5,054,425. The new lines are the trustee, the citizens' council, reviewers, checks on new trios, access testers, a further security test and a second host. All are guesses.
+- **Small version.** It goes from 50,933 to 118,111. Confirming, checking and key holding are now paid, and the safety costs are in. Practice only stays at 1,881.
+- **Wallets.** The part of a shop's takings above 1,000 is swapped at once, not at the end of the day.
+- **Hidden numbers.** Any count that stands on fewer than 10 people is hidden, even when it is none.

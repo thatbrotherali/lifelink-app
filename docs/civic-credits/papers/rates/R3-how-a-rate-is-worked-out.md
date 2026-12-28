@@ -75,7 +75,7 @@ With only the two dollar parts, for disability support: (0.40 x 79.60 + 0.25 x 4
 
 ## Regions
 17. Section 5.13 promises the same value in every region. Formula 5.7 adjusts by region. We keep one rate, and leave the adjustment out.
-18. If living in a place costs much more, the board may add a **place top-up**. It is a separate line, the same for every job there, and never below zero. In Riverbend it is zero.
+18. If living in a place costs much more, the board may add a **place top-up**. It is a separate line, the same for every job there, and never below zero. In Wattlemere it is zero.
 19. "Uniform across roles" in 5.13 cannot mean the same rate for each role, since 5.9 gives different values. We read it as: the same *method* for each role.
 20. Each country needs its own schedule. The yardstick of 23 US dollars an hour in 8.1.1 compares countries. It sets no wage.
 21. LifeLink's local works credits stay separate. There, one hour is the same for everyone and has no money value.

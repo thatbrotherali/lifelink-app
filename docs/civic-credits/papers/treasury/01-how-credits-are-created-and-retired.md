@@ -44,7 +44,7 @@ plan: 5.1, 5.3, 5.4, 5.7, 5.9, 5.13, 5.16; Chapter 8, 8.1, 8.3, 8.4; White paper
 
 **Mistakes**
 
-12. A mistake is put right by a second, opposite entry. The first stays visible.
+12. A mistake is put right by a second, opposite entry. The first stays visible. If it takes credits back from someone, two keys must approve it, and the person can appeal.
 13. If credits made by mistake were already spent in good faith, the shop keeps them. The running costs fund bears the loss (T5).
 
 ### Who holds what, step by step
@@ -77,7 +77,7 @@ What a holder can get for a credit: goods from any shop that agrees to take it; 
 
 This repair changes the plan's mechanism for the better but not its aim. Work was always meant to be the source.
 
-### Worked example: the Riverbend practice year
+### Worked example: the Wattlemere practice year
 
 The pilot group's plan (paper B1) builds up from 20 to 250 workers over 10 months: 52,200 hours. At the council's planning rate of 46.90, 52,200 x 46.90 = **2,448,180 credits**. That is the most there could be, if everyone chooses credits for all their pay. In our model they end like this:
 
@@ -103,5 +103,5 @@ Owen held that a rule based on work is only safe because of rule 2: "Without the
 ## Sources
 
 - From the plan: the sections in the heading.
-- Chosen by the group: all Riverbend figures.
+- Chosen by the group: all Wattlemere figures.
 - Sums: run by script, `data/tools/treasury_model.py`, daily steps. Results are in `data/parameters.json` under `pilot_model`.

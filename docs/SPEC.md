@@ -312,3 +312,13 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 - Lists of what people may be due are written in `scripts/dues/<ISO>.json` and copied with `node scripts/dues/build.mjs` into My record and Get help. A new country needs only a file there, its line in `dues.ts`, and its texts `record.due.region.<ISO>` and `.resident.<ISO>`.
 - **United States** (24 entries, checked 28 Dec 2026): national programs only. State programs, amounts and names are not in it. Since 2025 and 2026 most refugees cannot get SNAP or Medicaid without a green card, so their list differs. Work rules for SNAP and Medicaid are named. Not reviewed by a legal aid lawyer or a benefits worker.
 - Check again at least every three months. In the US rules changed in January, July and October.
+
+## 25. Civic Credits, in practice (owner, 29 Dec 2026)
+"Identify the working groups, simulate the members, create the foundational prototype documents, and slot a prototype module into LifeLink."
+- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 63 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
+- `src/modules/credits`, at `/credits`, open before a name. It reads the groups' own data through `scripts/credits/build.mjs`: change a number in a paper's data and the practice town changes.
+- `engine/` is pure rules. `decide` never changes anything and gives a reason from `RULES` for every no; `apply` works out all balances from entries. `faults` must be empty after every entry (tested with 20,000 random attempts). `chain.ts` seals entries with fingerprints and signatures.
+- The rules that matter most: the money is set aside before work starts; hours that were worked are never cut, a person looks instead; pay over the wallet limit goes on as cash; two confirmations and two keys; nobody goes below zero; a credit ends when it is swapped or pays a public bill.
+- **Always shown as practice.** `DemoTag` on every page. The front page says that wages in credits are not lawful today and that nothing has been trialled.
+- **Not the same as Local works credits** in `works` and `market` (one hour is the same for everyone, no money value). Those stay as they are.
+- Rates are not checked by a pay expert. Nobody may be booked at them for real. Check pay sources again each 1 July.

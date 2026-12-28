@@ -68,7 +68,7 @@ All lines are chosen by this group. A real evaluator and the town would set them
 
 | Measure | Good enough to go on | Look again | Stop |
 |---|---|---|---|
-| Swaps paid by the next business day | 99.5% or more | 98 to 99.5% | Any swap 2 business days late (treasury rule G6) |
+| Swaps paid by the next business day | 99.5% or more | 98 to 99.5% | Any swap 2 business days late (treasury rule SR6) |
 | Cash for every credit held | 100% every night | | Under 100% on any night, not put right in 5 business days |
 | Wages at or above the legal floor | 100% | | Any case not repaid within 5 working days |
 | People who felt pushed | Under 2% | 2 to 5% | Over 5% |

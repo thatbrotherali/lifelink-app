@@ -42,9 +42,9 @@ plan: Chapter 5, 5.28, 5.29 and 5.31 C; Chapter 7, 7.2 and 7.8; Chapter 8, 8.2; 
 3.4 If the two totals differ by even 0.01 credit, the approve button is off. Follow the audit group's ladder.
 3.5 Each holder plugs in the security key and approves on their own device. Not on one shared computer, not by phone, not by reading out a code.
 3.6 The signing service checks both approvals, the two seats, the recount and the ceiling. Then it signs.
-3.7 If two holders cannot be reached, nothing is created. Records wait for the next night and backup pay covers confirmed work. Nobody lends a key.
+3.7 If two holders cannot be reached, nothing is created. The trustee pays confirmed work in dollars by noon on the next working day, from the money set aside for it, when two keys say so (council-10). Deputies are called for that. **Gap:** if two seats still cannot be reached by noon, nobody has said who may release the pay. Nobody lends a key.
 
-**Change needed elsewhere.** The clearinghouse day has a duty clerk and a treasury officer decide at 22:00. If both work for the clearinghouse or the Authority, that is one organisation. The second person should be from seat B or C. The law group's duties table says two holders from "different teams". We ask for different organisations. The ledger's `created` entries should also point to the two approvals.
+**Now the same elsewhere.** We asked for two different organisations, not two people from one. The clearinghouse day (P1), the ledger (P2) and the law group's table (L3) now say so too. Each `created` entry carries both approvals.
 
 ## 4. The ceiling
 
@@ -57,7 +57,7 @@ plan: Chapter 5, 5.28, 5.29 and 5.31 C; Chapter 7, 7.2 and 7.8; Chapter 8, 8.2; 
 4.1 How the middle column is worked out: workers x 30 hours x 46.90 credits x 12 months / 260 weekdays. For 250: 351,750 a month, 4,221,000 at a yearly pace, 16,235 a weekday. (46.90 is council decision 2.)
 4.2 That leaves 3,765 credits of room, or 23%, on an average weekday at full size. If busy nights often reach the ceiling, look at it again.
 4.3 20,000 is less than the 24,482 set aside for mistakes in the pilot group's budget. So one full false night, caught next morning, could be covered, with 4,482 left. A second one could not.
-4.4 A real night over the ceiling is split. The rest waits one night, with backup pay.
+4.4 A real night over the ceiling is split. The rest waits one night, or is paid in dollars and then creates no credits.
 4.5 **The limit of this rule:** thieves who stay under it night after night are caught by the record match and random checks, not by the ceiling.
 
 ## 5. Making a new creation key
@@ -71,7 +71,7 @@ plan: Chapter 5, 5.28, 5.29 and 5.31 C; Chapter 7, 7.2 and 7.8; Chapter 8, 8.2; 
 
 ## 6. Changes to rules
 6.1 A new rate, ceiling, key holder or version of the rules needs two seats and a public notice, then 7 days before it starts.
-6.2 There is no master key and no override. If an emergency needs a faster stop, any one seat can **stop** creation. Only two can start it again.
+6.2 There is no master key and no override. If an emergency needs a faster stop, any one seat can **stop** creation. Only two can start it again. Spending and swapping go on (council-12).
 
 ## 7. Copies of people's keys
 7.1 The plan speaks of spare keys held by an ethics council (8.2) and "emergency decryption keys" held by data trusts (7.8). For a person's own key, the answer is no. Whoever has a spare can sign as that person, and the person cannot prove otherwise.

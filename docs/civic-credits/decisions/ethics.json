@@ -175,8 +175,8 @@
    "Site name for a year",
    "Site name for 90 days, no coordinates"
   ],
-  "decided": "No coordinates at all. Site name and shift times for 90 days after pay, or until a dispute or audit of that shift ends. Kind of work, day and hours stay with the pay record.",
-  "why": "Fifty thousand records with places would be a map of 250 lives. Two confirmers already say that the work was done.",
+  "decided": "No coordinates at all. Site name and shift times for 90 days after pay, or until a dispute or audit of that shift ends. The job, the date and the amount stay with the pay record (council-7).",
+  "why": "Thousands of records with places would be a map of 250 lives. Two confirmers already say that the work was done.",
   "votes": {
    "for": 6,
    "against": 1,

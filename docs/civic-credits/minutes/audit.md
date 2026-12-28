@@ -44,3 +44,6 @@ Chair: Joel.
 **The council.** Drawn by lot, not elected or chosen. **7 for, 1 against (Joel)**, who thinks the people most needed never put their name in.
 
 **Left open:** money for advocates; whether any law protects a credit worker who speaks up; who can lawfully hear an appeal; whether checks take 30 minutes, which nobody has measured.
+
+## Note after the council of groups met
+The talks above are kept as they were. The 111,000 dollars for two days of backup pay assumed full-time work at 30 dollars an hour. At the council's 46.90 and the pilot group's hours it is 33,768 in the busiest months.

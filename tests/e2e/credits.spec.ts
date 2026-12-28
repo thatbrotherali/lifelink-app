@@ -54,3 +54,43 @@ test('a paper says who wrote it and that nobody has checked it', async ({ page }
   await expect(main.getByText('No real expert has checked it', { exact: false })).toBeVisible();
   await expect(main.getByRole('heading', { name: 'A paragraph for the plan' })).toBeVisible();
 });
+
+test('many shifts in a row never get stuck, and pay over the limit goes to the bank', async ({ page }) => {
+  test.setTimeout(90_000);
+  const main = page.getByRole('main');
+  await page.goto('./#/credits/shift');
+  for (let n = 1; n <= 14; n++) {
+    await main.getByRole('radio', { name: '8 hours' }).check({ force: true });
+    await main.getByRole('button', { name: 'Book this shift' }).click();
+    // The reserve is small on purpose. When it is used up, more money has to be put behind the work.
+    const more = main.getByRole('link', { name: 'Put more money behind it' });
+    await expect(more.or(main.getByRole('button', { name: 'I have done the work' }))).toBeVisible();
+    if (await more.isVisible()) {
+      await more.click();
+      await main.getByRole('button', { name: 'Add 1,000 of income' }).click();
+      await main.getByRole('link', { name: 'Civic Credits, in practice' }).click();
+      await main.getByRole('link', { name: 'Do another shift' }).click();
+      n--;
+      continue;
+    }
+    for (const name of ['I have done the work', 'Yes, this was done', 'Yes, I agree', 'Turn both keys']) await main.getByRole('button', { name }).click();
+    await expect(main.getByRole('heading', { name: /practice credits arrived/ })).toBeVisible();
+    if (n === 3) await expect(main.getByText('went to your bank as cash', { exact: false })).toBeVisible();
+    await main.getByRole('button', { name: 'Do another shift' }).click();
+  }
+  await page.goto('./#/credits/town');
+  await expect(main.getByText('The books agree', { exact: false })).toBeVisible();
+});
+
+test('when new credits are stopped, finished work is paid in dollars', async ({ page }) => {
+  const main = page.getByRole('main');
+  await page.goto('./#/credits/shift');
+  for (const name of ['Book this shift', 'I have done the work', 'Yes, this was done', 'Yes, I agree']) await main.getByRole('button', { name }).click();
+  await page.goto('./#/credits/town');
+  await main.getByRole('button', { name: 'Stop new credits' }).click();
+  await page.goto('./#/credits/shift');
+  await main.getByRole('button', { name: 'Turn both keys' }).click();
+  await expect(main.getByRole('alert')).toContainText('stopped');
+  await main.getByRole('button', { name: 'Pay it in dollars' }).click();
+  await expect(main.getByRole('heading', { name: '205.80 paid in dollars' })).toBeVisible();
+});

@@ -927,25 +927,31 @@ paths:
           $ref: '#/components/responses/TooMany'
         '503':
           $ref: '#/components/responses/Stopped'
-  /totals/{date}:
+  /totals/{week_ending}:
     parameters:
-    - $ref: '#/components/parameters/Date'
+    - name: week_ending
+      in: path
+      required: true
+      description: The Sunday that ends the week. No totals are published for a single day (council-11).
+      schema:
+        type: string
+        format: date
     get:
       operationId: getTotals
       tags:
       - Open figures
-      summary: Totals for one day
+      summary: Totals for one week
       security: []
       responses:
         '200':
-          description: Totals for one day
+          description: Totals for one week
           headers:
             X-Practice:
               $ref: '#/components/headers/Practice'
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DayTotals'
+                $ref: '#/components/schemas/WeekTotals'
         '404':
           $ref: '#/components/responses/NotFound'
         '429':
@@ -1572,7 +1578,7 @@ components:
           minItems: 2
           maxItems: 2
           description: Two different seats. The gateway refuses two from the same seat.
-      description: The two approvals of the night's credits. Seats only, no names.
+      description: The two approvals of the night's credits, or of a correction that adds credits or takes them back. Seats only, no names.
     Hash:
       type: string
       description: SHA-256, small letters and digits.
@@ -1798,7 +1804,7 @@ components:
           enum:
           - holder
           - cap_rule
-          description: cap_rule means it was above 1,000 credits.
+          description: cap_rule means that the holder would have passed 1,000 credits, so the part above was swapped in the same step.
         pay_by:
           type: string
           description: Last day the cash should arrive.
@@ -2011,11 +2017,11 @@ components:
           type:
           - integer
           - 'null'
-    DayTotals:
+    WeekTotals:
       type: object
       required:
       - practice
-      - date
+      - week_ending
       - created
       - retired
       - swapped
@@ -2025,7 +2031,7 @@ components:
         practice:
           const: true
           description: Always true. These are practice credits.
-        date:
+        week_ending:
           type: string
           format: date
         created:
@@ -2040,13 +2046,12 @@ components:
         reserve_cash:
           $ref: '#/components/schemas/AmountOrZero'
           description: Cents of national currency.
-      description: Totals only. A total from fewer than ten people is not broken down further.
+      description: Totals only, once a week. A figure that stands on fewer than ten people is not sent.
     Seal:
       type: object
       required:
       - practice
       - date
-      - last_seq
       - last_hash
       - keepers
       properties:
@@ -2056,9 +2061,6 @@ components:
         date:
           type: string
           format: date
-        last_seq:
-          type: integer
-          minimum: 1
         last_hash:
           $ref: '#/components/schemas/Hash'
         keepers:

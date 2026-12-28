@@ -36,7 +36,7 @@ plan: Chapter 5, sections 5.4.1, 5.14 and 5.31 A; Chapter 7, LifeLink ID lifecyc
 | **3 Two people** | Two people who can vouch, separately, and who are not from the same family |
 | **4 Own word** | A signed statement, when 1 to 3 cannot be done now |
 
-8. **Who can vouch:** someone in a position of trust who already knows the person. For example an Elder, health worker, teacher, employer, faith leader, refuge manager, social worker or prison case worker. They say who they are, how they know the person, for how long, and any other names or likely birth dates. They are told that lying is an offence. They do not promise that the person is good or reliable.
+8. **Who can vouch:** someone in a position of trust who already knows the person. For example an Elder, health worker, teacher, employer, faith leader, refuge manager, social worker or prison case worker. They say who they are, how they know the person, for how long, and any other names or likely birth dates. They are told that a false statement is serious and may be an offence (a lawyer must say which law applies). They do not promise that the person is good or reliable.
 9. No copy of a paper is made. Write: kind of paper, seen by A and B, date. A keyed code of the number is kept so that the same paper is noticed twice (E1, rule 7.4).
 10. An unknown birthday is written as unknown, with an estimated year. Never invent 1 January as a fact.
 11. **Look for a match** on: the same paper code, or a similar name with the same or close birth date, or the same phone number. A match is a question, not a no. Twins, shared phones and common names are normal. Both checkers decide, or pass it to the enrolment lead, within 2 working days.

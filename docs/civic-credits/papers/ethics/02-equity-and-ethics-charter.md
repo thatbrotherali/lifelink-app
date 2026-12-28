@@ -13,7 +13,7 @@ plan: Chapter 5, sections 5.15, 5.28, 5.35, 5.37; Chapter 8, sections 8.5 and 8.
 - Credits pay for work. They never measure a person.
 - Twelve promises, each with a test that anyone can run.
 - Fairness is checked by looking at real cases, because in a small town percentages mislead.
-- Six locks make misuse slow, visible and unlawful. They cannot make it impossible.
+- Six locks are meant to make misuse slow and visible, and unlawful once a law says so. No such law exists yet. They cannot make misuse impossible.
 - The plan's ethics score can be passed with no public approval at all. We show the sum and replace it.
 
 ## The charter
@@ -49,7 +49,7 @@ plan: Chapter 5, sections 5.15, 5.28, 5.35, 5.37; Chapter 8, sections 8.5 and 8.
 22. **Nothing to misuse.** No score is worked out anywhere, so none can be leaked, sold or switched on.
 23. **No question can be asked.** There is no way for a body to type a name and get a history. The person hands over what they choose.
 24. **Walls.** Help services have no link to the wallet and cannot be given one without a new law.
-25. **Only pay.** The law names the uses. Any other use is an offence. This includes police, welfare, visas, housing, schools, insurance and loans, except where another law already compels it. Those cases are counted and published.
+25. **Only pay.** A law must name the uses and make any other use an offence. Until it does, this lock is only a promise in an agreement. This includes police, welfare, visas, housing, schools, insurance and loans, except where another law already compels it. Those cases are counted and published.
 26. **An end date.** Permission ends with the pilot. Going on needs a new public decision, not silence.
 27. **Tripwires.** The oversight council must hold a public meeting within 14 days if anyone proposes: a rank or level; a benefit or service only for earners; a penalty outside work; linking to welfare or police data; making credits the only pay on offer; or scans of the body.
 

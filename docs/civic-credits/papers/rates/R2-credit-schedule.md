@@ -108,7 +108,7 @@ A clinic cleaner works as a casual. The rate is 33.25.
 ## Two warnings about size
 11. Appendix C expects about 100 credits a person each month. At 33.25 that is only about 3 hours a month. So the figure in Appendix C describes a very small trial, not a living income. It should be corrected, but the argument stands.
 12. An example for the budget: 250 workers x 4 hours a week x 50 weeks = 50,000 hours. At a casual rate of 41.60 that is 2,080,000 credits. The pilot group sets the hours and the cap. This sum shows why the cap must come first.
-13. The pilot group plans with 40 credits an hour. Every casual rate in this schedule is higher: 41.60 for entry work, and 46.90 for the middle job. Their 52,200 hours would cost 2,448,180 credits at 46.90, not 2,088,000. They need fewer hours, more money, or mostly entry jobs.
+13. The pilot group first planned with 40 credits an hour. That was under every casual rate in this schedule. The council of groups changed it to 46.90, the middle casual rate (council-2). So 52,200 hours cost 2,448,180 credits. Evening and weekend extras are not in that sum. If they are worked, fewer hours fit inside it.
 
 ## Where the group disagreed
 - Nirmala, Teuila and Odette voted to raise the nursing assistant from 34.45 to match the disability support worker at 41.60. They lost, 4 to 3. A review comes first.

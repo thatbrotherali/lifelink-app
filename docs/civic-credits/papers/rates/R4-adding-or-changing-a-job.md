@@ -35,7 +35,7 @@ plan: Ending Poverty by 2050, Part IV; Chapter 5, 5.9 and 5.13
 11. **Benefit.** Who is better off, and how would they know? A business that gains must pay for the work in the normal way.
 12. **Proof.** Can two people confirm the work without watching anyone's private life?
 13. **Safety.** Are tickets, training, insurance and a supervisor in place?
-14. **Paid jobs.** Did anyone do this for pay in the last 12 months? If so, the answer is no, unless the paid hours stay and this adds to them.
+14. **Paid jobs.** Did anyone do this for pay in the last two years? If so, the answer is no, unless the paid hours stay and this adds to them.
 
 All four must be met. A high score on one does not make up for another.
 

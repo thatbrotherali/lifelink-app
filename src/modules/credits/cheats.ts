@@ -16,8 +16,8 @@ const JOB = 'community-cook';
 const t = shiftTimes(D, 4);
 const book = bookFor('x', ME, JOB, D, 4, at);
 const record: Command = { do: 'record', at: t.end + 1, by: actor('worker', ME), shift: 'x', ...t };
-const confirm = (who: string): Command => ({ do: 'confirm', at: t.end + 2, by: actor('confirmer', who), shift: 'x' });
-const pay: Command = { do: 'pay', at: at + DAY, by: actor('clearinghouse', 'night'), second: 'council', shift: 'x' };
+const confirm = (who: string): Command => ({ do: 'confirm', at: t.end + 300, by: actor('confirmer', who), shift: 'x' });
+const pay: Command = { do: 'pay', at: at + DAY, by: actor('clearinghouse', 'clearinghouse'), second: 'council', shift: 'x' };
 const buy = (id: string, who: 'member' | 'shop', from: string, shop: string, amount: number): Command => ({ do: 'spend', at: at + DAY, by: actor(who, from), id, shop, amount: cents(amount) });
 
 function attempt(before: Command[], cheat: Command): { world: World; rule?: Rule } {
@@ -28,7 +28,7 @@ function attempt(before: Command[], cheat: Command): { world: World; rule?: Rule
 }
 const refused = (before: Command[], cheat: Command): Outcome => {
   const { rule } = attempt(before, cheat);
-  return rule === 'swap_look' ? { how: 'looked', rule } : rule ? { how: 'stopped', rule } : { how: 'through' };
+  return rule ? { how: 'stopped', rule } : { how: 'through' };
 };
 
 export async function tryCheat(cheat: Cheat): Promise<Outcome> {
@@ -49,7 +49,7 @@ export async function tryCheat(cheat: Cheat): Promise<Outcome> {
       const w = newTown();
       const rich: World = { ...w, state: { ...w.state, balances: { ...w.state.balances, 'shop:s8/credit': cents(3_000), 'created/credit': (w.state.balances['created/credit'] ?? 0) - cents(3_000) } } };
       const { result } = step(rich, { do: 'swap', at, by: actor('shop', 's8'), amount: cents(3_000) });
-      return result.ok ? { how: 'through' } : { how: 'looked', rule: result.rule };
+      return result.ok && Number(result.entries[0]?.facts?.waiting) > 0 ? { how: 'looked', rule: 'swap_look' } : { how: 'through' };
     }
     case 'circle_trading': {
       const start = [book, record, confirm(FIRST), confirm(SECOND), pay, buy('1', 'member', ME, 's2', 200), buy('2', 'shop', 's2', 's3', 200), buy('3', 'shop', 's3', 's4', 200)];

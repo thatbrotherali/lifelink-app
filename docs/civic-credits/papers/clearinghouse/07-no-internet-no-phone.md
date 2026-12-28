@@ -92,6 +92,8 @@ Shop C gets 10 credits, and 10 dollars from the loss fund. No wallet goes below 
 
 5.2 A voucher checked **online** works once. Taken **offline**, a photocopy could be used in two shops. The first to arrive is booked. The shop's limits and the loss fund work as in section 4.
 
+**Vouchers wait for a lawyer.** The law group found a rule in the Currency Act (section 22) against issuing tokens for money (paper L4, 2.4). A paper voucher for a fixed 5 or 10 may come too close. Until a lawyer clears them, a real pilot uses only the card, which opens an account and is not money itself.
+
 5.3 Voucher rules: random code of at least 20 characters, a mark that is hard to copy, an end date 90 days away. At the end date the value goes back to the wallet. It is never lost.
 
 5.4 The person proves who they are at a desk in one of the ways in paper E3. No fingerprint, face or voice. Being unable to prove it never stops help with food, a bed, care or SOS.
@@ -104,7 +106,7 @@ Shop C gets 10 credits, and 10 dollars from the loss fund. No wallet goes below 
 
 6.2 **Credits are not created offline.** Section 5.14 lets centres issue credits in an emergency. If two centres cannot talk, both could pay the same work, or go past the night's limit, and nobody would see it. Records wait, and join the first run after the signal is back.
 
-6.3 If the wait is longer than a day, the pilot's back-up pays in ordinary money (P1, rule 8.2).
+6.3 If the wait is longer than a day, the trustee pays in ordinary money from what was set aside for the shift (P1, rule 8.2).
 
 6.4 Meanwhile help does not wait. A centre gives out food because people are hungry, not because the ledger is up.
 
@@ -122,6 +124,7 @@ They do not say "your wallet is refused". They do not ask why the person has no 
 
 ## What a real expert must check
 
+- A lawyer: whether printed vouchers are allowed at all, before any are printed.
 - A security engineer: the permit, the counter, and how easily a web wallet can be copied.
 - An insurer or actuary: whether 10,000 is far too much or too little. The worst case is not the likely case.
 - Disaster services: section 6 and the 72 hours.

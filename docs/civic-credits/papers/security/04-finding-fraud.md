@@ -31,7 +31,7 @@ The plan has "soft" and "hard" blocks (5.32). We keep the idea and limit the har
 | No job card | None within 24 hours of the start | Someone outside the site looks |
 | Late record | More than 7 days | The desk looks |
 | Month-end jump | Last 3 days over 1.5 times the usual, and 20 extra hours | Call two workers, picked at random |
-| Long hours | Over 12 in a day or 38 in a week | A person looks and asks the worker alone |
+| Long hours | Over 12 in any 24 hours, or 38 in a week | A person looks and asks the worker alone |
 | Two places at once | Shifts overlap by 15 minutes | Only the overlap waits |
 | Same hours every time | 10 records in a row | Check the roster. Never enough alone |
 | Credits in a circle | 200 or more, back through 3 accounts in 7 days | Ask the shop for goods or receipts |
@@ -45,8 +45,8 @@ The plan has "soft" and "hard" blocks (5.32). We keep the idea and limit the har
 | Log check fails | Any | Serious incident (S5) |
 
 2.1 At full size, pay is 351,750 credits a month, or 81,173 a week. If all of it went to 40 shops, that is 2,029 a week each. So 2,000 in one day is about a whole usual week.
-2.2 A shop holds 1,000 credits at most (council decision 1), so takings above that are swapped each evening. A look never keeps credits in the wallet over that limit. The credits end at once and only the cash waits.
-2.3 If a large swap is still unclear, pay 2,000 on time. Give a written reason and a date for the rest, 2 business days at most. The treasury group's late-swap alarm and stop on new bookings (its rules G5 and G6) should count this as *held with a reason*, and show it in public totals.
+2.2 A shop holds 1,000 credits at most (council decision 1), so the part above that is swapped at once. A look never keeps credits in the wallet over that limit. The credits end at once and only the cash waits.
+2.3 If a large swap is still unclear, pay 2,000 on time. Give a written reason and a date for the rest, 2 business days at most. The treasury group's late-swap alarm and stop on new bookings (its rules SR5 and SR6) should count this as *held with a reason*, and show it in public totals.
 
 ## 3. What the reviewer does
 3.1 Open the case with the signal, the record numbers and nothing else.
@@ -72,7 +72,7 @@ The plan has "soft" and "hard" blocks (5.32). We keep the idea and limit the har
 
 ## 5. What random checks can and cannot find
 5.1 A worker and two confirmers add 1 false hour to each of three shifts a week. That is 3 hours x 46.90 = 140.70 credits a week.
-5.2 Each shift has a 5% chance of being drawn. In 4 weeks there are 12 shifts. The chance that at least one is drawn is 1 - 0.95^12 = **46%**. In 12 weeks and 36 shifts it is **84%**. By then 36 x 46.90 = 1,688.40 credits are gone.
+5.2 Each shift has a 5% chance of being drawn. In 4 weeks there are 12 shifts. The chance that at least one is drawn is 1 - 0.95^12 = **46%**. In 12 weeks and 36 shifts it is **84%**. In Wattlemere the floor of 200 checks a month makes the draw more likely (paper V1). By then 36 x 46.90 = 1,688.40 credits are gone.
 5.3 A random draw is looked at after pay and never holds it up (council decision 6). A draw is not a catch either. The checker sees that work was done, and must find out if it took 3 hours or 4. We cannot say how often they would. **This is the largest open hole in our papers.**
 5.4 What helps: likely hours on the job card, a change of confirmers, asking those who received the work, and an easy, safe way to speak up.
 

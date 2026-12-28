@@ -159,8 +159,8 @@
   },
   {
    "id": "VR-10",
-   "rule": "More than 12 hours in one day (the day a shift starts), or more than 38 in one week (Monday to Sunday), is unusual: a person looks before pay. The hours are never cut by the system.",
-   "why": "Long hours are first a safety question. Work that was done is owed."
+   "rule": "More than 12 hours in any 24 hours, or more than 38 in one week (Monday to Sunday), is unusual: a person looks before pay. The hours are never cut by the system.",
+   "why": "Long hours are first a safety question. Work that was done is owed. Counting by calendar day would let someone work through midnight for 24 hours in a row."
   },
   {
    "id": "VR-11",
@@ -189,12 +189,12 @@
   },
   {
    "id": "VR-16",
-   "rule": "A confirmer can suggest other hours, but the worker must agree. The part that both agree on goes forward at once.",
+   "rule": "A confirmer can suggest other hours, but the worker must agree. The part that both agree on goes forward at once and is paid on the usual day. Only the rest waits.",
    "why": "A wrong hour should not hold up seven right ones."
   },
   {
    "id": "VR-17",
-   "rule": "Whoever said no, or did not answer, cannot decide the dispute.",
+   "rule": "Whoever said no, or did not answer, cannot decide the dispute. Two people who had no part in it decide within 5 working days. If they decide for the worker, they count as the two confirmations. If they do not decide in time, the disputed hours are paid in dollars and create no credits (council-9).",
    "why": "Nobody judges their own case."
   },
   {
@@ -234,12 +234,12 @@
   },
   {
    "id": "VR-25",
-   "rule": "If hours that nobody disputes are still stuck 5 working days after the worker sent them in, the organisation pays them in money by the end of that day, from the money it set aside for the shift. The shift is then closed as \"paid in money\" and creates no credits.",
+   "rule": "If hours that nobody disputes are still stuck 5 working days after the worker sent them in, the trustee pays them in money by the end of that day, from the money set aside when the shift was booked. The shift is then closed as \"paid in money\" and creates no credits.",
    "why": "Wages must not wait for a form. Closing the shift stops it being paid twice."
   },
   {
    "id": "VR-26",
-   "rule": "A confirmed shift is never overwritten. A correction is a new entry that points to the old one and gives a reason. The only thing taken out later is place and times (VR-28).",
+   "rule": "A confirmed shift is never overwritten. A correction is a new entry that points to the old one and gives a reason. One that takes credits back needs two keys, and the person can appeal. The only thing taken out later is place and times (VR-28).",
    "why": "Everyone can see what changed, when, and who did it."
   },
   {
@@ -409,6 +409,7 @@
   "pair_repeat_window_days": 28,
   "no_answer_working_days": 2,
   "stuck_pay_working_days": 5,
+  "dispute_decision_working_days": 5,
   "no_answer_share_stops_new_jobs": 0.1,
   "no_answer_min_shifts": 10,
   "emergency_card_hours": 24,
@@ -419,13 +420,13 @@
   "photo_delete_days": 90
  },
  "limits_why": {
-  "max_hours_day": "Chosen by the group. Not a legal limit and not a target: above it a person looks (VR-10). An award may set a lower one, and then the award counts.",
+  "max_hours_day": "Counted over any 24 hours in a row, not by calendar day. Chosen by the group. Not a legal limit and not a target: above it a person looks (VR-10). An award may set a lower one, and then the award counts.",
   "max_hours_week": "From a public source: 38 hours is the Fair Work standard for a full-time week, https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/maximum-weekly-hours (opened 29 December 2026). Above it a person looks. Hours worked are still owed.",
   "late_entry_days": "Chosen by the group. More than 5 in 100 honest entries arriving late would be a reason to lengthen it.",
   "sample_rate": "From the plan (Chapter 5, 5.9: 5%). The audit group adds a floor of 200 a month and draws the sample.",
   "supervisor_max_per_day": "Chosen by the group: 20 at three minutes is one hour. Timing real confirmations would change it.",
   "pair_repeat_limit": "Chosen by the group: 8 in any 28 days for one worker and the same two confirmers. Replaces the monthly rotation of supervisors in Chapter 5, 5.31 B.",
-  "others": "All values in more_limits are chosen by the group, except place_and_times_days, which the council chose (council-7)."
+  "others": "All values in more_limits are chosen by the group, except two the council chose: place_and_times_days (council-7) and dispute_decision_working_days (council-9)."
  },
  "refusal_reasons": [
   {

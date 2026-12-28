@@ -134,7 +134,7 @@
   ]
  },
  {
-  "task": "Check 5% of shifts at random",
+  "task": "Check 5% of shifts at random, at least 200 a month",
   "responsible": [
    "Random checker"
   ],
@@ -180,7 +180,7 @@
  {
   "task": "Unlock the key that creates credits",
   "responsible": [
-   "Two key holders from different teams"
+   "Two key holders from different organisations"
   ],
   "accountable": "Clearinghouse chief",
   "consulted": [
@@ -310,9 +310,10 @@
   ]
  },
  {
-  "task": "Pause new credits",
+  "task": "Stop new credits, and start them again",
   "responsible": [
-   "Clearinghouse chief"
+   "Any one key holder to stop",
+   "Two key holders from different organisations to start again"
   ],
   "accountable": "Authority board",
   "consulted": [
@@ -330,20 +331,23 @@
   ]
  },
  {
-  "task": "Pay confirmed work in money when credits are paused",
+  "task": "Pay confirmed work in money when credits are stopped, from the money set aside for the shift",
   "responsible": [
-   "Employer"
+   "Reserve trustee, when two key holders say so"
   ],
-  "accountable": "Employer",
+  "accountable": "Reserve trustee",
   "consulted": [
-   "Clearinghouse operator"
+   "Clearinghouse operator",
+   "Employer"
   ],
   "informed": [
    "Worker"
   ],
   "never": [
    "Worker",
-   "First confirmer"
+   "First confirmer",
+   "Second confirmer",
+   "Any one key holder alone"
   ]
  },
  {
@@ -517,7 +521,7 @@
   ]
  },
  {
-  "task": "Publish totals each day",
+  "task": "Publish the daily fingerprint, and the totals each week",
   "responsible": [
    "Clearinghouse operator"
   ],

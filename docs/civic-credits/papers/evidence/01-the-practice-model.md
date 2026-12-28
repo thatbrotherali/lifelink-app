@@ -66,6 +66,8 @@ We picked the later values so that the sums just work. Nobody has offered that m
 
 **Who paid?** In the pilot the sponsor put in 2,330,555 dollars and got back 50,121, because public bodies chose to go without that much. So sponsors paid 2,280,434 and public bodies 50,121. The credits were not borrowed. They were not free.
 
+**Why the treasury group's total is higher.** Papers T1 and B1 say 2,448,180, the ceiling if every booked hour is worked. Here 95 in 100 booked shifts are worked, which is our guess. Paper T1 has 97,927 used for bills, because it takes 4% of all pay. We take 4% of what people use from their wallets, after pay over the 1,000 limit has gone out as cash.
+
 ## The plan's own equations
 
 ### Sections 5.17 to 5.22
