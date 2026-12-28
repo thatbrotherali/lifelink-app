@@ -78,5 +78,6 @@ Publishing (25 Dec 2026)
 - See SPEC section 21. 23 entries for Australia and Queensland; missing housing, food and energy listings added to Get help.
 - Not reviewed by a social worker, a community legal centre or a settlement service. Do this before a wide launch.
 
-## Stage 8: Help first (built 28 Dec 2026, not published)
+## Stage 8: Help first (published 28 Dec 2026)
+- Code licence: AGPL-3.0-only, with `NOTICE.md` for what it does not cover.
 - See SPEC section 22.

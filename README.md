@@ -74,3 +74,7 @@ Browser tests make their own short tones and never use the recordings.
     docs/           SPEC.md, DESIGN_BRIEF.md, MODULE_GUIDE.md
 
 New to the code? Start with `docs/MODULE_GUIDE.md`.
+
+## Licence
+The code is free software under the GNU AGPL, version 3 (`LICENSE`). `NOTICE.md` says what is not covered, such as the
+owner's music. To help, see `CONTRIBUTING.md`.
