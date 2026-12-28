@@ -10,6 +10,7 @@ plan: 5.1, 5.3, 5.4, 5.7, 5.9, 5.13, 5.16; Chapter 8, 8.1, 8.3, 8.4; White paper
 ---
 
 ## In short
+- This paper describes the cash-backed design, where work creates each credit. The author has since asked for a second design, a common pool in credits. It is in T7 and T8.
 
 - 1 credit is meant to equal 1 unit of national money (1 AUD in the example).
 - One rule: **credits created = confirmed hours x the rate for the job.** The limit is checked before the shift is booked, not after it is worked.

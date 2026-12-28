@@ -7,7 +7,8 @@ export interface Group { id: string; name: string; remit: string; bodies: { name
 export type DecisionStatus = 'settled' | 'owner' | 'expert' | 'law';
 export interface Decision {
   id: string; group: string; question: string; options: string[]; decided: string; why: string; status: DecisionStatus;
-  votes: { for: number; against: number; abstain: number }; dissent: { member: string; text: string }[];
+  /** None for the author's own decisions. */
+  votes?: { for: number; against: number; abstain: number }; dissent: { member: string; text: string }[];
 }
 export const papers = papersData as Paper[];
 export const groups = groupsData as Group[];

@@ -109,7 +109,7 @@
    "No",
    "Not in 0.1; pay for respite and ask the owner"
   ],
-  "decided": "Not in 0.1. Respite carers earn, so the family carer gets a rest. The question goes to the owner.",
+  "decided": "The group left it out of the first draft and asked the author. He has answered: yes, when an authorised assessor says that the care is needed and the carer has the right qualification. See author-2.",
   "why": "Two people cannot confirm private care without watching a home. The work is real, so this is a gap and not a judgement.",
   "votes": {
    "for": 4,
@@ -128,9 +128,10 @@
   ],
   "sources": [
    "Civic Credits system proposal (names caregiving)",
-   "Chapter 5, 5.13"
+   "Chapter 5, 5.13",
+   "Decision author-2"
   ],
-  "status": "owner"
+  "status": "settled"
  },
  {
   "id": "rates-6",
@@ -141,7 +142,7 @@
    "Use the minimum wage, mark it, and lock the job"
   ],
   "decided": "Use the national minimum wage as a general floor, mark it, and allow practice only. No real work until the exact award is checked.",
-  "why": "A guess could underpay someone. 47 of 55 jobs are in this state.",
+  "why": "A guess could underpay someone. 47 of 56 jobs are in this state.",
   "votes": {
    "for": 7,
    "against": 0,

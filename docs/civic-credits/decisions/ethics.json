@@ -370,7 +370,7 @@
    "All who may lawfully work",
    "Leave it to the owner"
   ],
-  "decided": "Left to the owner. LifeLink's SPEC, section 22, says 'allocate only to verified citizens'. The sign-up desk does not ask about citizenship. The employer checks the right to work where the law asks. Help is open to everyone either way.",
+  "decided": "The group left this to the author. He has answered: citizens, and people lawfully moving from one Civic Credits country to another. See author-1. Help is open to everyone either way.",
   "why": "This is about what the plan is for, not only about privacy. A citizens-only rule would need a citizenship check that this design does not have.",
   "votes": {
    "for": 6,
@@ -389,9 +389,10 @@
   ],
   "sources": [
    "LifeLink SPEC, sections 18, 21 and 22",
-   "Chapter 7, LifeLink ID lifecycle"
+   "Chapter 7, LifeLink ID lifecycle",
+   "Decision author-1"
   ],
-  "status": "owner"
+  "status": "settled"
  },
  {
   "id": "ethics-15",

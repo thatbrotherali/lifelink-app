@@ -94,3 +94,25 @@ test('when new credits are stopped, finished work is paid in dollars', async ({ 
   await main.getByRole('button', { name: 'Pay it in dollars' }).click();
   await expect(main.getByRole('heading', { name: '205.80 paid in dollars' })).toBeVisible();
 });
+
+test('the common pool: fills, pays, takes bills, and keeps a share that someone leaves', async ({ page }) => {
+  const main = page.getByRole('main');
+  await page.goto('./#/credits');
+  await main.getByRole('link', { name: /^The common pool/ }).click();
+  await main.getByRole('button', { name: 'Work 4 hours as a cook' }).click();
+  await expect(main.getByText('It cannot make credits to fill a hole', { exact: false })).toBeVisible();
+  await main.getByRole('button', { name: "Bring in a month's income" }).first().click();
+  await main.getByRole('button', { name: 'Leave it' }).click();
+  await expect(main.getByText('37.63 stayed in the pool', { exact: false })).toBeVisible();
+  await main.getByRole('button', { name: 'Work 4 hours as a cook' }).click();
+  await main.getByRole('button', { name: "Buy a week's food" }).click();
+  await main.getByRole('button', { name: 'The shop pays its power bill' }).click();
+  await expect(main.getByText('85.00 went from the shop back into the pool')).toBeVisible();
+  await expect(main.getByText('They are the same', { exact: false })).toBeVisible();
+  await page.reload();
+  await expect(main.locator('.credits-three')).toContainText('120.80');
+  await main.getByRole('radio', { name: 'Australia' }).check({ force: true });
+  await expect(main.getByText('28,788.0 million')).toBeVisible();
+  await main.getByRole('radio', { name: 'A third lower' }).check({ force: true });
+  await expect(main.getByText('Public bills could use all of it', { exact: false })).toBeVisible();
+});

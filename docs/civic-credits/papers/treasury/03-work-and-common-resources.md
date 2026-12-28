@@ -28,7 +28,7 @@ This may be pasted as it stands.
 1. **Creation.** Only confirmed work creates credits (T1).
 2. **Counting.** A resource counts on the day net cash from it reaches the bank. Net means after the cost of producing it and after what is needed to look after the place it came from.
 3. **Splitting.** Of each 100 dollars: 60 to the reserve, 20 to upkeep, 20 to the community dividend.
-4. **No creation by resources.** When resource income arrives, no credit is created. There is room to book more work, if there is work to do.
+4. **One creation, never two.** Here work creates the credit and resource income pays for it when it is swapped, so the income creates nothing. The common pool (T8) turns this round: the income creates the credits, and work is paid from them. Each way is sound. Doing both for the same dollar is not.
 5. **Falling income.** Next year's resource income is not cover. Ore prices move, and a promise to a worker must not move with them.
 6. **No double use.** A dollar that already pays for a hospital is not new. The report must say which money is new, which is moved, and what lost it.
 7. **The dividend is unconditional.** It never depends on work, credits, conduct or verification.

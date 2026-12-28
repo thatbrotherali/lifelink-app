@@ -83,3 +83,16 @@
 .credits-text pre { padding: var(--s4); border-radius: var(--r-control); background: var(--surface-2); }
 .credits-table table { border-collapse: collapse; font-size: var(--text-s); }
 .credits-table th, .credits-table td { padding: var(--s2) var(--s3); text-align: start; vertical-align: top; border-block-end: 1px solid var(--line); overflow-wrap: normal; min-width: 5.5rem; }
+.credits-big--long { font-size: clamp(1.625rem, 1rem + 4.5vw, 3rem); }
+.credits-sum--plate { color: var(--on-plate); }
+.credits-sum--plate > div + div { border-color: var(--plate-line); }
+.credits-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: var(--s1) var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r-control); background: var(--ice); color: var(--on-ice); }
+.credits-three dt { font-size: var(--text-s); }
+.credits-three dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.credits-steps { list-style: none; padding: 0; display: grid; gap: var(--s5); }
+.credits-steps li { display: grid; gap: var(--s2); padding-block-start: var(--s3); border-block-start: 3px solid var(--help); }
+.credits-steps h3 { font-size: 1.0625rem; }
+.credits-bars { list-style: none; padding: 0; display: grid; gap: var(--s4); }
+.credits-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: baseline; }
+.credits-bars strong { font-variant-numeric: tabular-nums; }
+.credits-bars i { grid-column: 1 / -1; block-size: 10px; border-radius: 5px; background: var(--help); }

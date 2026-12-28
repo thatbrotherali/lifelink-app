@@ -44,11 +44,11 @@ for (const g of register) {
   for (const p of g.papers) need(found.has(p.id), `${p.id} ${p.title}: missing`);
   papers.push(...found.values());
 }
-for (const d of json('decisions/council.json')) decisions.push({ ...d, group: 'council' });
+for (const group of ['council', 'author']) for (const d of json(`decisions/${group}.json`)) decisions.push({ ...d, group });
 need(new Set(decisions.map((d) => d.id)).size === decisions.length, 'two decisions share a number');
 write('papers.json', papers);
 write('groups.json', groups);
 write('decisions.json', decisions);
-for (const f of ['parameters', 'pilot', 'roles', 'verification']) write(`${f}.json`, json(`data/${f}.json`));
+for (const f of ['parameters', 'pilot', 'roles', 'verification', 'funding']) write(`${f}.json`, json(`data/${f}.json`));
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log(`${papers.length} papers, ${papers.reduce((n, p) => n + p.words, 0)} words, ${groups.length} groups, ${groups.reduce((n, g) => n + g.members.length, 0)} members, ${decisions.length} decisions`);

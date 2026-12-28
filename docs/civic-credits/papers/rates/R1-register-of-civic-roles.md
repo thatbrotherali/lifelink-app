@@ -4,14 +4,14 @@ title: Register of civic roles
 group: rates
 version: 0.1
 status: Draft by a simulated working group
-summary: Lists 55 practice jobs in 12 areas of public benefit and says what a job entry must hold before anyone can book work.
+summary: Lists 56 practice jobs in 12 areas of public benefit and says what a job entry must hold before anyone can book work.
 audience: People choosing work, coordinators, the Role Standards Board
 plan: Chapter 5, 5.13; Ending Poverty by 2050, Part IV; Chapter 6, roles table; Chapter 9, 9.1
 ---
 
 
 ## In short
-- There are 55 jobs, at least four in each of the 12 areas in section 5.13.
+- There are 56 jobs, at least four in each of the 12 areas in section 5.13.
 - Every job says what you do, what you need, how it is confirmed and what it pays.
 - All jobs are practice only. Nobody can earn real pay from this list.
 - 47 jobs are locked for a second reason: we could not open their award rate.
@@ -50,7 +50,7 @@ plan: Chapter 5, 5.13; Ending Poverty by 2050, Part IV; Chapter 6, roles table; 
 
 **Municipal:** public counter helper, records clerk, playground and public space inspector, town planner.
 
-**Social care:** disability support worker, home helper for older people, respite carer, youth worker, care coordinator, social worker.
+**Social care:** disability support worker, home helper for older people, approved family carer, respite carer, youth worker, care coordinator, social worker.
 
 **Culture:** community artist, museum and heritage guide, stage and sound technician, local story and archive keeper.
 
@@ -82,8 +82,8 @@ Someone picks "tree planting and land care worker".
 
 ## Where the group disagreed
 - Dougal wanted licensed trades left out until the trade award is checked. The group kept them, with a lock.
-- Odette wanted family carer on the list. See paper R5.
-- Costa said a list of 55 jobs for 250 workers is too long to supervise. The pilot group may choose 10 to 15.
+- Odette wanted family carer on the list. It was added after the author decided. See paper R5.
+- Costa said a list of 56 jobs for 250 workers is too long to supervise. The pilot group may choose 10 to 15.
 
 ## What a real expert must check
 - Tickets and licences. We wrote these from general knowledge and did not open the Queensland rules.

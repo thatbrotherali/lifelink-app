@@ -24,6 +24,13 @@ plan: Chapter 5, sections 5.4.1, 5.14 and 5.31 A; Chapter 7, LifeLink ID lifecyc
 3. Offer a private room, an interpreter who is not a relative, and a support person the person picks. **Ask the person alone** whether they want that support person in the room.
 4. Ask quietly, of everyone: "Is there anyone who must not find out that you are here?" If yes, use rules 20 to 24.
 
+### Who may join
+3a. The author decided on 29 December 2026: **citizens** of a country that has adopted Civic Credits, and people **lawfully moving from one such country to another**. Refugees whose protection has been granted are added too, as he said on 27 December.
+3b. **People on the move** keep their account from the first country until the second one has opened theirs. There is no gap. Credits earned stay theirs.
+3c. The desk writes "may join", the ground used (citizen, moving, protected) and a day to look again. It keeps no copy of a passport or visa, and no visa number. It tells no visa office who came or what they said, unless a court orders it.
+3d. A citizen without papers is still a citizen. Ways 2 to 4 below count for this question as well. Many First Nations people have no birth certificate, and that must never keep them out. The account opens at once and is looked at again after 90 days.
+3e. **Someone who may not join** hears it kindly and in private, gets a written reason, and can ask for a second look. Every kind of help stays open. If they do paid work, they are paid in dollars like anyone else.
+
 ### The meeting (about 30 minutes)
 5. Two trained checkers, A and B. They do not manage each other, are not related to the person, and are not paired every time. There is no target or bonus for sign-ups.
 6. Checker A talks and looks at what the person brings. Checker B looks for an existing account. Both must sign. Neither can finish alone.
@@ -91,9 +98,10 @@ plan: Chapter 5, sections 5.4.1, 5.14 and 5.31 A; Chapter 7, LifeLink ID lifecyc
 ## Where the group disagreed
 - Way 4 with full spending: 6 for, 1 against, 1 abstaining. Maren wanted a wallet limit of 500 credits until papers come: "I sign for other people's money." Dawn: "Then the poorest carry a small wallet, and everyone at the till learns why."
 - Under 18s: 7 to 1 for leaving them out of the pilot. Joss: "At 16 I worked lawfully. This shuts out some who need it."
-- Not settled: LifeLink's SPEC (section 22) says "allocate only to verified citizens". Our desk does not ask about citizenship. **The owner must say** whether credits are for citizens, residents, or all who may lawfully work. An employer must still check the right to work where the law asks.
+- Who may join was left to the author, who has now decided (rules 3a to 3e). Dawn and Tobias had abstained. Tobias: "Whatever is chosen, do not send the answer to a visa office." Rule 3c follows that.
 
 ## What a real expert must check
+- A lawyer: whether offering work by citizenship is allowed under discrimination law, and what "lawfully moving" must mean. No country has adopted Civic Credits yet, so rule 3a describes the plan, not today.
 - A lawyer: whether anti-money-laundering rules apply to this wallet, what they demand for ways 3 and 4, and whether names must be screened against sanctions lists. Also privacy law on vouchers and rule 9.
 - Family violence workers: rules 4 and 20 to 24, before any use.
 - First Nations organisations: rules 29 to 32.

@@ -1447,6 +1447,54 @@
    "status": "practice only: exact award not checked"
   },
   {
+   "id": "family-carer",
+   "name": "Approved family carer",
+   "domain": "Social care",
+   "plain": "Cares at home for a relative who needs it, after an independent assessor agrees that the care is needed.",
+   "does": [
+    "Give the care in the agreed plan",
+    "Keep a short daily note of hours, not of private matters",
+    "Meet the care coordinator"
+   ],
+   "needs": [
+    "Care need confirmed by an authorised assessor",
+    "The qualification that the care plan asks for",
+    "Police check"
+   ],
+   "unit": "hour",
+   "legal_floor": {
+    "amount": 40.01,
+    "source_name": "SCHADS Award level 2.4 or 3.1, as printed in the NDIA cost model 2026-27",
+    "source_url": "https://ndis.gov.au/media/8725/download",
+    "date": "2026-07-01",
+    "basis": "adult, permanent, per ordinary hour, before casual loading",
+    "note": "Award figure read in the NDIA cost model, not in the award itself. Matching this job to the level is our choice."
+   },
+   "floor_is_general": false,
+   "market": {
+    "pay": 40.01,
+    "billed": null,
+    "source_name": "NDIA Disability Support Worker Cost Model 2026-27, level 2. Our match: the same kind of hands-on care",
+    "source_url": "https://ndis.gov.au/media/8725/download",
+    "date": "2026-07-01",
+    "note": "A figure for disability support, used here because the tasks are alike."
+   },
+   "base": 40.01,
+   "profit_share_returned": 1.56,
+   "rate": 41.6,
+   "working": "Legal floor and market pay, which are equal 40.01 + 3.9% profit share returned 1.56 = 41.57, rounded up to the next 0.05 = 41.60",
+   "casual_rate": 52.0,
+   "level": "skilled",
+   "proofs": [
+    "second_person",
+    "client_or_family_ok",
+    "licence_checked"
+   ],
+   "risk": "high",
+   "replaces_paid_job_check": "Hours in the care plan that no paid service gives now. Funded services are used first.",
+   "status": "practice only: award level needs an expert check"
+  },
+  {
    "id": "respite-carer",
    "name": "Respite carer",
    "domain": "Social care",

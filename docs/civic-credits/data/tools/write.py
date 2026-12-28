@@ -1,5 +1,5 @@
 import sys,json,os,re
-sys.path.insert(0,'/tmp/rates')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from roles import *
 def w(p,t):
     p=B+p; os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(t.strip()+'\n')
@@ -32,8 +32,8 @@ dc(1,'C9. What is an hour of work worth?',['The full billed price','Market pay',
 dc(2,'What happens to the profit in a billed price?',['Stays with the host','Goes to the worker','Goes to the reserve'],'It goes to the worker: 3.9% on top of pay, from 1.56 / 40.01 in the one official cost model we opened.','This keeps the promise in Part V to remove the profit skim, at the size the evidence shows. It would change when a job has its own cost model.',(5,2,0),[('costa','One care sector is being used for electricians and artists. That is a guess with a decimal point.'),('dougal','My margin also covers bad debts and quiet weeks.')],[NDIS],'expert'),
 dc(3,'C10. Same pay everywhere, or adjusted by region?',['One rate','A regional factor in the rate','One rate and a separate place top-up'],'One rate for the country. A dear or remote place can add a separate top-up. The top-up is never below zero. Wattlemere: zero.','5.13 promises the same value across regions. 5.7 worries about living costs. A separate line serves both and stops poor towns getting lower pay for the same work.',(6,0,1),[],['Chapter 5, 5.9 (formula 5.7) and 5.13'],'expert'),
 dc(4,'C11. What earns credits?',['Any good act','Only listed work','Listed work and paid training for it'],'Listed work, and training that a listed job requires. Not hygiene, treatment, health results, votes, attendance at meetings, or reporting fraud.','9.1 pays for hygiene and "health compliance" on day 1. That turns care into a test. Paying for reports of fraud gives a reason to accuse.',(7,0,0),[],['Chapter 9, 9.1','Ending Poverty by 2050, Part XI'],'settled'),
-dc(5,'Does care for your own family earn credits?',['Yes, by the hour','No','Not in 0.1; pay for respite and ask the owner'],'Not in 0.1. Respite carers earn, so the family carer gets a rest. The question goes to the owner.','Two people cannot confirm private care without watching a home. The work is real, so this is a gap and not a judgement.',(4,2,1),[('odette','The largest unpaid job in the country is left out because it is hard to count.'),('teuila','A flat allowance after an assessed need would need no watching. We should have voted for that.')],['Civic Credits system proposal (names caregiving)','Chapter 5, 5.13'],'owner'),
-dc(6,'What if we could not open the award rate for a job?',['Leave the job out','Guess the award','Use the minimum wage, mark it, and lock the job'],'Use the national minimum wage as a general floor, mark it, and allow practice only. No real work until the exact award is checked.','A guess could underpay someone. 47 of 55 jobs are in this state.',(7,0,0),[],[FWC],'law'),
+dc(5,'Does care for your own family earn credits?',['Yes, by the hour','No','Not in 0.1; pay for respite and ask the owner'],'The group left it out of the first draft and asked the author. He has answered: yes, when an authorised assessor says that the care is needed and the carer has the right qualification. See author-2.','Two people cannot confirm private care without watching a home. The work is real, so this is a gap and not a judgement.',(4,2,1),[('odette','The largest unpaid job in the country is left out because it is hard to count.'),('teuila','A flat allowance after an assessed need would need no watching. We should have voted for that.')],['Civic Credits system proposal (names caregiving)','Chapter 5, 5.13','Decision author-2'],'settled'),
+dc(6,'What if we could not open the award rate for a job?',['Leave the job out','Guess the award','Use the minimum wage, mark it, and lock the job'],'Use the national minimum wage as a general floor, mark it, and allow practice only. No real work until the exact award is checked.','A guess could underpay someone. 47 of 56 jobs are in this state.',(7,0,0),[],[FWC],'law'),
 dc(7,'Should every job named in 5.13 have a rate?',['Yes','Leave some unset'],'No rate for doctors, paramedics, firefighters, police, judges or magistrates.','We opened no usable figure for some. For police and courts, pay must not hang on a trial currency.',(6,0,1),[],['Chapter 5, 5.13'],'law'),
 dc(8,'Weekends, nights and casual work?',['Flat rate always','Published loadings','Each job award'],'The award for the job, once checked. Until then: casual 25%, evening 12.5%, night 15%, Saturday 50%, Sunday 100%, public holiday 150%, added together.','A flat rate would undercut the law on a Sunday. The time loadings come from one care table, so they are a practice default.',(6,1,0),[('costa','Sunday at double will use up a small pilot cap quickly.')],[FWO,NDIS],'law'),
 dc(9,'How does a present public job move to credits?',['20% on day 1, as in 9.1','30 to 40% in years 1 to 3, as in 5.13','No present wage in the pilot'],'No present wage moves in the pilot. Credits are for extra, chosen hours only. Later steps need a change in law and a vote of the workers.','The two sections give different shares, and a wage swap may not be lawful today. The law group leads on that.',(7,0,0),[],['Chapter 9, 9.1','Chapter 5, 5.13'],'law'),
@@ -86,7 +86,7 @@ rs=roles
 dt=''
 for d in dom:
     dt+=f'\n**{d}:** '+', '.join(r['name'][0].lower()+r['name'][1:] for r in rs if r['domain']==d)+'.\n'
-w('papers/rates/R1-register-of-civic-roles.md',fm('R1','Register of civic roles','Lists 55 practice jobs in 12 areas of public benefit and says what a job entry must hold before anyone can book work.','People choosing work, coordinators, the Role Standards Board','Chapter 5, 5.13; Ending Poverty by 2050, Part IV; Chapter 6, roles table; Chapter 9, 9.1')+f'''
+w('papers/rates/R1-register-of-civic-roles.md',fm('R1','Register of civic roles','Lists 56 practice jobs in 12 areas of public benefit and says what a job entry must hold before anyone can book work.','People choosing work, coordinators, the Role Standards Board','Chapter 5, 5.13; Ending Poverty by 2050, Part IV; Chapter 6, roles table; Chapter 9, 9.1')+f'''
 ## In short
 - There are {len(rs)} jobs, at least four in each of the 12 areas in section 5.13.
 - Every job says what you do, what you need, how it is confirmed and what it pays.
@@ -135,8 +135,8 @@ Someone picks "tree planting and land care worker".
 
 ## Where the group disagreed
 - Dougal wanted licensed trades left out until the trade award is checked. The group kept them, with a lock.
-- Odette wanted family carer on the list. See paper R5.
-- Costa said a list of 55 jobs for 250 workers is too long to supervise. The pilot group may choose 10 to 15.
+- Odette wanted family carer on the list. It was added after the author decided. See paper R5.
+- Costa said a list of 56 jobs for 250 workers is too long to supervise. The pilot group may choose 10 to 15.
 
 ## What a real expert must check
 - Tickets and licences. We wrote these from general knowledge and did not open the Queensland rules.
@@ -149,7 +149,7 @@ Someone picks "tree planting and land care worker".
 ''')
 tb='| Job | Area | Legal floor | Market pay | Rate | Casual rate |\n|---|---|---|---|---|---|\n'
 for r in rs: tb+=f"| {r['name']} | {r['domain']} | {r['legal_floor']['amount']:.2f}{'*' if r['floor_is_general'] else ''} | {'%.2f'%r['market']['pay'] if r['market'] else 'none found'} | **{r['rate']:.2f}** | {r['casual_rate']:.2f} |\n"
-w('papers/rates/R2-credit-schedule.md',fm('R2','Credit schedule: what each job pays','Gives the practice rate in credits for one hour of each of 55 jobs, and says what changes at night, at weekends and for casual work.','Workers, coordinators, payroll clerks, the pilot and treasury groups','Chapter 5, 5.9 and 5.13; Ending Poverty by 2050, Parts IV and V; Appendix C')+f'''
+w('papers/rates/R2-credit-schedule.md',fm('R2','Credit schedule: what each job pays','Gives the practice rate in credits for one hour of each of 56 jobs, and says what changes at night, at weekends and for casual work.','Workers, coordinators, payroll clerks, the pilot and treasury groups','Chapter 5, 5.9 and 5.13; Ending Poverty by 2050, Parts IV and V; Appendix C')+f'''
 ## In short
 - Rates run from 33.25 to 61.85 credits an hour. The middle job pays 37.50.
 - One credit is meant to equal one Australian dollar.
@@ -384,11 +384,11 @@ w('papers/rates/R5-unpaid-and-undervalued-work.md',fm('R5','Unpaid and undervalu
 - Training that a listed job requires earns the same rate as the job.
 - Washing, eating, taking medicine and getting well earn nothing, and cost nothing.
 - Reporting fraud is protected, but it is not paid.
-- Care for your own family is real work. This version has no fair way to count it, and says so.
+- Care for your own relative earns when an authorised assessor says it is needed and the carer has the right qualification.
 
 ## The five questions
 Ask them in order. Stop at the first "no".
-1. Is it done for someone outside your own household?
+1. Is it done for someone outside your own household, or is it care that an assessor has approved?
 2. Is it on the register, or training that a listed job requires?
 3. Can two people confirm it without watching private life?
 4. Would the worker be free to say no and lose nothing but the credits?
@@ -413,7 +413,8 @@ Five times "yes" means it earns.
 | Voting or going to a public meeting | No | Votes must not be bought |
 | Reporting fraud | No | See rule 9 |
 | Neighbourly help and ordinary volunteering | No | People may keep giving freely |
-| Care for your own child or relative | Not in 0.1 | See below |
+| Care for a relative that an assessor has approved | Yes | See rules 12a to 12f |
+| Ordinary parenting and housework | No | It is family life. The community share is paid to every eligible person |
 
 ## Rules
 6. **No strings on help.** Staff may never say "do this shift and then you can eat".
@@ -431,22 +432,25 @@ Rules 7, 9 and 10 repair the plan. They make its promise of dignity stronger.
 14. The repair is an **equal-work review**. Compare the two jobs on skill, effort, responsibility and conditions. Workers from both jobs take part. If the work is alike, the lower rate rises to the higher one. It never goes the other way.
 15. Care jobs come first, then cleaning, then food.
 
-## Care for your own family: an open gap
-The system proposal names caregiving as work to be recognised. We agree that it is work. The problem is how a credit is made. Two people must confirm the hours, and here that would mean watching a home.
+## Care for your own family
+The first version left this out, because two people cannot confirm care by watching a home. **The author of the plan decided on 29 December 2026: it earns, when two things are true.**
 
-Three ways were discussed:
-- **A.** Pay by the hour. The checks would be too intrusive.
-- **B.** Pay respite workers, so the carer gets time off. This is in version 0.1.
-- **C.** Pay a flat carer's allowance after one check of need. This is not a credit made by work, so it must come from money or the shared resource income.
+12a. **The care is needed and required.** An authorised assessor who is not a relative says so after meeting the person who needs care. The assessor writes a care plan: what, how many hours a week, and when it will be looked at again (at most 12 months).
+12b. **The carer has the qualification the plan asks for.** The plan names it. For washing and moving someone safely it may be one short course. For nursing tasks it is a nurse's licence. A carer who does not have it yet can take the course as paid training under rule 1 of the table above. Until then a qualified person gives that part of the care.
+12c. **How it is confirmed without watching a home.** The person cared for, or an advocate they chose who does not live there, says each week that the care was given. The care coordinator, who meets both every month, is the second. Nobody in the household can confirm (V1, VR-03).
+12d. **Hours.** The plan's hours, not more. No more than 38 a week for one carer, and respite is part of every plan, so that care does not break the carer.
+12e. **The person cared for comes first.** They can refuse a carer, also a relative, and ask for another, alone and without a reason. No one gets less care because a relative could be paid.
+12f. **What it does not cover.** Ordinary parenting and housework. Care that a funded service already gives. A child under 18 is never a paid carer; a child who cares for a parent gets help instead.
 
-The group suggests B now and asks the owner to decide on C.
+The rate is that of a home helper: 41.60 an hour, or 52.00 casual. Example: a plan of 14 hours a week is 14 x 41.60 = 582.40 credits.
+
+Still open: who authorises assessors, and how this fits with Carer Payment, Carer Allowance and tax. Services Australia must answer that before anyone is paid.
 
 ## Worked example
 Someone arrives at a centre on Monday. They shower, eat, see a nurse and sleep. They earn nothing and owe nothing. On Thursday they choose a paid induction for recycling work: 2 hours at 33.25 is 66.50 practice credits, before casual loading. On Friday they feel ill and stay in bed. Their bed, meals and care do not change.
 
 ## Where the group disagreed
-- Odette and Teuila voted against leaving family care out. Odette: "The largest unpaid job is left out because it is hard to count."
-- Wendell abstained on that vote. They wanted choice C at once.
+- Odette and Teuila voted against leaving family care out of the first draft. Odette: "The largest unpaid job is left out because it is hard to count." The author has since decided in their favour.
 - Costa thinks paid training invites people to collect courses. The answer is that training must belong to a listed job with an open place.
 
 ## What a real expert must check

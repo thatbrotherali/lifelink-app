@@ -4,7 +4,7 @@ title: Credit schedule: what each job pays
 group: rates
 version: 0.1
 status: Draft by a simulated working group
-summary: Gives the practice rate in credits for one hour of each of 55 jobs, and says what changes at night, at weekends and for casual work.
+summary: Gives the practice rate in credits for one hour of each of 56 jobs, and says what changes at night, at weekends and for casual work.
 audience: Workers, coordinators, payroll clerks, the pilot and treasury groups
 plan: Chapter 5, 5.9 and 5.13; Ending Poverty by 2050, Parts IV and V; Appendix C
 ---
@@ -72,6 +72,7 @@ Figures are for each hour. Dollars for floor and market pay, credits for rates. 
 | Town planner | Municipal | 26.44* | 59.50 | **61.85** | 77.35 |
 | Disability support worker | Social care | 40.01 | 40.01 | **41.60** | 52.00 |
 | Home helper for older people | Social care | 26.44* | 40.01 | **41.60** | 52.00 |
+| Approved family carer | Social care | 40.01 | 40.01 | **41.60** | 52.00 |
 | Respite carer | Social care | 40.01 | 40.01 | **41.60** | 52.00 |
 | Youth worker | Social care | 40.01 | none found | **41.60** | 52.00 |
 | Care coordinator | Social care | 41.66 | none found | **43.30** | 54.15 |

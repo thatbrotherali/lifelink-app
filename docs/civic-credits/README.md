@@ -21,6 +21,8 @@ here is legal, tax or money advice.**
 - As the law group reads it, wages cannot be paid in credits under today's law in Australia or the United States (paper L4).
 - Work decides how many credits are created. Public bills, public money and income from common resources decide how many can be
   honoured (paper T3, which has a paragraph for the plan).
+- The common pool (papers T7 and T8) works the other way round: income from what everyone owns creates the credits, and work
+  receives them. `decisions/author.json` holds what the author has decided himself.
 - A pilot backed fully by cash tests the machinery. It does not test the plan's main claim (council-8).
 
 ## Correct something
@@ -50,8 +52,8 @@ Lists the jobs that can earn credits, works out what an hour of each is worth, a
 
 | | Paper | What it settles |
 |---|---|---|
-| R1 | [Register of civic roles](papers/rates/R1-register-of-civic-roles.md) | Lists 55 practice jobs in 12 areas of public benefit and says what a job entry must hold before anyone can book work. |
-| R2 | [Credit schedule: what each job pays](papers/rates/R2-credit-schedule.md) | Gives the practice rate in credits for one hour of each of 55 jobs, and says what changes at night, at weekends and for casual work. |
+| R1 | [Register of civic roles](papers/rates/R1-register-of-civic-roles.md) | Lists 56 practice jobs in 12 areas of public benefit and says what a job entry must hold before anyone can book work. |
+| R2 | [Credit schedule: what each job pays](papers/rates/R2-credit-schedule.md) | Gives the practice rate in credits for one hour of each of 56 jobs, and says what changes at night, at weekends and for casual work. |
 | R3 | [How a rate is worked out (Social Value Benchmark)](papers/rates/R3-how-a-rate-is-worked-out.md) | Sets one way to work out an hourly rate, and shows the full billed price split into the worker's part and the running costs. |
 | R4 | [Adding a job or changing a rate](papers/rates/R4-adding-or-changing-a-job.md) | Gives the steps, form and time limits for adding a job, changing a rate, or appealing. |
 | R5 | [Unpaid and undervalued work: what earns, what does not](papers/rates/R5-unpaid-and-undervalued-work.md) | Draws the line between work that earns credits, help that is free, and good acts that stay unpaid. |
@@ -85,6 +87,8 @@ Settles what a credit is, who owes what for it, how it is created and ended, wha
 | T4 | [Prices and inflation: what the rules can and cannot promise](papers/treasury/04-prices-and-inflation.md) | Creating credits only for real work does not by itself stop prices rising. This paper says why, what does limit the risk, and what is watched. |
 | T5 | [The books: how each event is entered, and debt or not](papers/treasury/05-the-books.md) | Shows the entry for each event with sums that balance, and says plainly that a credit is owed by the Authority but is not a loan. |
 | T6 | [The yearly limit and the stop rules](papers/treasury/06-yearly-limit-and-stop-rules.md) | How many credits may be promised, who decides, and what happens step by step when a limit is near or crossed. |
+| T7 | [Where the credits come from: every source, with broad figures](papers/treasury/07-where-the-credits-come-from.md) | Lists every way that credits can enter the common pool, says who hands over what each time, and gives broad public figures for Australia, Queensland and a town of 30,000. |
+| T8 | [The common pool: how it pays in credits](papers/treasury/08-the-common-pool.md) | Rules for a pool that takes in and pays out credits and nothing else, so that every payment can be followed from what everyone owns to a person's bread and back. |
 
 [Members](groups/treasury.json), [minutes](minutes/treasury.md), [16 decisions](decisions/treasury.json)
 

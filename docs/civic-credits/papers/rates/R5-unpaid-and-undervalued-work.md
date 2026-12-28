@@ -15,11 +15,11 @@ plan: Chapter 9, 9.1; Chapter 5, 5.2, 5.13 and 5.15; Ending Poverty by 2050, Par
 - Training that a listed job requires earns the same rate as the job.
 - Washing, eating, taking medicine and getting well earn nothing, and cost nothing.
 - Reporting fraud is protected, but it is not paid.
-- Care for your own family is real work. This version has no fair way to count it, and says so.
+- Care for your own relative earns when an authorised assessor says it is needed and the carer has the right qualification.
 
 ## The five questions
 Ask them in order. Stop at the first "no".
-1. Is it done for someone outside your own household?
+1. Is it done for someone outside your own household, or is it care that an assessor has approved?
 2. Is it on the register, or training that a listed job requires?
 3. Can two people confirm it without watching private life?
 4. Would the worker be free to say no and lose nothing but the credits?
@@ -44,7 +44,8 @@ Five times "yes" means it earns.
 | Voting or going to a public meeting | No | Votes must not be bought |
 | Reporting fraud | No | See rule 9 |
 | Neighbourly help and ordinary volunteering | No | People may keep giving freely |
-| Care for your own child or relative | Not in 0.1 | See below |
+| Care for a relative that an assessor has approved | Yes | See rules 12a to 12f |
+| Ordinary parenting and housework | No | It is family life. The community share is paid to every eligible person |
 
 ## Rules
 6. **No strings on help.** Staff may never say "do this shift and then you can eat".
@@ -62,22 +63,25 @@ Rules 7, 9 and 10 repair the plan. They make its promise of dignity stronger.
 14. The repair is an **equal-work review**. Compare the two jobs on skill, effort, responsibility and conditions. Workers from both jobs take part. If the work is alike, the lower rate rises to the higher one. It never goes the other way.
 15. Care jobs come first, then cleaning, then food.
 
-## Care for your own family: an open gap
-The system proposal names caregiving as work to be recognised. We agree that it is work. The problem is how a credit is made. Two people must confirm the hours, and here that would mean watching a home.
+## Care for your own family
+The first version left this out, because two people cannot confirm care by watching a home. **The author of the plan decided on 29 December 2026: it earns, when two things are true.**
 
-Three ways were discussed:
-- **A.** Pay by the hour. The checks would be too intrusive.
-- **B.** Pay respite workers, so the carer gets time off. This is in version 0.1.
-- **C.** Pay a flat carer's allowance after one check of need. This is not a credit made by work, so it must come from money or the shared resource income.
+12a. **The care is needed and required.** An authorised assessor who is not a relative says so after meeting the person who needs care. The assessor writes a care plan: what, how many hours a week, and when it will be looked at again (at most 12 months).
+12b. **The carer has the qualification the plan asks for.** The plan names it. For washing and moving someone safely it may be one short course. For nursing tasks it is a nurse's licence. A carer who does not have it yet can take the course as paid training under rule 1 of the table above. Until then a qualified person gives that part of the care.
+12c. **How it is confirmed without watching a home.** The person cared for, or an advocate they chose who does not live there, says each week that the care was given. The care coordinator, who meets both every month, is the second. Nobody in the household can confirm (V1, VR-03).
+12d. **Hours.** The plan's hours, not more. No more than 38 a week for one carer, and respite is part of every plan, so that care does not break the carer.
+12e. **The person cared for comes first.** They can refuse a carer, also a relative, and ask for another, alone and without a reason. No one gets less care because a relative could be paid.
+12f. **What it does not cover.** Ordinary parenting and housework. Care that a funded service already gives. A child under 18 is never a paid carer; a child who cares for a parent gets help instead.
 
-The group suggests B now and asks the owner to decide on C.
+The rate is that of a home helper: 41.60 an hour, or 52.00 casual. Example: a plan of 14 hours a week is 14 x 41.60 = 582.40 credits.
+
+Still open: who authorises assessors, and how this fits with Carer Payment, Carer Allowance and tax. Services Australia must answer that before anyone is paid.
 
 ## Worked example
 Someone arrives at a centre on Monday. They shower, eat, see a nurse and sleep. They earn nothing and owe nothing. On Thursday they choose a paid induction for recycling work: 2 hours at 33.25 is 66.50 practice credits, before casual loading. On Friday they feel ill and stay in bed. Their bed, meals and care do not change.
 
 ## Where the group disagreed
-- Odette and Teuila voted against leaving family care out. Odette: "The largest unpaid job is left out because it is hard to count."
-- Wendell abstained on that vote. They wanted choice C at once.
+- Odette and Teuila voted against leaving family care out of the first draft. Odette: "The largest unpaid job is left out because it is hard to count." The author has since decided in their favour.
 - Costa thinks paid training invites people to collect courses. The answer is that training must belong to a listed job with an open place.
 
 ## What a real expert must check

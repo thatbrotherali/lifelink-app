@@ -19,6 +19,7 @@ const module: LifeLinkModule = {
     { path: 'jobs', load: () => import('./pages/JobsPage') },
     { path: 'jobs/:id', load: () => import('./pages/JobPage') },
     { path: 'town', load: () => import('./pages/TownPage') },
+    { path: 'pool', load: () => import('./pages/PoolPage') },
     { path: 'cheat', load: () => import('./pages/CheatPage') },
     { path: 'papers', load: () => import('./pages/PapersPage') },
     { path: 'papers/:id', load: () => import('./pages/PaperPage') },
@@ -28,11 +29,12 @@ const module: LifeLinkModule = {
   ],
   find: async () => [
     { title: t('credits.name'), detail: t('credits.description'), to: '/credits', words: 'civic credits money currency practice simulation' },
+    { title: t('credits.pool'), detail: t('credits.name'), to: '/credits/pool', words: 'funding fund royalties dividend resources coal gas donate give unused wealthy share who pays' },
     ...([['jobs', 'pay rate wage hour job credits'], ['town', 'treasury reserve cover supply'], ['cheat', 'security fraud attack threat'], ['papers', 'working papers framework standards law'],
       ['groups', 'working groups members minutes'], ['open', 'decisions undecided lawyer expert']] as const).map(([p, words]) => ({ title: t(`credits.${p}`), detail: t('credits.name'), to: `/credits/${p}`, words })),
   ],
   strings,
-  stores: { practice: 'standard' },
+  stores: { practice: 'standard', pool: 'standard' },
 };
 
 export default module;

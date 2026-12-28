@@ -1,0 +1,54 @@
+[
+ {
+  "id": "author-1",
+  "question": "Who may earn and hold credits?",
+  "options": [
+   "Citizens only",
+   "Citizens, and people lawfully moving between Civic Credits countries",
+   "Everyone who may lawfully work"
+  ],
+  "decided": "Citizens of a country that has adopted Civic Credits, and people who are lawfully moving from one such country to another.",
+  "why": "The state has a clear duty to its citizens. Someone who moves lawfully between two countries in the system should not fall out of it on the way. The author also said on 27 December that refugees whose protection has been granted are added; the papers keep that. Food, a bed, care, SOS and information stay open to everyone.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "LifeLink SPEC, sections 21 and 22",
+   "Paper E3"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "author-2",
+  "question": "Does caring for a relative earn credits?",
+  "options": [
+   "No",
+   "Yes, by the hour, for everyone",
+   "Yes, when the care is needed and the carer is qualified"
+  ],
+  "decided": "Yes, when an authorised assessor says that the care is necessary and required, and the carer has the appropriate qualification.",
+  "why": "It is real work that somebody would otherwise be paid to do. The assessor and the qualification protect the person who needs the care.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Paper R5, rules 12a to 12f"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "author-3",
+  "question": "Should there be a common pool that pays in credits, not money?",
+  "options": [
+   "Cash reserve only",
+   "A common pool in credits"
+  ],
+  "decided": "Yes. Build a practice pool in credits. It is filled by income from what everyone owns, by bills paid in credits, and by shares that people leave or give because they do not need them.",
+  "why": "The plan promises that common wealth pays for common work. A pool in credits shows that path directly.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Chapter 5, 5.8",
+   "Papers T7 and T8"
+  ],
+  "status": "settled"
+ }
+]
