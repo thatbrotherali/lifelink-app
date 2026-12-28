@@ -1,0 +1,312 @@
+{
+  "version": "0.1",
+  "status": "practice, simulated working group",
+  "units": {
+    "from_to": "fraction of 1: 0.01 means 1 in 100",
+    "reading": "A gap is on a rung when it is at or above 'from' and below 'to'. Rung 0 is exactly zero. If from is 0 and rung is 1, the gap is above zero. The top rung also covers anything above 1.",
+    "books_gap": "absolute difference between the two records, divided by all credits outstanding (not by the day's credits). If credits outstanding is 0, any difference goes to rung 3.",
+    "work_gap": "sampled shifts that were wrong divided by sampled shifts checked, random sample only"
+  },
+  "tolerance_credits": {
+    "pilot": 0,
+    "why": "Double-entry books either balance or they do not. Known timing items are listed one by one and must clear within timing_item_max_days."
+  },
+  "timing_item_max_days": 2,
+  "backup_pay_working_days": 1,
+  "compare": [
+    {
+      "id": "C-A",
+      "kind": "books",
+      "left": "All debits in the ledger",
+      "right": "All credits in the ledger",
+      "how": "exact",
+      "how_often": "daily"
+    },
+    {
+      "id": "C-B",
+      "kind": "books",
+      "left": "All wallets and other holders added up",
+      "right": "Credits created less credits retired",
+      "how": "exact",
+      "how_often": "daily"
+    },
+    {
+      "id": "C-C",
+      "kind": "books",
+      "left": "Credits created, entry by entry",
+      "right": "Approved work records, record by record",
+      "how": "exact",
+      "how_often": "daily, before creation"
+    },
+    {
+      "id": "C-D",
+      "kind": "books",
+      "left": "Cash reserve in the ledger",
+      "right": "Bank's own statement for the reserve account",
+      "how": "exact after listed timing items",
+      "how_often": "daily"
+    },
+    {
+      "id": "C-E",
+      "kind": "work",
+      "left": "Approved work records",
+      "right": "Real work, seen or confirmed from a separate source",
+      "how": "random sample with a margin",
+      "how_often": "weekly draw, monthly result"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "books-0",
+      "kind": "books",
+      "rung": 0,
+      "from": 0,
+      "to": 0,
+      "then": "Books agree. Create the night's credits.",
+      "hold_creation": "none",
+      "hold_swaps": false,
+      "tell_public": false
+    },
+    {
+      "id": "books-1",
+      "kind": "books",
+      "rung": 1,
+      "from": 0,
+      "to": 0.0001,
+      "then": "Fault. Find it the same day. Hold the affected batch, or the whole night's batch if nobody can yet say which entries are affected. Spending goes on. Backup pay covers confirmed work.",
+      "hold_creation": "affected batch",
+      "hold_swaps": false,
+      "tell_public": false
+    },
+    {
+      "id": "books-2",
+      "kind": "books",
+      "rung": 2,
+      "from": 0.0001,
+      "to": 0.001,
+      "then": "All of rung 1. Hold all new credits. Tell the independent auditor within one hour and the oversight council the same day.",
+      "hold_creation": "all",
+      "hold_swaps": false,
+      "tell_public": false
+    },
+    {
+      "id": "books-3",
+      "kind": "books",
+      "rung": 3,
+      "from": 0.001,
+      "to": 1,
+      "then": "All of rung 2. Hold swaps for cash until the auditor signs the reserve count, for 2 days at most without a public decision. Outside accountant called. Public notice the same day. Spending goes on.",
+      "hold_creation": "all",
+      "hold_swaps": true,
+      "tell_public": true
+    },
+    {
+      "id": "work-1",
+      "kind": "work",
+      "rung": 1,
+      "from": 0,
+      "to": 0.01,
+      "then": "Put each wrong record right, up or down. No wider action.",
+      "hold_creation": "none",
+      "hold_swaps": false,
+      "tell_public": false
+    },
+    {
+      "id": "work-2",
+      "kind": "work",
+      "rung": 2,
+      "from": 0.01,
+      "to": 0.05,
+      "then": "Put each right. Look for a pattern by job and by confirmer. Double the next month's random sample. Creation goes on.",
+      "hold_creation": "none",
+      "hold_swaps": false,
+      "tell_public": false
+    },
+    {
+      "id": "work-3",
+      "kind": "work",
+      "rung": 3,
+      "from": 0.05,
+      "to": 1,
+      "then": "All of rung 2. An independent person investigates. A third check is needed before new credits are created in the areas where the misses are.",
+      "hold_creation": "third check in affected areas",
+      "hold_swaps": false,
+      "tell_public": true
+    }
+  ],
+  "sure_tests": [
+    {
+      "id": "sure-1",
+      "kind": "work",
+      "low_end_at_least": 0.01,
+      "then": "The low end of the 95% range is 1% or more: an independent investigation starts, even on rung 2.",
+      "misses_in_sample_of_250": 7
+    },
+    {
+      "id": "sure-5",
+      "kind": "work",
+      "low_end_at_least": 0.05,
+      "then": "The low end of the 95% range is 5% or more: no new shifts are booked in the affected areas until the fault is fixed. Finished and confirmed work is still paid.",
+      "misses_in_sample_of_250": 21
+    }
+  ],
+  "sample": {
+    "share": 0.05,
+    "floor_per_month": 200,
+    "if_fewer_shifts_than_floor": "check all",
+    "example_shifts_per_month": 5000,
+    "example_sample_per_month": 250,
+    "example_draw_per_week": 58,
+    "margin_month_at_2_percent": 0.017,
+    "margin_quarter_at_2_percent": 0.0098,
+    "margin_year_at_2_percent": 0.0049,
+    "confidence": 0.95,
+    "smaller_pilot": {
+      "shifts_per_month": 1088,
+      "sample_per_month": 200,
+      "why": "Pilot group's draft: 13,050 shifts in 12 months. 5% would be only 55 checks, so the floor applies.",
+      "sure_1_misses": 6,
+      "sure_5_misses": 17
+    }
+  },
+  "sanctions": [
+    {
+      "step": 1,
+      "for": "An honest mistake",
+      "then": "Put the entry right with an opposite entry. No warning and no mark.",
+      "max_days": null,
+      "decided_by": "clerk",
+      "appeal": "Ask for a second look within 28 days."
+    },
+    {
+      "step": 2,
+      "for": "The same careless mistake again after help",
+      "then": "Written note and paid retraining.",
+      "max_days": null,
+      "decided_by": "integrity officer",
+      "appeal": "Reviewer, within 28 days."
+    },
+    {
+      "step": 3,
+      "for": "Good reason to think records were made false on purpose, not yet decided",
+      "then": "Pause from confirming work or taking new shifts. Not a finding. Finished, confirmed work is still paid.",
+      "max_days": 14,
+      "decided_by": "reviewer",
+      "appeal": "Appeal panel, heard within 5 days."
+    },
+    {
+      "step": 4,
+      "for": "A person, shop or official found to have made or used a false record on purpose",
+      "then": "Repay what was wrongly gained and no more, by an agreed plan. Honest credits cannot be taken to do it without consent or a court order.",
+      "max_days": null,
+      "decided_by": "reviewer after notice and a hearing",
+      "appeal": "Appeal panel, within 28 days."
+    },
+    {
+      "step": 5,
+      "for": "Serious or repeated deliberate false records, or punishing someone for speaking up",
+      "then": "Leave the role, or the shop leaves the register, for a set time. Can ask to return after 180 days. Honest credits can still be spent or redeemed.",
+      "max_days": 180,
+      "decided_by": "appeal panel member who has not seen the case, after notice and a hearing",
+      "appeal": "A different panel, within 28 days."
+    },
+    {
+      "step": 6,
+      "for": "A suspected crime",
+      "then": "Pass the facts to the police or the right regulator. The scheme does not decide guilt.",
+      "max_days": null,
+      "decided_by": "independent auditor or integrity officer, with written reasons",
+      "appeal": "The courts and the outside body's own process."
+    }
+  ],
+  "never_touched": [
+    "food",
+    "bed",
+    "care",
+    "SOS",
+    "information",
+    "a vote",
+    "credits honestly earned",
+    "credits a shop took in good faith"
+  ],
+  "times": [
+    {
+      "id": "backup_pay",
+      "thing": "Backup pay when creation is held",
+      "days": 1,
+      "kind": "working"
+    },
+    {
+      "id": "dispute_ack",
+      "thing": "We say we have your dispute",
+      "days": 1,
+      "kind": "working"
+    },
+    {
+      "id": "recheck",
+      "thing": "First re-check done",
+      "days": 3,
+      "kind": "calendar"
+    },
+    {
+      "id": "reasons",
+      "thing": "Written answer with reasons",
+      "days": 10,
+      "kind": "calendar"
+    },
+    {
+      "id": "notice",
+      "thing": "Notice before a hearing",
+      "days": 7,
+      "kind": "clear"
+    },
+    {
+      "id": "pause_max",
+      "thing": "Longest pause without a decision",
+      "days": 14,
+      "kind": "calendar"
+    },
+    {
+      "id": "decision",
+      "thing": "Reviewer's decision, counted from the day the dispute came in",
+      "days": 30,
+      "kind": "calendar"
+    },
+    {
+      "id": "appeal_open",
+      "thing": "Time to ask for an appeal",
+      "days": 28,
+      "kind": "calendar"
+    },
+    {
+      "id": "appeal_decision",
+      "thing": "Appeal decided",
+      "days": 30,
+      "kind": "calendar"
+    },
+    {
+      "id": "concern_ack",
+      "thing": "Safe report: we say we have it",
+      "days": 3,
+      "kind": "calendar"
+    },
+    {
+      "id": "concern_plan",
+      "thing": "Safe report: we say what we plan to do",
+      "days": 14,
+      "kind": "calendar"
+    },
+    {
+      "id": "concern_end",
+      "thing": "Safe report: finding made",
+      "days": 60,
+      "kind": "calendar"
+    },
+    {
+      "id": "publish",
+      "thing": "Audit report made public after it is finished",
+      "days": 30,
+      "kind": "calendar"
+    }
+  ]
+}

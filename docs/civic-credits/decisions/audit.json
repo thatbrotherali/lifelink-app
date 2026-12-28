@@ -1,0 +1,257 @@
+[
+  {
+    "id": "audit-1",
+    "question": "C17: what counts as a gap, and what does each size do?",
+    "options": [
+      "One percentage for everything",
+      "Two kinds of gap: books and work"
+    ],
+    "decided": "Two kinds. Between two sets of books, any unexplained gap is a fault to find the same day. Between records and real work, a gap is an estimate with a margin. The plan's 0.01% and 0.1% become rungs for the books. Its 1% and 5% become rungs for the work.",
+    "why": "The plan's numbers clash only because they measure different pairs of records.",
+    "votes": {
+      "for": 8,
+      "against": 0,
+      "abstain": 0
+    },
+    "dissent": [],
+    "sources": [
+      "Appendix J.5",
+      "Appendix D",
+      "Chapter 5, 5.9",
+      "Chapter 5, 5.36"
+    ],
+    "status": "expert"
+  },
+  {
+    "id": "audit-2",
+    "question": "What stops when the books do not agree?",
+    "options": [
+      "Everything",
+      "Only new credits",
+      "Nothing"
+    ],
+    "decided": "Only new credits: the affected batch, or the whole night if the batch cannot be found. Spending goes on. Confirmed work gets backup pay by noon the next working day.",
+    "why": "A one-credit error must not close the town, and a wage must not wait for a software fault.",
+    "votes": {
+      "for": 7,
+      "against": 1,
+      "abstain": 0
+    },
+    "dissent": [
+      {
+        "member": "noreen",
+        "text": "If you do not know why the books are wrong, you do not know that spending is safe. I would stop spending too, for up to two hours."
+      }
+    ],
+    "sources": [
+      "Appendix J.5"
+    ],
+    "status": "owner"
+  },
+  {
+    "id": "audit-3",
+    "question": "How many shifts are checked at random?",
+    "options": [
+      "2%",
+      "5%",
+      "5%, never fewer than 200 a month"
+    ],
+    "decided": "5%, never fewer than 200 a month, or all shifts if there are fewer than 200.",
+    "why": "What matters is the number checked, not the percentage. At 1,000 shifts, 5% is only 50 checks, with a margin of about 3.8 points.",
+    "votes": {
+      "for": 7,
+      "against": 0,
+      "abstain": 1
+    },
+    "dissent": [],
+    "sources": [
+      "Chapter 5, 5.9",
+      "Chapter 8, 8.5",
+      "Appendix D"
+    ],
+    "status": "expert"
+  },
+  {
+    "id": "audit-4",
+    "question": "Should 1% wrong records suspend new credits, as Appendix D says?",
+    "options": [
+      "Yes",
+      "No, look closer first"
+    ],
+    "decided": "No. Investigate when the low end of the range is 1% or more. Pause new bookings when the low end is 5% or more.",
+    "why": "With 250 checks and a true rate of only 0.5%, luck alone shows over 1% about 13 months in 100.",
+    "votes": {
+      "for": 6,
+      "against": 2,
+      "abstain": 0
+    },
+    "dissent": [
+      {
+        "member": "noreen",
+        "text": "Fraud does not send a sample. A pattern of two should be enough to call someone in."
+      },
+      {
+        "member": "marlene",
+        "text": "I would want creation to slow at 5% straight away, not wait for the low end."
+      }
+    ],
+    "sources": [
+      "Appendix D",
+      "Chapter 5, 5.9"
+    ],
+    "status": "expert"
+  },
+  {
+    "id": "audit-5",
+    "question": "Is a reward paid for reporting fraud?",
+    "options": [
+      "Credit bonus, as in the plan",
+      "Capped reward",
+      "No reward in the pilot"
+    ],
+    "decided": "No reward in the pilot. Protect shifts and pay for time spent giving evidence, whatever the result.",
+    "why": "A bonus is not verified work, so it cannot create credits. In a small town it can also cast doubt on honest reports and tempt people to wait for a mistake to grow.",
+    "votes": {
+      "for": 6,
+      "against": 1,
+      "abstain": 1
+    },
+    "dissent": [
+      {
+        "member": "noreen",
+        "text": "For large frauds, evidence from the United States points the other way. Do not close the door for a national scheme."
+      }
+    ],
+    "sources": [
+      "Ending Poverty by 2050, Part XI",
+      "Chapter 5, 5.31 B and 5.37",
+      "https://www.fca.org.uk/publication/financial-incentives-for-whistleblowers.pdf",
+      "https://rusi.org/explore-our-research/publications/commentary/reframing-uk-debate-financial-crime-whistleblower-rewards"
+    ],
+    "status": "owner"
+  },
+  {
+    "id": "audit-6",
+    "question": "Smallest group shown to the public?",
+    "options": [
+      "5",
+      "10",
+      "20"
+    ],
+    "decided": "10 people, with extra hiding so that the missing part cannot be worked out.",
+    "why": "The national statistics office uses 10 for one of its research services. Riverbend is small, so we would not go lower.",
+    "votes": {
+      "for": 8,
+      "against": 0,
+      "abstain": 0
+    },
+    "dissent": [],
+    "sources": [
+      "https://www.abs.gov.au/statistics/microdata-tablebuilder/datalab/datalab-clearance"
+    ],
+    "status": "expert"
+  },
+  {
+    "id": "audit-7",
+    "question": "Is the exact number of wrong records public when it is under 10?",
+    "options": [
+      "Yes, always",
+      "Band only until the running total is 10"
+    ],
+    "decided": "Band only. The auditor and council see the exact count.",
+    "why": "In one month, three wrong shifts can point to one person.",
+    "votes": {
+      "for": 5,
+      "against": 3,
+      "abstain": 0
+    },
+    "dissent": [
+      {
+        "member": "noreen",
+        "text": "This is the one number the town most needs. 'Under 1%' is how bad news learns to hide."
+      },
+      {
+        "member": "adaeze",
+        "text": "A whole-town count of shifts identifies almost nobody. I would publish it."
+      },
+      {
+        "member": "wen",
+        "text": "Bands make it harder for outsiders to check our sums."
+      }
+    ],
+    "sources": [
+      "Chapter 5, 5.6",
+      "Chapter 8, 8.5"
+    ],
+    "status": "owner"
+  },
+  {
+    "id": "audit-8",
+    "question": "Is a person paid while a dispute is open?",
+    "options": [
+      "Freeze the wallet",
+      "Pay all confirmed work"
+    ],
+    "decided": "Pay all confirmed work. Only the disputed entry can be argued about. A pause from new shifts lasts 14 days at most without a decision.",
+    "why": "An accusation is not a finding, and rent is due either way.",
+    "votes": {
+      "for": 8,
+      "against": 0,
+      "abstain": 0
+    },
+    "dissent": [],
+    "sources": [
+      "Chapter 5, 5.33"
+    ],
+    "status": "law"
+  },
+  {
+    "id": "audit-9",
+    "question": "Who bears the loss when false credits have been spent?",
+    "options": [
+      "The shop",
+      "Every holder",
+      "A named loss line, then the person who gained"
+    ],
+    "decided": "A named loss line in the pilot budget pays first. It is then recovered from whoever gained. A shop that took credits in good faith loses nothing.",
+    "why": "'Automatic reversal' would take money from a shop that did nothing wrong.",
+    "votes": {
+      "for": 8,
+      "against": 0,
+      "abstain": 0
+    },
+    "dissent": [],
+    "sources": [
+      "Chapter 5, 5.33"
+    ],
+    "status": "expert"
+  },
+  {
+    "id": "audit-10",
+    "question": "Who sits on the oversight council?",
+    "options": [
+      "Elected",
+      "Chosen by the Authority",
+      "Drawn by lot from volunteers"
+    ],
+    "decided": "12 people drawn by lot, terms overlapping, paid for their hours. They can call a review and see hidden-name files. They cannot decide a person's case.",
+    "why": "Drawing lots stops the watched from choosing the watchers.",
+    "votes": {
+      "for": 7,
+      "against": 1,
+      "abstain": 0
+    },
+    "dissent": [
+      {
+        "member": "joel",
+        "text": "Lots miss the people who never volunteer. Go and ask them in person first."
+      }
+    ],
+    "sources": [
+      "Appendix J.7",
+      "Chapter 5, 5.29",
+      "Chapter 5, 5.6"
+    ],
+    "status": "law"
+  }
+]

@@ -1,0 +1,517 @@
+[
+ {
+  "id": "ghost-work",
+  "name": "Ghost work",
+  "plain": "Someone records work that nobody did, and is paid for it.",
+  "who": "A worker, or staff at a work site",
+  "how": "A made-up shift is put in and pushed through the checks.",
+  "target": "New credits",
+  "likelihood": 4,
+  "harm": 4,
+  "stops": [
+   "booked-first",
+   "two-confirmers",
+   "random-checks",
+   "work-only"
+  ],
+  "left_over": "If the worker and both confirmers agree to lie, the shift passes unless a random check draws it.",
+  "practice_test": "ghost_shift",
+  "from_plan": true
+ },
+ {
+  "id": "stolen-identity",
+  "name": "Stolen identity",
+  "plain": "Someone earns or spends as another person.",
+  "who": "A thief, or someone at home",
+  "how": "They use another person's phone, papers or login.",
+  "target": "A person's account",
+  "likelihood": 3,
+  "harm": 4,
+  "stops": [
+   "phone-key",
+   "app-pin",
+   "one-account",
+   "careful-recovery",
+   "device-off"
+  ],
+  "left_over": "Someone who has the phone and knows the PIN can still pay until the phone is shut out.",
+  "practice_test": null,
+  "from_plan": true
+ },
+ {
+  "id": "fake-sales",
+  "name": "Fake sales",
+  "plain": "A shop and its friends pass credits round to look like trade.",
+  "who": "A shop owner with one or more partners",
+  "how": "Credits go round the same few accounts and no goods change hands. It can hide where stolen credits came from, or make a shop look busier than it is.",
+  "target": "Honest figures and the cash reserve",
+  "likelihood": 2,
+  "harm": 2,
+  "stops": [
+   "shop-register",
+   "circle-check",
+   "swap-limit",
+   "separate-recount"
+  ],
+  "left_over": "Anyone may swap in the pilot, so fake sales alone earn nothing. They can still hide stolen credits, and a circle that uses friends and small sums looks like a small town.",
+  "practice_test": "circle_trading",
+  "from_plan": true
+ },
+ {
+  "id": "month-end-padding",
+  "name": "Month-end padding",
+  "plain": "A site adds extra hours at the end of the month to look busy.",
+  "who": "A site manager under pressure",
+  "how": "Late records are put in just before figures are due.",
+  "target": "New credits and public figures",
+  "likelihood": 4,
+  "harm": 2,
+  "stops": [
+   "late-entry-limit",
+   "booked-first",
+   "random-checks",
+   "confirmer-rotation"
+  ],
+  "left_over": "Small additions spread through the month look normal. The best cure is not to set targets for hours.",
+  "practice_test": "late_padding",
+  "from_plan": true
+ },
+ {
+  "id": "swap-for-cash-abuse",
+  "name": "Swap-for-cash abuse",
+  "plain": "Someone turns stolen or false credits into cash before anyone looks, or gains from a gap in the price.",
+  "who": "A thief, a shop, or a group using one",
+  "how": "A large swap goes to a new bank account, or credits are bought cheap from someone in need and swapped in full.",
+  "target": "Cash reserve and people short of money",
+  "likelihood": 3,
+  "harm": 3,
+  "stops": [
+   "swap-limit",
+   "swap-new-wait",
+   "shop-register",
+   "town-only"
+  ],
+  "left_over": "Several small swaps under the look amount can add up. One exact price and free swaps for all remove the gain from price gaps.",
+  "practice_test": "over_swap",
+  "from_plan": true
+ },
+ {
+  "id": "leakage-across-borders",
+  "name": "Credits leaking out of the town",
+  "plain": "Credits, or the cash behind them, end up with a hidden buyer elsewhere.",
+  "who": "A shell company, or a money launderer",
+  "how": "A front shop takes credits for someone outside and swaps them for cash.",
+  "target": "Cash reserve and the scheme's good name",
+  "likelihood": 2,
+  "harm": 3,
+  "stops": [
+   "town-only",
+   "shop-register",
+   "swap-limit",
+   "swap-new-wait"
+  ],
+  "left_over": "A real local shop can still act for someone outside. Money laundering rules need a lawyer.",
+  "practice_test": null,
+  "from_plan": true
+ },
+ {
+  "id": "insiders",
+  "name": "A dishonest insider",
+  "plain": "A staff member uses a power they were trusted with.",
+  "who": "Clerk, administrator or key holder",
+  "how": "They use a creation key, change a rate or a bank account.",
+  "target": "Keys, rates and bank details",
+  "likelihood": 3,
+  "harm": 5,
+  "stops": [
+   "two-keys",
+   "night-ceiling",
+   "separate-recount",
+   "least-access",
+   "no-self-power"
+  ],
+  "left_over": "Two dishonest key holders and a set of false work records could create up to one night's ceiling before the morning count.",
+  "practice_test": "one_key_only",
+  "from_plan": true
+ },
+ {
+  "id": "tampering-or-delay",
+  "name": "Changing or delaying the ledger",
+  "plain": "Someone changes a past entry, or holds up another person's payment.",
+  "who": "An insider, or someone who has broken in",
+  "how": "They edit the record or leave some entries out.",
+  "target": "The ledger",
+  "likelihood": 2,
+  "harm": 5,
+  "stops": [
+   "chained-log",
+   "outside-copies",
+   "separate-recount",
+   "backup-pay"
+  ],
+  "left_over": "The chain shows that something changed. It does not stop the change. Entries never written down at all are found only when a person complains.",
+  "practice_test": "edit_ledger",
+  "from_plan": true
+ },
+ {
+  "id": "broken-into-devices",
+  "name": "A broken-into phone or tablet",
+  "plain": "A changed or infected phone tells lies.",
+  "who": "A criminal, or the phone's own user",
+  "how": "A changed app claims a shift, a confirmation or a balance.",
+  "target": "Phone, app and offline payments",
+  "likelihood": 3,
+  "harm": 3,
+  "stops": [
+   "server-check",
+   "phone-key",
+   "spend-once",
+   "offline-limit",
+   "two-confirmers"
+  ],
+  "left_over": "An infected phone can show the owner a false screen or pay while it is unlocked.",
+  "practice_test": "double_spend",
+  "from_plan": true
+ },
+ {
+  "id": "blocking-checks",
+  "name": "Blocking checks to force emergency credits",
+  "plain": "Someone knocks the checks offline, hoping that credits will be made without them.",
+  "who": "A saboteur, or a group with false claims ready",
+  "how": "The checking service is flooded or cut off until someone asks for a short cut.",
+  "target": "The rule for creating credits",
+  "likelihood": 2,
+  "harm": 5,
+  "stops": [
+   "work-only",
+   "paper-route",
+   "backup-pay",
+   "night-ceiling"
+  ],
+  "left_over": "The checks can still be blocked. The reward for doing it is removed. Backup pay needs money and a clear list of confirmed work.",
+  "practice_test": "create_without_work",
+  "from_plan": true
+ },
+ {
+  "id": "pressure-at-home",
+  "name": "Pressure from a partner or relative",
+  "plain": "A person is made to hand over a PIN, a phone or their credits.",
+  "who": "A partner, parent or other relative",
+  "how": "They watch, threaten or answer for the person.",
+  "target": "A person's money and safety",
+  "likelihood": 4,
+  "harm": 5,
+  "stops": [
+   "private-talk",
+   "quiet-pause",
+   "safe-contact",
+   "trusted-helper"
+  ],
+  "left_over": "No app can see fear. Someone standing beside the person can make them do anything the person is allowed to do.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "pressure-from-boss",
+  "name": "Pressure from a boss",
+  "plain": "A boss demands part of the credits back, or makes people sign for extra hours.",
+  "who": "A supervisor, employer or labour hire firm",
+  "how": "Shifts depend on paying back, staying silent or agreeing to false hours.",
+  "target": "A worker's pay and freedom",
+  "likelihood": 3,
+  "harm": 5,
+  "stops": [
+   "hours-limit",
+   "no-credit-debts",
+   "private-talk",
+   "confirmer-rotation",
+   "no-self-power"
+  ],
+  "left_over": "Workers may fear losing the shift more than losing the pay. Cash paid back in person leaves no record.",
+  "practice_test": "too_many_hours",
+  "from_plan": false
+ },
+ {
+  "id": "elder-abuse",
+  "name": "Abuse of an older person",
+  "plain": "A helper or relative drains an older person's wallet.",
+  "who": "A relative, carer or new friend",
+  "how": "They offer to look after the phone and make payments.",
+  "target": "An older person's money",
+  "likelihood": 4,
+  "harm": 4,
+  "stops": [
+   "trusted-helper",
+   "no-person-to-person",
+   "private-talk",
+   "safe-contact"
+  ],
+  "left_over": "A chosen helper can misuse the limit they were given. A helper's shopping looks like any shopping.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "collusion",
+  "name": "Supervisor and worker working together",
+  "plain": "A worker and those who confirm agree to add hours and share the gain.",
+  "who": "A worker and one or two confirmers",
+  "how": "A real shift is made longer than it was, so there is real work to point at.",
+  "target": "New credits",
+  "likelihood": 4,
+  "harm": 4,
+  "stops": [
+   "random-checks",
+   "confirmer-rotation",
+   "booked-first",
+   "person-decides"
+  ],
+  "left_over": "This is the hardest one. A padded real shift can pass a later check because some work was done.",
+  "practice_test": "ghost_shift",
+  "from_plan": false
+ },
+ {
+  "id": "confirming-own-work",
+  "name": "Confirming your own work",
+  "plain": "One person is both worker and confirmer.",
+  "who": "A worker with a confirmer role",
+  "how": "They sign their own shift, or use a relative's login to do so.",
+  "target": "New credits",
+  "likelihood": 3,
+  "harm": 3,
+  "stops": [
+   "two-confirmers",
+   "no-self-power",
+   "one-account"
+  ],
+  "left_over": "Someone using a relative's login as the confirmer looks like two people.",
+  "practice_test": "self_confirm",
+  "from_plan": false
+ },
+ {
+  "id": "double-sign-up",
+  "name": "One person signs up twice",
+  "plain": "One person holds two accounts and gets round the limits.",
+  "who": "A person avoiding limits, or an organised group",
+  "how": "They sign up again with different papers or spelling.",
+  "target": "Limits on hours, and the rule of two confirmers",
+  "likelihood": 3,
+  "harm": 3,
+  "stops": [
+   "one-account",
+   "hours-limit",
+   "random-checks"
+  ],
+  "left_over": "Without body scans some doubles get through. The ethics group's example expects one or two in 250. The worst use is confirming your own work with the second account.",
+  "practice_test": "same_person_twice",
+  "from_plan": false
+ },
+ {
+  "id": "recovery-fraud",
+  "name": "Taking over an account through recovery",
+  "plain": "Someone pretends to have lost a phone and takes the account.",
+  "who": "A thief, or someone who knows the person well",
+  "how": "They tell the help desk a sad story and push for speed.",
+  "target": "A person's account",
+  "likelihood": 4,
+  "harm": 4,
+  "stops": [
+   "careful-recovery",
+   "recovery-wait",
+   "safe-contact",
+   "device-off"
+  ],
+  "left_over": "A relative may be the trusted person and know every answer. The private talk and the slow period are the last defence.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "sim-swap",
+  "name": "Stolen phone number",
+  "plain": "A thief gets the phone company to move a person's number to another SIM.",
+  "who": "An organised thief",
+  "how": "They receive calls and texts meant for the person.",
+  "target": "A person's phone number",
+  "likelihood": 3,
+  "harm": 3,
+  "stops": [
+   "no-sms-codes",
+   "phone-key",
+   "careful-recovery",
+   "safe-contact"
+  ],
+  "left_over": "The thief can read notices and pretend to be the person on a call, but the number alone opens nothing.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "poisoned-update",
+  "name": "A poisoned update",
+  "plain": "A bad change goes to every phone through the normal update.",
+  "who": "An outsider who breaks into the build system, or a developer",
+  "how": "Harmful code hides in the app or in a part made by someone else.",
+  "target": "Every phone at once",
+  "likelihood": 2,
+  "harm": 5,
+  "stops": [
+   "signed-updates",
+   "fast-fixes",
+   "least-access",
+   "outside-test",
+   "server-check"
+  ],
+  "left_over": "A harmful part that everyone trusts can pass two readers. A small first release limits how many people it reaches.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "phone-scams",
+  "name": "Scammers who phone people",
+  "plain": "A caller claims to be from the scheme and talks someone into paying.",
+  "who": "Scam callers",
+  "how": "They create hurry and fear, and ask for a code or a payment.",
+  "target": "People, most of all those new to phones",
+  "likelihood": 5,
+  "harm": 3,
+  "stops": [
+   "we-never-ask",
+   "no-person-to-person",
+   "town-only",
+   "device-off"
+  ],
+  "left_over": "The caller can still talk a person into buying goods for them, or swapping to dollars and sending those from the bank. Banks see that part, not us.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "lost-phone",
+  "name": "A lost phone",
+  "plain": "A phone is lost, broken or stolen.",
+  "who": "Nobody, or a thief",
+  "how": "The person is locked out, or a finder tries the app.",
+  "target": "A person's access to their credits",
+  "likelihood": 5,
+  "harm": 2,
+  "stops": [
+   "device-off",
+   "app-pin",
+   "careful-recovery",
+   "paper-route"
+  ],
+  "left_over": "Payments made without internet on the old phone may arrive late. The scheme carries that small loss.",
+  "practice_test": "double_spend",
+  "from_plan": false
+ },
+ {
+  "id": "dishonest-founder",
+  "name": "A dishonest founder or administrator",
+  "plain": "The person at the top uses the scheme for themself, or quietly changes a rule.",
+  "who": "Founder, director, system administrator",
+  "how": "They ask staff to make an exception, or hold too many keys at once.",
+  "target": "Rules, reserve and keys",
+  "likelihood": 2,
+  "harm": 5,
+  "stops": [
+   "two-keys",
+   "no-self-power",
+   "outside-copies",
+   "separate-recount",
+   "least-access"
+  ],
+  "left_over": "A founder who picks all the key holders really holds all the keys. Someone else must choose at least one.",
+  "practice_test": "one_key_only",
+  "from_plan": false
+ },
+ {
+  "id": "audit-log-changed",
+  "name": "The audit log itself is changed",
+  "plain": "Someone hides what they did by changing the log.",
+  "who": "An administrator, or someone who has broken in",
+  "how": "They delete lines, or swap the whole log for a new one.",
+  "target": "The evidence",
+  "likelihood": 2,
+  "harm": 5,
+  "stops": [
+   "chained-log",
+   "outside-copies",
+   "least-access",
+   "tested-backups"
+  ],
+  "left_over": "What happened after the last outside copy can be hidden. In the pilot that is up to a day.",
+  "practice_test": "edit_ledger",
+  "from_plan": false
+ },
+ {
+  "id": "snooping",
+  "name": "Staff or others looking at private records",
+  "plain": "Someone looks up a neighbour, an ex-partner or an employee.",
+  "who": "Staff, or an outsider who breaks in",
+  "how": "They use a real login without a real reason.",
+  "target": "People's private records",
+  "likelihood": 4,
+  "harm": 4,
+  "stops": [
+   "see-who-looked",
+   "least-access",
+   "safe-contact",
+   "strong-staff-login"
+  ],
+  "left_over": "A person who has already read a record cannot unread it. The best defence is not to collect it.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "false-shop-code",
+  "name": "A false code on the counter",
+  "plain": "A sticker with another payment code is put over the shop's own.",
+  "who": "A passing thief",
+  "how": "Buyers scan it and pay the wrong account.",
+  "target": "Shops and buyers",
+  "likelihood": 3,
+  "harm": 2,
+  "stops": [
+   "shop-register",
+   "no-person-to-person",
+   "town-only"
+  ],
+  "left_over": "A buyer who does not read the name on the screen can still pay the wrong account.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "supplier-failure",
+  "name": "The supplier fails",
+  "plain": "The hosting company is broken into, goes out of business or shuts the account.",
+  "who": "An outsider, or simple bad luck",
+  "how": "One supplier holds everything the scheme needs.",
+  "target": "The whole service",
+  "likelihood": 2,
+  "harm": 5,
+  "stops": [
+   "exit-plan",
+   "tested-backups",
+   "paper-route",
+   "backup-pay"
+  ],
+  "left_over": "A move takes days, not minutes, in a small pilot.",
+  "practice_test": null,
+  "from_plan": false
+ },
+ {
+  "id": "fraud-checks-hurt",
+  "name": "Fraud checks that hurt honest people",
+  "plain": "An honest person is flagged, loses pay or is treated as a thief.",
+  "who": "The scheme itself",
+  "how": "A signal is taken as proof, or a rule fits some people badly.",
+  "target": "Honest people",
+  "likelihood": 4,
+  "harm": 4,
+  "stops": [
+   "person-decides",
+   "backup-pay",
+   "see-who-looked"
+  ],
+  "left_over": "Being asked is stressful even when the answer is quick and kind.",
+  "practice_test": null,
+  "from_plan": false
+ }
+]

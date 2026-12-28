@@ -1,0 +1,85 @@
+{
+ "id": "ethics",
+ "name": "Privacy, fairness and dignity",
+ "remit": "Decides what the framework may know about a person, how one person gets one account without body scans, how people are thanked without being ranked, and which rules a computer may apply. Leads on C18, C19 and C22. All members are invented.",
+ "bodies": [
+  {
+   "name": "LifeLink Ethics and Integrity Board (LEIB)",
+   "source": "Appendix H.3; Chapter 8, section 8.7"
+  },
+  {
+   "name": "Data Protection Authority: approves the privacy assessment",
+   "source": "Chapter 5, section 5.29"
+  },
+  {
+   "name": "Civic Data Trusts",
+   "source": "Chapter 8, section 8.7; Appendix D"
+  },
+  {
+   "name": "Global AI Ethics Board or Independent AI Ethics Committee",
+   "source": "LifeLink Legal and Ethical Safeguards Framework, 3.2; LifeLink Ethical AI and Data Privacy Framework, 3.1"
+  },
+  {
+   "name": "Participatory Design Councils",
+   "source": "Chapter 6, feedback and co-design"
+  }
+ ],
+ "members": [
+  {
+   "id": "maren",
+   "name": "Maren",
+   "role": "Accounts clerk for a small council, trained in privacy work, pays rates in the town",
+   "viewpoint": "Wants a scheme that works and that ratepayers can check. Careful with other people's money",
+   "watches_for": "Gaps that fraud can use; promises with no budget"
+  },
+  {
+   "id": "tobias",
+   "name": "Tobias",
+   "role": "Former benefits caseworker. The convinced sceptic",
+   "viewpoint": "Believes that any list of who works, joined to money, will one day be used to judge people. Has seen letters sent by a computer to people who had done nothing wrong",
+   "watches_for": "Links to welfare, police and visas; the word 'voluntary' when there is no other choice"
+  },
+  {
+   "id": "dawn",
+   "name": "Dawn",
+   "role": "Aboriginal community health worker",
+   "viewpoint": "Wants recognition for work that communities already do. Speaks for one invented person only, not for a community",
+   "watches_for": "Papers used as a gate; consultation that is only a word"
+  },
+  {
+   "id": "yusuf",
+   "name": "Yusuf",
+   "role": "Construction labourer who also cleans at night",
+   "viewpoint": "Wants clear pay, on time, and respect. Proud of the work and happy to show it",
+   "watches_for": "Extra steps that office people invent; pay held for no reason"
+  },
+  {
+   "id": "priya",
+   "name": "Priya",
+   "role": "Refuge worker who supports people leaving violent homes",
+   "viewpoint": "Judges every feature by what a violent partner would do with it",
+   "watches_for": "Rosters, shared phones, helpful staff who confirm that someone was there"
+  },
+  {
+   "id": "anders",
+   "name": "Anders",
+   "role": "Tests software, uses a screen reader",
+   "viewpoint": "Wants one good service for all, not a special version later",
+   "watches_for": "Averages that hide the people left out"
+  },
+  {
+   "id": "ilse",
+   "name": "Ilse",
+   "role": "Runs a small hardware shop. Used to design games for phones",
+   "viewpoint": "Knows how streaks and levels keep people hooked. As a shopkeeper wants quick, simple payments",
+   "watches_for": "Tricks that push; tills that are slow"
+  },
+  {
+   "id": "joss",
+   "name": "Joss",
+   "role": "Works in a laundry. Has an administrator for money, appointed by a tribunal",
+   "viewpoint": "Wants to decide, with help when asked for",
+   "watches_for": "People talking to the helper instead of to Joss; accounts frozen for safety"
+  }
+ ]
+}

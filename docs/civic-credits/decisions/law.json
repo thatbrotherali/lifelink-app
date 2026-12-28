@@ -1,0 +1,448 @@
+[
+ {
+  "id": "law-1",
+  "question": "C15: can wages lawfully be paid in credits today?",
+  "options": [
+   "Yes, if the worker signs",
+   "No, not without a new Act",
+   "Only above the minimum wage"
+  ],
+  "decided": "No in Australia, on our reading. In the United States not for the federal minimum wage or overtime, and state law must be checked for the rest.",
+  "why": "The Fair Work Act asks for money. The US rule names scrip, tokens and coupons as improper payment. A worker's signature does not change either.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "https://www5.austlii.edu.au/au/legis/cth/num_act/fwa2009114/s323.html",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-531/subpart-C"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "law-2",
+  "question": "Which kind of pilot can run now?",
+  "options": [
+   "Practice only",
+   "Pay in money, then the worker chooses to swap some for credits",
+   "Thank-you credits for volunteers",
+   "Extra credits on top of a full wage"
+  ],
+  "decided": "Practice at any time. For real money: pay in money, then choose (route B in paper L4), after written answers from a lawyer and the regulators named there.",
+  "why": "The wage debt is fully met before credits appear, tax is ordinary, and the worker's own dollars give 100% cash cover.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "walter",
+    "text": "It is a prepaid card with good manners. Run it, but never report it as a test of money made from work."
+   }
+  ],
+  "sources": [
+   "https://www5.austlii.edu.au/au/legis/cth/num_act/fwa2009114/s323.html",
+   "https://www.asic.gov.au/about-asic/news-centre/news-items/asic-remakes-non-cash-payment-facilities-instrument",
+   "https://www.austrac.gov.au/amlctf-reform/about-reforms"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "law-3",
+  "question": "May thank-you credits or extras on top of wages be used in a pilot?",
+  "options": [
+   "Yes",
+   "Yes, small and flat",
+   "No"
+  ],
+  "decided": "Only with written advice. For volunteers a flat amount of at most 50 credits a month, never by the hour.",
+  "why": "An amount that grows with hours looks like a wage. Fifty is half the plan's 100 a month (Appendix C). No law sets the figure.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "tevita",
+    "text": "First it is a thank-you. Then it is the only offer."
+   },
+   {
+    "member": "sunniva",
+    "text": "People on payments carry the risk. Credits usually count as income unless the scheme is approved."
+   }
+  ],
+  "sources": [
+   "https://guides.dss.gov.au/social-security-guide/4/3/2/31",
+   "https://www.ato.gov.au/law/view/pdf/pbr/it2668a.pdf",
+   "Appendix C"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "law-4",
+  "question": "What is the most any one holder may hold in a pilot?",
+  "options": [
+   "No limit",
+   "1,000 credits for people only",
+   "1,000 credits for everyone, shops included"
+  ],
+  "decided": "1,000 credits for every holder, shops included, with shop credits swapped to dollars before they pass 1,000.",
+  "why": "The low value relief we read counts each person's holding, up to 1,000 dollars, and 10 million in total. We read the limits in the 2016 version, so the 2026 one must be checked.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "https://legislation.gov.au/F2016L00367/asmade/2016-03-22/text/original/epub/OEBPS/document_1/document_1.html",
+   "https://www.asic.gov.au/about-asic/news-centre/news-items/asic-remakes-non-cash-payment-facilities-instrument"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "law-5",
+  "question": "C13: must shops accept credits?",
+  "options": [
+   "All must, by law",
+   "Free choice",
+   "Free for shops, binding for public bodies that sign"
+  ],
+  "decided": "Free choice for shops, with their own limits. Public bodies that sign a promise must keep it. We do not ask for legal tender status.",
+  "why": "The plan says both. A free shop is honest evidence that credits are useful. Two of the plan's own papers call it voluntary.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "If half the shops say no, the poorest streets may have none that say yes. Watch that."
+   }
+  ],
+  "sources": [
+   "National Integration 1.2",
+   "White paper, Objections",
+   "Civic Credits, Simply"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-6",
+  "question": "Is a credit a debt?",
+  "options": [
+   "No, only recognition",
+   "Yes, a promise the Authority owes",
+   "Leave it unsaid"
+  ],
+  "decided": "Yes. In the draft Act a credit is a debt the Authority owes to the holder.",
+  "why": "If nobody owes it, nobody can enforce it. The Treasury group decides how the books show it (C6).",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "The word debt will frighten councils away, and the plan's promise is debt-free. I would say 'claim'."
+   }
+  ],
+  "sources": [
+   "White paper, Executive Summary",
+   "5.16"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "law-7",
+  "question": "Under a new Act, how much of a wage may be in credits?",
+  "options": [
+   "All of it",
+   "Only the part above the legal minimum",
+   "None"
+  ],
+  "decided": "At first only the part above the legal minimum, by free written choice. All of it only after 24 months of on-time swaps, a review and a new vote in Parliament.",
+  "why": "Rent and power are due in money. Trust has to be earned before a whole wage depends on it.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "For the poorest councils this halves the help."
+   },
+   {
+    "member": "dolores",
+    "text": "If I trust it, let me choose. Do not protect me from my own choice."
+   }
+  ],
+  "sources": [
+   "White paper, Verification and Issuance",
+   "National Integration 4"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-8",
+  "question": "C20: do votes follow contribution?",
+  "options": [
+   "Yes, as in 8.7",
+   "One person, one vote for credit holders",
+   "One person, one vote for all resident adults"
+  ],
+  "decided": "One person, one vote for every adult resident, on paper too, never linked to a wallet.",
+  "why": "Votes in proportion to paid contribution become votes in proportion to pay, and shut out people who are ill, old or caring.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "8.7, Democratic Participation",
+   "Appendix H.1"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-9",
+  "question": "C21: how many governors has the national Authority?",
+  "options": [
+   "7 (Appendix H.2)",
+   "9",
+   "12 (Appendix G)"
+  ],
+  "decided": "Nine: three elected, three drawn by lot from residents, three chosen for skill. Six years, once only.",
+  "why": "The plan wants a third elected. Seven does not divide by three, and twelve can tie. The 12 is a world-level board and is a different body.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "Seven is cheaper, quicker and in the plan."
+   },
+   {
+    "member": "walter",
+    "text": "You would not draw a pilot by lot. I would have six skilled people and three elected."
+   }
+  ],
+  "sources": [
+   "Appendix H.1 and H.2",
+   "Appendix G, Table 8"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-10",
+  "question": "C21: how many sit on the ethics board?",
+  "options": [
+   "9 (Appendix H.3)",
+   "36 (8.7)",
+   "Both, at different levels"
+  ],
+  "decided": "Nine for a country. The 36 belongs to a later world body, with a panel of nine for cases.",
+  "why": "The numbers describe different levels. Nothing at world level is needed now. The Privacy group leads on how the nine work.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Appendix H.3",
+   "Appendix G, Table 8",
+   "8.7"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-11",
+  "question": "How many votes pass a board decision?",
+  "options": [
+   "Most of those present",
+   "Five of nine",
+   "Six of nine for everything"
+  ],
+  "decided": "Five yes votes for ordinary matters, six for big ones, however many are present. Some things no vote can allow.",
+  "why": "A half-empty room must not change the rules.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "priyanka",
+    "text": "Two flu cases and nothing gets decided."
+   }
+  ],
+  "sources": [
+   "Appendix G, Decision-Making"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-12",
+  "question": "Who holds the reserve?",
+  "options": [
+   "The Authority",
+   "The council's finance office",
+   "An independent trustee"
+  ],
+  "decided": "An independent trustee. No daily cover notice from the trustee, no new credits.",
+  "why": "Whoever may create credits must not also hold the cash. A body short of money would reach for the reserve.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "A trustee costs money and councils already have audited accounts."
+   },
+   {
+    "member": "priyanka",
+    "text": "One more office between me and my money."
+   }
+  ],
+  "sources": [
+   "5.28 (3)",
+   "5.29"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "law-13",
+  "question": "The plan gives rules, issuing and settling to one Authority, yet says they must be separate. Which wins?",
+  "options": [
+   "The map in 5.29",
+   "The principle in 5.28"
+  ],
+  "decided": "The principle. Rules, machine, money, work and checks are five separate houses.",
+  "why": "The plan's own first principle is the stronger idea. The map can change without harm.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "Five houses for 250 workers is heavy. Let small pilots share a desk."
+   }
+  ],
+  "sources": [
+   "5.28",
+   "5.29",
+   "Appendix B",
+   "Appendix H.1 and H.2"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-14",
+  "question": "Do licences on natural resources create credits?",
+  "options": [
+   "Yes, by unit taken",
+   "No, they bring money into the reserve"
+  ],
+  "decided": "They bring money into the reserve. Only confirmed work creates credits.",
+  "why": "Credits made from kilowatts have no worker, no cash and no public bill behind them.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.8",
+   "Civic Charter for Resources, Article III",
+   "BRIEF.md S2"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "law-15",
+  "question": "Should part of the income from things that never renew be saved first?",
+  "options": [
+   "No, split all 60/20/20",
+   "Yes, 20% off the top"
+  ],
+  "decided": "Yes. Save 20% first, then split the rest 60/20/20. Sent to the Treasury group as a proposal.",
+  "why": "Article II.4 promises a trust for later generations, and the split has no share for it.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "Need is now. A child who is hungry today is also the next generation."
+   }
+  ],
+  "sources": [
+   "Civic Charter for Resources, Article II.4",
+   "5.8"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "law-16",
+  "question": "Must the resource clause protect First Peoples' rights by name?",
+  "options": [
+   "No, 'all people' covers it",
+   "Yes, before any licence"
+  ],
+  "decided": "Yes. Their rights come before any licence, and their free and informed agreement is needed.",
+  "why": "'Common to all' has been used before to take land that already had people.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Civic Charter for Resources, Preamble and Article IV"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "law-17",
+  "question": "Who pays if the reserve falls short at the end?",
+  "options": [
+   "Holders share the loss",
+   "The national budget pays the rest"
+  ],
+  "decided": "Under a new Act the national budget pays holders the rest. In a pilot the cash is all there from the start.",
+  "why": "A promise needs a last payer. This is an honest cost and limits how many credits Parliament will allow.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "colm",
+    "text": "An open cheque. I accept it only with a yearly limit set by Parliament."
+   }
+  ],
+  "sources": [
+   "5.16",
+   "BRIEF.md S3"
+  ],
+  "status": "expert"
+ }
+]

@@ -9,3 +9,4 @@ playwright-report/
 
 # Messaging server configuration and secrets
 server/data*/
+__pycache__/

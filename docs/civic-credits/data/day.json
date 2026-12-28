@@ -1,0 +1,185 @@
+[
+ {
+  "time": "06:00",
+  "step": "The new day opens. Pay created overnight can be seen and spent. Yesterday's totals and closing seal are published.",
+  "who": "Morning clerk",
+  "checks": [
+   "Night run is marked finished",
+   "Published totals match the ledger"
+  ],
+  "if_it_fails": "Put up a plain notice by 06:30 saying what is late, how many people it affects and when the next notice comes. Help services carry on as normal."
+ },
+ {
+  "time": "06:00 to 20:00",
+  "step": "Work is recorded. Two different people, neither of them the worker, confirm it.",
+  "who": "Employer or project lead, then two confirmers",
+  "checks": [
+   "Job is on the register of civic roles",
+   "Hours and rate fit the schedule",
+   "The two confirmers are different people and neither is the worker"
+  ],
+  "if_it_fails": "The record stays open and joins the next night's run after it is fixed. The worker sees which confirmation is missing."
+ },
+ {
+  "time": "All day",
+  "step": "People spend. Shops refund. People pay public bills. Shops and people ask to swap.",
+  "who": "Wallet holders, shops and public bodies",
+  "checks": [
+   "The account has enough",
+   "This request has not been sent before",
+   "The account is not closed"
+  ],
+  "if_it_fails": "The payment is refused and nothing moves. The till shows only that the payment did not go through. The person sees the reason on their own screen, or asks a helper. The shop does not hand over the goods, or takes another kind of payment."
+ },
+ {
+  "time": "14:00, business days",
+  "step": "Cut-off for same-day cash. Later requests go into the next business day's cash run.",
+  "who": "Cash clerk",
+  "checks": [
+   "Each request has already retired its credits",
+   "Bank details belong to the account holder",
+   "A shop swap over 2,000 in a day, or twice the shop's usual, or over 1,000 by a person, gets a look before the 15:30 cash run"
+  ],
+  "if_it_fails": "Leave the request in the queue, tell the person why, and keep the cash marked as owed to them. If a large swap is still unclear, pay 2,000 on time and give a written reason and a date for the rest, 2 business days at most."
+ },
+ {
+  "time": "15:30, business days",
+  "step": "Cash run. The bank is told to pay everyone in the queue.",
+  "who": "Cash clerk prepares, a second person approves",
+  "checks": [
+   "Total of the bank file equals total owed",
+   "Two different people have signed",
+   "Bank account holds enough"
+  ],
+  "if_it_fails": "Do not send a part file. Fix and resend, or carry the whole queue to the next business day and tell each person."
+ },
+ {
+  "time": "20:00",
+  "step": "Cut-off for confirmed work. Work with both confirmations goes into tonight's run.",
+  "who": "Clearinghouse system, watched by the duty clerk",
+  "checks": [
+   "Both confirmations are signed and dated before the cut-off"
+  ],
+  "if_it_fails": "Nothing is lost. A late confirmation joins the next night's run."
+ },
+ {
+  "time": "20:15",
+  "step": "Automatic checks on each work record.",
+  "who": "Clearinghouse system",
+  "checks": [
+   "Same work not already paid",
+   "No more than the job's limit of hours",
+   "No overlap with another record for the same person",
+   "Rate is the one in force on the day of work"
+  ],
+  "if_it_fails": "The record is held, not refused. A person must look at it."
+ },
+ {
+  "time": "21:00",
+  "step": "A person looks at each held record. The worker gets the reason in plain words.",
+  "who": "Duty clerk",
+  "checks": [
+   "Each hold has a reason and a named person dealing with it",
+   "No hold is based on a computer score alone"
+  ],
+  "if_it_fails": "If the clerk cannot decide tonight, the hold goes to the disputes route with a date for an answer."
+ },
+ {
+  "time": "22:00",
+  "step": "Go or stop. Two of three key holders, from different organisations, approve the night's credits on their own devices.",
+  "who": "Two of three: clearinghouse duty clerk, integrity office duty officer, citizens' council duty person",
+  "checks": [
+   "The two approvals come from two different organisations",
+   "The auditor's own recount gives the same total to 0.01 credit",
+   "Today's notice of the balance has come from the reserve's trustee",
+   "Reserve cash after tonight's run is at least the credits outstanding (pilot rule)",
+   "No more than 20,000 credits tonight (security group's limit for 250 workers)",
+   "The yearly and pilot limits are not passed",
+   "No open incident"
+  ],
+  "if_it_fails": "Do not create credits. If two holders cannot be reached, nobody lends a key. Write a stopped entry. Tell workers tonight, and use the pilot's back-up to pay in national currency."
+ },
+ {
+  "time": "23:59",
+  "step": "The civic day closes. A shop's takings above 1,000 credits are swapped and paid in the next cash run. Entries after this belong to the next day. Late offline payments keep their true time but are booked when they arrive.",
+  "who": "Clearinghouse system",
+  "checks": [
+   "Every request received has an answer"
+  ],
+  "if_it_fails": "Hold the night run until the unanswered requests are settled."
+ },
+ {
+  "time": "00:15",
+  "step": "Credits that public bodies took for bills are retired.",
+  "who": "Clearinghouse system",
+  "checks": [
+   "Each amount matches a bill marked paid",
+   "Public body's account goes to zero"
+  ],
+  "if_it_fails": "Leave the credits in the public body's account and look in the morning. Nobody's bill goes back to unpaid."
+ },
+ {
+  "time": "00:30",
+  "step": "Creation run. Credits are created for each cleared work record, one entry for each. Pay above a wallet's 1,000 is swapped at once and sent to the bank the same night.",
+  "who": "Clearinghouse system, started by the 22:00 decision",
+  "checks": [
+   "The entry carries both 22:00 approvals",
+   "The work, account and amount are in the approved list",
+   "Two confirmations are on the ledger",
+   "No open hold",
+   "No created entry already exists for this work",
+   "No holder is left with more than 1,000 credits"
+  ],
+  "if_it_fails": "Stop at the first fault. Entries already made stand. The run can be started again safely because no work can be paid twice."
+ },
+ {
+  "time": "02:00",
+  "step": "Matching. Three sums must meet.",
+  "who": "Clearinghouse system, then the bookkeeper on call",
+  "checks": [
+   "Credits held by everyone equal credits outstanding",
+   "Reserve on the ledger equals the bank statement plus or minus named payments on the way",
+   "Every line of every entry adds to zero"
+  ],
+  "if_it_fails": "Any difference at all is listed. The audit group's steps decide when it stops the system. The next creation run waits until it is explained."
+ },
+ {
+  "time": "03:00",
+  "step": "Place and times of shifts older than 90 days are deleted from the work register. The amount, the job and the date stay.",
+  "who": "Clearinghouse system",
+  "checks": [
+   "No open dispute about the shift",
+   "The ledger holds no place or shift time"
+  ],
+  "if_it_fails": "Try again the next night. After two failed nights, tell the privacy officer."
+ },
+ {
+  "time": "04:00",
+  "step": "The day is sealed. Each keeper of a copy checks the chain and signs the closing seal.",
+  "who": "Three keepers: clearinghouse, auditor, citizens' council",
+  "checks": [
+   "Every hash follows from the one before",
+   "All three copies end on the same hash"
+  ],
+  "if_it_fails": "With two of three signatures the day opens with a notice. With fewer than two, stop new creation until the copies agree. Spending can go on."
+ },
+ {
+  "time": "05:00",
+  "step": "Spare hour for a second try.",
+  "who": "Duty clerk",
+  "checks": [
+   "What failed, and whether it is safe to repeat"
+  ],
+  "if_it_fails": "Go to the 06:30 notice. If pay is not in wallets by 12:00, use the pilot's back-up to pay in national currency."
+ },
+ {
+  "time": "During the next day",
+  "step": "A random 5% of paid work is looked at again.",
+  "who": "Checker who did not confirm the work",
+  "checks": [
+   "Work was done",
+   "Hours and job are right"
+  ],
+  "if_it_fails": "A random draw never delays pay. A mistake is put right with a new correcting entry after the worker has been heard."
+ }
+]

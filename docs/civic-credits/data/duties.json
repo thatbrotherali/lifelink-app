@@ -1,0 +1,568 @@
+[
+ {
+  "task": "Make or change the law and the yearly limit",
+  "responsible": [
+   "Parliament"
+  ],
+  "accountable": "Parliament",
+  "consulted": [
+   "Ministry of finance",
+   "Central bank",
+   "Authority board",
+   "Audit office"
+  ],
+  "informed": [
+   "Public"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Employer",
+   "Software supplier"
+  ]
+ },
+ {
+  "task": "Set the rules inside the law",
+  "responsible": [
+   "Authority board"
+  ],
+  "accountable": "Authority board",
+  "consulted": [
+   "Citizen oversight council",
+   "Ethics board",
+   "Rates panel",
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Public"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Reserve trustee",
+   "Audit office"
+  ]
+ },
+ {
+  "task": "Work out a job's rate",
+  "responsible": [
+   "Rates panel"
+  ],
+  "accountable": "Authority board",
+  "consulted": [
+   "Workers' unions",
+   "Employer",
+   "Citizen oversight council"
+  ],
+  "informed": [
+   "Public",
+   "Clearinghouse operator"
+  ],
+  "never": [
+   "Employer",
+   "Clearinghouse operator"
+  ]
+ },
+ {
+  "task": "Offer listed work and keep the workplace safe",
+  "responsible": [
+   "Employer"
+  ],
+  "accountable": "Employer",
+  "consulted": [
+   "Workers' unions"
+  ],
+  "informed": [
+   "Worker"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Audit office"
+  ]
+ },
+ {
+  "task": "Do the work and enter the shift",
+  "responsible": [
+   "Worker"
+  ],
+  "accountable": "Worker",
+  "consulted": [
+   "Employer"
+  ],
+  "informed": [
+   "First confirmer"
+  ],
+  "never": [
+   "First confirmer",
+   "Second confirmer"
+  ]
+ },
+ {
+  "task": "Confirm the shift the first time",
+  "responsible": [
+   "First confirmer"
+  ],
+  "accountable": "Employer",
+  "consulted": [
+   "Worker"
+  ],
+  "informed": [
+   "Clearinghouse operator"
+  ],
+  "never": [
+   "Worker",
+   "Close family of the worker",
+   "Clearinghouse operator",
+   "Second confirmer"
+  ]
+ },
+ {
+  "task": "Confirm the shift the second time",
+  "responsible": [
+   "Second confirmer"
+  ],
+  "accountable": "Employer",
+  "consulted": [
+   "Worker"
+  ],
+  "informed": [
+   "Clearinghouse operator"
+  ],
+  "never": [
+   "Worker",
+   "Close family of the worker",
+   "Clearinghouse operator",
+   "First confirmer"
+  ]
+ },
+ {
+  "task": "Check 5% of shifts at random",
+  "responsible": [
+   "Random checker"
+  ],
+  "accountable": "Integrity office",
+  "consulted": [
+   "Employer",
+   "Worker"
+  ],
+  "informed": [
+   "Audit office",
+   "Clearinghouse operator"
+  ],
+  "never": [
+   "First confirmer",
+   "Second confirmer",
+   "Worker",
+   "Clearinghouse operator"
+  ]
+ },
+ {
+  "task": "Run the nightly checks and create credits",
+  "responsible": [
+   "Clearinghouse operator"
+  ],
+  "accountable": "Clearinghouse chief",
+  "consulted": [
+   "Reserve trustee"
+  ],
+  "informed": [
+   "Authority board",
+   "Audit office",
+   "Worker"
+  ],
+  "never": [
+   "Authority board",
+   "Employer",
+   "First confirmer",
+   "Second confirmer",
+   "Reserve trustee",
+   "Audit office"
+  ]
+ },
+ {
+  "task": "Unlock the key that creates credits",
+  "responsible": [
+   "Two key holders from different teams"
+  ],
+  "accountable": "Clearinghouse chief",
+  "consulted": [
+   "Security lead"
+  ],
+  "informed": [
+   "Audit office",
+   "Authority board"
+  ],
+  "never": [
+   "Any one person alone",
+   "Authority board",
+   "Reserve trustee"
+  ]
+ },
+ {
+  "task": "Confirm in writing each day that the cover is there",
+  "responsible": [
+   "Reserve trustee"
+  ],
+  "accountable": "Reserve trustee",
+  "consulted": [
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Authority board",
+   "Audit office",
+   "Public"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Authority board",
+   "Employer"
+  ]
+ },
+ {
+  "task": "Hold the reserve money",
+  "responsible": [
+   "Reserve trustee"
+  ],
+  "accountable": "Reserve trustee",
+  "consulted": [
+   "Audit office"
+  ],
+  "informed": [
+   "Authority board",
+   "Public"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Authority board",
+   "Ministry of finance",
+   "Employer"
+  ]
+ },
+ {
+  "task": "Pay cash for swapped credits",
+  "responsible": [
+   "Reserve trustee"
+  ],
+  "accountable": "Reserve trustee",
+  "consulted": [
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Shop",
+   "Worker",
+   "Audit office"
+  ],
+  "never": [
+   "Authority board",
+   "Employer"
+  ]
+ },
+ {
+  "task": "Retire credits handed in for bills or cash",
+  "responsible": [
+   "Clearinghouse operator"
+  ],
+  "accountable": "Clearinghouse chief",
+  "consulted": [
+   "Public body",
+   "Reserve trustee"
+  ],
+  "informed": [
+   "Audit office"
+  ],
+  "never": [
+   "Shop",
+   "Authority board"
+  ]
+ },
+ {
+  "task": "Sign a promise to accept credits for bills",
+  "responsible": [
+   "Public body"
+  ],
+  "accountable": "Public body",
+  "consulted": [
+   "Ministry of finance",
+   "Reserve trustee"
+  ],
+  "informed": [
+   "Authority board",
+   "Public"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Employer"
+  ]
+ },
+ {
+  "task": "Compare the books every night",
+  "responsible": [
+   "Clearinghouse books team"
+  ],
+  "accountable": "Clearinghouse chief",
+  "consulted": [
+   "Reserve trustee"
+  ],
+  "informed": [
+   "Audit office",
+   "Authority board"
+  ],
+  "never": [
+   "Clearinghouse team that creates credits"
+  ]
+ },
+ {
+  "task": "Pause new credits",
+  "responsible": [
+   "Clearinghouse chief"
+  ],
+  "accountable": "Authority board",
+  "consulted": [
+   "Security lead",
+   "Reserve trustee"
+  ],
+  "informed": [
+   "Audit office",
+   "Ministry of finance",
+   "Public"
+  ],
+  "never": [
+   "Software acting alone",
+   "Shop"
+  ]
+ },
+ {
+  "task": "Pay confirmed work in money when credits are paused",
+  "responsible": [
+   "Employer"
+  ],
+  "accountable": "Employer",
+  "consulted": [
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Worker"
+  ],
+  "never": [
+   "Worker",
+   "First confirmer"
+  ]
+ },
+ {
+  "task": "Look into a warning flag about a person",
+  "responsible": [
+   "Integrity case worker"
+  ],
+  "accountable": "Integrity office",
+  "consulted": [
+   "Worker"
+  ],
+  "informed": [
+   "Ethics board"
+  ],
+  "never": [
+   "Software acting alone",
+   "First confirmer",
+   "Second confirmer",
+   "Employer"
+  ]
+ },
+ {
+  "task": "Decide a penalty",
+  "responsible": [
+   "Integrity office"
+  ],
+  "accountable": "Integrity office",
+  "consulted": [
+   "The person concerned"
+  ],
+  "informed": [
+   "Audit office"
+  ],
+  "never": [
+   "Integrity case worker on the same case",
+   "Authority board",
+   "Employer",
+   "Clearinghouse operator"
+  ]
+ },
+ {
+  "task": "Hear an appeal",
+  "responsible": [
+   "Appeals tribunal"
+  ],
+  "accountable": "Appeals tribunal",
+  "consulted": [
+   "The person concerned",
+   "Integrity office"
+  ],
+  "informed": [
+   "Public, with names removed"
+  ],
+  "never": [
+   "Integrity office",
+   "Authority board",
+   "Clearinghouse operator",
+   "Employer"
+  ]
+ },
+ {
+  "task": "Audit the money and the rules",
+  "responsible": [
+   "Audit office"
+  ],
+  "accountable": "Audit office",
+  "consulted": [
+   "Authority board",
+   "Reserve trustee",
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Parliament",
+   "Public"
+  ],
+  "never": [
+   "Authority board",
+   "Clearinghouse operator",
+   "Reserve trustee",
+   "Anyone who sold the system software"
+  ]
+ },
+ {
+  "task": "Check privacy and approve the privacy assessment",
+  "responsible": [
+   "Privacy regulator"
+  ],
+  "accountable": "Privacy regulator",
+  "consulted": [
+   "Ethics board",
+   "Citizen oversight council"
+  ],
+  "informed": [
+   "Public",
+   "Authority board"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Software supplier"
+  ]
+ },
+ {
+  "task": "Review automatic rules for unfairness",
+  "responsible": [
+   "Ethics board"
+  ],
+  "accountable": "Ethics board",
+  "consulted": [
+   "Citizen oversight council",
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Public",
+   "Authority board"
+  ],
+  "never": [
+   "Software supplier",
+   "Clearinghouse operator"
+  ]
+ },
+ {
+  "task": "Change the software in use",
+  "responsible": [
+   "Software team"
+  ],
+  "accountable": "Clearinghouse chief",
+  "consulted": [
+   "Security lead"
+  ],
+  "informed": [
+   "Audit office"
+  ],
+  "never": [
+   "The person who wrote the change, as its only approver"
+  ]
+ },
+ {
+  "task": "Try to break in, under agreed rules",
+  "responsible": [
+   "Outside security testers"
+  ],
+  "accountable": "Security lead",
+  "consulted": [
+   "Clearinghouse chief"
+  ],
+  "informed": [
+   "Authority board",
+   "Audit office"
+  ],
+  "never": [
+   "Software team",
+   "Clearinghouse operator"
+  ]
+ },
+ {
+  "task": "Run the vote for elected governors",
+  "responsible": [
+   "Public election office"
+  ],
+  "accountable": "Public election office",
+  "consulted": [
+   "Citizen oversight council"
+  ],
+  "informed": [
+   "Public"
+  ],
+  "never": [
+   "Authority board",
+   "Clearinghouse operator",
+   "LifeLink"
+  ]
+ },
+ {
+  "task": "Publish totals each day",
+  "responsible": [
+   "Clearinghouse operator"
+  ],
+  "accountable": "Clearinghouse chief",
+  "consulted": [
+   "Privacy regulator"
+  ],
+  "informed": [
+   "Public"
+  ],
+  "never": [
+   "Anyone wanting to publish a named person's record"
+  ]
+ },
+ {
+  "task": "Give food, a bed, care, safety or information",
+  "responsible": [
+   "The help service"
+  ],
+  "accountable": "The help service",
+  "consulted": [
+   "The person concerned"
+  ],
+  "informed": [],
+  "never": [
+   "Anyone who asks to see credits, work or checks first"
+  ]
+ },
+ {
+  "task": "Close the system and pay holders out",
+  "responsible": [
+   "Reserve trustee"
+  ],
+  "accountable": "Authority board",
+  "consulted": [
+   "Audit office",
+   "Clearinghouse operator"
+  ],
+  "informed": [
+   "Parliament",
+   "Public"
+  ],
+  "never": [
+   "Clearinghouse operator",
+   "Employer"
+  ]
+ }
+]

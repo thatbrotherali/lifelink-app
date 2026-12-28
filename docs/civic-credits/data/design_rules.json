@@ -1,0 +1,134 @@
+[
+ {
+  "id": "D01",
+  "do": "Say what was confirmed, by whom, and what it pays",
+  "dont": "Praise the person for the amount or the speed",
+  "why": "A receipt informs. Praise for amounts pushes"
+ },
+ {
+  "id": "D02",
+  "do": "Let the person helped, or the organiser, write a private thank-you",
+  "dont": "Send automatic praise, confetti, sounds or surprise rewards",
+  "why": "Thanks from a person means something. A machine's praise is a lever"
+ },
+ {
+  "id": "D03",
+  "do": "Let people keep their own calendar",
+  "dont": "Show streaks, chains or 'you have not been here for a while'",
+  "why": "A streak punishes illness and care duties"
+ },
+ {
+  "id": "D04",
+  "do": "Show skills in words, on badges the person holds",
+  "dont": "Show levels, tiers, points, stars, percentiles or any rank of people",
+  "why": "No person has a score"
+ },
+ {
+  "id": "D05",
+  "do": "Show town results for groups of 10 people or more",
+  "dont": "Show leaderboards, 'top' lists, or one group, team, suburb or town against another",
+  "why": "Pride does not need a loser, and small numbers reveal people"
+ },
+ {
+  "id": "D06",
+  "do": "Show a last day as a date, with what happens then",
+  "dont": "Show a countdown, a ticking clock or 'only 2 left'",
+  "why": "People need the date, not the panic"
+ },
+ {
+  "id": "D07",
+  "do": "Show every balance in the same calm colour. At zero say that help does not need credits",
+  "dont": "Use red numbers, warnings or sad pictures for a low balance",
+  "why": "Being short of credits is not a fault"
+ },
+ {
+  "id": "D08",
+  "do": "Show the person's own history when they open it",
+  "dont": "Compare with others, an average, a goal, or a better month",
+  "why": "People know their own lives. The app does not"
+ },
+ {
+  "id": "D09",
+  "do": "List open jobs in the same order for everyone with the same filters",
+  "dont": "Say 'do this to reach the next level' or hide jobs because of past choices",
+  "why": "Free choice needs the whole list"
+ },
+ {
+  "id": "D10",
+  "do": "Keep job messages off until turned on. At most one message a day",
+  "dont": "Send messages from 8 pm to 8 am, or ask someone to work more",
+  "why": "Rest is not a gap to be filled"
+ },
+ {
+  "id": "D11",
+  "do": "Make 'No thanks' the same size as 'Yes'. Ask for no reason",
+  "dont": "Ask again after a no, or write 'Are you sure? They need you'",
+  "why": "A no that costs something is not free"
+ },
+ {
+  "id": "D12",
+  "do": "Hide the balance until it is tapped, and let the person keep it open if they like",
+  "dont": "Show the balance on the lock screen, in a message, or at a till",
+  "why": "Phones are shared, and sometimes watched"
+ },
+ {
+  "id": "D13",
+  "do": "Put 'Practice. These credits are not money.' on every practice page",
+  "dont": "Let a practice amount look like real pay",
+  "why": "Nobody should plan rent on a practice number"
+ },
+ {
+  "id": "D14",
+  "do": "Say in calm words what went wrong, what to do, and who can help",
+  "dont": "Use blame, codes alone, or colour alone",
+  "why": "A person with a problem needs a next step"
+ },
+ {
+  "id": "D15",
+  "do": "Say 'Your shift was drawn by lot. Your pay is not held'",
+  "dont": "Say 'You were flagged' or 'Suspicious activity'",
+  "why": "Most people are drawn often. It means nothing about them"
+ },
+ {
+  "id": "D16",
+  "do": "At a till show 'accepted' or 'not accepted'. The person sees the reason on their own phone or slip",
+  "dont": "Show the shop a balance, a reason or a name",
+  "why": "Nobody should be shamed in a queue"
+ },
+ {
+  "id": "D17",
+  "do": "Keep Get help and SOS open with no account and no credits, on every page",
+  "dont": "Mention credits, work or identity checks on a help page",
+  "why": "Help comes first"
+ },
+ {
+  "id": "D18",
+  "do": "Ask before any public thanks. Invite everyone, also people who earned nothing",
+  "dont": "Name amounts or put people in order",
+  "why": "Some people must not be found. All belong"
+ },
+ {
+  "id": "D19",
+  "do": "Use 'person', 'work', 'credits'",
+  "dont": "Use 'active citizen', 'good standing', 'contributor status' or 'non-contributor'",
+  "why": "Words can rank people too"
+ },
+ {
+  "id": "D20",
+  "do": "Test whether people understand and can finish",
+  "dont": "Measure time in the app, or test which words make people work more",
+  "why": "The aim is to serve, not to hold attention"
+ },
+ {
+  "id": "D21",
+  "do": "Work with a screen reader, keyboard, double text size, no colour and no sound. Buttons 44 by 44 pixels",
+  "dont": "Need a puzzle, a memory test, a face or a finger to sign in",
+  "why": "Everyone can use it"
+ },
+ {
+  "id": "D22",
+  "do": "Say who decided, why, and how to object",
+  "dont": "Say 'the system decided'",
+  "why": "A person answers for every decision"
+ }
+]

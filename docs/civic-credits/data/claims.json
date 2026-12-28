@@ -1,0 +1,443 @@
+[
+ {
+  "id": "K01",
+  "claim": "BIS Working Papers 943, 972 and 1008 are about local currencies.",
+  "where": "8.1.1, 8.4, 8.6, Appendix A in chapter 9",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "We opened all three pages at bis.org. 943 is on income inequality and deep downturns (2021). 972 is on lenders that are not banks and financial stability (2021). 1008 is on scores for responsible investing (2022). None of the pages mentions local currencies.",
+  "repair": "Remove all three. For WIR cite Stodder and Lietaer 2016. For numbers that rested only on these papers, write 'chosen by us, to be tested'."
+ },
+ {
+  "id": "K02",
+  "claim": "Evidence from the BIS shows trust holds when reserves are above 20 to 25%.",
+  "where": "8.3",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "No such BIS source was found, and the three cited papers are on other subjects. WIR has no published franc reserve ratio of this kind.",
+  "repair": "Say 25% is a design choice. Use 100% cash in the pilot, and the 90-day cash test later. In our model, when half the income failed, the 25% rule alone left cash late in 50 of 60 months."
+ },
+ {
+  "id": "K03",
+  "claim": "Local currencies stay stable when yearly issue is under 8 to 12% of M1, as WIR and BerkShares show.",
+  "where": "8.1.1",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "Neither came near that size. BerkShares had about 125,000 dollars in use in 2015. WIR customers held 352 million CHW in 2025.",
+  "repair": "Say: 'Schemes that lasted were very small beside the national money. Nobody has tested 8 to 12%.' Grow in steps with a stop after each."
+ },
+ {
+  "id": "K04",
+  "claim": "WIR turnover is 1.5% of Swiss GDP.",
+  "where": "5.40",
+  "finding": "not shown",
+  "effect": "slip",
+  "why": "Client turnover was about 1.61 billion in 2005. 1.5% of GDP would need several times that. We did not open a GDP source, so this is a rough check.",
+  "repair": "Give the turnover and the year: about 1.6 billion francs in 2005."
+ },
+ {
+  "id": "K05",
+  "claim": "WIR proves that money without debt works.",
+  "where": "5.40, 5.41 (use of WIR as proof)",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "In WIR every credit is matched by a member's debt. That debt is why others accept it.",
+  "repair": "Use WIR for what it shows: a second money can grow when ordinary money is short. Say that Civic Credits work differently: they are owed by the Authority, but not borrowed."
+ },
+ {
+  "id": "K06",
+  "claim": "WIR use rises in slumps and falls in booms.",
+  "where": "5.16, 5.40",
+  "finding": "supported",
+  "effect": "no change needed",
+  "why": "Stodder and Lietaer find that turnover rises in recessions. For smaller firms the credits move faster; for larger firms more are held.",
+  "repair": "Keep. Add: 'this is a finding about trade credit between firms, not about pay for public work'."
+ },
+ {
+  "id": "K07",
+  "claim": "WIR speed is 1.04 and its inflation gap is under 0.5% over 30 years.",
+  "where": "8.1.3",
+  "finding": "not shown",
+  "effect": "slip",
+  "why": "The study we read gives 2.58 for 2005: turnover divided by balances. We found no source for the inflation figure.",
+  "repair": "Use 2.58 (2005) with its source, and drop the inflation figure."
+ },
+ {
+  "id": "K08",
+  "claim": "WIR has 60,000 firms (5.40) and 30,000 firms (Appendix E).",
+  "where": "5.40, Appendix E",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "The plan gives two numbers. The study gives 60,703 client firms in 2005.",
+  "repair": "Write 'about 60,700 client firms in 2005' in both places, and look up today's number."
+ },
+ {
+  "id": "K09",
+  "claim": "Bolsa Familia cut poverty by 55% and the Gini index from 0.58 to 0.51.",
+  "where": "5.40, 5.41, chapter 6 table",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "IPEA compares with and without the programme: about 15% fewer poor and over 25% fewer extremely poor in 2017, and nearly 10% of the fall in inequality. The larger numbers seem to be changes in the whole country, which had many causes.",
+  "repair": "Use IPEA's figures. They are still strong: that much for under 0.5% of GDP."
+ },
+ {
+  "id": "K10",
+  "claim": "Alaska's dividend cut poverty by 20%, or about 2 points a year.",
+  "where": "5.40, 5.41, 8.1.3",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "The researchers say 2.5 to 4 points lower in any year, and about a third lower in 2015. It does not add up year after year.",
+  "repair": "Write '2.5 to 4 points lower each year than it would have been'. This is better for the plan than the printed 20%."
+ },
+ {
+  "id": "K11",
+  "claim": "M-Pesa reaches 96% of households, moves 50% of GDP, and raised female-led business by 11%.",
+  "where": "5.40",
+  "finding": "not shown",
+  "effect": "slip",
+  "why": "The source we opened gives none of these. It gives 194,000 homes lifted out of extreme poverty, and 185,000 women moving into business or shop work.",
+  "repair": "Use those two figures. They are about poverty, which is the point."
+ },
+ {
+  "id": "K12",
+  "claim": "India's work guarantee is 100 days, 2005 to present.",
+  "where": "5.40",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "This was right when the plan was written. It is now out of date. In December 2025 parliament passed a law to replace it: 125 days, 60:40 cost sharing, a yearly limit for each state, and a farming pause of up to 60 days.",
+  "repair": "Update the text and the date. Add the lesson on who pays above the limit. A lawyer should check the start date."
+ },
+ {
+  "id": "K13",
+  "claim": "India's programme cut rural poverty by 40%; Ethiopia's by 35%; Korea's by 25%.",
+  "where": "Chapter 6 benchmark table",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "No source is given, and the last column then claims centres do better than all of them, although no centre exists.",
+  "repair": "Remove the ranking column. Keep the list as programmes to learn from, each with its own source."
+ },
+ {
+  "id": "K14",
+  "claim": "European pilots raised the chance of a job by 15 to 25%.",
+  "where": "5.40",
+  "finding": "not shown",
+  "effect": "slip",
+  "why": "No pilot or study is named. The Nesta review of time banks found a lack of strong tests.",
+  "repair": "Say time banks report better confidence and company, and that effects on jobs are not known."
+ },
+ {
+  "id": "K15",
+  "claim": "Every step has already proven feasible and able to grow.",
+  "where": "5.42, 5.44",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "The parts have been tried. Joined together they have not, and the parts that worked best were paid in ordinary money.",
+  "repair": "'Each part has been tried somewhere, with mixed results. Joining them is new, so it must be tested.' That is a better reason for a pilot."
+ },
+ {
+  "id": "K16",
+  "claim": "The model shows unemployment falling from 10% to 3% and growth 2.6 points higher.",
+  "where": "5.21 to 5.23",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "The equations need values the plan does not give: how large M2 is, how many credits are made, the interest rate, the starting gap and the price effect. Using the plan's growth figure, the job equation gives 2.2 to 5.3% for full use, after a repair. The growth figure itself is not worked out anywhere.",
+  "repair": "Call these 'targets to test'. Publish the missing values and code, or replace the section with X1."
+ },
+ {
+  "id": "K17",
+  "claim": "The jobs equation (5.18 and 5.21) links growth to employment correctly.",
+  "where": "5.18, 5.22",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "As printed, normal growth of 3.1% cuts unemployment from 10% to 0.7% in five years with no credits at all. It leaves out growth in the workforce and in output per worker.",
+  "repair": "Subtract normal growth: change in jobs = 0.6 x (growth - normal growth) - 0.2 x (inflation - target)."
+ },
+ {
+  "id": "K18",
+  "claim": "Public debt falls 14 points in ten years.",
+  "where": "5.21, 5.22, 5.23",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "The interest rate and the number of credits handed in are missing. If interest equals normal growth, the claimed extra growth alone gives a fall of 9 to 17 points, before credits do anything.",
+  "repair": "Say 'if growth rises as hoped, debt would shrink beside the economy'. Do not credit it to the credits."
+ },
+ {
+  "id": "K19",
+  "claim": "The Gini index falls from 0.43 to 0.31, poverty falls 65%, median income rises 22%, swings fall 38%.",
+  "where": "5.21",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "There is no equation for any of the four in 5.16 to 5.22.",
+  "repair": "Remove, or add an equation and data. A household survey in the pilot can measure income for those who took part."
+ },
+ {
+  "id": "K20",
+  "claim": "The Gini change is -0.12 x 0.7 x 10 = -0.84.",
+  "where": "8.6",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "The sum is right. The unit is missing: it is 0.84 points on a scale of 0 to 100. So 39.0 becomes about 38.2 in ten years, not 27 to 30.",
+  "repair": "Write '0.84 points'. To reach 30 by this route takes about 107 years, so the target needs another cause: a floor of income, services and fair tax."
+ },
+ {
+  "id": "K21",
+  "claim": "Global inequality starts at 0.39 (8.6) and at 0.62 (chapter 6).",
+  "where": "8.6, chapter 6",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "These look like two different measures: the average of countries, and all people in the world in one line. The plan does not say.",
+  "repair": "Name the measure each time and use one in all tables."
+ },
+ {
+  "id": "K22",
+  "claim": "Poverty falls under 1% by 2048, with 95% certainty.",
+  "where": "8.6, Appendix A in chapter 9",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "Put the plan's own values in its own equation: 9.3 x e^(-0.0575 x 24) = 2.3% in 2050. It passes 1% in 2065. None of our 10,000 runs reached 1% by 2050.",
+  "repair": "'2.3% by 2050 at 5% taking part. Under 1% by 2050 needs about 9.4% taking part.' The aim survives, with a clear price."
+ },
+ {
+  "id": "K23",
+  "claim": "The 10,000 runs give an average of 0.93% in 2050.",
+  "where": "Appendix A in chapter 9",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "With the printed values and 10% random change we get 2.4%, spread 0.35.",
+  "repair": "Publish the code. Until then remove the certainty figure."
+ },
+ {
+  "id": "K24",
+  "claim": "The plan's price rule keeps prices within 1.5% when reserves are at least 25%.",
+  "where": "8.6, Appendix A in chapter 9",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "The rule gives -3.0 points with no new credits, and -12 points at a full reserve. It stays inside 1.5 only if credits grow 10 to 30% a year.",
+  "repair": "Drop the rule. Watch a basket of 100 local prices against a comparison town, as the treasury group proposes."
+ },
+ {
+  "id": "K25",
+  "claim": "Credits cannot cause inflation because they match output.",
+  "where": "5.4.3, 5.14, 5.16, white paper",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "The work paid for is often given free, such as care. The pay is spent on food and rent. Prices stay calm only if shops have spare stock or hands, or if other spending falls.",
+  "repair": "'The risk is small while the total is small and shops have room. We will measure it and stop if it moves.'"
+ },
+ {
+  "id": "K26",
+  "claim": "Credits are debt-free and leave the budget neutral.",
+  "where": "5.16, 8.1.2, white paper",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "No interest and no lender is true. No cost is not. Every credit ends as cash paid out or as a public bill not paid in cash. In our base run that is 2,330,555 dollars for 2,330,555 credits.",
+  "repair": "'Owed, but not borrowed.' Say who pays, and in which year."
+ },
+ {
+  "id": "K27",
+  "claim": "Two equations in 8.4 agree on how many credits there are.",
+  "where": "8.4 (equations 3 and 4)",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "With the issuing rule and civic output at 5 to 20% of GDP, credits would have to change hands 3 to 5 times a year. The other equation says 1.1.",
+  "repair": "Use one rule: confirmed hours times the rate. Treat speed as something to measure."
+ },
+ {
+  "id": "K28",
+  "claim": "The system becomes unstable if lambda is under 0.15 or gamma over 1.3.",
+  "where": "8.4",
+  "finding": "error",
+  "effect": "slip",
+  "why": "The issuing rule settles for every lambda between 0 and 2 and for any gamma. The danger lines do not come from it.",
+  "repair": "Remove them. Real danger comes from cash running short, which this equation does not contain."
+ },
+ {
+  "id": "K29",
+  "claim": "The simulation gives a share of 8 to 12% of M1 after ten years.",
+  "where": "8.4",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "M1 and the starting civic output are not given. Depending on them we get 1.4% to 24%.",
+  "repair": "State both values, or say 'a share we chose as a limit'."
+ },
+ {
+  "id": "K30",
+  "claim": "Reserve cover of 27% comes out of the model.",
+  "where": "8.4",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "It is listed as an input. No equation says how the reserve grows.",
+  "repair": "Call it an assumption. X1 has a reserve that fills and empties."
+ },
+ {
+  "id": "K31",
+  "claim": "A 1% rise in verified civic output raises GDP by 0.68%, from 50 countries, 2010 to 2022.",
+  "where": "8.6, Appendix A in chapter 9",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "Nobody has recorded verified civic output, so it cannot have been in the data.",
+  "repair": "Name the real series used, or withdraw it. A fair sentence: 'studies link better health and schooling to growth; the size varies'."
+ },
+ {
+  "id": "K32",
+  "claim": "5% growth in civic output gives 3.2 to 3.5 points more growth.",
+  "where": "8.6",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "The sum fits: 0.68 x 5 = 3.4. It rests on the coefficient in the claim above.",
+  "repair": "Keep the sum as an example only, marked 'if'."
+ },
+ {
+  "id": "K33",
+  "claim": "Each centre supports 576 jobs.",
+  "where": "8.6",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "120 x 4.8 = 576 is right as arithmetic. But a multiplier of 2.5 normally already includes the first jobs. Read that way it is 120 x 2.5 x 1.3 = 390. Neither takes off jobs lost elsewhere.",
+  "repair": "Say '120 direct jobs, and perhaps up to 390 in all, before counting jobs lost elsewhere'."
+ },
+ {
+  "id": "K34",
+  "claim": "250,000 centres give 144 million jobs.",
+  "where": "8.6",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "250,000 x 576 = 144 million is right. With 390 it is 97.5 million.",
+  "repair": "Use '30 million direct jobs' as the firm number: 250,000 x 120."
+ },
+ {
+  "id": "K35",
+  "claim": "A centre costs 1.5 million USD a year to run and has 120 to 180 staff.",
+  "where": "Appendix E, 8.6",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "That is 12,500 USD for each direct job, with rent, power and food also to pay. It may fit some countries. It cannot fit Australian pay.",
+  "repair": "Give a cost for each country group, and show pay apart from other costs."
+ },
+ {
+  "id": "K36",
+  "claim": "The audit sample needs 1,500 records in a million.",
+  "where": "8.5",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "The formula gives 753. 1,500 gives a margin of 0.71 points instead of 1.",
+  "repair": "Keep 1,500 and give a reason: records in one centre are alike, so doubling is a sensible allowance. Or say the margin is 0.7."
+ },
+ {
+  "id": "K37",
+  "claim": "The world's swings in growth fall 30%.",
+  "where": "5.51, 8.6",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "By equation 5.23, with one worker in ten taking part, the variance falls 5% and the size of swings 2.5%. A 30% fall in swings needs 102% of the workforce.",
+  "repair": "Say 'about 2.5% at one worker in ten, if the equation is right'. Or leave it out."
+ },
+ {
+  "id": "K38",
+  "claim": "The two-year pilot fits in 7.5 million USD.",
+  "where": "Appendix C with Appendix E",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "Buildings and devices fit their budget lines. Nothing is set aside for running the centre (3.0 million at the plan's own rate) or for standing behind credits: 5,000 people x 100 x 18 months = 9.0 million if one credit is a dollar.",
+  "repair": "Add both lines, or start smaller. The pilot group's Riverbend budget does this."
+ },
+ {
+  "id": "K39",
+  "claim": "The pilot can detect a 10% change in income with 90% power.",
+  "where": "Appendix C",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "With 5,000 and 2,000 homes the sum works if incomes are not very uneven. But they are homes in one town, chosen by matching, and money spreads to neighbours.",
+  "repair": "Use a lottery for places and a comparison town, and say what one town cannot show. See X5."
+ },
+ {
+  "id": "K40",
+  "claim": "Poverty falls 0.45 per 1% rise in credits in use, from Banerjee and others 2021.",
+  "where": "Appendix E",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "The paper is listed as a study of small loans, not of cash payments. We could not find an article with that title and year. The nearest match is 'Can Microfinance Unlock a Poverty Trap for Some Entrepreneurs?'. No credit system has been measured.",
+  "repair": "Remove the number. For cash payments use the Bolsa Familia and Alaska results above."
+ },
+ {
+  "id": "K41",
+  "claim": "Global median output per hour is 23 USD, from World Bank series NY.GDP.PCAP.PP.CD.",
+  "where": "8.1.1, 8.4",
+  "finding": "partly",
+  "effect": "slip",
+  "why": "The code in brackets is output per person, not per hour, and dividing a total gives an average, not a median.",
+  "repair": "Say 'a yardstick of about 23 USD an hour, our estimate', and show the division. It is not the unit, so nothing else moves."
+ },
+ {
+  "id": "K42",
+  "claim": "GDP grows 3.3% a year in all projections.",
+  "where": "Appendix A in chapter 9 (table C)",
+  "finding": "error",
+  "effect": "slip",
+  "why": "From 2035 to 2050 the table goes from about 232 to 302 trillion. That is 1.8% a year.",
+  "repair": "Make the table and the text use one rate."
+ },
+ {
+  "id": "K43",
+  "claim": "Under current pilot simulations settlement takes under 2 seconds.",
+  "where": "8.2",
+  "finding": "not shown",
+  "effect": "slip",
+  "why": "No pilot exists and no simulation is published.",
+  "repair": "Write 'design target: under 2 seconds'."
+ },
+ {
+  "id": "K44",
+  "claim": "All data and code are in a public repository.",
+  "where": "Appendix A in chapter 9, Appendix K, Appendix N",
+  "finding": "not shown",
+  "effect": "changes the argument",
+  "why": "The address given could not be opened on 29 December 2026: the site did not answer.",
+  "repair": "Publish the practice model in this folder first. It is small, but it runs, and anyone can check it."
+ },
+ {
+  "id": "K45",
+  "claim": "Version 2.0 was certified in March 2026 by a Global Review Council.",
+  "where": "Appendix N",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "That body is part of the plan and does not exist yet. The date has passed.",
+  "repair": "Mark the register as an example of how versions would be kept. Leave approval empty until someone real gives it."
+ },
+ {
+  "id": "K46",
+  "claim": "The plan has UNDP and OECD endorsement.",
+  "where": "5.42 (heading)",
+  "finding": "error",
+  "effect": "changes the argument",
+  "why": "The text under the heading says only that the plan fits their themes. No endorsement is shown.",
+  "repair": "Change the heading to 'Fits with UNDP and OECD themes'."
+ },
+ {
+  "id": "K47",
+  "claim": "1% of GDP spent on centres gives a net gain of about 1.95%.",
+  "where": "Chapter 6, impact section",
+  "finding": "partly",
+  "effect": "changes the argument",
+  "why": "The sum is right: 1.95 + 1.0 - 1.0. The two multipliers are high, are simply added, and have no source.",
+  "repair": "Give a range that starts at zero, and name the source of each multiplier."
+ },
+ {
+  "id": "K48",
+  "claim": "The weights in 5.9, 8.2 and 8.4 add up to one.",
+  "where": "5.9, 8.2, 8.4",
+  "finding": "supported",
+  "effect": "no change needed",
+  "why": "0.40 + 0.25 + 0.15 + 0.10 + 0.10 = 1; 0.4 + 0.3 + 0.2 + 0.1 = 1; 0.32 + 0.28 + 0.25 + 0.15 = 1.",
+  "repair": "Keep. Add that the weights were chosen, and who may change them."
+ },
+ {
+  "id": "K49",
+  "claim": "Income from common resources can pay for a local money.",
+  "where": "5.8, civic charter for resources",
+  "finding": "supported",
+  "effect": "no change needed",
+  "why": "Marica in Brazil does this today: oil royalties, a local money, one for one with the real. It is a benefit, not pay for work.",
+  "repair": "Add Marica to 5.40. It is the plan's best living example and it is missing."
+ }
+]

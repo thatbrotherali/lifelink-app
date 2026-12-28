@@ -1,0 +1,281 @@
+[
+ {
+  "id": "rates-1",
+  "question": "C9. What is an hour of work worth?",
+  "options": [
+   "The full billed price",
+   "Market pay",
+   "The weighted benchmark in 5.9",
+   "The median hour of the country"
+  ],
+  "decided": "The higher of the legal floor and market pay, plus the profit share. The full billed price is shown beside it, split into parts.",
+  "why": "The billed price also pays for leave, super, insurance, travel and office costs. If all of it were paid as wages, those costs would still be there, and the true price would pass the market price.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "teuila",
+    "text": "People will hear that 40 became 20 again. We should show the full split to every worker, each time."
+   }
+  ],
+  "sources": [
+   "https://ndis.gov.au/media/8725/download",
+   "Ending Poverty by 2050, Part V",
+   "Chapter 5, 5.9"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "rates-2",
+  "question": "What happens to the profit in a billed price?",
+  "options": [
+   "Stays with the host",
+   "Goes to the worker",
+   "Goes to the reserve"
+  ],
+  "decided": "It goes to the worker: 3.9% on top of pay, from 1.56 / 40.01 in the one official cost model we opened.",
+  "why": "This keeps the promise in Part V to remove the profit skim, at the size the evidence shows. It would change when a job has its own cost model.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "costa",
+    "text": "One care sector is being used for electricians and artists. That is a guess with a decimal point."
+   },
+   {
+    "member": "dougal",
+    "text": "My margin also covers bad debts and quiet weeks."
+   }
+  ],
+  "sources": [
+   "https://ndis.gov.au/media/8725/download"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "rates-3",
+  "question": "C10. Same pay everywhere, or adjusted by region?",
+  "options": [
+   "One rate",
+   "A regional factor in the rate",
+   "One rate and a separate place top-up"
+  ],
+  "decided": "One rate for the country. A dear or remote place can add a separate top-up. The top-up is never below zero. Riverbend: zero.",
+  "why": "5.13 promises the same value across regions. 5.7 worries about living costs. A separate line serves both and stops poor towns getting lower pay for the same work.",
+  "votes": {
+   "for": 6,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 5, 5.9 (formula 5.7) and 5.13"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "rates-4",
+  "question": "C11. What earns credits?",
+  "options": [
+   "Any good act",
+   "Only listed work",
+   "Listed work and paid training for it"
+  ],
+  "decided": "Listed work, and training that a listed job requires. Not hygiene, treatment, health results, votes, attendance at meetings, or reporting fraud.",
+  "why": "9.1 pays for hygiene and \"health compliance\" on day 1. That turns care into a test. Paying for reports of fraud gives a reason to accuse.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 9, 9.1",
+   "Ending Poverty by 2050, Part XI"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "rates-5",
+  "question": "Does care for your own family earn credits?",
+  "options": [
+   "Yes, by the hour",
+   "No",
+   "Not in 0.1; pay for respite and ask the owner"
+  ],
+  "decided": "Not in 0.1. Respite carers earn, so the family carer gets a rest. The question goes to the owner.",
+  "why": "Two people cannot confirm private care without watching a home. The work is real, so this is a gap and not a judgement.",
+  "votes": {
+   "for": 4,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "odette",
+    "text": "The largest unpaid job in the country is left out because it is hard to count."
+   },
+   {
+    "member": "teuila",
+    "text": "A flat allowance after an assessed need would need no watching. We should have voted for that."
+   }
+  ],
+  "sources": [
+   "Civic Credits system proposal (names caregiving)",
+   "Chapter 5, 5.13"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "rates-6",
+  "question": "What if we could not open the award rate for a job?",
+  "options": [
+   "Leave the job out",
+   "Guess the award",
+   "Use the minimum wage, mark it, and lock the job"
+  ],
+  "decided": "Use the national minimum wage as a general floor, mark it, and allow practice only. No real work until the exact award is checked.",
+  "why": "A guess could underpay someone. 47 of 55 jobs are in this state.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "https://www.fwc.gov.au/documents/resources/annual-wage-review-2026-decision-announcement.pdf"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "rates-7",
+  "question": "Should every job named in 5.13 have a rate?",
+  "options": [
+   "Yes",
+   "Leave some unset"
+  ],
+  "decided": "No rate for doctors, paramedics, firefighters, police, judges or magistrates.",
+  "why": "We opened no usable figure for some. For police and courts, pay must not hang on a trial currency.",
+  "votes": {
+   "for": 6,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 5, 5.13"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "rates-8",
+  "question": "Weekends, nights and casual work?",
+  "options": [
+   "Flat rate always",
+   "Published loadings",
+   "Each job award"
+  ],
+  "decided": "The award for the job, once checked. Until then: casual 25%, evening 12.5%, night 15%, Saturday 50%, Sunday 100%, public holiday 150%, added together.",
+  "why": "A flat rate would undercut the law on a Sunday. The time loadings come from one care table, so they are a practice default.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "costa",
+    "text": "Sunday at double will use up a small pilot cap quickly."
+   }
+  ],
+  "sources": [
+   "https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/july-2026/20260701-minimum-wage-increase-media-release",
+   "https://ndis.gov.au/media/8725/download"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "rates-9",
+  "question": "How does a present public job move to credits?",
+  "options": [
+   "20% on day 1, as in 9.1",
+   "30 to 40% in years 1 to 3, as in 5.13",
+   "No present wage in the pilot"
+  ],
+  "decided": "No present wage moves in the pilot. Credits are for extra, chosen hours only. Later steps need a change in law and a vote of the workers.",
+  "why": "The two sections give different shares, and a wage swap may not be lawful today. The law group leads on that.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 9, 9.1",
+   "Chapter 5, 5.13"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "rates-10",
+  "question": "How often do rates change?",
+  "options": [
+   "Quarterly, as in the 2050 paper",
+   "Yearly, as in 5.9"
+  ],
+  "decided": "Yearly on 1 July, with a look at the figures each quarter. A rise in a legal floor counts from its legal date, at once.",
+  "why": "People need a rate they can plan with. The law does not wait for a committee.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Ending Poverty by 2050, Part IV",
+   "Chapter 5, 5.9"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "rates-11",
+  "question": "Should a nursing assistant get the same as a disability support worker, for like work?",
+  "options": [
+   "Yes, now",
+   "No, use the figures we have and review"
+  ],
+  "decided": "Not yet. The rates stay 34.45 and 41.60. An equal-work review comes first in the next version.",
+  "why": "The gap comes from different legal instruments and from our own match. Raising it without a job comparison would be a guess.",
+  "votes": {
+   "for": 4,
+   "against": 3,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "nirmala",
+    "text": "Both jobs wash, lift and feed people. The gap is 7.15 an hour."
+   },
+   {
+    "member": "teuila",
+    "text": "We found an unfair gap and printed it."
+   },
+   {
+    "member": "odette",
+    "text": "I see both workers in one day. I could not tell you which one earns less."
+   }
+  ],
+  "sources": [
+   "https://awards.fairwork.gov.au/MA000034.html",
+   "https://ndis.gov.au/media/8725/download",
+   "https://www.health.qld.gov.au/hrpolicies/wage-rates/operational"
+  ],
+  "status": "expert"
+ }
+]

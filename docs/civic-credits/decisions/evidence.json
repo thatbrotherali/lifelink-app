@@ -1,0 +1,217 @@
+[
+ {
+  "id": "evidence-1",
+  "question": "C23: what may the plan call proven?",
+  "options": [
+   "Leave the text, add notes",
+   "Three labels: shown, arguable, not shown",
+   "Remove every number"
+  ],
+  "decided": "Every figure gets one of three labels. The results in 5.21, 8.4, 8.6 and Appendix A become 'targets to test'.",
+  "why": "There has been no trial, and the results cannot be worked out again from what is printed.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.21",
+   "8.6",
+   "data/claims.json"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "evidence-2",
+  "question": "C23: what happens to BIS papers 943, 972 and 1008?",
+  "options": [
+   "Keep",
+   "Remove and mark what rested on them"
+  ],
+  "decided": "Remove them in all places. Numbers that rested only on them are marked 'chosen by us'.",
+  "why": "The three pages at bis.org are about other subjects.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "https://www.bis.org/publ/work943.htm",
+   "https://www.bis.org/publ/work972.htm",
+   "https://www.bis.org/publ/work1008.htm"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "evidence-3",
+  "question": "What kind of model do we publish?",
+  "options": [
+   "Repair the national model",
+   "A small town model that follows each credit",
+   "No model"
+  ],
+  "decided": "A small town model, with every value in one file and the plan's own equations run beside it.",
+  "why": "A town model can be checked by hand. A national model would need values that nobody has.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Anselm",
+    "text": "A model with guessed behaviour can look like evidence. I abstain unless the warning is the first line of X1. It now is."
+   }
+  ],
+  "sources": [
+   "data/model/"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "evidence-4",
+  "question": "Is the 25% cash rule enough by itself later on?",
+  "options": [
+   "Yes",
+   "No, add the 90-day cash test",
+   "Full cash always"
+  ],
+  "decided": "No. Keep the treasury group's 90-day test.",
+  "why": "When half the income failed, the 25% rule alone left swaps waiting for 50 months. With the 90-day test it was none.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "Anselm",
+    "text": "Full cash always. Below that, someone is trusting a promise and will not know it."
+   }
+  ],
+  "sources": [
+   "data/model/results.json",
+   "treasury-2"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "evidence-5",
+  "question": "Should the 90-day test switch work off, or slow it?",
+  "options": [
+   "Switch",
+   "Slope: book what one month of cash can pay",
+   "Treasury and pilot groups to choose"
+  ],
+  "decided": "Show both. Advise a slope with an early warning, and send the choice to the treasury group.",
+  "why": "In the test where half the income fails, the switch closed all booking in 25 of 60 months. The slope closed none, paid for more work in all, and cash was late in 1 month.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Ruairi",
+    "text": "Late cash hurts a shop more than a quiet month. I want the switch."
+   },
+   {
+    "member": "Anselm",
+    "text": "A slope lets a sick scheme limp on."
+   }
+  ],
+  "sources": [
+   "data/model/results.json"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "evidence-6",
+  "question": "What does the pilot compare?",
+  "options": [
+   "Before and after",
+   "People in the scheme with people outside it",
+   "A lottery for early places, and workplaces that offer credits with workplaces that offer dollars only"
+  ],
+  "decided": "A lottery decides who starts early when there are too many people. Workplaces are drawn to offer the choice of credits, or dollars only. Nobody is ever drawn into being paid in credits.",
+  "why": "Pay helps people. The question is whether credits do anything that the same dollars would not.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Dell",
+    "text": "A lottery for work is hard on the one who waits. I accept it only because places are short anyway."
+   }
+  ],
+  "sources": [
+   "papers/evidence/05-how-a-pilot-would-be-judged.md"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "evidence-7",
+  "question": "Who writes the pass and stop lines, and when?",
+  "options": [
+   "After the results",
+   "Before the first credit, in public"
+  ],
+  "decided": "Before the first credit. They cannot be changed after that, only added to, with reasons.",
+  "why": "If the line is drawn later, any result can be called a success.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.17"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "evidence-8",
+  "question": "May a pilot report say that poverty fell or that the economy grew?",
+  "options": [
+   "Yes",
+   "No"
+  ],
+  "decided": "No. It may report what happened to the people and shops who took part, and local prices.",
+  "why": "250 earners in a town of 30,000 is too few, and one town is one case.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "X5"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "evidence-9",
+  "question": "How large must a false-work finding be before booking pauses?",
+  "options": [
+   "Leave the audit rule",
+   "Add more checks when the first signs appear"
+  ],
+  "decided": "Leave the audit rule, and tell the audit group what it can and cannot see.",
+  "why": "With 200 checks, the low end reaches 5% only when 17 are found false. At 10% false work, with checks that see 7 in 10, about 14 are found.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "audit-4",
+   "data/model/results.json"
+  ],
+  "status": "expert"
+ }
+]

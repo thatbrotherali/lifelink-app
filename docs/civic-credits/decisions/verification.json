@@ -1,0 +1,311 @@
+[
+ {
+  "id": "verification-1",
+  "question": "C16: how many people confirm a shift?",
+  "options": [
+   "One",
+   "Two",
+   "Two people and a location"
+  ],
+  "decided": "Two different people, neither of them the worker, plus the proofs named on the job card. No location.",
+  "why": "The plan's sources all want two signals. A map position shows where a phone was, not that work was done.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "oyelaran",
+    "text": "Two signatures are one lunch apart. I would add a third for the first month of every new organisation."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.14",
+   "Chapter 5, 5.31 B",
+   "Chapter 8, 8.5",
+   "Ending Poverty by 2050, Part XI"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "verification-2",
+  "question": "C16: how many shifts are checked?",
+  "options": [
+   "753 a month, from the formula in 8.5",
+   "1,500 a month, as 8.5 states",
+   "2%",
+   "5%"
+  ],
+  "decided": "5% drawn at random, with the audit group's floor of 200 a month, plus one of the first 8 shifts of every new trio. For a national estimate the least is 753 a month. 1,500 is a sound choice too, with a margin of about 0.7 points instead of 1.",
+  "why": "The formula in 8.5 gives 753 with its own numbers. It answers \"how many records are wrong, roughly?\" It does not answer \"will we catch a small fraud?\" The two jobs need two rules.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 8, 8.5",
+   "Chapter 5, 5.9",
+   "Appendix D",
+   "decisions/audit.json, audit-3"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "verification-3",
+  "question": "Does a random draw delay pay?",
+  "options": [
+   "Yes, until checked",
+   "No"
+  ],
+  "decided": "No. The credits are created that night. If the check finds a false shift, it is corrected afterwards.",
+  "why": "Being drawn is luck. Honest people should not wait for their wage because of it.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "oyelaran",
+    "text": "Money that has gone out rarely comes back. Hold it for one day."
+   }
+  ],
+  "sources": [
+   "Appendix D"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "verification-4",
+  "question": "What if a confirmer does not answer?",
+  "options": [
+   "Automatic yes",
+   "Automatic no",
+   "A person at the desk takes over"
+  ],
+  "decided": "After 2 working days the shift goes to the desk. Undisputed hours still stuck after 5 working days are paid in money by the organisation, from what it set aside for the shift.",
+  "why": "An automatic yes pays cheats. An automatic no pays silent bosses. The cost now falls on the one who can end the delay.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "fenella",
+    "text": "A small firm with one manager in hospital will meet this rule in its worst week."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.33",
+   "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/rights-and-obligations/record-keeping-pay-slips"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "verification-5",
+  "question": "Can poor work be refused?",
+  "options": [
+   "Yes, no credits",
+   "Part of the credits",
+   "No, hours worked are paid"
+  ],
+  "decided": "Hours that were worked are paid. Poor work leads to help, training or the end of the job card, never to a \"did not happen\".",
+  "why": "A confirmation says that work took place. The white paper's \"holds or clawbacks\" for quality would mix that up, and may be unlawful for an employee.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "fenella",
+    "text": "If a fence falls over the next day, I have paid for no fence. There should be a fair way to say so."
+   }
+  ],
+  "sources": [
+   "White paper, Quality Assurance and Fraud Controls",
+   "https://www.fairwork.gov.au/pay-and-wages/deductions-and-related-issues/deducting-pay"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "verification-6",
+  "question": "Hours or results: what is paid?",
+  "options": [
+   "A price for each treatment, kilometre or kilowatt hour",
+   "Hours",
+   "Hours, with results written down beside them"
+  ],
+  "decided": "Hours are paid. Results are counted for planning only. Piece work gets the higher of the two, day by day.",
+  "why": "Paying for treatments, arrests or cases rewards more of them, needed or not. One unit for all areas also keeps the books simple.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 5, 5.9 annex (Verified Output Unit)",
+   "Chapter 5, 5.13",
+   "https://horticulture.fairwork.gov.au/pay-and-piece-rates"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "verification-7",
+  "question": "Do supervisors change every month, as 5.31 B says?",
+  "options": [
+   "Yes, all",
+   "No",
+   "Change the pair, not the leader"
+  ],
+  "decided": "The leader stays. The same two people may confirm the same worker 8 times in 28 days, then one of them must change.",
+  "why": "Swapping the leader each month breaks care and crews, and a new leader does not know what good work looks like. Changing one of the two gives most of the protection.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "oyelaran",
+    "text": "Eight is generous. Four would hurt a cheat more."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.31 B"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "verification-8",
+  "question": "Must the person who gets care confirm?",
+  "options": [
+   "Yes, always",
+   "No, never",
+   "They may, and can say \"I would rather not\""
+  ],
+  "decided": "They may. If they do not want to, a coordinator and a second person confirm instead. Their care does not change.",
+  "why": "People should not have to guard their carer to keep their care.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "https://datasociety.net/library/electronic-visit-verification-the-weight-of-surveillance-and-the-fracturing-of-care/"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "verification-9",
+  "question": "How many shifts can one person confirm in a day?",
+  "options": [
+   "30, to match the plan's one manager for 30 staff",
+   "20",
+   "No limit"
+  ],
+  "decided": "20.",
+  "why": "Thirty takes an hour and a half at three minutes each. We think people would stop reading. If 30 people work on one day, two people confirm.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "tobiah",
+    "text": "My whole crew is on site in front of me. I can say yes to 25 in five minutes and mean it."
+   },
+   {
+    "member": "fenella",
+    "text": "Some days there is only me."
+   }
+  ],
+  "sources": [
+   "Chapter 6, 6.9 (staffing ratios)"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "verification-10",
+  "question": "Who gets a short job that several people want?",
+  "options": [
+   "First to answer",
+   "The organisation chooses",
+   "Drawn by lot among those who can do it"
+  ],
+  "decided": "By lot after 24 hours, for jobs of up to 38 hours in all. For longer jobs the organisation chooses and says why.",
+  "why": "First to answer rewards whoever sits by a phone. Lots are fair and quick. For longer jobs people have to get on with each other.",
+  "votes": {
+   "for": 5,
+   "against": 3,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "fenella",
+    "text": "I want to choose who comes into my workshop, even for a day."
+   },
+   {
+    "member": "oyelaran",
+    "text": "Lots hide nothing, but they also reward nobody for being reliable."
+   },
+   {
+    "member": "tobiah",
+    "text": "I would let a crew ask for someone they know."
+   }
+  ],
+  "sources": [
+   "Chapter 7, Workforce Matching Engine",
+   "Chapter 6, 6.3"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "verification-11",
+  "question": "What about \"immediate assignment\" to a work unit on day 1 (9.1)?",
+  "options": [
+   "Keep it",
+   "Offer work from day 1, never assign it"
+  ],
+  "decided": "Offer, never assign. The person who arranges a bed or a meal may not offer jobs.",
+  "why": "If the bed and the job come from the same desk, nobody can tell whether a yes was free.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 9, 9.1",
+   "https://www.ilo.org/topics/forced-labour-modern-slavery-and-trafficking-persons/what-forced-labour"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "verification-12",
+  "question": "Can someone be paid for police or court decisions in this version?",
+  "options": [
+   "Yes, 5.13 lists them",
+   "Support work only"
+  ],
+  "decided": "Support work only: training, standby, registry, interpreting, mediation. Police powers and judges stay outside version 0.1.",
+  "why": "A judge who needs two people to confirm a day in court depends on them. That is a question of law, not of timesheets.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 5, 5.13"
+  ],
+  "status": "law"
+ }
+]

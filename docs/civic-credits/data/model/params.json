@@ -1,0 +1,72 @@
+{
+  "about": "Practice model of one invented town, Riverbend. 'from' says where each value comes from. 'group' means the evidence group chose it and a real pilot would have to measure it. Change a value, run run.py, read results.json.",
+  "seed": 20261229,
+  "runs_for_ranges": 50,
+  "town": {
+    "people_in_town": {"value": 30000, "from": "brief, example pilot"},
+    "shops": {"value": 40, "from": "brief, example pilot"},
+    "hours_per_shift": {"value": 4, "from": "pilot group, budget"},
+    "shifts_per_worker_month": {"value": 7.5, "from": "pilot group: 30 hours a month"},
+    "credits_per_hour": {"value": 46.9, "from": "council of groups, decision 2: middle casual rate in roles.json"},
+    "chance_worker_turns_up": {"value": 0.95, "from": "group: guess"},
+    "share_of_wallet_used_month": {"value": 0.7, "from": "group: guess. Lies between the treasury group's middle run (0.08 a day, about 0.92 a month) and slow run (0.03 a day, about 0.60 a month)"},
+    "share_spread": {"value": 0.3, "from": "group: each person's own share is anywhere from 0.4 to 1.0"},
+    "shop_passes_on_share": {"value": 0.15, "from": "group: share a shop pays to another local shop instead of swapping"},
+    "shop_cash_sales_month": {"value": 60000, "from": "group: ordinary sales of one shop in dollars"},
+    "hard_to_increase_share": {"value": 0.3, "from": "group: part of spending on things a shop cannot quickly get more of, such as a barber's hours or local vegetables"},
+    "spare_room_share": {"value": 0.05, "from": "group: how much more of those things shops can sell at today's price, as a share of ordinary sales"},
+    "spare_catches_up_month": {"value": 0.1, "from": "group: each month shops close this share of the gap by hiring or ordering"},
+    "price_sensitivity": {"value": 0.1, "from": "group: if buyers want 10% more than there is room for, prices of these things rise 1% that month"},
+    "price_max_rise_month": {"value": 0.05, "from": "group"}
+  },
+  "rules": {
+    "unit": {"value": "1 credit = 1 AUD", "from": "brief S1"},
+    "full_cover_min": {"value": 1.0, "from": "treasury group, rule G1"},
+    "sample_rate": {"value": 0.05, "from": "brief S8, plan 5.9"},
+    "sample_least_a_month": {"value": 200, "from": "audit group, decision 3"},
+    "false_work_pause": {"value": 0.05, "from": "audit group, decision 4: pause new shifts when the low end of the range is 5% or more"},
+    "past_review_finds": {"value": 0.8, "from": "group: when one false shift is found, all past shifts of that account are looked at and this share of the false ones is found"},
+    "check_spots_false": {"value": 0.7, "from": "group: guess. A random check looks at a false shift and sees that it is false 7 times in 10"},
+    "wallet_cap": {"value": 1000, "from": "council of groups, decision 1: pay above it goes on as cash the same night"},
+    "price_gap_3_months": {"value": 0.02, "from": "treasury group, rule G8: hold booking at last month's level"},
+    "cash_test_months": {"value": 3, "from": "treasury group, rule G4: cash for the biggest 90 days of swaps in the last year"}
+  },
+  "bases": {
+    "pilot": {
+      "months": 12,
+      "earners_by_month": [20, 20, 100, 100, 250, 250, 250, 250, 250, 250, 0, 0],
+      "share_of_use_on_public_bills": 0.04,
+      "signed_promise_month": 8333,
+      "cash_cover_min": 1.0,
+      "cash_paid_in_per_credit": 1.0,
+      "sponsor_ceiling": 2448180,
+      "start_reserve": 0, "resource_income_month": 0, "income_share_for_swaps": 0.6,
+      "why": "The plan's full design at the size of the pilot group's Riverbend, with all pay in credits: 20, then 100, then 250 people, ten months of earning, two months to finish. A sponsor puts a dollar in the reserve for every credit. Public bodies take up to 100,000 credits a year for bills and go without those dollars."
+    },
+    "later": {
+      "months": 60,
+      "earners_by_month": [250],
+      "share_of_use_on_public_bills": 0.35,
+      "signed_promise_month": 100000,
+      "cash_cover_min": 0.25,
+      "cash_paid_in_per_credit": 0.0,
+      "sponsor_ceiling": null,
+      "start_reserve": 400000, "resource_income_month": 470000, "income_share_for_swaps": 0.6,
+      "why": "A later stage nobody has agreed to: no sponsor. Cash comes from common resources, and only the 60% part may pay for swaps. Public bodies take up to 100,000 credits a month for bills. All chosen by the group so that the sums just work, to see what breaks them."
+    }
+  },
+  "stress": {
+    "all_shops_swap": {"plain": "From month 7, for three months, every shop swaps everything at once and people take no public bills to the counter", "from_month": 7, "months": 3},
+    "council_stops": {"plain": "From month 7 public bodies take no more credits for bills", "from_month": 7},
+    "half_income_fails": {"plain": "From month 7 half of the money due into the reserve does not arrive", "from_month": 7, "income_factor": 0.5},
+    "ghost_2": {"plain": "About 2 in 100 logged shifts were never worked", "ghost_share": 0.02},
+    "ghost_10": {"plain": "About 10 in 100 logged shifts were never worked", "ghost_share": 0.10},
+    "ghost_10_weak_checks": {"plain": "About 10 in 100 logged shifts were never worked, and a check sees through a false one only 2 times in 10, because the confirmers cover for it", "ghost_share": 0.10, "check_spots": 0.2},
+    "double_workers": {"plain": "Twice as many people want shifts, and no more money arrives", "workers_factor": 2},
+    "nobody_spends": {"plain": "Nobody spends a credit", "use": 0.0},
+    "little_stock": {"plain": "Shops have one tenth of the spare room: 0.5% of sales, not 5%", "spare": 0.005},
+    "half_income_no_rules": {"plain": "Half the income fails and every stop rule is switched off", "from_month": 7, "income_factor": 0.5, "rules_off": true},
+    "half_income_only_25": {"plain": "Half the income fails and only the plan's 25% cash rule and the 100% full cover rule are used, without the 90-day cash test", "from_month": 7, "income_factor": 0.5, "no_cash_test": true},
+    "half_income_slope": {"plain": "Half the income fails and the 90-day cash test is a slope, not a switch: when it fails, only the work that one month of incoming cash can pay for is booked", "from_month": 7, "income_factor": 0.5, "slope": true}
+  }
+}

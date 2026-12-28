@@ -1,0 +1,85 @@
+{
+  "id": "audit",
+  "name": "Integrity, audit and putting things right",
+  "remit": "Decide what counts as a gap, how it is found, what happens next, what the town can see, how to speak up safely, and how a person puts a wrong right. Simulated: every member is invented.",
+  "bodies": [
+    {
+      "name": "Supreme Audit Institution (audit office that can read the books but not change them)",
+      "source": "Chapter 5, 5.29"
+    },
+    {
+      "name": "Independent Integrity Commission",
+      "source": "Chapter 5, 5.29"
+    },
+    {
+      "name": "Citizen Oversight Councils",
+      "source": "Chapter 5, 5.29; called Community Review Boards in Appendix J.7"
+    },
+    {
+      "name": "Independent Audit Directorate of the Civic Credit Authority",
+      "source": "Appendix H.2"
+    },
+    {
+      "name": "LEIB Tribunal (appeals)",
+      "source": "Appendix H.5"
+    }
+  ],
+  "members": [
+    {
+      "id": "noreen",
+      "name": "Noreen",
+      "role": "Retired auditor of councils and charities",
+      "viewpoint": "Convinced sceptic. Thinks most new money schemes fail on dull things: nobody counts, or the counter is a friend.",
+      "watches_for": "Checks that look busy and prove nothing. Bad news made vague."
+    },
+    {
+      "id": "adaeze",
+      "name": "Adaeze",
+      "role": "Statistician who designs surveys",
+      "viewpoint": "A sample is honest only if its margin is printed beside it.",
+      "watches_for": "Percent signs with no sample size. Alarms that go off by luck."
+    },
+    {
+      "id": "tomasz",
+      "name": "Tomasz",
+      "role": "Payroll clerk",
+      "viewpoint": "A late pay day hurts more than most frauds.",
+      "watches_for": "Any stop button that stops wages."
+    },
+    {
+      "id": "luca",
+      "name": "Luca",
+      "role": "Home care worker, would earn credits",
+      "viewpoint": "Wants checks, but not strangers questioning a frail person about a shower.",
+      "watches_for": "Checks that shame the worker or the person cared for."
+    },
+    {
+      "id": "marlene",
+      "name": "Marlene",
+      "role": "Runs a small cafe that might take credits",
+      "viewpoint": "Would join if a credit honestly taken is never taken back.",
+      "watches_for": "Losses quietly passed to shops."
+    },
+    {
+      "id": "joel",
+      "name": "Joel",
+      "role": "Community advocate who helps people with disputes",
+      "viewpoint": "A right to appeal is worth little if the letter cannot be understood.",
+      "watches_for": "Short deadlines, judges who work for the other side, punishment before a decision."
+    },
+    {
+      "id": "hana",
+      "name": "Hana",
+      "role": "Warehouse worker who once reported false safety records and lost shifts for it",
+      "viewpoint": "Reward money would not have helped. Keeping the shifts would have.",
+      "watches_for": "Promises of secrecy that nobody can keep in a small town."
+    },
+    {
+      "id": "wen",
+      "name": "Wen",
+      "role": "Software tester",
+      "viewpoint": "A computer can find a mismatch in seconds, but cannot say whether the floor was mopped.",
+      "watches_for": "Rules the app cannot follow because two words mean the same thing."
+    }
+  ]
+}

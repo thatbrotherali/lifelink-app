@@ -25,6 +25,7 @@ export const strings: StringTable = {
 
     'market.credits.intro': 'See the whole idea working, from every side.',
     'market.trial': 'This is a trial',
+    'market.full': 'See the plan\'s full system, with pay by job, in an invented town',
     'market.trial.body': 'The places are made up. Trial credits have no money value, cannot be bought, sold or exchanged for money, and stay on this device.',
     'market.start': 'Start the trial',
     'market.reset': 'Start again',

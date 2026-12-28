@@ -1,0 +1,447 @@
+[
+ {
+  "id": "ethics-1",
+  "question": "C18: how does one person get one account without scans?",
+  "options": [
+   "Finger, face and iris scans, as in the plan",
+   "Government digital identity only",
+   "Two trained people, papers or vouching, and a passkey"
+  ],
+  "decided": "Two trained checkers meet the person. Papers, vouching or, as a last resort, the person's own word. A passkey on the person's phone or a small security key. No scan is taken by LifeLink. A PIN is offered before the phone's own finger unlock.",
+  "why": "The plan's aim is kept. Its claim that a proof shows uniqueness without storing anything about the body is an error: uniqueness needs a comparison with something kept. A leaked scan cannot be replaced. A double account cannot create credits, because only confirmed work does.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 5, 5.4.1, 5.14, 5.31 A",
+   "Chapter 7, LifeLink ID lifecycle",
+   "Chapter 8, 8.5",
+   "https://fidoalliance.org/passkeys/",
+   "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/customer-due-diligence/initial-customer-due-diligence/identifying-individuals-who-dont-have-standard-id"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "ethics-2",
+  "question": "Does someone who joins on their own word get a full account?",
+  "options": [
+   "No account until papers come",
+   "Smaller wallet",
+   "Same pay and spending, looked at after 90 days, but cannot confirm others yet"
+  ],
+  "decided": "Same pay and same spending. The desk helps with papers and looks again after 90 days. Until then the person cannot confirm other people's work.",
+  "why": "A smaller wallet marks the poorest people at the till. The real danger is false confirmation, so the limit is put there.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "maren",
+    "text": "I sign for other people's money. I would keep the wallet at 500 credits until papers come."
+   }
+  ],
+  "sources": [
+   "Chapter 7, LifeLink ID lifecycle",
+   "https://www.austrac.gov.au/industry-and-business/obligations-and-guidance/your-amlctf-program/customer-due-diligence/initial-customer-due-diligence/identifying-individuals-who-dont-have-standard-id"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "ethics-3",
+  "question": "How does someone get back in after losing a phone?",
+  "options": [
+   "Three verifiers, as in the plan",
+   "Code by text message",
+   "One trusted person plus a visit, or a second staff check instead"
+  ],
+  "decided": "A visit with two checkers. One trusted person helps if there is one and if that person is safe. The new key can spend 100 credits a day at once and everything, swaps included, after 2 days.",
+  "why": "Few people can safely name three people. A text message goes to whoever holds the phone number.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "yusuf",
+    "text": "Two days with a limit is two days too many when the rent is due."
+   }
+  ],
+  "sources": [
+   "Chapter 7, LifeLink ID lifecycle",
+   "Chapter 5, 5.31 A"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "ethics-4",
+  "question": "C19: what happens to Bronze, Silver, Gold, percentiles, leaderboards and streaks?",
+  "options": [
+   "Keep them",
+   "Keep them, but private",
+   "Drop them and keep the good purpose in other ways"
+  ],
+  "decided": "Dropped. Nobody gets priority for recognition. Skill becomes a badge the person holds. Mentoring becomes a paid job. Pride becomes town totals with no names. Thanks come from people, in private, and public only when the person says yes.",
+  "why": "Priority by rank breaks the promise that help does not depend on work. Levels punish illness and care duties. The plan's own aims (free choice, skill, belonging) are served better without rank.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "yusuf",
+    "text": "I abstained. I would have liked something to aim for. The badge will do if it is plain."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.14 and 5.15",
+   "Chapter 6, dashboards",
+   "Chapter 7, milestone ladder"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "ethics-5",
+  "question": "Is the balance shown when the app opens?",
+  "options": [
+   "Yes",
+   "No, tap to see it",
+   "No, but the person can choose to keep it open"
+  ],
+  "decided": "Hidden until tapped. The person can switch it to stay open.",
+  "why": "Phones are shared and sometimes watched by a violent partner. The safe setting is the starting setting.",
+  "votes": {
+   "for": 5,
+   "against": 3,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "yusuf",
+    "text": "It is my pay. I am not ashamed of it, and I do not want to tap for it."
+   },
+   {
+    "member": "maren",
+    "text": "People check less what they do not see, and errors stay longer."
+   },
+   {
+    "member": "ilse",
+    "text": "At the till, one more tap for every customer adds up."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.15"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "ethics-6",
+  "question": "C22: what is open to all, and what is closed?",
+  "options": [
+   "Every wage ledger open, as in 5.13",
+   "Only totals open",
+   "Rules, rates and totals open; personal lines closed; each person can prove their own line is in the books"
+  ],
+  "decided": "Open: every job, its rate, the sum behind it, town totals for 10 people or more, and audit results. Closed: every person's lines. Each person can check that their own line is inside the published nightly code. The auditor checks the sum. The public lookup by transaction number is dropped.",
+  "why": "People need to see that the rules are fair and the sums right. They do not need to see each other's pay.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "tobias",
+    "text": "The list still exists behind the wall. A closed ledger is one law away from an open one."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.6, 5.13 and 5.28",
+   "Chapter 8, 8.5"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "ethics-7",
+  "question": "C22: is a place stored with each work record?",
+  "options": [
+   "Coordinates, as in 8.5",
+   "Site name for a year",
+   "Site name for 90 days, no coordinates"
+  ],
+  "decided": "No coordinates at all. Site name and shift times for 90 days after pay, or until a dispute or audit of that shift ends. Kind of work, day and hours stay with the pay record.",
+  "why": "Fifty thousand records with places would be a map of 250 lives. Two confirmers already say that the work was done.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "maren",
+    "text": "An auditor who finds a pattern in month eleven will need month two."
+   }
+  ],
+  "sources": [
+   "Chapter 8, 8.5",
+   "Chapter 5, 5.31 B",
+   "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-quick-reference"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "ethics-8",
+  "question": "What may a computer do by itself?",
+  "options": [
+   "Score and block, as in 5.32",
+   "Nothing",
+   "Add up, hold one entry, or ask a person to look"
+  ],
+  "decided": "Three powers only: add up, hold, point. Never freeze an account, cut pay, take credits back, or call someone dishonest. Every rule is in a public register with one role that answers for it.",
+  "why": "At the plan's own target, wrong alarms could reach 25 a month among 250 workers. A block would shut honest people out.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "maren",
+    "text": "I abstained. If money is draining out at 3 in the morning, I want the machine to stop it. One held transfer may not be enough."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.32",
+   "Chapter 8, 8.5",
+   "https://www.oaic.gov.au/news/blog/bringing-transparency-to-invisible-decisions"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "ethics-9",
+  "question": "Are fraud signals used in the pilot at all?",
+  "options": [
+   "Yes, to ask a person to look",
+   "No, only the random draw"
+  ],
+  "decided": "Yes, to ask a person to look, or to hold one transfer. Read by two people. Deleted after 90 days if nothing is found.",
+  "why": "Random checks show how large the problem is. They rarely find one clever case.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "tobias",
+    "text": "A lot treats everyone the same. A signal starts with a guess about someone."
+   },
+   {
+    "member": "joss",
+    "text": "The letter arrives before the apology."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.32",
+   "Appendix D"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "ethics-10",
+  "question": "What does a skills badge say?",
+  "options": [
+   "Levels",
+   "A sentence about one thing done, with help or without help",
+   "Hours worked"
+  ],
+  "decided": "One thing done, who saw it, and the day: with help, or without help and able to show others. No levels, no hours. The person holds it, shows it and deletes it.",
+  "why": "It gives the plan's idea of proof that travels, without a ladder of people.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "yusuf",
+    "text": "On a site, people need to know in one second who can run the job."
+   },
+   {
+    "member": "ilse",
+    "text": "Long sentences will not be read."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.15 C",
+   "Chapter 7, credential chain"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "ethics-11",
+  "question": "Is there a bonus for joining or for bringing others in?",
+  "options": [
+   "Yes, as in 9.1 and the training guide",
+   "No"
+  ],
+  "decided": "No. This is our advice to the rates and pilot groups.",
+  "why": "It is not work, so it cannot create credits. It is also the one thing that would pay people to make false accounts.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 9, 9.1",
+   "LifeLink User Experience and Public Training Guide, 5.2"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "ethics-12",
+  "question": "What stops this becoming a social credit system?",
+  "options": [
+   "Trust the board",
+   "Six locks and an end date",
+   "Do not build it"
+  ],
+  "decided": "Six locks: no score exists; no lookup of a person; walls between help, work and money; uses named in law; an end date; tripwires that force a public meeting. Support covers the pilot only.",
+  "why": "Rules can be changed, so the design must also make misuse slow and easy to see.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "tobias",
+    "text": "Every lock here is a sentence, and sentences can be repealed. The only sure lock is not building the list."
+   },
+   {
+    "member": "joss",
+    "text": "I abstained. I live with an order that was meant to be short."
+   }
+  ],
+  "sources": [
+   "Chapter 5, 5.28 and 5.35",
+   "Chapter 8, 8.7"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "ethics-13",
+  "question": "May people under 18 earn in the pilot?",
+  "options": [
+   "Yes, from the lawful working age",
+   "No"
+  ],
+  "decided": "No, 18 and over in the pilot.",
+  "why": "Extra duties to children need their own design. A first pilot is not the place to learn them.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "joss",
+    "text": "At 16 I worked lawfully. This shuts out some who need it."
+   }
+  ],
+  "sources": [
+   "Chosen by the group"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "ethics-14",
+  "question": "Is the account for citizens, residents, or all who may lawfully work?",
+  "options": [
+   "Citizens only",
+   "All residents",
+   "All who may lawfully work",
+   "Leave it to the owner"
+  ],
+  "decided": "Left to the owner. LifeLink's SPEC, section 22, says 'allocate only to verified citizens'. The sign-up desk does not ask about citizenship. The employer checks the right to work where the law asks. Help is open to everyone either way.",
+  "why": "This is about what the plan is for, not only about privacy. A citizens-only rule would need a citizenship check that this design does not have.",
+  "votes": {
+   "for": 6,
+   "against": 0,
+   "abstain": 2
+  },
+  "dissent": [
+   {
+    "member": "dawn",
+    "text": "I abstained. Who belongs is not a question for a sign-up desk."
+   },
+   {
+    "member": "tobias",
+    "text": "I abstained. Whatever is chosen, do not send the answer to a visa office."
+   }
+  ],
+  "sources": [
+   "LifeLink SPEC, sections 18, 21 and 22",
+   "Chapter 7, LifeLink ID lifecycle"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "ethics-15",
+  "question": "When may the system open to real people, from the point of view of access?",
+  "options": [
+   "When 95 in 100 test tries pass",
+   "When every tester can do every task in at least one way"
+  ],
+  "decided": "When each of ten tasks can be done by each of twelve testers in at least one of four ways: app, paper, phone, in person. The oversight council may open with a named gap, a person who helps meanwhile, and a date.",
+  "why": "118 of 120 is 98.3% and still leaves two people out.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "maren",
+    "text": "One missing fix could hold up the town for months."
+   },
+   {
+    "member": "ilse",
+    "text": "Shops will not wait for ever."
+   }
+  ],
+  "sources": [
+   "Chapter 7, non-discrimination clause",
+   "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "ethics-16",
+  "question": "How is the ethics board's own check scored?",
+  "options": [
+   "60/25/15 with a pass at 85, as in 8.5",
+   "Each part must pass alone"
+  ],
+  "decided": "Each part must pass alone, and failures are listed in words. The 'Civic Integrity Index' for staff is not used, because it scores a person.",
+  "why": "Under the plan's sum, full marks for procedure and data and nothing from citizens gives 60 + 25 + 0 = 85, which passes.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chapter 8, 8.5",
+   "Chapter 6, Civic Integrity Index"
+  ],
+  "status": "expert"
+ }
+]

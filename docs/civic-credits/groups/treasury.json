@@ -1,0 +1,86 @@
+{
+ "id": "treasury",
+ "name": "Treasury and value",
+ "simulated": true,
+ "remit": "Settles what a credit is, who owes what for it, how it is created and ended, what stands behind it, how work and common resources join, and when creation must stop. Members are invented. No real person or organisation took part.",
+ "bodies": [
+  {
+   "name": "Civic Credit Authority (treasury function)",
+   "source": "Chapter 5, 5.4.1; Appendix H"
+  },
+  {
+   "name": "Civic Credit Treasury",
+   "source": "Chapter 8, 8.1"
+  },
+  {
+   "name": "Civic Credit Stabilization Reserve or Fund",
+   "source": "Chapter 5, 5.8 (Reserve); Chapter 8, 8.1.1 (Fund)"
+  },
+  {
+   "name": "Treasury, Authority and Central Bank Coordination Committee",
+   "source": "Chapter 5, 5.16"
+  },
+  {
+   "name": "Independent Valuation Council",
+   "source": "Chapter 5, 5.8"
+  }
+ ],
+ "members": [
+  {
+   "id": "treasury-m1",
+   "name": "Marisol",
+   "role": "Chair. Public finance accountant",
+   "viewpoint": "A promise nobody has budgeted for is not cover.",
+   "watches_for": "Who signs for each credit, and in which year they pay."
+  },
+  {
+   "id": "treasury-m2",
+   "name": "Owen",
+   "role": "Economist who has worked in a central bank. Convinced sceptic",
+   "viewpoint": "This is money printing with a kind face until someone shows who gives up a dollar.",
+   "watches_for": "Creation that runs ahead of what is handed back, and words like 'debt-free' used to hide a cost."
+  },
+  {
+   "id": "treasury-m3",
+   "name": "Tavita",
+   "role": "Runs a small grocery",
+   "viewpoint": "I will take credits if I can pay my supplier on Friday.",
+   "watches_for": "Slow swaps, fees and small print for shops."
+  },
+  {
+   "id": "treasury-m4",
+   "name": "Bronwyn",
+   "role": "Aged-care worker, paid by the hour",
+   "viewpoint": "The person who did the work must not hold the weakest promise.",
+   "watches_for": "Workers being treated as less safe holders than shops."
+  },
+  {
+   "id": "treasury-m5",
+   "name": "Idris",
+   "role": "Council finance officer",
+   "viewpoint": "Rates pay for trucks and wages. Credits do not buy diesel.",
+   "watches_for": "Council income that disappears without a budget line."
+  },
+  {
+   "id": "treasury-m6",
+   "name": "Kerrin",
+   "role": "Audits royalties and utility accounts",
+   "viewpoint": "A tonne dug up is not a dollar received.",
+   "watches_for": "Counting gross output as income, and counting the same royalty twice."
+  },
+  {
+   "id": "treasury-m7",
+   "name": "Sol",
+   "role": "Pensioner who rents and does not plan to earn credits",
+   "viewpoint": "I will not earn any of these, but I pay the same prices as everyone.",
+   "watches_for": "Price rises landing on people with fixed incomes."
+  },
+  {
+   "id": "treasury-m8",
+   "name": "Pia",
+   "role": "Bookkeeper for small charities",
+   "viewpoint": "If a clerk cannot enter it, it does not work.",
+   "watches_for": "Entries that do not balance and money with no named owner."
+  }
+ ]
+}

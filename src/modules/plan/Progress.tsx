@@ -19,7 +19,7 @@ export function Progress({ part, level: Heading = 'h3' }: { part: PlanPart; leve
           <div key={state} data-state={state}>
             <Heading>{t(`plan.state.${state}`)}</Heading>
             <ul>
-              {items.map((p) => <li key={p.id}><Icon size={20} aria-hidden /><span>{t(`plan.item.${p.id}`)}{p.to && (named || /^\/(services|plan|safety)/.test(p.to)) && <> <Link to={p.to} className="plan-see">{t('plan.item.see')}<span className="ll-visually-hidden">: {t(`plan.item.${p.id}`)}</span></Link></>}</span></li>)}
+              {items.map((p) => <li key={p.id}><Icon size={20} aria-hidden /><span>{t(`plan.item.${p.id}`)}{p.to && (named || /^\/(services|plan|credits|safety)/.test(p.to)) && <> <Link to={p.to} className="plan-see">{t('plan.item.see')}<span className="ll-visually-hidden">: {t(`plan.item.${p.id}`)}</span></Link></>}</span></li>)}
             </ul>
           </div>
         );

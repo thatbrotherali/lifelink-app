@@ -1,0 +1,178 @@
+[
+ {
+  "id": "G1",
+  "stage": "before the first person earns",
+  "question": "Does the town want it?",
+  "evidence": "Notes of at least three open meetings, a vote by residents, one person one vote, and the reasons people gave for no",
+  "who_signs": "Chair of the residents' meeting",
+  "status": "not met"
+ },
+ {
+  "id": "G2",
+  "stage": "before the first person earns",
+  "question": "Is it lawful to pay this way?",
+  "evidence": "A lawyer's signed letter on wages paid in dollars first, the swap for credits, swapping back, the wallet limit and the trust account",
+  "who_signs": "Independent lawyer",
+  "status": "not met"
+ },
+ {
+  "id": "G3",
+  "stage": "before the first person earns",
+  "question": "Does it need a licence, or a written exemption?",
+  "evidence": "Written answer from each regulator the lawyer names. Silence is not a yes",
+  "who_signs": "Independent lawyer",
+  "status": "not met"
+ },
+ {
+  "id": "G4",
+  "stage": "before the first person earns",
+  "question": "Do we know how credits are taxed?",
+  "evidence": "Written advice for earners, shops and the operator, and wording for payslips and receipts",
+  "who_signs": "Registered tax adviser",
+  "status": "not met"
+ },
+ {
+  "id": "G5",
+  "stage": "before the first person earns",
+  "question": "Do we know what credits do to Centrelink payments?",
+  "evidence": "A written answer from Services Australia. Until then nobody on a payment is signed up to earn",
+  "who_signs": "Services Australia, in writing; welfare rights adviser reads it",
+  "status": "not met"
+ },
+ {
+  "id": "G6",
+  "stage": "before the first person earns",
+  "question": "Is the money really there?",
+  "evidence": "Bank statements of the pay account and the trust account: all pay for the next stage, plus super, insurance and the closing fund",
+  "who_signs": "Outside auditor and the independent trustee",
+  "status": "not met"
+ },
+ {
+  "id": "G7",
+  "stage": "before the first person earns",
+  "question": "Is everyone insured?",
+  "evidence": "Policies in force for work injury, the public and theft, naming the places and tasks",
+  "who_signs": "Insurer, and the pilot manager",
+  "status": "not met"
+ },
+ {
+  "id": "G8",
+  "stage": "before the first person earns",
+  "question": "Is every job new work at a legal rate?",
+  "evidence": "A list of jobs, each with its award or legal floor, and a signed 'this replaces nobody' check that staff have seen",
+  "who_signs": "Workers' representative and the employer",
+  "status": "not met"
+ },
+ {
+  "id": "G9",
+  "stage": "before the first person earns",
+  "question": "Can two people confirm every shift?",
+  "evidence": "Names of trained confirmers for each place, with one spare, none confirming their own work or a relative's",
+  "who_signs": "Work coordinator",
+  "status": "not met"
+ },
+ {
+  "id": "G10",
+  "stage": "before the first person earns",
+  "question": "Is privacy safe?",
+  "evidence": "Finished privacy assessment with every high risk closed. No face, finger or voice scan and no location trail",
+  "who_signs": "Independent privacy adviser",
+  "status": "not met"
+ },
+ {
+  "id": "G11",
+  "stage": "before the first person earns",
+  "question": "Has someone tried to break in?",
+  "evidence": "Report of an outside security test. Nothing serious left open, checked by a second test",
+  "who_signs": "Outside tester",
+  "status": "not met"
+ },
+ {
+  "id": "G12",
+  "stage": "before the first person earns",
+  "question": "Do the books balance every night?",
+  "evidence": "30 practice nights in a row with a gap of zero, or every gap explained the same day",
+  "who_signs": "Bookkeeper and outside auditor",
+  "status": "not met"
+ },
+ {
+  "id": "G13",
+  "stage": "before the first person earns",
+  "question": "Is help truly separate from credits?",
+  "evidence": "Test visits: ten people with no wallet ask for food, a bed, care or information and get the same help as anyone. No form asks about credits",
+  "who_signs": "Resident who does not earn",
+  "status": "not met"
+ },
+ {
+  "id": "G14",
+  "stage": "before the first person earns",
+  "question": "Can everyone use it?",
+  "evidence": "Tested by people with no phone, low sight, low reading, another first language, and a wheelchair. The paper card works",
+  "who_signs": "Two of the people who tested it",
+  "status": "not met"
+ },
+ {
+  "id": "G15",
+  "stage": "before the first person earns",
+  "question": "Is there somewhere to complain?",
+  "evidence": "Three named people outside the pilot who hear appeals, and a practice case answered inside its time limit",
+  "who_signs": "Chair of the appeals panel",
+  "status": "not met"
+ },
+ {
+  "id": "G16",
+  "stage": "before the first person earns",
+  "question": "Can we close it down?",
+  "evidence": "A full practice closing: every practice balance paid out and the sums shown",
+  "who_signs": "Independent trustee",
+  "status": "not met"
+ },
+ {
+  "id": "G17",
+  "stage": "before the first person earns",
+  "question": "Is there somewhere to spend?",
+  "evidence": "Signed agreements from at least 5 shops, one of them a food shop, and one public body that takes credits",
+  "who_signs": "Two shopkeepers who are not on the board",
+  "status": "not met"
+ },
+ {
+  "id": "G18",
+  "stage": "before the first person earns",
+  "question": "Will we know if it worked?",
+  "evidence": "Questions, measures and what would count as failure, published before the start, and a baseline survey done",
+  "who_signs": "Independent evaluator",
+  "status": "not met"
+ },
+ {
+  "id": "G19",
+  "stage": "before 100 people",
+  "question": "Did the first 20 go well?",
+  "evidence": "Every shift paid right. No unexplained gap. Every one of the 20 asked in private, including 'did you feel pushed?'",
+  "who_signs": "Outside auditor and residents' meeting",
+  "status": "not met"
+ },
+ {
+  "id": "G20",
+  "stage": "before 100 people",
+  "question": "Are there enough shops for 100?",
+  "evidence": "At least 15 shops signed, one of them a food shop. No shop has waited past the promised day for its dollars",
+  "who_signs": "Two shopkeepers who are not on the board",
+  "status": "not met"
+ },
+ {
+  "id": "G21",
+  "stage": "before 250 people",
+  "question": "Did the 100 go well?",
+  "evidence": "As for the first 20, plus: no paid job lost, no one refused help, appeals answered on time",
+  "who_signs": "Outside auditor, workers' representative and residents' meeting",
+  "status": "not met"
+ },
+ {
+  "id": "G22",
+  "stage": "before 250 people",
+  "question": "Is the rest of the money there?",
+  "evidence": "Bank statement: pay for all remaining hours, plus the closing fund untouched",
+  "who_signs": "Outside auditor and the independent trustee",
+  "status": "not met"
+ }
+]

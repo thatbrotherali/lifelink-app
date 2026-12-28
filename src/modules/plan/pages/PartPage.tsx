@@ -19,6 +19,7 @@ export default function PartPage() {
         <section className="ll-stack-s ll-measure" aria-labelledby="part-how">
           <h2 id="part-how">{t('plan.part.how')}</h2>
           <ol className="plan-steps">{Array.from({ length: STEPS[part] }, (_, i) => <li key={i}><span aria-hidden>{i + 1}</span><p>{t(`plan.${part}.step.${i + 1}`)}</p></li>)}</ol>
+          {part === 'credits' && <div><ButtonLink variant="primary" to="/credits">{t('plan.credits.try')}</ButtonLink></div>}
         </section>
         <section className="ll-stack-s ll-measure" aria-labelledby="part-now">
           <h2 id="part-now">{t('plan.part.now')}</h2>

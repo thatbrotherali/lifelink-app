@@ -1,0 +1,173 @@
+[
+  {
+    "id": "created",
+    "name": "Credits created",
+    "plain": "New credits made for confirmed work.",
+    "how_counted": "Sum of the night's creation entries.",
+    "how_often": "weekly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "retired",
+    "name": "Credits retired",
+    "plain": "Credits ended because they paid a public bill or were swapped for cash.",
+    "how_counted": "Sum of retirement entries, bills and swaps together if either has fewer than 10 people.",
+    "how_often": "weekly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "outstanding",
+    "name": "Credits outstanding",
+    "plain": "Credits that exist today and can still be used.",
+    "how_counted": "All created less all retired.",
+    "how_often": "weekly",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  },
+  {
+    "id": "cash_cover",
+    "name": "Cash cover",
+    "plain": "Cash set aside for each credit outstanding.",
+    "how_counted": "Cash reserve divided by credits outstanding.",
+    "how_often": "weekly",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  },
+  {
+    "id": "full_cover",
+    "name": "Full cover",
+    "plain": "Cash plus signed public promises to accept credits, for each credit outstanding.",
+    "how_counted": "As in starting position S3.",
+    "how_often": "monthly",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  },
+  {
+    "id": "books_gap",
+    "name": "Do the books agree?",
+    "plain": "The largest unexplained difference found, in credits, even if it is zero, and how many hours it took to explain.",
+    "how_counted": "Four daily comparisons, C-A to C-D.",
+    "how_often": "monthly",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  },
+  {
+    "id": "sample_size",
+    "name": "Work checks done",
+    "plain": "How many shifts were picked at random and how many were really checked.",
+    "how_counted": "Count of draws and completed checks.",
+    "how_often": "monthly",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  },
+  {
+    "id": "work_gap_band",
+    "name": "Records found wrong",
+    "plain": "Which band the random check fell in: under 1%, 1% to 5%, 5% or more, with the usual margin.",
+    "how_counted": "Wrong records divided by checked records, random sample only, whole town only.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "The exact count stays hidden until the running total reaches 10 wrong records. The council and auditor see the exact count every month."
+  },
+  {
+    "id": "work_gap_year",
+    "name": "Records found wrong, so far this year",
+    "plain": "Best estimate with its low and high end.",
+    "how_counted": "Running total since the start.",
+    "how_often": "quarterly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 wrong records in the running total: show the band only."
+  },
+  {
+    "id": "workers",
+    "name": "People who earned",
+    "plain": "How many people earned at least one credit.",
+    "how_counted": "Count of different people in the month.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "hours_by_area",
+    "name": "Hours by kind of work",
+    "plain": "Confirmed hours in each kind of work.",
+    "how_counted": "Sum of confirmed hours. Areas with fewer than 10 workers are joined to 'other'.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "shops",
+    "name": "Shops taking credits",
+    "plain": "How many shops took at least one credit.",
+    "how_counted": "Count of shops.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "shop_total",
+    "name": "Credits spent in shops",
+    "plain": "Total for the town. By type of shop only when the type is big enough.",
+    "how_counted": "Sum of sales in credits.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 shops in the type, or one shop is more than 50% or two shops more than 67% of the total."
+  },
+  {
+    "id": "swap_time",
+    "name": "How long shops wait for cash",
+    "plain": "The middle wait and the longest promised wait, in days.",
+    "how_counted": "From request to money sent.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "disputes",
+    "name": "Disputes",
+    "plain": "How many came in, how many were decided on time, and in how many the person was right.",
+    "how_counted": "Count of closed cases.",
+    "how_often": "quarterly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "concerns",
+    "name": "Safe reports",
+    "plain": "How many came in and how many were closed on time. Never what, who or where.",
+    "how_counted": "Count of reports.",
+    "how_often": "yearly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "sanctions",
+    "name": "Sanctions",
+    "plain": "How many at each step. Steps are joined until each has 10 people.",
+    "how_counted": "Count of final decisions after the appeal time ends.",
+    "how_often": "yearly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "pay_late",
+    "name": "Pay that arrived late",
+    "plain": "How many people waited longer than promised.",
+    "how_counted": "Count of people paid after noon on the next working day.",
+    "how_often": "monthly",
+    "smallest_group_shown": 10,
+    "hide_if": "Fewer than 10 people behind the figure, or the hidden part can be worked out from other figures."
+  },
+  {
+    "id": "audit_actions",
+    "name": "Promises kept after audits",
+    "plain": "How many repairs were promised, done and overdue.",
+    "how_counted": "Count of actions in the audit list.",
+    "how_often": "quarterly",
+    "smallest_group_shown": 0,
+    "hide_if": "Not about people: always shown."
+  }
+]

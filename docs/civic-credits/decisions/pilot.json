@@ -1,0 +1,353 @@
+[
+ {
+  "id": "pilot-1",
+  "question": "C24: how big and how long is the first pilot?",
+  "options": [
+   "50,000 to 75,000 people, 24 months (appendix C)",
+   "25,000 to 50,000 people, 18 months (appendix I)",
+   "One town of 30,000, up to 250 earners and 40 shops, 12 months"
+  ],
+  "decided": "One town of 30,000, up to 250 earners and 40 shops, 12 months. The two larger sizes become later steps, each with its own gates.",
+  "why": "The two appendices describe trials of buildings, tablets, health and schooling as well as credits. A first trial of the credit alone should be small enough to pay for in full and to undo. This changes the order of work, not the plan's argument.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "gus",
+    "text": "Still 230 people too many. Do twenty, for real, and come back to us."
+   }
+  ],
+  "sources": [
+   "appendix C, Pilot Community Design",
+   "appendix I, I.1"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "pilot-2",
+  "question": "C28: when does it start?",
+  "options": [
+   "Keep 2025 to 2030 and 2026",
+   "Move every date by a year",
+   "Replace dates with gates"
+  ],
+  "decided": "Year 1 starts on the day every first gate is met. Later dates count from there.",
+  "why": "No pilot had begun by 29 December 2026. A date that passes looks like failure. A gate that is not met is only a job to do. The 2050 goal stays, and chapter 9.4 already allows two years either way for each phase.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Ending Poverty by 2050, Part XII",
+   "chapter 9.4, Phase I and Contingency A"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "pilot-3",
+  "question": "Do we start with 250 people at once?",
+  "options": [
+   "All at once",
+   "20, then 100, then 250"
+  ],
+  "decided": "20 people for two months, up to 100 for two, up to 250 for six, with gates between.",
+  "why": "A mistake with 20 people can be put right by phone in a day.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "chapter 9.2: readiness before scale"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "pilot-4",
+  "question": "Can wages simply be paid in credits?",
+  "options": [
+   "Yes, by contract",
+   "Full wage in dollars to the bank first; then the person may swap some for credits",
+   "Wait until a new law exists"
+  ],
+  "decided": "Full wage in dollars to the bank first. After it lands, the person may swap some for credits. No choice made means dollars. This is the Law group's route B. Nothing starts until a real lawyer agrees.",
+  "why": "The Law group finds that wages cannot be paid in credits under today's law. This route keeps the choice real and makes the backing plain: the person's own dollars go to a trustee and stand behind the credits. The practice app may still show the plan's full design.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "gus",
+    "text": "If the default is dollars, most will take dollars, and you will have built a very careful bank transfer."
+   },
+   {
+    "member": "terrence",
+    "text": "Abstained. I want the lawyer's answer before I like it."
+   }
+  ],
+  "sources": [
+   "BRIEF.md S5 and S7",
+   "conflicts.md C13, C15",
+   "Civic Credits, Simply: 'Can I still be paid in dollars? Yes'",
+   "papers/law, L4, sections 4 and 5"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "pilot-5",
+  "question": "Should people get a bonus for choosing credits?",
+  "options": [
+   "A small bonus",
+   "No bonus"
+  ],
+  "decided": "No bonus.",
+  "why": "It would push those with least, cost real money and make a credit worth something other than one dollar.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "imani",
+    "text": "Then we must be honest that we give no money reason to choose them."
+   },
+   {
+    "member": "gus",
+    "text": "No bonus, no reason. I voted for one so that the hole would show."
+   }
+  ],
+  "sources": [
+   "BRIEF.md S1, S5"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "pilot-6",
+  "question": "May a person, not only a shop, swap credits for dollars?",
+  "options": [
+   "Shops only",
+   "Anyone, free, any day"
+  ],
+  "decided": "Anyone, free, asked for on any day, paid by the next business day. A lawyer must agree to everyday swapping back.",
+  "why": "A person must never be stuck with pay they cannot use for rent or a debt. Every credit has its dollar in a pilot, so the money is there.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "leila",
+    "text": "Abstained. I expect most credits to go straight back to dollars and never reach a till."
+   }
+  ],
+  "sources": [
+   "Civic Credits, Simply (names businesses only)",
+   "BRIEF.md S4, S6",
+   "decisions/treasury.json, treasury-7"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "pilot-7",
+  "question": "What money must be there each night?",
+  "options": [
+   "A dollar for each credit held",
+   "That, plus pay for work done and not yet paid, and for work booked in the next four weeks"
+  ],
+  "decided": "The second. Credits are covered in the trust account. Work done and booked is covered in the pay account.",
+  "why": "A person who has done a shift is owed for it, even if the paper has not caught up. Without this, closing down could leave last week's work unpaid.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "BRIEF.md S3",
+   "decisions/treasury.json, treasury-2"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "pilot-8",
+  "question": "When does earning stop inside the twelve months?",
+  "options": [
+   "Last day of month 12",
+   "Last day of month 10"
+  ],
+  "decided": "Last day of month 10. Month 11 is for spending and swapping. Month 12 is for paying out what is left and for the audit.",
+  "why": "A scheme that earns to the last day has no time to end well.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "terrence",
+    "text": "Two months without the extra income must be said on the first page of the guide, not the last."
+   }
+  ],
+  "sources": [
+   "BRIEF.md S6"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "pilot-9",
+  "question": "Which appendix F measures break the safeguards?",
+  "options": [
+   "Keep all",
+   "Leave out five and replace two"
+  ],
+  "decided": "Left out: preventive attendance, the LifeLink proficiency score, the ratio of low to high earners, the growth and balance indexes built on them, and rankings between places. Added: same rate for same job, tool usable without help, felt pushed, help given with no wallet.",
+  "why": "Counting check-ups beside pay turns health into conduct. A test score belongs to the person. Low earnings can mean illness, care or free choice, so that ratio does not measure fairness.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "appendix F, table 7 and formulas",
+   "BRIEF.md, fixed ground"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "pilot-10",
+  "question": "What happens to a public bill paid in credits?",
+  "options": [
+   "The body always gets cash",
+   "The body always ends the credit and goes without",
+   "Each body chooses, with a signed ceiling"
+  ],
+  "decided": "Each body chooses 'end it' up to a signed ceiling, or 'swap it' like a shop. In Riverbend the two ceilings add up to the Treasury group's 150,000.",
+  "why": "Ending a credit without cash is the only step here that lowers the need for cash. It is a gift from the public body, so it needs a limit and a vote.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "leila",
+    "text": "Against until a lawyer shows me the power to do it. Rates are not ours to give away."
+   }
+  ],
+  "sources": [
+   "BRIEF.md S3, S4",
+   "white paper: credits accepted for taxes and fees"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "pilot-11",
+  "question": "May people on a Centrelink payment join?",
+  "options": [
+   "Yes, with a warning",
+   "Not until Services Australia has answered in writing",
+   "No"
+  ],
+  "decided": "Not until Services Australia has answered in writing. After that, yes, with a free talk with an adviser first.",
+  "why": "An unexpected debt letter does more harm than the credits do good.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "douglas",
+    "text": "The people who most need paid hours wait longest. I hate it."
+   },
+   {
+    "member": "terrence",
+    "text": "You could let them take dollars like any casual job. Same rules as now."
+   }
+  ],
+  "sources": [
+   "https://www.servicesaustralia.gov.au/income-test-for-jobseeker-payment"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "pilot-12",
+  "question": "What can a volunteer group do without grant money?",
+  "options": [
+   "Pay a little under the legal rate",
+   "Pay real credits to very few",
+   "Practice only, credits worth nothing"
+  ],
+  "decided": "Practice only: 20 people, 10 hours a month, three months. Pay is either legal or it is not pay.",
+  "why": "A small real version needs about $50,933. Paying volunteers a token under the legal rate would undercut wages, which the plan's own rules forbid.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "data/tools/pilot_budget.py",
+   "https://www.fairwork.gov.au/newsroom/media-releases/2026-media-releases/july-2026/20260701-minimum-wage-increase-media-release"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "pilot-13",
+  "question": "Reward for washing or health checks on day 1?",
+  "options": [
+   "Keep, as in 9.1",
+   "Remove"
+  ],
+  "decided": "Removed from the pilot. A welcome costs the person nothing and pays nothing.",
+  "why": "Chapter 9.1 pays credits on arrival for hygiene and health compliance. That makes care depend on conduct. This is a real change to 9.1, and it makes the plan's promise of dignity stronger.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "chapter 9.1, Indigent Entry Pathway, Day 1",
+   "conflicts.md C11 (rates leads)"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "pilot-14",
+  "question": "How many credits may a wallet hold?",
+  "options": [
+   "2,000 for a person, 10,000 for a shop (Treasury)",
+   "1,000 for anyone, shops included (Law)"
+  ],
+  "decided": "1,000 for every holder at any moment. Confirmed by the council of groups (council-1).",
+  "why": "The Law group set it to stay inside a small-scheme limit. Pay is in the bank, so a low limit costs nobody any pay. A shop's takings above it are swapped at the end of the day.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "gus",
+    "text": "A busy shop passes 1,000 before lunch on Saturday. Then the till had better swap by itself."
+   }
+  ],
+  "sources": [
+   "decisions/council.json, council-1",
+   "papers/law, L4, 2.6 and 5.5"
+  ],
+  "status": "law"
+ }
+]

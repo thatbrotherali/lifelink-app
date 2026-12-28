@@ -1,0 +1,294 @@
+[
+ {
+  "id": "security-1",
+  "question": "If checks are blocked, may credits be created in an emergency (5.34 \"emergency earn rules\")?",
+  "options": [
+   "Yes, with later checks",
+   "Yes, up to a small limit",
+   "Never. Pay confirmed work with backup money"
+  ],
+  "decided": "Never. There is one route that makes credits. If it stops, confirmed work gets backup pay in ordinary money and other records wait.",
+  "why": "The emergency route is the reward for attack 10 in the plan's own list. Remove the route and the attack gains nothing. Help such as food and a bed never needed credits.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [],
+  "sources": [
+   "Plan, chapter 5, 5.31 and 5.34",
+   "Audit group decision audit-2"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "security-2",
+  "question": "How many people must approve a night's new credits?",
+  "options": [
+   "One officer",
+   "Two of three from any office",
+   "Two of three, each from a different organisation"
+  ],
+  "decided": "Two of three, each from a different organisation (clearinghouse, integrity office, citizens' council), plus a separate recount by the auditor, the trustee's daily cover notice and a ceiling for the night.",
+  "why": "Two people under one boss are one person on a bad day. The auditor holds no key, because nobody should audit their own approval. The reserve trustee holds none, because the law group's duties table keeps those who guard the cash away from making credits. The recount catches false totals. The ceiling limits the loss if both fail.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Plan, chapter 5, 5.29 and 5.31"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "security-3",
+  "question": "What is the most that may be created in one night in the example pilot?",
+  "options": [
+   "No ceiling",
+   "20,000 credits at full size, less at first",
+   "30,000 credits"
+  ],
+  "decided": "20,000 credits a night with 250 workers. 8,000 with 100 and 2,000 with 20. Work over the ceiling waits a night and has backup pay.",
+  "why": "At the council's 46.90 an hour, 250 people x 30 hours = 351,750 credits a month, about 16,235 for each weekday. 20,000 leaves room for a busy night and is less than the 24,482 set aside for mistakes in the pilot budget. Change any of these and it must be worked out again.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "nadira",
+    "text": "A busy week should never mean my pay comes a different way. Set it at 30,000 and check more records."
+   }
+  ],
+  "sources": [
+   "Pilot group budget, data/pilot.json",
+   "Council decision council-2"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "security-4",
+  "question": "How fast must the service come back, and how much may be lost?",
+  "options": [
+   "Plan: lose 5 minutes at most, back in 1 hour",
+   "Lose 5 minutes at most, back in 8 hours in the day, 24 hours at worst",
+   "Daily back-up, back next day"
+  ],
+  "decided": "Lose 5 minutes of ledger at most. Back within 8 hours if it fails between 7 am and 9 pm, and within 24 hours at any time. One hour is a later goal.",
+  "why": "Copying the ledger as it changes is cheap. Coming back in an hour at 3 am needs people awake. One chair staffed all week is 168 hours, or 4.4 full-time jobs of 38 hours, before leave.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "barry",
+    "text": "Eight hours is a whole trading day. If you cannot do two hours on a Saturday, tell shops before they join."
+   }
+  ],
+  "sources": [
+   "Plan, chapter 5, 5.34; chapter 6, resilience section"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "security-5",
+  "question": "What should a 0.01% difference do (Appendix J: instant lockdown)?",
+  "options": [
+   "Lock everything",
+   "Only new credits stop. Follow the audit group's ladder",
+   "Ignore anything under 1%"
+  ],
+  "decided": "Follow the audit group's ladder. Any unexplained difference is found the same day. Only new credits stop. Buying goes on.",
+  "why": "The treasury group's middle model run peaks at 159,273 credits outstanding. 0.01% of that is 15.93 credits, about 20 minutes of work at 46.90 an hour. A full lock would close the shops over one typing mistake and give an attacker a cheap way to do it.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Plan, Appendix J.5 and Appendix D",
+   "Audit group, data/ladder.json"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "security-6",
+  "question": "Must the pilot use Kyber and Dilithium?",
+  "options": [
+   "Yes, everywhere at the start",
+   "Use them where trusted products already offer them. Keep a list and plan the change",
+   "Ignore them"
+  ],
+  "decided": "Use the new standard for shared secrets where the host and phone already support it, next to the present method. Keep a list of every lock and signature. Do not write our own.",
+  "why": "They are now called ML-KEM (FIPS 203) and ML-DSA (FIPS 204). They answer a future risk. The pilot's likely losses come from people, recovery and poor updates.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [],
+  "sources": [
+   "https://csrc.nist.gov/pubs/fips/203/final",
+   "https://csrc.nist.gov/pubs/fips/204/final",
+   "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "security-7",
+  "question": "How does a person get back in after losing everything?",
+  "options": [
+   "Three community verifiers (chapter 7)",
+   "A code by text message",
+   "A visit, two checkers and one trusted person, then a slow period"
+  ],
+  "decided": "Follow the ethics group's paper E3: a visit, two checkers and one trusted person, or a second check. Then 2 days with spending of up to 100 credits a day and no swaps.",
+  "why": "Three neighbours can be pressed, or can agree to steal. A phone number can be stolen. One trusted person helps but can do nothing alone.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "wen",
+    "text": "People on my table lose the card, the phone and the papers in the same bag. A visit can mean two buses. If the desk is not quick and kind, they give up."
+   }
+  ],
+  "sources": [
+   "Plan, chapter 7, identity section",
+   "Ethics group paper E3, rules 18 and 19",
+   "https://pages.nist.gov/800-63-4/sp800-63b.html"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "security-8",
+  "question": "Should there be a secret PIN that shows a false balance to a person who is being threatened?",
+  "options": [
+   "Yes",
+   "Not in the pilot",
+   "Never"
+  ],
+  "decided": "Not in the pilot. Use a private talk and a quiet pause instead.",
+  "why": "This paper is public, so the person making the threat can read about it too. A false balance that is found out could make things worse.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "ilse",
+    "text": "It gives one more choice to someone with none."
+   },
+   {
+    "member": "barry",
+    "text": "If banks can stop a card quietly, we should do as much inside the app."
+   }
+  ],
+  "sources": [
+   "Group judgement. No source opened"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "security-9",
+  "question": "Should a computer model find fraud in the pilot (5.32)?",
+  "options": [
+   "Yes, as in the plan",
+   "Simple written rules only",
+   "No signals at all"
+  ],
+  "decided": "Simple written rules only. A person decides. A signal never stops pay for work already confirmed.",
+  "why": "There is no honest history to teach a model with, and 250 people are too few. Worked figures in S4 show that most flags would be wrong when fraud is rare.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Plan, chapter 5, 5.32; chapter 8, 8.5"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "security-10",
+  "question": "May the founder hold a creation key?",
+  "options": [
+   "Yes, one of three",
+   "No key, but may watch",
+   "No role at all"
+  ],
+  "decided": "No key. The founder can watch, ask questions and see every log. Someone outside the founder's choice names at least one holder.",
+  "why": "It protects the founder as well: nobody can accuse, or press, a person who holds no key.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "tevita",
+    "text": "In a tiny pilot the founder is often the only one who picks up the phone."
+   }
+  ],
+  "sources": [
+   "Plan, chapter 5, 5.28 point 4"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "security-11",
+  "question": "Keep the plan's spare keys held by an ethics council (8.2) and by data trusts (7.8)?",
+  "options": [
+   "Yes",
+   "Only for the scheme's own back-ups",
+   "No spare keys at all"
+  ],
+  "decided": "Only for the scheme's own back-ups, in five parts of which three are needed. Nobody keeps a spare of a person's own key.",
+  "why": "A spare of a person's key lets someone sign as them. A lost key is replaced, not recovered, because the balance is in the ledger.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Plan, chapter 8, 8.2; chapter 7, 7.8"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "security-12",
+  "question": "Keep the \"citizen override\" that takes the system out of control if a government blocks it?",
+  "options": [
+   "Yes",
+   "No. Keep copies, open formats and a lawful way to close"
+  ],
+  "decided": "No. Give people their own signed copy and a promise to redeem.",
+  "why": "A button that removes control is a present to whoever learns to press it. It would also ask people to run a payment system after being told by law to stop.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "nadira",
+    "text": "Some governments do shut things to hurt people. A paper copy does not feed anyone."
+   }
+  ],
+  "sources": [
+   "LifeLink Crisis Management and Security Protocols, section 5.1"
+  ],
+  "status": "owner"
+ }
+]

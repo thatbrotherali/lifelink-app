@@ -1,0 +1,77 @@
+{
+ "id": "clearinghouse",
+ "name": "Clearinghouse and payments",
+ "remit": "How confirmed work becomes credits in a wallet, how credits are spent and swapped, how every step is written down, and how this sits beside today's payment systems. All members are invented; this is a simulated group.",
+ "bodies": [
+  {
+   "name": "Civic Clearinghouse (national node, regional nodes, merchant gateways)",
+   "source": "Funding and Operations for Civic Credits, Part II, 2.1 to 2.4"
+  },
+  {
+   "name": "Civic Credit Authority, acting as clearinghouse",
+   "source": "5.4.1; 5.14 Settlement Layer; National Integration, 1.2"
+  },
+  {
+   "name": "Civic Credit Gateway (API and settlement policy)",
+   "source": "5.14 Technical and Legal Deliverables, items 1 to 5"
+  }
+ ],
+ "members": [
+  {
+   "id": "clearinghouse-m1",
+   "name": "Marguerite",
+   "role": "Chair. Retired manager of a bank's overnight settlement desk",
+   "viewpoint": "Boring and on time beats clever. If two people cannot explain a step at 2 a.m., the step is wrong.",
+   "watches_for": "Steps with no named person, and promises about time that nobody has tested"
+  },
+  {
+   "id": "clearinghouse-m2",
+   "name": "Dev",
+   "role": "Payments engineer. The group's sceptic",
+   "viewpoint": "Asks why a blockchain is needed at all, and then why a new kind of credit is needed when a normal bank transfer exists.",
+   "watches_for": "Technology used to look trustworthy, and costs hidden in someone else's budget"
+  },
+  {
+   "id": "clearinghouse-m3",
+   "name": "Talia",
+   "role": "Runs a corner shop with one till and two casual staff",
+   "viewpoint": "Will try it if it costs nothing, takes ten seconds and the money turns up. Otherwise no.",
+   "watches_for": "Fees, slow swaps, and shops left holding the loss"
+  },
+  {
+   "id": "clearinghouse-m4",
+   "name": "Kofi",
+   "role": "Aged-care worker on night shifts",
+   "viewpoint": "Pay must land when it is promised. Night workers are always the ones a cut-off forgets.",
+   "watches_for": "Rules that only fit a nine-to-five day, and pay held without a reason"
+  },
+  {
+   "id": "clearinghouse-m5",
+   "name": "Noor",
+   "role": "Bookkeeper who has untangled other people's accounts for twenty years",
+   "viewpoint": "Every number must have another number that explains it. Never rub out a mistake; write the correction beside it.",
+   "watches_for": "Balances that can be typed in, missing reasons, and sums that do not meet"
+  },
+  {
+   "id": "clearinghouse-m6",
+   "name": "Wayne",
+   "role": "Rates and bills officer in an invented council",
+   "viewpoint": "A public promise to take credits is money the council will not receive. Say so in the budget.",
+   "watches_for": "Bills marked paid when the budget has a hole in it"
+  },
+  {
+   "id": "clearinghouse-m7",
+   "name": "Linh",
+   "role": "Helps people with phones and forms at an invented library",
+   "viewpoint": "Many people share a phone, have no data, or are watched by someone at home.",
+   "watches_for": "Anything that needs a new phone, a steady signal or a brave person"
+  },
+  {
+   "id": "clearinghouse-m8",
+   "name": "Petra",
+   "role": "Writes software for shop tills",
+   "viewpoint": "Came in favouring a permissioned blockchain, because the plan asks for one and it has several keepers.",
+   "watches_for": "A single keeper who could quietly rewrite the past"
+  }
+ ]
+}

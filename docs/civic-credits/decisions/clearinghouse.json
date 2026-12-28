@@ -1,0 +1,325 @@
+[
+ {
+  "id": "clearinghouse-1",
+  "question": "C12: When is pay in the wallet?",
+  "options": [
+   "At midnight",
+   "By the next morning",
+   "Weekly"
+  ],
+  "decided": "Work with two confirmations by 20:00 is meant to be in the wallet by 06:00 the next day, seven days a week. Later confirmations join the next night's run.",
+  "why": "The three documents fit together: midnight is when the run starts, morning is when people can count on it. Weekly pay for the teacher is dropped because it brings back the wait the plan sets out to end.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m4",
+    "text": "A night shift that ends at 06:00 waits a whole day longer than a day shift. I abstain until someone tests a second run at midday."
+   }
+  ],
+  "sources": [
+   "Civic Credits, Simply: How It Works for a Worker",
+   "Funding and Operations, 2.3 step 2",
+   "Ending Poverty by 2050, Part X, scenario 2"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "clearinghouse-2",
+  "question": "C25: What are the fees?",
+  "options": [
+   "5 in 10,000",
+   "3 in 10,000",
+   "A small fee when swapping",
+   "None"
+  ],
+  "decided": "None in the pilot for anyone. Later, never on wages, shop sales, refunds, bills or swaps. A fee of up to 5 in 10,000 may be asked for on large transfers between institutions, after a public decision.",
+  "why": "A fee on swapping means a shop gets less than 1 for 1, which breaks the plan's main promise. The fee also cannot pay for the system: 5 in 10,000 on 1,000,000 credits is only 500.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m2",
+    "text": "A service with no price still has a cost. Put the full cost in the pilot budget on page one or this is hiding it."
+   }
+  ],
+  "sources": [
+   "Appendix I.5",
+   "Appendix G",
+   "White paper, Employment-Settlement Loop 4",
+   "5.14 Merchant Integration",
+   "8.7"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "clearinghouse-3",
+  "question": "C27: How can people pay when there is no internet?",
+  "options": [
+   "No offline payment",
+   "Offline with no limit",
+   "Offline from a small amount set aside first"
+  ],
+  "decided": "Set aside first. Up to 20 a payment and 50 a wallet, for 24 hours. A shop may hold up to 250 of unsent offline sales and must send them within 72 hours.",
+  "why": "Two shops with no signal cannot know about each other. So double spending can be limited and found, not stopped. Small limits keep the loss small.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m2",
+    "text": "Numbered paper vouchers do the same job with less code."
+   },
+   {
+    "member": "clearinghouse-m7",
+    "text": "24 hours is too short for a flood. I want 72 in a declared emergency."
+   }
+  ],
+  "sources": [
+   "5.14 Resilience and Offline Capability",
+   "Funding and Operations, 2.4"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "clearinghouse-4",
+  "question": "C27: Who bears the loss if someone spends offline credits twice?",
+  "options": [
+   "The shop",
+   "The shopper",
+   "All credit holders, through the reserve",
+   "A separate loss fund"
+  ],
+  "decided": "A loss fund of 10,000 AUD in the pilot budget, if the shop kept to the limits. The shop bears sales outside the limits. The reserve is never used and no credits are created to cover it.",
+  "why": "40 shops times 250 is 10,000, so the fund covers the worst single outage. Without this no small shop should agree to offline sales.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "Chosen by the group; example pilot size from BRIEF.md"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "clearinghouse-5",
+  "question": "Can credits be created offline?",
+  "options": [
+   "Yes, at each centre",
+   "No, only at the clearinghouse"
+  ],
+  "decided": "No. Work can be recorded and confirmed offline. Credits are created only at the clearinghouse once the records arrive.",
+  "why": "5.14 lets centres issue offline in an emergency. Two centres could then pay the same work, or go past the limit, with nobody able to see it.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m7",
+    "text": "After a cyclone, people need to be able to buy food. My answer is that help does not depend on credits, so I accept the result but not the comfort."
+   }
+  ],
+  "sources": [
+   "5.14 Resilience and Offline Capability"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "clearinghouse-6",
+  "question": "What kind of ledger?",
+  "options": [
+   "Ordinary database",
+   "Signed append-only log with several independent copies",
+   "Permissioned blockchain"
+  ],
+  "decided": "Signed append-only log, each entry holding the hash of the one before, with three independent copies and a published daily seal.",
+  "why": "One body is meant to create credits, so there is no quarrel about who writes next, which is the problem a blockchain solves. The plan's Appendix I.5 already asks for a hash chain with outside checking, and this is that.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m8",
+    "text": "If a second country or a second authority must write entries, the answer changes. Write the ledger so that it can move."
+   },
+   {
+    "member": "clearinghouse-m5",
+    "text": "I abstain. I care that it adds up, not what it is called."
+   }
+  ],
+  "sources": [
+   "5.4.1",
+   "5.14 Transaction Layer",
+   "Appendix I.5"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "clearinghouse-7",
+  "question": "What can the public see?",
+  "options": [
+   "Every line",
+   "Totals and the daily seal",
+   "Nothing"
+  ],
+  "decided": "Totals and the daily seal. Full lines go only to the three keepers and, for their own account, to the account holder.",
+  "why": "In a town of 30,000, an account number with shop names and times soon points to a person, even with no name on it.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.13 Governance and Oversight",
+   "5.4.1"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "clearinghouse-8",
+  "question": "Does the 5% random check delay pay?",
+  "options": [
+   "Check first, then pay",
+   "Pay first, then check"
+  ],
+  "decided": "Pay first. Only a named problem holds pay. The council decided the same (council-6).",
+  "why": "Holding one person in twenty at random, for no fault, would break the next-morning promise.",
+  "votes": {
+   "for": 6,
+   "against": 2,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m2",
+    "text": "Once spent, it is hard to get back. You are choosing speed over loss. Say so."
+   },
+   {
+    "member": "clearinghouse-m6",
+    "text": "I want first-time projects checked before pay."
+   }
+  ],
+  "sources": [
+   "BRIEF.md S4 and S8"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "clearinghouse-9",
+  "question": "How fast is a swap for cash, and who may ask?",
+  "options": [
+   "Shops only, end of day",
+   "Anyone with a balance, by the end of the next business day"
+  ],
+  "decided": "Anyone with a balance, for the full amount, by the end of the next business day. Asked for by 14:00 on a business day, the aim is the same day. A shop swap over 2,000 in a day, or twice the shop's usual, or over 1,000 by a person, gets a look before the 15:30 cash run; if unclear, 2,000 is paid on time and the rest within 2 more business days, with a written reason.",
+  "why": "The plan promises swapping only to shops. If a worker cannot swap, a credit is worth less to the worker than to the shop. The treasury group agreed.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m2",
+    "text": "I abstain. If everyone swaps on day one, you have built a slow bank transfer."
+   }
+  ],
+  "sources": [
+   "White paper, Employment-Settlement Loop 4 and 5",
+   "5.14 Settlement Layer"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "clearinghouse-10",
+  "question": "What if pay would take a wallet over its cap?",
+  "options": [
+   "Refuse the pay",
+   "Let pay through"
+  ],
+  "decided": "A wallet cap never blocks earned pay. The part above 1,000 goes on as cash the same night. A shop's takings above 1,000 are swapped at the end of the day.",
+  "why": "At the plan's 400 a day for a nurse, the cap of 1,000 (council-1) is passed on the third day.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "White paper, A Nurse's Day",
+   "BRIEF.md S6",
+   "decisions/council.json council-1"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "clearinghouse-11",
+  "question": "May wallets pay each other?",
+  "options": [
+   "Yes",
+   "Not in the pilot"
+  ],
+  "decided": "Not in the pilot.",
+  "why": "It keeps the rules on money transfers simpler and removes one way to pressure someone into handing over pay. A person can still name a helper with a limit.",
+  "votes": {
+   "for": 5,
+   "against": 3,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "clearinghouse-m4",
+    "text": "My sister does my shopping. The helper limit had better work."
+   },
+   {
+    "member": "clearinghouse-m7",
+    "text": "Families share. We are making ordinary life look suspicious."
+   },
+   {
+    "member": "clearinghouse-m8",
+    "text": "Open a second pilot stage for this."
+   }
+  ],
+  "sources": [
+   "Chosen by the group"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "clearinghouse-12",
+  "question": "Do credits travel on today's payment systems?",
+  "options": [
+   "Yes, as another currency",
+   "No, only the cash side does"
+  ],
+  "decided": "Only the cash side does. Credits move on their own ledger. Swaps are paid out through a bank.",
+  "why": "Credits have no currency code and no bank owes them. A till can show both, but a bank network cannot carry them without agreements nobody has.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.4.3 D",
+   "5.14 Architecture Overview",
+   "https://www.rba.gov.au/payments-and-infrastructure/new-payments-platform/"
+  ],
+  "status": "expert"
+ }
+]

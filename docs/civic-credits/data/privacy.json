@@ -1,0 +1,194 @@
+[
+ {
+  "item": "Name and the name the person wants shown",
+  "why": "To pay the right person and to greet them properly",
+  "where": "Name register",
+  "who_sees": "Enrolment desk; payroll for its own workers; confirmers see only the shown name",
+  "kept_for": "While the account is open, then 1 year. A lawyer must check whether the law asks for longer",
+  "never": "Shown to shops, the public, or anyone who asks whether the person has an account"
+ },
+ {
+  "item": "Date of birth, or an estimated year",
+  "why": "To check that the person is an adult and to notice a second account",
+  "where": "Name register",
+  "who_sees": "Enrolment desk",
+  "kept_for": "As for the name",
+  "never": "Shown in the app to others, or used to choose who gets work"
+ },
+ {
+  "item": "Safe way to reach the person",
+  "why": "To send only what they asked for",
+  "where": "Name register",
+  "who_sees": "Enrolment desk; the sending system",
+  "kept_for": "Until changed, or 30 days after leaving",
+  "never": "Used for marketing, or used at all when the person said it is not safe"
+ },
+ {
+  "item": "How identity was checked (way 1 to 4), by whom, and when",
+  "why": "To show that the check was done and to help the person get papers",
+  "where": "Name register",
+  "who_sees": "Enrolment desk; audit lead for a sample",
+  "kept_for": "As for the name",
+  "never": "Shown to shops, employers or confirmers, or used to set pay or limits on spending"
+ },
+ {
+  "item": "Keyed code of a document number",
+  "why": "To notice the same paper used twice",
+  "where": "Name register; the key is held by a different body",
+  "who_sees": "Nobody reads it. A match is shown to two checkers",
+  "kept_for": "While the account is open, then 1 year",
+  "never": "The number as written, a copy or photo of the paper, or use as an account number"
+ },
+ {
+  "item": "Vouching statement",
+  "why": "To accept people without papers",
+  "where": "Name register",
+  "who_sees": "Enrolment desk; audit lead for a sample",
+  "kept_for": "As for the name",
+  "never": "Opinions about the person, or shown to the person's family or community"
+ },
+ {
+  "item": "Trusted person's name and how to reach them",
+  "why": "To help after a lost phone",
+  "where": "Name register",
+  "who_sees": "Enrolment desk, only during a recovery",
+  "kept_for": "Until changed. The old name is deleted at once",
+  "never": "Told about the balance, work, or being replaced"
+ },
+ {
+  "item": "Hidden account mark",
+  "why": "To keep someone safe",
+  "where": "Name register, sealed part",
+  "who_sees": "Enrolment lead and one deputy",
+  "kept_for": "Until the person removes it",
+  "never": "The reason, details of violence, or the other person's name"
+ },
+ {
+  "item": "Helper with legal power (attorney, guardian or administrator)",
+  "why": "To let the right helper do only what the order allows",
+  "where": "Name register",
+  "who_sees": "Enrolment desk; the person",
+  "kept_for": "Until the order or power ends, then as for the name",
+  "never": "Health reasons, or a copy of the order"
+ },
+ {
+  "item": "Random account number",
+  "why": "To join work and money without a name",
+  "where": "All three stores",
+  "who_sees": "Staff of each store",
+  "kept_for": "As for the longest linked record. Then the link to the name is destroyed",
+  "never": "A government number, or a number that shows how the person joined"
+ },
+ {
+  "item": "Public half of the passkey",
+  "why": "To know that the person's own device is answering",
+  "where": "Name register, sign-in part",
+  "who_sees": "The sign-in system",
+  "kept_for": "Until the key is replaced",
+  "never": "The secret half, a PIN, a fingerprint, a face or a voice"
+ },
+ {
+  "item": "Shift record: job, kind of work, day, hours, rate, confirmers",
+  "why": "To pay, check and correct",
+  "where": "Work records",
+  "who_sees": "The person; the employer for its own jobs; the two confirmers for that shift; checkers for shifts drawn by lot",
+  "kept_for": "7 years as a pay record. From general knowledge, not checked in the law",
+  "never": "Conduct notes, speed, ratings, health, or details about a patient or client"
+ },
+ {
+  "item": "Site name, start and finish time",
+  "why": "To settle doubts soon after the shift",
+  "where": "Work records",
+  "who_sees": "The person; the two confirmers; the desk",
+  "kept_for": "90 days after pay, or until a dispute or audit of that shift ends",
+  "never": "Map position, route, or a private address. Never a location trail"
+ },
+ {
+  "item": "Photo of finished work, where a job asks for it",
+  "why": "To show that work was done",
+  "where": "Work records",
+  "who_sees": "The desk; checker",
+  "kept_for": "90 days after the last check or dispute ends",
+  "never": "People, faces, number plates, or the map position hidden in the file"
+ },
+ {
+  "item": "Money lines: credits in, out, swapped",
+  "why": "To keep the books right",
+  "where": "Money ledger",
+  "who_sees": "The person for their own lines; ledger staff by account number; auditor",
+  "kept_for": "7 years by account number. From general knowledge, not checked in the law",
+  "never": "A name, what was bought, or any personal line on a public chain"
+ },
+ {
+  "item": "Which shop, in the person's list of spending",
+  "why": "So that the person can check and get refunds",
+  "where": "Money ledger",
+  "who_sees": "The person; a clerk only when the person asks for help or a payment is disputed",
+  "kept_for": "12 months, then the shop is removed from the person's list",
+  "never": "Used to learn habits, sold, or shown to employers or government"
+ },
+ {
+  "item": "Bank details for a swap to cash",
+  "why": "To send the cash",
+  "where": "Cash desk",
+  "who_sees": "Cash clerk and second approver",
+  "kept_for": "Until paid, plus the time the bank rules ask for",
+  "never": "Kept in the app or shown to shops"
+ },
+ {
+  "item": "Dispute file",
+  "why": "To put things right",
+  "where": "Desk for disputes",
+  "who_sees": "The person; the reviewer; the appeal body",
+  "kept_for": "2 years after it ends",
+  "never": "Read by employers as part of choosing workers"
+ },
+ {
+  "item": "Fraud signal",
+  "why": "To make a person look",
+  "where": "Fraud reviewers' list",
+  "who_sees": "Two reviewers; the person concerned, in plain words",
+  "kept_for": "90 days if it comes to nothing. Otherwise with the dispute file",
+  "never": "A score, a label on the person, or a list shared with others"
+ },
+ {
+  "item": "Log of who looked at a record",
+  "why": "To catch and deter snooping",
+  "where": "Separate log",
+  "who_sees": "The person; privacy officer; auditor",
+  "kept_for": "2 years",
+  "never": "Changed or deleted by the staff it is about"
+ },
+ {
+  "item": "Skills badges",
+  "why": "So that people can show what they can do",
+  "where": "The person's own private space. The signer keeps number, skill, day and signer",
+  "who_sees": "Whoever the person chooses",
+  "kept_for": "As long as the person wants",
+  "never": "Hours, credits, conduct, or a public list"
+ },
+ {
+  "item": "Facts for fairness checks, if a person offers them",
+  "why": "To see whether a rule hurts one group more",
+  "where": "Separate form with no name or account number",
+  "who_sees": "A statistician",
+  "kept_for": "Until the yearly report, then deleted",
+  "never": "Linked to an account, or asked for as a condition"
+ },
+ {
+  "item": "Help and care requests",
+  "why": "To help",
+  "where": "The help service only",
+  "who_sees": "That service",
+  "kept_for": "As that service's own rules say",
+  "never": "Linked to a wallet, work record or identity check"
+ },
+ {
+  "item": "Practice app records",
+  "why": "To try the framework with invented people",
+  "where": "The person's own device",
+  "who_sees": "Whoever uses the device",
+  "kept_for": "Until deleted",
+  "never": "Real identity papers, real names of others, or sending anything away"
+ }
+]

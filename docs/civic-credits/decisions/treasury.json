@@ -1,0 +1,435 @@
+[
+ {
+  "id": "treasury-1",
+  "conflict": "C1",
+  "question": "What is one credit?",
+  "options": [
+   "One unit of national currency",
+   "One hour of work",
+   "One hour worth 23 USD"
+  ],
+  "decided": "1 credit = 1 unit of national currency, 1 AUD in the example pilot. 23 USD an hour is a yardstick between countries only.",
+  "why": "Prices, wages and bills are already in dollars. If one credit were one hour worth 23 USD, the plan's own nurse on 40 credits an hour would be paid 920 USD an hour. A slip in the documents; it does not change the argument.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "White paper, Parity Peg",
+   "5.4.2",
+   "8.1.1",
+   "Appendix C"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "treasury-2",
+  "conflict": "C2",
+  "question": "How much must stand behind the credits?",
+  "options": [
+   "100% cash always",
+   "25% cash",
+   "5 to 10% cash",
+   "Two covers: cash and full"
+  ],
+  "decided": "Pilot: 100% cash for credits held and for work booked in the next 4 weeks. Later: full cover at least 100%, cash at least 25%, and a 90-day cash test.",
+  "why": "The different figures in the plan mix two things: cash that can pay a shop, and promises that can settle a bill. In our example 25% cash lasts 25 days if nothing refills it, so a percentage alone is not enough.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "Owen",
+    "text": "Anything under 100% cash is a bet that people will not all ask at once. Say so to the public, or do not go under it."
+   }
+  ],
+  "sources": [
+   "5.4.2",
+   "5.16",
+   "8.1.1",
+   "8.3"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "treasury-3",
+  "conflict": "C3",
+  "question": "How far may the value move?",
+  "options": [
+   "Exactly 1:1",
+   "Within 2%",
+   "Within 3%"
+  ],
+  "decided": "Exactly 1:1 at the official window. No band at home. A band between countries is left for later.",
+  "why": "A shop with a thin margin cannot carry a 2% loss. The 3% band in 8.2 is about exchange between countries, which is a different question.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.14",
+   "8.2",
+   "National integration paper 1.2"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "treasury-4",
+  "conflict": "C4",
+  "question": "What creates a credit?",
+  "options": [
+   "Confirmed work",
+   "Units of energy, water and minerals",
+   "A 60/20/20 formula",
+   "A growth formula"
+  ],
+  "decided": "One rule: credits created = confirmed hours x the rate for the job, checked against the yearly limit when the shift is booked. The other formulas are kept as records, moved, or set aside (T1, rule 14).",
+  "why": "A person can only be promised pay if the rule depends on what they did. The formula in 8.3 pays for a change in work, so steady work would create almost nothing.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "White paper",
+   "5.1, 5.3 to 5.5, 5.7, 5.9, 5.13, 8.1, 8.3, 8.4"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "treasury-5",
+  "conflict": "C5",
+  "question": "Who pays when a shop swaps, and how is the reserve refilled?",
+  "options": [
+   "Reserve, not said how refilled",
+   "New credits",
+   "Whoever ordered the work, plus resource income"
+  ],
+  "decided": "The reserve pays, on the next business day. It is filled by sponsors in advance (pilot), and later by cash from the bodies that order work, 60% of net resource income, and unused promises paid in cash after 12 months: use it or pay it.",
+  "why": "Without the last step a council could promise a million, see 200,000 of bills paid in credits, and leave the shops short.",
+  "votes": {
+   "for": 6,
+   "against": 1,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Owen",
+    "text": "The unused part should be paid each quarter, not once a year."
+   },
+   {
+    "member": "Idris",
+    "text": "A council would be signing a debt it cannot size in advance. Few would sign for much."
+   }
+  ],
+  "sources": [
+   "White paper, Redemption",
+   "5.8",
+   "8.1.1"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "treasury-6",
+  "conflict": "C6",
+  "question": "Is an outstanding credit an obligation?",
+  "options": [
+   "No liability",
+   "Yes, of the Authority, backed by those who ordered the work"
+  ],
+  "decided": "Yes. The Authority owes the holder. Behind it stand the cash in the reserve and the public bodies that signed promises. It is not a loan: no lender, no interest, and it ends when used.",
+  "why": "The plan says both. A shop accepts a credit only because someone must take it back, and that is what an obligation is. Saying so makes the plan stronger.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "White paper, Executive Summary",
+   "5.16",
+   "8.1.2",
+   "Appendix I.5"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "treasury-7",
+  "conflict": "C5",
+  "question": "Can workers swap credits for cash too?",
+  "options": [
+   "Shops only",
+   "Shops and workers",
+   "Workers only at the end"
+  ],
+  "decided": "Both, in the pilot. Any amount, by the next business day, free.",
+  "why": "The person who did the work must not hold a weaker promise than the shop. With full cash cover it costs nothing extra. It also tests whether people choose to spend credits.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "Tavita",
+    "text": "If everyone swaps at home, my shop sees no new customers."
+   }
+  ],
+  "sources": [
+   "Brief S6"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "treasury-8",
+  "conflict": "C7",
+  "question": "What is the yearly limit?",
+  "options": [
+   "10% of M1",
+   "5% of GDP",
+   "Growth plus productivity",
+   "What has been signed and paid for"
+  ],
+  "decided": "Credits held plus work booked may not be more than cash plus unused promises. On top, the elected body votes a ceiling in dollars each year.",
+  "why": "The plan has four caps that give different answers. 10% of M1 was about 1.9% of GDP on the July 2018 figure of 19%, against 5% in Appendix E. None of them asks who will honour the credits.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Owen",
+    "text": "I abstain. The rule is good for safety. It does not protect prices at national size, and the voted ceiling can be bent."
+   }
+  ],
+  "sources": [
+   "8.1.1",
+   "5.9",
+   "Appendix E",
+   "https://www.rba.gov.au/publications/bulletin/2018/sep/money-in-the-australian-economy.html"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "treasury-9",
+  "conflict": "C8",
+  "question": "Do resource prices in 5.8 create credits?",
+  "options": [
+   "Yes, fixed amounts per unit",
+   "Yes, at market prices",
+   "No, count dollars received"
+  ],
+  "decided": "No. The price list is retired. Only net cash received counts, split 60/20/20.",
+  "why": "Against public prices, electricity is close to the retail price, water is about 18 times too low and iron ore about 12,900 times too low. Even right prices would not help: a price is not income after costs, and a tonne in a pile cannot pay a grocer.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.8",
+   "Funding paper 1.3",
+   "T3 sources"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "treasury-10",
+  "conflict": "C14",
+  "question": "Who bears it when a public body accepts credits for a bill?",
+  "options": [
+   "Nobody",
+   "The public body",
+   "The reserve"
+  ],
+  "decided": "The public body. It gives up that much cash, shows it as a cost, and sets the amount in its budget first. In the pilot, up to 150,000: council 100,000 and water service 50,000.",
+  "why": "The work was real and somebody gives up a dollar for it. Every credit is paid for once: by a bill given up or by cash paid out.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "White paper, Redemption",
+   "5.16 C",
+   "8.3"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "treasury-11",
+  "conflict": "C14",
+  "question": "How much tax can be paid in credits?",
+  "options": [
+   "All",
+   "Partial",
+   "Up to 15%"
+  ],
+  "decided": "A person may pay a whole council bill, until the council promise is used up. Later, each body takes at most 15% of its yearly income from those bills. State and federal tax: none in the pilot.",
+  "why": "15% makes sense as a limit on the body, which still needs cash for wages and fuel. As a limit on the person it would only make credits harder to use.",
+  "votes": {
+   "for": 6,
+   "against": 0,
+   "abstain": 2
+  },
+  "dissent": [
+   {
+    "member": "Bronwyn",
+    "text": "Many workers rent. A rates bill is no use to them."
+   },
+   {
+    "member": "Idris",
+    "text": "15% may already be too much for a small council."
+   }
+  ],
+  "sources": [
+   "White paper",
+   "5.14",
+   "8.1.1",
+   "8.3"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "treasury-12",
+  "conflict": "C26",
+  "question": "Do credits run out?",
+  "options": [
+   "Yes, after a period",
+   "No"
+  ],
+  "decided": "No. At the close, everybody who can be reached is paid by day 45. The rest can be claimed for at least 6 months, then goes to the public unclaimed money office in the owner's name.",
+  "why": "It is pay for work done. A date on it would take back wages. Lost credits also do not make room for new ones, because somebody may still find them.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.9",
+   "Council decision 3"
+  ],
+  "status": "law"
+ },
+ {
+  "id": "treasury-13",
+  "conflict": "C7",
+  "question": "What happens when a limit is reached?",
+  "options": [
+   "Pay less or later",
+   "Stop new booking"
+  ],
+  "decided": "Stop new booking. Work done or booked is always paid. Help is never touched.",
+  "why": "The limit must bite before a person gives their hours, not after.",
+  "votes": {
+   "for": 8,
+   "against": 0,
+   "abstain": 0
+  },
+  "dissent": [],
+  "sources": [
+   "5.4.3",
+   "5.9",
+   "Appendix I.8"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "treasury-14",
+  "conflict": "C4",
+  "question": "May the plan say credits cannot raise prices?",
+  "options": [
+   "Yes, because output is matched",
+   "No"
+  ],
+  "decided": "No. It may say what limits the risk and what is watched.",
+  "why": "Care and teaching are delivered free of charge. The credits earned are spent on food and rent, and there may be no more of those. Matching creation to work does not match spending to goods.",
+  "votes": {
+   "for": 7,
+   "against": 0,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Marisol",
+    "text": "I abstain on wording only. I would keep the plain claim that a small, fully paid pilot is unlikely to move prices."
+   }
+  ],
+  "sources": [
+   "5.4.3",
+   "5.16 (5.14, 5.15)",
+   "White paper"
+  ],
+  "status": "expert"
+ },
+ {
+  "id": "treasury-15",
+  "conflict": "C2",
+  "question": "Does version 0.1 allow the move below full cash cover?",
+  "options": [
+   "Yes, after a good pilot",
+   "Not without a national guarantee",
+   "Never"
+  ],
+  "decided": "Not without a written guarantee from a national treasury, and advice from an economist and a lawyer.",
+  "why": "Under full cash cover the promise can be kept by the pilot alone. Under it, a rush for cash can only be met by someone with deeper pockets.",
+  "votes": {
+   "for": 5,
+   "against": 2,
+   "abstain": 1
+  },
+  "dissent": [
+   {
+    "member": "Owen",
+    "text": "Never. Then it is a paid work programme with a local card, which is an honest and useful thing."
+   },
+   {
+    "member": "Kerrin",
+    "text": "A fund of real resource income could do it without the treasury."
+   }
+  ],
+  "sources": [
+   "8.3"
+  ],
+  "status": "owner"
+ },
+ {
+  "id": "treasury-16",
+  "conflict": "C2",
+  "question": "Do we bring our figures into line with the council?",
+  "options": [
+   "Yes",
+   "Keep our own figures and record a difference"
+  ],
+  "decided": "Yes. Every wallet is capped at 1,000. Planning uses 46.90 an hour, so the most created is 2,448,180. Pay-out is by day 45, with claims open for at least 6 months.",
+  "why": "The cap follows the law group's reading of a present exemption. 40.00 was under every casual rate in the jobs list. Paying out and holding for claims are two different periods.",
+  "votes": {
+   "for": 7,
+   "against": 1,
+   "abstain": 0
+  },
+  "dissent": [
+   {
+    "member": "Tavita",
+    "text": "At about 2,000 a week in sales, I reach the cap twice a week or more. Count my time."
+   }
+  ],
+  "sources": [
+   "decisions/council.json, 1 to 4",
+   "Paper L4",
+   "Paper R2"
+  ],
+  "status": "law"
+ }
+]

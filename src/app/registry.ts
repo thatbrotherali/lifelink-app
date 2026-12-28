@@ -7,6 +7,7 @@ import { registerAbilities } from '@/core/tools';
 import ask from '@/modules/ask';
 import community from '@/modules/community';
 import create from '@/modules/create';
+import credits from '@/modules/credits';
 import learn from '@/modules/learn';
 import market from '@/modules/market';
 import me from '@/modules/me';
@@ -22,7 +23,7 @@ import { homeStores, homeStrings } from './home/data';
 import { appStrings } from './strings';
 
 /** The one list of modules. Adding a module means adding it here. */
-export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, news, community, me, market, safety, services, ask, works, record, plan].sort(
+export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, news, community, me, market, safety, services, ask, works, record, plan, credits].sort(
   (a, b) => a.order - b.order,
 );
 

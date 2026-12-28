@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { useT } from '@/core';
+import { Button, ButtonLink, Finish, SegmentedControl, Select, Steps } from '@/ui';
+import { DAY, worth, type Command, type Rule } from '../engine/rules';
+import { amount, Header, PaperLink, Refused } from '../parts';
+import { act, usePractice } from '../practice';
+import { actor, areas, bookFor, FIRST, jobById, jobs, ME, SECOND, START_DAY, shiftTimes } from '../town';
+
+const PARTS = ['book', 'work', 'first', 'second', 'night'] as const;
+
+export default function ShiftPage() {
+  const t = useT();
+  const [query] = useSearchParams();
+  const { world } = usePractice();
+  const all = Object.values(world.state.shifts).filter((s) => s.worker === ME);
+  // The shift that is under way, wherever the member left it.
+  const current = all.find((s) => ['booked', 'recorded', 'confirmed', 'held'].includes(s.status));
+  const [job, setJob] = useState(jobById(query.get('job') ?? undefined)?.id ?? 'community-cook');
+  const [hours, setHours] = useState(4);
+  const [rule, setRule] = useState<Rule>();
+  const [paid, setPaid] = useState<string>();
+  const at = !current ? 0 : current.status === 'booked' ? 1 : current.status === 'recorded' ? 2 + current.confirmedBy.length : 4;
+  const chosen = jobById(current?.job ?? job)!;
+  const done = paid ? world.state.shifts[paid] : undefined;
+  const run = (...c: Command[]) => { const r = act(...c); setRule(r); return r === undefined; };
+
+  const go = () => {
+    if (!current) {
+      // One shift a day, after the last. The engine says when a week is full.
+      const day = all.reduce((n, s) => Math.max(n, Math.floor(s.start / DAY) + 1), START_DAY);
+      run(bookFor(`me-${all.length + 1}`, ME, job, day, hours, Math.max(world.now, day * DAY)));
+      return;
+    }
+    const day = Math.floor(current.start / DAY);
+    const end = current.end;
+    if (at === 1) run({ do: 'record', at: end + 5, by: actor('worker', ME), shift: current.id, ...shiftTimes(day, (current.end - current.start - current.breakMinutes) / 60) });
+    else if (at === 2) run({ do: 'confirm', at: end + 10, by: actor('confirmer', FIRST), shift: current.id });
+    else if (at === 3) run({ do: 'confirm', at: end + 20, by: actor('confirmer', SECOND), shift: current.id });
+    else if (run({ do: 'pay', at: (day + 1) * DAY, by: actor('clearinghouse', 'night'), second: 'council', shift: current.id })) setPaid(current.id);
+  };
+  if (done && !current) {
+    return (
+      <>
+        <Header title={t('credits.shift')} />
+        <div className="ll-stack credits ll-measure">
+          <Finish arrived title={t('credits.shift.done', { amount: amount(worth(done)) })} actions={<><ButtonLink variant="primary" to="/credits/spend">{t('credits.spend')}</ButtonLink><Button onClick={() => setPaid(undefined)}>{t('credits.shift.another')}</Button></>}>
+            <p>{t('credits.shift.done.body', { job: chosenName(done.job) })}</p>
+          </Finish>
+          <PaperLink id="V1" /><PaperLink id="P1" />
+        </div>
+      </>
+    );
+  }
+  const key = PARTS[at]!;
+  const pay = current ? worth(current) : worth({ ...shiftTimes(0, hours), rate: Math.round(chosen.casual_rate * 100) });
+  return (
+    <>
+      <Header title={t('credits.shift')} intro={t('credits.shift.intro')} />
+      <div className="ll-stack credits ll-measure">
+        <Steps label={t('credits.shift')} steps={PARTS.map((p) => t(`credits.step.${p}`))} current={at} />
+        <section className="credits-step" aria-live="polite">
+          <h2>{t(`credits.step.${key}.title`)}</h2>
+          <p>{t(`credits.step.${key}.body`)}</p>
+          {!current && <>
+            <Select label={t('credits.job')} value={job} onChange={(e) => setJob(e.target.value)} options={areas.flatMap((a) => jobs.filter((j) => j.domain === a).map((j) => ({ value: j.id, label: `${j.name} (${a})` })))} />
+            <SegmentedControl label={t('credits.hours')} value={hours} onChange={setHours} options={[2, 4, 6, 8].map((n) => ({ value: n, label: t('credits.hours.n', { count: n }) }))} />
+          </>}
+          <dl className="credits-sum">
+            <div><dt>{chosen.name}</dt><dd>{t('credits.anhour', { amount: amount(Math.round(chosen.casual_rate * 100)) })}</dd></div>
+            <div><dt>{t('credits.shift.worth')}</dt><dd>{amount(pay)}</dd></div>
+          </dl>
+          {rule && <Refused rule={rule} />}
+          {rule === 'cover' && <div><ButtonLink to="/credits/town">{t('credits.cover.go')}</ButtonLink></div>}
+          <div><Button variant="primary" onClick={go}>{t(`credits.step.${key}.go`)}</Button></div>
+        </section>
+        <PaperLink id={at === 0 ? 'T1' : at === 4 ? 'P1' : 'V1'} />
+      </div>
+    </>
+  );
+}
+const chosenName = (id: string) => jobById(id)?.name ?? '';

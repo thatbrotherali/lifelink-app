@@ -1,0 +1,89 @@
+{
+ "id": "law",
+ "name": "Charter, law and decisions",
+ "remit": "Draft the law the full plan would need, say who may decide what, and say honestly what today's law allows. Simulated: every member is invented, and no real organisation took part.",
+ "bodies": [
+  {
+   "name": "Parliament or National Assembly (passes the Civic Credits Act)",
+   "source": "Chapter 5, 5.29"
+  },
+  {
+   "name": "Civic Credit Authority and its Monetary Board",
+   "source": "Appendix H.2; Appendix G, Table 8; Chapter 5, 5.29"
+  },
+  {
+   "name": "Poverty Elimination and Civic Authority, Board of Governors",
+   "source": "Appendix H.1; Appendix B"
+  },
+  {
+   "name": "Civic Arbitration Tribunal and national arbitration boards",
+   "source": "Chapter 8, 8.7"
+  },
+  {
+   "name": "Global Civic Assembly",
+   "source": "Chapter 8, 8.7; Appendix G"
+  },
+  {
+   "name": "Independent Valuation Council (resource values)",
+   "source": "Chapter 5, 5.8"
+  }
+ ],
+ "members": [
+  {
+   "id": "marnie",
+   "name": "Marnie",
+   "role": "Retired drafter of laws",
+   "viewpoint": "A right that names a computer system is not a right. Short sections survive.",
+   "watches_for": "Words that sound like law but give nobody a duty."
+  },
+  {
+   "id": "tevita",
+   "name": "Tevita",
+   "role": "Aged care worker and union delegate",
+   "viewpoint": "Every wage trick in history arrived as a favour. Wages in money, then we can talk.",
+   "watches_for": "Thank-yous that turn into the only pay on offer."
+  },
+  {
+   "id": "priyanka",
+   "name": "Priyanka",
+   "role": "Owner of a small cafe",
+   "viewpoint": "I will try anything that settles by tomorrow. I will not be made to.",
+   "watches_for": "Rules written by people who have never closed a till."
+  },
+  {
+   "id": "colm",
+   "name": "Colm",
+   "role": "Council finance officer",
+   "viewpoint": "Likes the plan. Fears promises with no budget line.",
+   "watches_for": "Costs hidden in a warm sentence."
+  },
+  {
+   "id": "jedda",
+   "name": "Jedda",
+   "role": "River ranger, First Nations woman",
+   "viewpoint": "Shared by all must never again mean taken from us.",
+   "watches_for": "Licences agreed in a far-off office."
+  },
+  {
+   "id": "sunniva",
+   "name": "Sunniva",
+   "role": "Community lawyer who helps with benefits and debts",
+   "viewpoint": "The person with least money pays most for a legal mistake.",
+   "watches_for": "Anything that could cut a payment or a tenancy."
+  },
+  {
+   "id": "walter",
+   "name": "Walter",
+   "role": "Retired bank supervisor",
+   "viewpoint": "Convinced sceptic. Thinks this is either a gift card or a debt, and wants the plan to say which.",
+   "watches_for": "Promises to pay with nobody named as the payer."
+  },
+  {
+   "id": "dolores",
+   "name": "Dolores",
+   "role": "Library volunteer who lives on a disability pension",
+   "viewpoint": "Wants the dignity the plan promises. Will not earn many credits, and still wants a full vote.",
+   "watches_for": "Systems that count people who can work and forget the rest."
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "repeat-pair",
+  "signal": "The same worker and the same two confirmers again and again",
+  "threshold": "More than 8 shifts in 28 days (verification group)",
+  "why": "A small group that always signs for each other can agree to lie.",
+  "then": "The ninth needs one different person. Shifts already confirmed are paid.",
+  "false_alarm_risk": "High in small teams. Often there is only one supervisor.",
+  "source": "verification group"
+ },
+ {
+  "id": "no-booking",
+  "signal": "A shift with no job card",
+  "threshold": "None made within 24 hours of the start",
+  "why": "Made-up work is often invented after the event.",
+  "then": "Ask the site for a reason before approval. A second confirmer outside the site can approve.",
+  "false_alarm_risk": "Medium. Urgent work is real.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "late-record",
+  "signal": "A record put in late",
+  "threshold": "More than 7 days after the shift (verification group)",
+  "why": "Padding tends to arrive late.",
+  "then": "Someone outside the site checks it.",
+  "false_alarm_risk": "Medium. Illness and poor signal cause late entries.",
+  "source": "verification group"
+ },
+ {
+  "id": "month-end-jump",
+  "signal": "A site's hours jump at month end",
+  "threshold": "Last 3 days more than 1.5 times that site's usual 3 days, and at least 20 extra hours",
+  "why": "Sites under pressure add hours before figures are due.",
+  "then": "Phone two of the workers, picked at random. Pay goes ahead.",
+  "false_alarm_risk": "Medium. Some work really peaks at month end.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "long-day",
+  "signal": "Too many hours",
+  "threshold": "Over 12 hours in a day or 38 in a week (verification group)",
+  "why": "Long hours can mean false records, tiredness or a boss who is forcing people.",
+  "then": "A person looks before approval and asks the worker alone. Hours really worked are still owed.",
+  "false_alarm_risk": "Low to medium. Some shifts are long for good reason.",
+  "source": "verification group"
+ },
+ {
+  "id": "two-places",
+  "signal": "One person in two places",
+  "threshold": "Two booked shifts overlap by 15 minutes or more",
+  "why": "Nobody can do both.",
+  "then": "Hold only the overlapping time and ask which is right.",
+  "false_alarm_risk": "Low. Usually a typing mistake. No location trail is needed, as bookings show it.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "same-hours",
+  "signal": "Exactly the same hours each time",
+  "threshold": "10 records in a row with the same start and finish",
+  "why": "Real days vary.",
+  "then": "Look at the booking. A regular roster explains it.",
+  "false_alarm_risk": "High. Never a reason on its own.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "circle",
+  "signal": "Credits going in a circle",
+  "threshold": "200 credits or more return to the same account through 3 or more accounts within 7 days",
+  "why": "Fake trade leaves this shape.",
+  "then": "Ask the shop for goods or receipts. No account is locked.",
+  "false_alarm_risk": "Medium. In a small town the butcher does buy from the baker.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "swap-jump",
+  "signal": "A shop swaps far more than usual",
+  "threshold": "More than 2 times its own 4-week average, or over 2,000 credits in a day",
+  "why": "Stolen credits are worth most once they are cash.",
+  "then": "Look before the 15:30 cash run. If unsure, pay 2,000 and hold only the rest of the cash. Give a written reason and a date for the rest, 2 business days at most.",
+  "false_alarm_risk": "Medium. Markets and holidays cause jumps.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "new-bank",
+  "signal": "Bank account changed",
+  "threshold": "Any change",
+  "why": "Thieves change the account first, then take the money.",
+  "then": "Wait 2 days and call the number on file, or ask for a visit.",
+  "false_alarm_risk": "Low harm. An honest shop or person waits 2 days once.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "recovery-then-swap",
+  "signal": "Recovery followed by a swap or large payment",
+  "threshold": "Any swap, or over 100 credits a day, within 2 days of recovery",
+  "why": "A thief acts fast after taking an account.",
+  "then": "It waits. Call the safe contact.",
+  "false_alarm_risk": "Medium. Someone who has just got a new phone may need to pay rent. Desk staff can release it after a check.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "shared-bank",
+  "signal": "Several people swap to one bank account",
+  "threshold": "2 or more wallets paid out to the same bank account",
+  "why": "A boss, relative or lender may be taking the pay.",
+  "then": "No lock and no message to the phone. A trained helper asks how things are at the next normal meeting, alone.",
+  "false_alarm_risk": "Very high. Many couples share an account. Seen only by trained helpers.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "many-on-one-phone",
+  "signal": "Several wallets on one phone",
+  "threshold": "More than 3",
+  "why": "One person may be running accounts for others.",
+  "then": "A helper offers paper cards or a separate PIN. No account is locked.",
+  "false_alarm_risk": "Very high. Families and shelters share phones.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "staff-browsing",
+  "signal": "Staff opening records without a task",
+  "threshold": "Any view not tied to an open task",
+  "why": "Snooping harms people even when no credits move.",
+  "then": "The privacy officer asks the same day.",
+  "false_alarm_risk": "Low.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "batch-mismatch",
+  "signal": "The night's total does not match the recount",
+  "threshold": "Any difference, even 0.01 credit",
+  "why": "Two programs with the same records must agree.",
+  "then": "Hold the affected batch, or the whole night if it cannot be found. Backup pay by noon.",
+  "false_alarm_risk": "Low. A mismatch is always a real fault, though rarely a crime.",
+  "source": "chosen by the group"
+ },
+ {
+  "id": "log-broken",
+  "signal": "The log's check numbers do not fit",
+  "threshold": "Any",
+  "why": "Someone or something changed an old line.",
+  "then": "Serious incident. Hold new credits, keep a copy, call the auditor within one hour.",
+  "false_alarm_risk": "Low. A failing disk can cause it.",
+  "source": "chosen by the group"
+ }
+]

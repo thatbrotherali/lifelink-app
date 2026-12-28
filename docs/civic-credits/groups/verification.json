@@ -1,0 +1,89 @@
+{
+ "id": "verification",
+ "name": "Proof of work",
+ "remit": "Decides how a shift is confirmed at the time of work, what is kept about it, and what happens when confirmation fails. The audit group draws and measures the random sample afterwards.",
+ "bodies": [
+  {
+   "name": "Local Verification Layer (audit cells at Poverty Elimination Centers)",
+   "source": "Chapter 8, 8.5"
+  },
+  {
+   "name": "Verification procedures: checklists, rotation calendars, spot-audit playbooks",
+   "source": "Chapter 5, 5.37"
+  },
+  {
+   "name": "Task verification at the centers",
+   "source": "Chapter 5, 5.31 B"
+  },
+  {
+   "name": "Verification Node",
+   "source": "Appendix D"
+  },
+  {
+   "name": "PEC Management Board (staffing and work plans)",
+   "source": "Chapter 6, 6.9"
+  },
+  {
+   "name": "Workforce Matching Engine",
+   "source": "Chapter 7, Workforce Integration and Job Matching"
+  }
+ ],
+ "members": [
+  {
+   "id": "marisela",
+   "name": "Marisela",
+   "role": "Home care worker, 11 years",
+   "viewpoint": "Works alone in other people's homes. Wants proof that does not turn a visit into an inspection.",
+   "watches_for": "Tracking, unpaid travel, and clients being used as guards"
+  },
+  {
+   "id": "tobiah",
+   "name": "Tobiah",
+   "role": "Leads a parks and paths crew",
+   "viewpoint": "Has filled in timesheets on a bonnet in the rain. If it takes more than three minutes, it is not done.",
+   "watches_for": "Paperwork that grows"
+  },
+  {
+   "id": "iolanthe",
+   "name": "Iolanthe",
+   "role": "Retired electrician who has care at home every day",
+   "viewpoint": "Lives on the other side of the confirmation. Says yes to a visit, not to being watched.",
+   "watches_for": "Pressure on the person who gets help"
+  },
+  {
+   "id": "dewi",
+   "name": "Dewi",
+   "role": "Statistician",
+   "viewpoint": "Wants every percentage to say what it can and cannot find.",
+   "watches_for": "Numbers that sound safe"
+  },
+  {
+   "id": "oyelaran",
+   "name": "Oyelaran",
+   "role": "Former payroll fraud examiner, convinced sceptic",
+   "viewpoint": "Thinks two signatures are one lunch apart, and that paying from thin records invites theft.",
+   "watches_for": "Ghost shifts, friendly pairs, and rules nobody enforces"
+  },
+  {
+   "id": "fenella",
+   "name": "Fenella",
+   "role": "Runs a repair workshop with nine staff",
+   "viewpoint": "Would have to pay for the work and do the confirming.",
+   "watches_for": "Rules that punish small employers for a busy week"
+  },
+  {
+   "id": "kasimir",
+   "name": "Kasimir",
+   "role": "Former fruit picker, now at a job help desk",
+   "viewpoint": "Has been paid short by the bin. Has also lived without a phone or a fixed address.",
+   "watches_for": "Piece rates, lost phones, and jobs that are not really a choice"
+  },
+  {
+   "id": "anjali",
+   "name": "Anjali",
+   "role": "Workplace mediator",
+   "viewpoint": "Has heard both sides of many wage disputes. Most began with silence, not with fraud.",
+   "watches_for": "Decisions without reasons"
+  }
+ ]
+}

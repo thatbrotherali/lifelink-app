@@ -21,6 +21,8 @@ export const PROGRESS: readonly { id: string; part: PlanPart; state: State; to?:
   { id: 'tablet', part: 'lifelink', state: 'none' },
   { id: 'demo', part: 'credits', state: 'trial', to: '/market/credits' },
   { id: 'ledger', part: 'credits', state: 'trial', to: '/market/ledger' },
+  { id: 'practice', part: 'credits', state: 'trial', to: '/credits' },
+  { id: 'papers', part: 'credits', state: 'trial', to: '/credits/papers' },
   { id: 'law', part: 'credits', state: 'none' },
   { id: 'authority', part: 'credits', state: 'none' },
   { id: 'spend', part: 'credits', state: 'none' },

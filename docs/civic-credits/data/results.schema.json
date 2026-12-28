@@ -1,0 +1,851 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://example.invalid/civic-credits/results.schema.json",
+ "title": "Monthly results of a Civic Credits pilot",
+ "description": "Totals only. Built from the core variables of appendix F of the plan. Any count of people from 1 to 9 is written as 'hidden'. null means not measured. Extra fields are refused, so names, wallet numbers, places visited and scores of people cannot be added. A schema cannot check sums: see rules R1 to R6 in paper B6.",
+ "type": "object",
+ "additionalProperties": false,
+ "$comment": "Left out on purpose from appendix F: preventive_attendance (health compliance), lifelink_proficiency_score (test score of a person, replaced by could_use_without_help), Equity Distribution Ratio on earnings of persons (replaced by rate_gap_same_job), Capability Growth Rate and Sustainability Balance Index (built from the left-out scores), heat map of compliance and regional rankings.",
+ "properties": {
+  "form_version": {
+   "const": "0.1"
+  },
+  "practice": {
+   "type": "boolean",
+   "description": "true while credits are practice credits"
+  },
+  "place": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Town or whole pilot. Never a street or a single workplace"
+  },
+  "month": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 12
+  },
+  "prepared_by_role": {
+   "type": "string",
+   "description": "Role, not name"
+  },
+  "checked_by_role": {
+   "type": "string",
+   "description": "Role, not name. Must differ from prepared_by_role"
+  },
+  "credits": {
+   "type": "object",
+   "description": "Appendix F: cc_issued. Totals are since the start unless it says this month",
+   "additionalProperties": false,
+   "required": [
+    "created_total",
+    "retired_for_bills_total",
+    "retired_for_cash_total",
+    "outstanding",
+    "created_this_month",
+    "cc_issued_per_earner",
+    "cc_issued_per_resident"
+   ],
+   "properties": {
+    "created_total": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Credits created since the start. Each one had a dollar handed over for it"
+    },
+    "retired_for_bills_total": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Ended when handed in for public bills"
+    },
+    "retired_for_cash_total": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Ended when swapped for dollars"
+    },
+    "outstanding": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Credits people and shops hold tonight"
+    },
+    "created_this_month": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Created this month"
+    },
+    "cc_issued_per_earner": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Created this month divided by active earners. An average, never a target"
+    },
+    "cc_issued_per_resident": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Appendix F's own measure: created this month divided by everyone in the town"
+    }
+   }
+  },
+  "money": {
+   "type": "object",
+   "description": "Is the money there?",
+   "additionalProperties": false,
+   "required": [
+    "trust_account",
+    "cash_cover_percent",
+    "signed_promises_left",
+    "ledger_variance_credits",
+    "ledger_variance_percent",
+    "variance_explained",
+    "pay_account",
+    "work_done_not_paid",
+    "work_booked_next_4_weeks",
+    "wages_paid_this_month"
+   ],
+   "properties": {
+    "trust_account": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Dollars in the trust account that stand behind credits"
+    },
+    "cash_cover_percent": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "trust_account divided by outstanding, times 100. null if nothing is outstanding"
+    },
+    "signed_promises_left": {
+     "type": "number",
+     "minimum": 0,
+     "description": "What public bodies have still promised to accept"
+    },
+    "ledger_variance_credits": {
+     "type": "number",
+     "description": "Appendix F: ledger_variance. Credits created minus dollars handed over for them. Should be 0"
+    },
+    "ledger_variance_percent": {
+     "type": "number"
+    },
+    "variance_explained": {
+     "type": "string",
+     "minLength": 1
+    },
+    "pay_account": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Dollars set aside for wages"
+    },
+    "work_done_not_paid": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Pay owed for work done and not yet confirmed or paid"
+    },
+    "work_booked_next_4_weeks": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Pay for shifts booked in the next four weeks"
+    },
+    "wages_paid_this_month": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Before tax"
+    }
+   }
+  },
+  "work": {
+   "type": "object",
+   "description": "Appendix F: active_participants",
+   "additionalProperties": false,
+   "required": [
+    "active_participants",
+    "active_percent_of_labour_force",
+    "labour_force_used",
+    "hours_confirmed",
+    "shifts_confirmed",
+    "shifts_not_confirmed",
+    "rechecks_done",
+    "rechecks_wrong",
+    "lowest_rate_paid",
+    "rate_gap_same_job",
+    "paid_jobs_replaced"
+   ],
+   "properties": {
+    "active_participants": {
+     "description": "People with at least one confirmed shift this month",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "active_percent_of_labour_force": {
+     "description": "Per cent of people working or looking for work",
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "labour_force_used": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "The number used to work that out"
+    },
+    "hours_confirmed": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Hours"
+    },
+    "shifts_confirmed": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Shifts"
+    },
+    "shifts_not_confirmed": {
+     "description": "Shifts turned down or still in dispute",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "rechecks_done": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Random checks"
+    },
+    "rechecks_wrong": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Random checks that found an error of any kind"
+    },
+    "lowest_rate_paid": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Lowest rate for an hour this month"
+    },
+    "rate_gap_same_job": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Largest difference between two rates paid for the same job. Should be 0"
+    },
+    "paid_jobs_replaced": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Paid jobs lost or cut because of this work. Must be 0"
+    }
+   }
+  },
+  "choice": {
+   "type": "object",
+   "description": "Was it free?",
+   "additionalProperties": false,
+   "required": [
+    "asked_to_join",
+    "said_no",
+    "stopped_earning",
+    "swapped_some_pay_for_credits",
+    "felt_pushed",
+    "people_asked_felt_pushed"
+   ],
+   "properties": {
+    "asked_to_join": {
+     "description": "People asked",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "said_no": {
+     "description": "People who said no. A no is a good answer",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "stopped_earning": {
+     "description": "People who stopped",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "swapped_some_pay_for_credits": {
+     "description": "Earners who swapped at least part of their pay for credits",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "felt_pushed": {
+     "description": "Said in a private survey that they felt pushed",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "people_asked_felt_pushed": {
+     "description": "How many answered that question",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "help": {
+   "type": "object",
+   "description": "Help is counted, never tied to credits",
+   "additionalProperties": false,
+   "required": [
+    "people_helped",
+    "people_helped_with_no_wallet",
+    "help_refused_or_delayed_over_credits"
+   ],
+   "properties": {
+    "people_helped": {
+     "description": "People who got any help",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "people_helped_with_no_wallet": {
+     "description": "Of those, people with no wallet",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "help_refused_or_delayed_over_credits": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Must be 0. One is reported at once, even though it is below 10"
+    }
+   }
+  },
+  "learning": {
+   "type": "object",
+   "description": "Appendix F: training_completion. Courses are free to choose and earn or cost nothing here",
+   "additionalProperties": false,
+   "required": [
+    "offered",
+    "started",
+    "finished"
+   ],
+   "properties": {
+    "offered": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Places offered"
+    },
+    "started": {
+     "description": "People who started",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "finished": {
+     "description": "People who finished",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "inclusion": {
+   "type": "object",
+   "description": "In place of lifelink_proficiency_score: we test the tool, not the person",
+   "additionalProperties": false,
+   "required": [
+    "paper_card_users",
+    "asked_could_use_without_help",
+    "could_use_without_help",
+    "interpreter_used"
+   ],
+   "properties": {
+    "paper_card_users": {
+     "description": "People using a paper card",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "asked_could_use_without_help": {
+     "description": "People asked",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "could_use_without_help": {
+     "description": "Said they could do what they came to do",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "interpreter_used": {
+     "description": "Times",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "fairness": {
+   "type": "object",
+   "description": "Appendix F: consent_audit_rate, plus complaints",
+   "additionalProperties": false,
+   "required": [
+    "signed_records_checked",
+    "signed_records_with_clear_yes",
+    "complaints_opened",
+    "complaints_answered_on_time",
+    "appeals_changed_the_decision"
+   ],
+   "properties": {
+    "signed_records_checked": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Records an outside person looked at"
+    },
+    "signed_records_with_clear_yes": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Records with a clear, free yes"
+    },
+    "complaints_opened": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Number of complaints"
+    },
+    "complaints_answered_on_time": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Number"
+    },
+    "appeals_changed_the_decision": {
+     "description": "Appeals where the person was right",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   }
+  },
+  "service": {
+   "type": "object",
+   "description": "Appendix F: ux_feedback_score. People rate the service. Nobody rates a person",
+   "additionalProperties": false,
+   "required": [
+    "ux_feedback_score",
+    "answers",
+    "shops_taking_credits",
+    "shops_that_stopped",
+    "swaps_paid_late"
+   ],
+   "properties": {
+    "ux_feedback_score": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 1,
+       "maximum": 5
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "answers": {
+     "description": "How many answered",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "shops_taking_credits": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Shops"
+    },
+    "shops_that_stopped": {
+     "description": "Shops",
+     "oneOf": [
+      {
+       "const": 0
+      },
+      {
+       "type": "integer",
+       "minimum": 10
+      },
+      {
+       "const": "hidden"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "swaps_paid_late": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Swaps paid after the promised day"
+    }
+   }
+  },
+  "energy": {
+   "description": "Appendix F: renewable_uptime. null unless the pilot runs its own building with its own power",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "description": "Power",
+     "additionalProperties": false,
+     "required": [
+      "renewable_uptime_percent"
+     ],
+     "properties": {
+      "renewable_uptime_percent": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 100
+      }
+     }
+    }
+   ]
+  },
+  "went_wrong": {
+   "type": "array",
+   "description": "At least one line. If truly nothing went wrong, say how you looked",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ },
+ "examples": [
+  {
+   "form_version": "0.1",
+   "practice": true,
+   "place": "Riverbend",
+   "month": 5,
+   "prepared_by_role": "Bookkeeper",
+   "checked_by_role": "Outside auditor",
+   "credits": {
+    "created_total": 206829.0,
+    "retired_for_bills_total": 18000,
+    "retired_for_cash_total": 140000,
+    "outstanding": 48829.0,
+    "created_this_month": 105525.0,
+    "cc_issued_per_earner": 422.1,
+    "cc_issued_per_resident": 3.52
+   },
+   "money": {
+    "trust_account": 48829.0,
+    "cash_cover_percent": 100,
+    "signed_promises_left": 132000,
+    "ledger_variance_credits": 0,
+    "ledger_variance_percent": 0,
+    "variance_explained": "No gap this month.",
+    "pay_account": 363475.0,
+    "work_done_not_paid": 11725.0,
+    "work_booked_next_4_weeks": 351750.0,
+    "wages_paid_this_month": 351750.0
+   },
+   "work": {
+    "active_participants": 250,
+    "active_percent_of_labour_force": 1.7,
+    "labour_force_used": 15000,
+    "hours_confirmed": 7500,
+    "shifts_confirmed": 1875,
+    "shifts_not_confirmed": 22,
+    "rechecks_done": 200,
+    "rechecks_wrong": 5,
+    "lowest_rate_paid": 41.6,
+    "rate_gap_same_job": 0,
+    "paid_jobs_replaced": 0
+   },
+   "choice": {
+    "asked_to_join": 410,
+    "said_no": 118,
+    "stopped_earning": "hidden",
+    "swapped_some_pay_for_credits": 141,
+    "felt_pushed": "hidden",
+    "people_asked_felt_pushed": 180
+   },
+   "help": {
+    "people_helped": 620,
+    "people_helped_with_no_wallet": 431,
+    "help_refused_or_delayed_over_credits": 0
+   },
+   "learning": {
+    "offered": 60,
+    "started": 44,
+    "finished": 31
+   },
+   "inclusion": {
+    "paper_card_users": 27,
+    "asked_could_use_without_help": 160,
+    "could_use_without_help": 121,
+    "interpreter_used": 14
+   },
+   "fairness": {
+    "signed_records_checked": 100,
+    "signed_records_with_clear_yes": 100,
+    "complaints_opened": 12,
+    "complaints_answered_on_time": 12,
+    "appeals_changed_the_decision": "hidden"
+   },
+   "service": {
+    "ux_feedback_score": 3.9,
+    "answers": 140,
+    "shops_taking_credits": 31,
+    "shops_that_stopped": "hidden",
+    "swaps_paid_late": 0
+   },
+   "energy": null,
+   "went_wrong": [
+    "Two shops were paid a day late in week one of the month before. Fixed by an earlier cut-off."
+   ],
+   "notes": "Practice figures, made up to show how the form works."
+  }
+ ],
+ "required": [
+  "form_version",
+  "practice",
+  "place",
+  "month",
+  "prepared_by_role",
+  "checked_by_role",
+  "credits",
+  "money",
+  "work",
+  "choice",
+  "help",
+  "learning",
+  "inclusion",
+  "fairness",
+  "service",
+  "energy",
+  "went_wrong",
+  "notes"
+ ]
+}

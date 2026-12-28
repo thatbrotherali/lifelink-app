@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { formatNumber, useStore, useT } from '@/core';
 import { Banner, Button, ButtonLink, Card, DemoTag, PageHeader, SegmentedControl, Select, Tag, TextField, useToast } from '@/ui';
 import { balance, creditsFor, MAX_HOURS, type Holder } from '../ledger';
@@ -50,6 +51,7 @@ export default function CreditsPage() {
           </ol>
           <div className="ll-stack">
             <Banner tone="warn" title={t('market.trial')}>{t('market.trial.body')}</Banner>
+            <p><Link to="/credits">{t('market.full')}</Link></p>
             <div><Button variant="primary" icon={ArrowRight} onClick={() => void start()}>{t('market.start')}</Button></div>
           </div>
         </Card>

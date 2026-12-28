@@ -19,7 +19,7 @@ export function App() {
   const onSos = sosModule !== undefined && pathname.startsWith(`/${sosModule.id}`);
 
   // The plan is for anyone who wants to understand it. Help comes before a name: whoever needs food or a bed today should not have to introduce themselves first.
-  const outside = onSos || /^\/(services|plan)(\/|$)/.test(pathname);
+  const outside = onSos || /^\/(services|plan|credits)(\/|$)/.test(pathname);
 
   return (
     <>

@@ -1,0 +1,2179 @@
+# Practice gateway for Civic Credits. Draft 0.1 by a simulated working group. No real server.
+openapi: 3.1.0
+info:
+  title: Civic Credits practice gateway
+  version: 0.1.0
+  summary: Practice only. No real money, no real server.
+  description: Draft by a simulated working group (Clearinghouse and payments), paper P3. The address below does
+    not exist on purpose. Do not send names, health details, places or real bank details. Amounts are whole hundredths
+    of a credit.
+servers:
+- url: https://example.invalid/civic-credits/practice/v0
+  description: Placeholder. No such server.
+tags:
+- name: Work
+  description: For employers, project leads and confirmers
+- name: Shops
+  description: For tills and shop systems
+- name: Wallets
+  description: For the person's own app
+- name: Offline
+  description: Payments with no signal
+- name: Swaps
+  description: Credits for cash
+- name: Public bodies
+  description: Bills that may be paid in credits
+- name: Disputes
+  description: When something is wrong
+- name: Accounts
+  description: Your own account
+- name: Open figures
+  description: Open to everyone, no key needed
+- name: Notices
+  description: Sent by the gateway to you
+paths:
+  /work-records:
+    post:
+      operationId: recordWork
+      tags:
+      - Work
+      summary: Record finished work
+      description: Sent by an employer or project lead after the work is done, never before. Creates no credits.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewWorkRecord'
+      security:
+      - gatewayAuth:
+        - work:write
+      responses:
+        '201':
+          description: Record finished work
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /work-records/{ref}:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    get:
+      operationId: getWork
+      tags:
+      - Work
+      summary: See where a work record has got to
+      security:
+      - gatewayAuth:
+        - work:read
+      responses:
+        '200':
+          description: See where a work record has got to
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /work-records/{ref}/confirmations:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    post:
+      operationId: confirmWork
+      tags:
+      - Work
+      summary: Confirm that the work was done
+      description: Two are needed, from two different people. Neither may be the worker.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewConfirmation'
+      security:
+      - gatewayAuth:
+        - work:confirm
+      responses:
+        '201':
+          description: Confirm that the work was done
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /work-records/{ref}/corrections:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    post:
+      operationId: askWorkCorrection
+      tags:
+      - Work
+      summary: Ask for a work record to be corrected
+      description: Asks a person at the clearinghouse to look. Nothing is changed by this call.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewCorrectionRequest'
+      security:
+      - gatewayAuth:
+        - work:write
+      responses:
+        '202':
+          description: Ask for a work record to be corrected
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CorrectionRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /payment-requests:
+    post:
+      operationId: askPayment
+      tags:
+      - Shops
+      summary: Make a payment request to show as a QR code
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPaymentRequest'
+      security:
+      - gatewayAuth:
+        - shop:write
+      responses:
+        '201':
+          description: Make a payment request to show as a QR code
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /payment-requests/{ref}:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    get:
+      operationId: getPaymentRequest
+      tags:
+      - Shops
+      summary: See if a payment request is paid
+      security:
+      - gatewayAuth:
+        - shop:read
+      responses:
+        '200':
+          description: See if a payment request is paid
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /payment-requests/{ref}/cancel:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    post:
+      operationId: cancelPaymentRequest
+      tags:
+      - Shops
+      summary: Cancel an unpaid payment request
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      security:
+      - gatewayAuth:
+        - shop:write
+      responses:
+        '200':
+          description: Cancel an unpaid payment request
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /payments:
+    post:
+      operationId: pay
+      tags:
+      - Wallets
+      summary: Pay a shop's payment request
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPayment'
+      security:
+      - gatewayAuth:
+        - wallet:pay
+      responses:
+        '201':
+          description: Pay a shop's payment request
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /payments/{ref}:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    get:
+      operationId: getPayment
+      tags:
+      - Wallets
+      summary: See one payment
+      description: Only the payer and the shop may see it.
+      security:
+      - gatewayAuth:
+        - payments:read
+      responses:
+        '200':
+          description: See one payment
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /payments/{ref}/refunds:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    post:
+      operationId: refund
+      tags:
+      - Shops
+      summary: Refund all or part of a payment
+      description: All refunds for a payment added together can never pass the payment.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewRefund'
+      security:
+      - gatewayAuth:
+        - shop:write
+      responses:
+        '201':
+          description: Refund all or part of a payment
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Refund'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /card-and-voucher-payments:
+    post:
+      operationId: payByCardOrVoucher
+      tags:
+      - Shops
+      summary: Take a payment from a card or a paper voucher
+      description: For people without a phone. A card pays at most 20 credits at a time and 40 a day. A voucher
+        works once.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTokenPayment'
+      security:
+      - gatewayAuth:
+        - shop:write
+      responses:
+        '201':
+          description: Take a payment from a card or a paper voucher
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/NotCompleted'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /offline-permits:
+    post:
+      operationId: setAsideOffline
+      tags:
+      - Offline
+      summary: Set credits aside for offline use
+      description: At most 50 credits in all, for 24 hours.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewOfflinePermit'
+      security:
+      - gatewayAuth:
+        - wallet:pay
+      responses:
+        '201':
+          description: Set credits aside for offline use
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfflinePermit'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /offline-permits/{ref}/close:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    post:
+      operationId: closeOffline
+      tags:
+      - Offline
+      summary: Close an offline permit and ask for what is left
+      description: What is left goes back when 72 hours have passed since the permit ended, because a shop may still
+        send in a sale.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      security:
+      - gatewayAuth:
+        - wallet:pay
+      responses:
+        '202':
+          description: Close an offline permit and ask for what is left
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfflinePermit'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /offline-batches:
+    post:
+      operationId: sendOffline
+      tags:
+      - Offline
+      summary: Send in payments taken offline
+      description: Send within 72 hours. Payments are taken in the order they arrive here. If the money set aside
+        runs out, the rest is marked as a shortfall and goes to the loss fund.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfflineBatch'
+      security:
+      - gatewayAuth:
+        - shop:write
+      responses:
+        '200':
+          description: Send in payments taken offline
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfflineResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /swaps:
+    post:
+      operationId: askSwap
+      tags:
+      - Swaps
+      summary: Swap credits for cash
+      description: Paid to the bank account already on file. The credits are retired at once and the cash is owed
+        to you.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewSwap'
+      security:
+      - gatewayAuth:
+        - swap:write
+      responses:
+        '201':
+          description: Swap credits for cash
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Swap'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /swaps/{ref}:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    get:
+      operationId: getSwap
+      tags:
+      - Swaps
+      summary: See where a swap has got to
+      security:
+      - gatewayAuth:
+        - swap:read
+      responses:
+        '200':
+          description: See where a swap has got to
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Swap'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /bills:
+    post:
+      operationId: addBill
+      tags:
+      - Public bodies
+      summary: Add a bill that may be paid in credits
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewBill'
+      security:
+      - gatewayAuth:
+        - bill:write
+      responses:
+        '201':
+          description: Add a bill that may be paid in credits
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bill'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /bills/{ref}:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    get:
+      operationId: getBill
+      tags:
+      - Public bodies
+      summary: See a bill
+      security:
+      - gatewayAuth:
+        - bill:read
+      responses:
+        '200':
+          description: See a bill
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bill'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /bills/{ref}/payments:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    post:
+      operationId: payBill
+      tags:
+      - Wallets
+      summary: Pay all or part of a bill
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewBillPayment'
+      security:
+      - gatewayAuth:
+        - wallet:pay
+      responses:
+        '201':
+          description: Pay all or part of a bill
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bill'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /disputes:
+    post:
+      operationId: openDispute
+      tags:
+      - Disputes
+      summary: Say that something is wrong
+      description: A person reads every dispute. Only the amount in question can be held.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewDispute'
+      security:
+      - gatewayAuth:
+        - dispute:write
+      responses:
+        '201':
+          description: Say that something is wrong
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/RuleBroken'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /disputes/{ref}:
+    parameters:
+    - $ref: '#/components/parameters/Ref'
+    get:
+      operationId: getDispute
+      tags:
+      - Disputes
+      summary: See where a dispute has got to
+      security:
+      - gatewayAuth:
+        - dispute:read
+      responses:
+        '200':
+          description: See where a dispute has got to
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dispute'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /accounts/{accountId}/balance:
+    parameters:
+    - $ref: '#/components/parameters/AccountId'
+    get:
+      operationId: getBalance
+      tags:
+      - Accounts
+      summary: See the balance of your own account
+      description: Worked out by adding up ledger entries. An employer, shop or public body cannot see another person's
+        balance.
+      security:
+      - gatewayAuth:
+        - account:read
+      responses:
+        '200':
+          description: See the balance of your own account
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Balance'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /accounts/{accountId}/entries:
+    parameters:
+    - $ref: '#/components/parameters/AccountId'
+    get:
+      operationId: listEntries
+      tags:
+      - Accounts
+      summary: List entries on your own account
+      parameters:
+      - $ref: '#/components/parameters/After'
+      - $ref: '#/components/parameters/Limit'
+      security:
+      - gatewayAuth:
+        - account:read
+      responses:
+        '200':
+          description: List entries on your own account
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntryPage'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+        '503':
+          $ref: '#/components/responses/Stopped'
+  /totals/{date}:
+    parameters:
+    - $ref: '#/components/parameters/Date'
+    get:
+      operationId: getTotals
+      tags:
+      - Open figures
+      summary: Totals for one day
+      security: []
+      responses:
+        '200':
+          description: Totals for one day
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DayTotals'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+  /seals/{date}:
+    parameters:
+    - $ref: '#/components/parameters/Date'
+    get:
+      operationId: getSeal
+      tags:
+      - Open figures
+      summary: The signed closing seal for one day
+      security: []
+      responses:
+        '200':
+          description: The signed closing seal for one day
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Seal'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooMany'
+  /status:
+    get:
+      operationId: getStatus
+      tags:
+      - Open figures
+      summary: Is the system running?
+      security: []
+      responses:
+        '200':
+          description: Is the system running?
+          headers:
+            X-Practice:
+              $ref: '#/components/headers/Practice'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        '429':
+          $ref: '#/components/responses/TooMany'
+webhooks:
+  paymentPaid:
+    post:
+      operationId: noticePaymentPaid
+      tags:
+      - Notices
+      summary: Notice sent to the shop's own system
+      parameters:
+      - name: X-Notice-Signature
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Signed by the gateway. Check it before trusting the notice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentPaidNotice'
+      responses:
+        '204':
+          description: Received
+      security: []
+  swapPaid:
+    post:
+      operationId: noticeSwapPaid
+      tags:
+      - Notices
+      summary: Notice sent to the shop's own system
+      parameters:
+      - name: X-Notice-Signature
+        in: header
+        required: true
+        schema:
+          type: string
+        description: Signed by the gateway. Check it before trusting the notice.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SwapPaidNotice'
+      responses:
+        '204':
+          description: Received
+      security: []
+components:
+  securitySchemes:
+    gatewayAuth:
+      type: oauth2
+      description: Practice keys only. People sign in to their own wallet; shops and employers use a key for their
+        system.
+      flows:
+        clientCredentials:
+          tokenUrl: https://example.invalid/oauth/token
+          scopes:
+            work:write: Record work
+            work:confirm: Confirm work
+            work:read: See work records you sent or did
+            shop:write: Ask for payments, refund, send offline sales
+            shop:read: See your shop's requests
+            payments:read: See your own payments
+            swap:write: Ask for a swap
+            swap:read: See your swaps
+            bill:write: Add bills
+            bill:read: See bills you sent or owe
+            dispute:write: Open a dispute
+            dispute:read: See your disputes
+            account:read: See your own account
+        authorizationCode:
+          authorizationUrl: https://example.invalid/oauth/authorize
+          tokenUrl: https://example.invalid/oauth/token
+          scopes:
+            work:write: Record work
+            work:confirm: Confirm work
+            work:read: See work records you sent or did
+            shop:write: Ask for payments, refund, send offline sales
+            shop:read: See your shop's requests
+            wallet:pay: Pay from your wallet
+            payments:read: See your own payments
+            swap:write: Ask for a swap
+            swap:read: See your swaps
+            bill:write: Add bills
+            bill:read: See bills you sent or owe
+            dispute:write: Open a dispute
+            dispute:read: See your disputes
+            account:read: See your own account
+  headers:
+    Practice:
+      description: Always the word true.
+      schema:
+        const: 'true'
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 'A new random identifier for each new request. Send the same one again if you got no answer:
+        the same thing will not happen twice.'
+      schema:
+        type: string
+        format: uuid
+    Ref:
+      name: ref
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/Ref'
+    AccountId:
+      name: accountId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/AccountNumber'
+    Date:
+      name: date
+      in: path
+      required: true
+      schema:
+        type: string
+        format: date
+    After:
+      name: after
+      in: query
+      description: Show entries after this number.
+      schema:
+        type: integer
+        minimum: 0
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+  responses:
+    BadRequest:
+      description: The message is not in the right form.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorised:
+      description: Not signed in, or the key has ended.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: This key may not do this.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Not found, or not yours.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: This was already done with different details.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    RuleBroken:
+      description: A rule was broken, for example not enough credits, over a limit, or the same person twice.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotCompleted:
+      description: The payment did not go through. The same answer for every cause. The person can see the reason
+        in their own wallet or ask a helper.
+      content:
+        application/problem+json:
+          schema:
+            allOf:
+            - $ref: '#/components/schemas/Problem'
+            - properties:
+                code:
+                  const: not_completed
+                title:
+                  const: The payment did not go through.
+    TooMany:
+      description: Too many requests. Wait and try again.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Stopped:
+      description: The system is stopped or down. Nothing moved.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Ref:
+      type: string
+      description: Random identifier. Says nothing about the person.
+      format: uuid
+    Amount:
+      type: integer
+      minimum: 1
+      maximum: 100000000
+      description: Whole hundredths of a credit. 12.50 credits is 1250.
+      examples:
+      - 1250
+    AmountOrZero:
+      type: integer
+      minimum: 0
+      description: Whole hundredths. May be zero.
+    Time:
+      type: string
+      description: UTC time, for example 2027-02-01T08:30:00Z.
+      format: date-time
+    AccountNumber:
+      type: string
+      description: Account number with no name in it.
+      pattern: ^[wspo]:[0-9A-HJKMNP-TV-Z]{8}$
+      examples:
+      - w:7Q4M2K9T
+    Reason:
+      type: string
+      description: Code from the published list. Never a sentence, and never a health or personal detail.
+      pattern: ^[a-z][a-z0-9_]{2,40}$
+      examples:
+      - hours_wrong
+    Signature:
+      type: object
+      additionalProperties: false
+      required:
+      - key_id
+      - alg
+      - sig
+      properties:
+        key_id:
+          type: string
+          description: Which key was used. Practice keys only.
+          maxLength: 80
+        alg:
+          const: Ed25519
+        sig:
+          type: string
+          description: Signature, base64url.
+          maxLength: 200
+      description: Signature over the rest of this object, written in the fixed form of RFC 8785.
+    NewWorkRecord:
+      type: object
+      additionalProperties: false
+      required:
+      - work_ref
+      - worker_account
+      - job_code
+      - started_at
+      - ended_at
+      - minutes_worked
+      - signature
+      properties:
+        work_ref:
+          $ref: '#/components/schemas/Ref'
+        worker_account:
+          $ref: '#/components/schemas/AccountNumber'
+        job_code:
+          type: string
+          description: Code from the register of civic roles.
+          maxLength: 40
+        started_at:
+          $ref: '#/components/schemas/Time'
+          description: Deleted after 90 days, or when a dispute ends if later. Never on the ledger.
+        ended_at:
+          $ref: '#/components/schemas/Time'
+          description: Deleted after 90 days, or when a dispute ends if later. Never on the ledger.
+        minutes_worked:
+          type: integer
+          minimum: 1
+          maximum: 1440
+          description: Breaks taken off.
+        signature:
+          $ref: '#/components/schemas/Signature'
+      description: No name, no place, no free text.
+    WorkRecord:
+      type: object
+      required:
+      - practice
+      - work_ref
+      - state
+      - confirmations
+      - amount
+      - job_code
+      - work_date
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        work_ref:
+          $ref: '#/components/schemas/Ref'
+        job_code:
+          type: string
+          maxLength: 40
+        work_date:
+          type: string
+          description: Kept with the amount and the job. Place and times are not.
+          format: date
+        state:
+          type: string
+          enum:
+          - recorded
+          - confirmed
+          - held
+          - created
+          - refused
+          - paid_in_aud
+        confirmations:
+          type: integer
+          minimum: 0
+          maximum: 2
+        amount:
+          $ref: '#/components/schemas/AmountOrZero'
+          description: Worked out by the clearinghouse from the schedule, not sent by the employer.
+        hold_reason:
+          $ref: '#/components/schemas/Reason'
+        answer_due:
+          $ref: '#/components/schemas/Time'
+    NewConfirmation:
+      type: object
+      additionalProperties: false
+      required:
+      - confirmer_key_id
+      - did_happen
+      - signature
+      properties:
+        confirmer_key_id:
+          type: string
+          maxLength: 80
+        did_happen:
+          type: boolean
+        reason:
+          $ref: '#/components/schemas/Reason'
+        signature:
+          $ref: '#/components/schemas/Signature'
+    NewCorrectionRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - reason
+      - signature
+      properties:
+        reason:
+          $ref: '#/components/schemas/Reason'
+        minutes_worked:
+          type: integer
+          minimum: 0
+          maximum: 1440
+        signature:
+          $ref: '#/components/schemas/Signature'
+    CorrectionRequest:
+      type: object
+      required:
+      - practice
+      - ref
+      - state
+      - answer_due
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        state:
+          type: string
+          enum:
+          - waiting
+          - agreed
+          - refused
+        answer_due:
+          $ref: '#/components/schemas/Time'
+    NewPaymentRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - shop_account
+      - amount
+      properties:
+        shop_account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        shop_note:
+          type: string
+          description: The shop's own receipt number. Not written on the ledger.
+          maxLength: 30
+          pattern: ^[A-Za-z0-9-]*$
+    PaymentRequest:
+      type: object
+      required:
+      - practice
+      - ref
+      - shop_account
+      - amount
+      - state
+      - expires_at
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        shop_account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        state:
+          type: string
+          enum:
+          - waiting
+          - paid
+          - not_completed
+          - cancelled
+          - expired
+          description: not_completed means the payment did not go through. The shop is never told why.
+        expires_at:
+          $ref: '#/components/schemas/Time'
+        qr_text:
+          type: string
+          description: Text to turn into a QR code.
+          maxLength: 300
+    NewPayment:
+      type: object
+      additionalProperties: false
+      required:
+      - payment_request_ref
+      - payer_account
+      - amount
+      - signature
+      properties:
+        payment_request_ref:
+          $ref: '#/components/schemas/Ref'
+        payer_account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        signature:
+          $ref: '#/components/schemas/Signature'
+    NewTokenPayment:
+      type: object
+      additionalProperties: false
+      required:
+      - shop_account
+      - kind
+      - token
+      - amount
+      - signature
+      properties:
+        shop_account:
+          $ref: '#/components/schemas/AccountNumber'
+        kind:
+          type: string
+          enum:
+          - card
+          - voucher
+        token:
+          type: string
+          description: Secret random code read from the card or voucher. Not the account number.
+          minLength: 20
+          maxLength: 80
+        amount:
+          type: integer
+          minimum: 1
+          maximum: 2000
+        signature:
+          $ref: '#/components/schemas/Signature'
+          description: Signed by the shop.
+    Payment:
+      type: object
+      required:
+      - practice
+      - ref
+      - amount
+      - refunded
+      - channel
+      - recorded_at
+      - receipt
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        refunded:
+          $ref: '#/components/schemas/AmountOrZero'
+        channel:
+          type: string
+          enum:
+          - online
+          - offline
+          - card
+          - voucher
+        recorded_at:
+          $ref: '#/components/schemas/Time'
+        receipt:
+          $ref: '#/components/schemas/Receipt'
+    Receipt:
+      type: object
+      additionalProperties: false
+      required:
+      - seq
+      - hash
+      - signature
+      properties:
+        seq:
+          type: integer
+          minimum: 1
+        hash:
+          $ref: '#/components/schemas/Hash'
+        signature:
+          $ref: '#/components/schemas/Signature'
+      description: Signed proof that the entry is on the ledger.
+    RunApprovals:
+      type: object
+      additionalProperties: false
+      required:
+      - run
+      - signed
+      properties:
+        run:
+          type: object
+          additionalProperties: false
+          required:
+          - run_ref
+          - date
+          - count
+          - total
+          - list_hash
+          properties:
+            run_ref:
+              $ref: '#/components/schemas/Ref'
+            date:
+              type: string
+              format: date
+            count:
+              type: integer
+              minimum: 1
+            total:
+              $ref: '#/components/schemas/Amount'
+            list_hash:
+              $ref: '#/components/schemas/Hash'
+        signed:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - seat
+            - key_id
+            - alg
+            - sig
+            properties:
+              seat:
+                type: string
+                enum:
+                - clearinghouse
+                - integrity_office
+                - citizens_council
+              key_id:
+                type: string
+                maxLength: 80
+              alg:
+                const: Ed25519
+              sig:
+                type: string
+                maxLength: 200
+          minItems: 2
+          maxItems: 2
+          description: Two different seats. The gateway refuses two from the same seat.
+      description: The two approvals of the night's credits. Seats only, no names.
+    Hash:
+      type: string
+      description: SHA-256, small letters and digits.
+      pattern: ^[0-9a-f]{64}$
+    NewRefund:
+      type: object
+      additionalProperties: false
+      required:
+      - amount
+      - signature
+      properties:
+        amount:
+          $ref: '#/components/schemas/Amount'
+        signature:
+          $ref: '#/components/schemas/Signature'
+    Refund:
+      type: object
+      required:
+      - practice
+      - ref
+      - payment_ref
+      - amount
+      - recorded_at
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        payment_ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        recorded_at:
+          $ref: '#/components/schemas/Time'
+    NewOfflinePermit:
+      type: object
+      additionalProperties: false
+      required:
+      - account
+      - amount
+      - signature
+      properties:
+        account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          type: integer
+          minimum: 1
+          maximum: 5000
+          description: At most 50 credits, in hundredths.
+        signature:
+          $ref: '#/components/schemas/Signature'
+    OfflinePermit:
+      type: object
+      required:
+      - practice
+      - ref
+      - amount
+      - per_payment_limit
+      - starts_at
+      - ends_at
+      - state
+      - signature
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          type: integer
+          minimum: 1
+          maximum: 5000
+        per_payment_limit:
+          const: 2000
+        starts_at:
+          $ref: '#/components/schemas/Time'
+        ends_at:
+          $ref: '#/components/schemas/Time'
+        state:
+          type: string
+          enum:
+          - open
+          - closing
+          - closed
+        signature:
+          $ref: '#/components/schemas/Signature'
+    OfflinePayment:
+      type: object
+      additionalProperties: false
+      required:
+      - payment_ref
+      - permit_ref
+      - counter
+      - amount
+      - taken_at
+      - payer_signature
+      properties:
+        payment_ref:
+          $ref: '#/components/schemas/Ref'
+        permit_ref:
+          $ref: '#/components/schemas/Ref'
+        counter:
+          type: integer
+          minimum: 1
+          description: Goes up by one each time. The same number twice shows a copied wallet.
+        amount:
+          type: integer
+          minimum: 1
+          maximum: 2000
+        taken_at:
+          $ref: '#/components/schemas/Time'
+        payer_signature:
+          $ref: '#/components/schemas/Signature'
+    OfflineBatch:
+      type: object
+      additionalProperties: false
+      required:
+      - shop_account
+      - payments
+      - signature
+      properties:
+        shop_account:
+          $ref: '#/components/schemas/AccountNumber'
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/OfflinePayment'
+          minItems: 1
+          maxItems: 250
+        signature:
+          $ref: '#/components/schemas/Signature'
+    OfflineResult:
+      type: object
+      required:
+      - practice
+      - results
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        results:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - payment_ref
+            - accepted
+            - shortfall
+            - shortfall_covered_by
+            properties:
+              payment_ref:
+                $ref: '#/components/schemas/Ref'
+              accepted:
+                $ref: '#/components/schemas/AmountOrZero'
+              shortfall:
+                $ref: '#/components/schemas/AmountOrZero'
+              shortfall_covered_by:
+                type: string
+                enum:
+                - none_needed
+                - loss_fund
+                - shop
+    NewSwap:
+      type: object
+      additionalProperties: false
+      required:
+      - account
+      - amount
+      - signature
+      properties:
+        account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        signature:
+          $ref: '#/components/schemas/Signature'
+      description: Bank details are never sent here. They are on file.
+    Swap:
+      type: object
+      required:
+      - practice
+      - ref
+      - amount
+      - fee
+      - cash
+      - state
+      - pay_by
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        fee:
+          const: 0
+          description: There is no fee in the pilot.
+        cash:
+          $ref: '#/components/schemas/Amount'
+          description: Cents of national currency. Equal to the credits.
+        state:
+          type: string
+          enum:
+          - owed
+          - part_paid
+          - sent
+          - paid
+          - returned
+        held:
+          $ref: '#/components/schemas/AmountOrZero'
+          description: Part still being looked at. For a large swap, 2,000 is paid on time first.
+        hold_reason:
+          $ref: '#/components/schemas/Reason'
+        held_until:
+          type: string
+          description: Date for an answer on the held part, 2 business days after pay_by at most.
+          format: date
+        started_by:
+          type: string
+          enum:
+          - holder
+          - cap_rule
+          description: cap_rule means it was above 1,000 credits.
+        pay_by:
+          type: string
+          description: Last day the cash should arrive.
+          format: date
+    NewBill:
+      type: object
+      additionalProperties: false
+      required:
+      - public_body_account
+      - amount
+      - body_reference
+      properties:
+        public_body_account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        body_reference:
+          type: string
+          description: The public body's own number for the bill. No names. Not written on the ledger.
+          maxLength: 40
+          pattern: ^[A-Za-z0-9-]+$
+        due_on:
+          type: string
+          format: date
+    Bill:
+      type: object
+      required:
+      - practice
+      - ref
+      - amount
+      - paid
+      - state
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        paid:
+          $ref: '#/components/schemas/AmountOrZero'
+        state:
+          type: string
+          enum:
+          - open
+          - part_paid
+          - paid
+          - withdrawn
+        due_on:
+          type: string
+          format: date
+    NewBillPayment:
+      type: object
+      additionalProperties: false
+      required:
+      - payer_account
+      - amount
+      - signature
+      properties:
+        payer_account:
+          $ref: '#/components/schemas/AccountNumber'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        signature:
+          $ref: '#/components/schemas/Signature'
+    NewDispute:
+      type: object
+      additionalProperties: false
+      required:
+      - about_ref
+      - about
+      - reason
+      - signature
+      properties:
+        about_ref:
+          $ref: '#/components/schemas/Ref'
+        about:
+          type: string
+          enum:
+          - work
+          - payment
+          - refund
+          - swap
+          - bill
+          - offline
+        reason:
+          $ref: '#/components/schemas/Reason'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        signature:
+          $ref: '#/components/schemas/Signature'
+    Dispute:
+      type: object
+      required:
+      - practice
+      - ref
+      - state
+      - answer_due
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        ref:
+          $ref: '#/components/schemas/Ref'
+        state:
+          type: string
+          enum:
+          - open
+          - closed
+        held:
+          $ref: '#/components/schemas/AmountOrZero'
+        answer_due:
+          $ref: '#/components/schemas/Time'
+        decision:
+          $ref: '#/components/schemas/Reason'
+        appeal_by:
+          $ref: '#/components/schemas/Time'
+    Balance:
+      type: object
+      required:
+      - practice
+      - account
+      - available
+      - set_aside_offline
+      - in_dispute
+      - as_of_seq
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        account:
+          $ref: '#/components/schemas/AccountNumber'
+        available:
+          $ref: '#/components/schemas/AmountOrZero'
+        set_aside_offline:
+          $ref: '#/components/schemas/AmountOrZero'
+        in_dispute:
+          $ref: '#/components/schemas/AmountOrZero'
+        as_of_seq:
+          type: integer
+          minimum: 0
+    Event:
+      type: string
+      enum:
+      - work_recorded
+      - confirmed
+      - held
+      - created
+      - moved
+      - spent
+      - refunded
+      - swapped
+      - bill_paid
+      - retired
+      - corrected
+      - resource_income
+      - reserve_in
+      - reserve_out
+      - dispute_opened
+      - dispute_closed
+      - stopped
+      - restarted
+    EntryPage:
+      type: object
+      required:
+      - practice
+      - entries
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        entries:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - seq
+            - type
+            - change
+            - recorded_at
+            properties:
+              seq:
+                type: integer
+                minimum: 1
+              type:
+                $ref: '#/components/schemas/Event'
+              change:
+                type: integer
+                description: Plus is in, minus is out. Zero for a memo.
+              recorded_at:
+                $ref: '#/components/schemas/Time'
+              ref:
+                $ref: '#/components/schemas/Ref'
+              hash:
+                $ref: '#/components/schemas/Hash'
+              approvals:
+                $ref: '#/components/schemas/RunApprovals'
+            if:
+              properties:
+                type:
+                  const: created
+              required:
+              - type
+            then:
+              required:
+              - approvals
+        next_after:
+          type:
+          - integer
+          - 'null'
+    DayTotals:
+      type: object
+      required:
+      - practice
+      - date
+      - created
+      - retired
+      - swapped
+      - outstanding
+      - reserve_cash
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        date:
+          type: string
+          format: date
+        created:
+          $ref: '#/components/schemas/AmountOrZero'
+        retired:
+          $ref: '#/components/schemas/AmountOrZero'
+          description: Retired through public bills.
+        swapped:
+          $ref: '#/components/schemas/AmountOrZero'
+        outstanding:
+          $ref: '#/components/schemas/AmountOrZero'
+        reserve_cash:
+          $ref: '#/components/schemas/AmountOrZero'
+          description: Cents of national currency.
+      description: Totals only. A total from fewer than ten people is not broken down further.
+    Seal:
+      type: object
+      required:
+      - practice
+      - date
+      - last_seq
+      - last_hash
+      - keepers
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        date:
+          type: string
+          format: date
+        last_seq:
+          type: integer
+          minimum: 1
+        last_hash:
+          $ref: '#/components/schemas/Hash'
+        keepers:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - keeper
+            - signature
+            properties:
+              keeper:
+                type: string
+                enum:
+                - clearinghouse
+                - auditor
+                - citizens_council
+              signature:
+                $ref: '#/components/schemas/Signature'
+          minItems: 2
+          maxItems: 3
+    Status:
+      type: object
+      required:
+      - practice
+      - state
+      - since
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        state:
+          type: string
+          enum:
+          - running
+          - creation_stopped
+          - swaps_stopped
+          - all_stopped
+        since:
+          $ref: '#/components/schemas/Time'
+        next_notice:
+          $ref: '#/components/schemas/Time'
+    Problem:
+      type: object
+      required:
+      - type
+      - title
+      - status
+      - code
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+          description: 'Plain sentence. A shop only ever gets: The payment did not go through.'
+        status:
+          type: integer
+        code:
+          type: string
+          enum:
+          - bad_request
+          - not_signed_in
+          - not_allowed
+          - not_found
+          - already_used
+          - not_enough
+          - over_limit
+          - same_person
+          - too_late
+          - account_closed
+          - rule_broken
+          - not_completed
+          - too_many
+          - stopped
+        help:
+          type: string
+          description: What to do next.
+    PaymentPaidNotice:
+      type: object
+      required:
+      - practice
+      - event
+      - ref
+      - amount
+      - at
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        event:
+          const: payment.paid
+        ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        at:
+          $ref: '#/components/schemas/Time'
+    SwapPaidNotice:
+      type: object
+      required:
+      - practice
+      - event
+      - ref
+      - amount
+      - at
+      properties:
+        practice:
+          const: true
+          description: Always true. These are practice credits.
+        event:
+          const: swap.paid
+        ref:
+          $ref: '#/components/schemas/Ref'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        at:
+          $ref: '#/components/schemas/Time'

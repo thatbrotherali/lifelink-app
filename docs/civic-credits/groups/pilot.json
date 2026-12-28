@@ -1,0 +1,82 @@
+{
+ "id": "pilot",
+ "name": "Pilot and people",
+ "note": "A simulated working group. Every member is invented. No real person or organisation took part.",
+ "remit": "How a first trial would be sized, started, measured, paid for and closed, and the guides that people, shops and public bodies would read. Leads on C24 (pilot size) and C28 (dates).",
+ "bodies": [
+  {
+   "name": "PEC Management Board (local)",
+   "source": "Chapter 6.9"
+  },
+  {
+   "name": "PECA office, local",
+   "source": "Appendix C"
+  },
+  {
+   "name": "Pilot evaluation team",
+   "source": "Appendix C, evaluation protocols"
+  },
+  {
+   "name": "Local PEC reporting desk",
+   "source": "Appendix F, reporting hierarchy"
+  }
+ ],
+ "members": [
+  {
+   "id": "imani",
+   "name": "Imani",
+   "role": "Chair. Runs community programs",
+   "viewpoint": "Small, slow and finished beats big and announced",
+   "watches_for": "Promises made to the town that nobody has the money or people to keep"
+  },
+  {
+   "id": "gus",
+   "name": "Gus",
+   "role": "Shopkeeper, hardware. The sceptic",
+   "viewpoint": "Has seen loyalty cards, local dollars and grant schemes arrive with balloons and leave with the filing cabinet",
+   "watches_for": "Who is left holding the bag, and work for shops that nobody counted"
+  },
+  {
+   "id": "terrence",
+   "name": "Terrence",
+   "role": "Aged care worker who might earn",
+   "viewpoint": "Will do extra hours for real pay on real terms",
+   "watches_for": "Pay under the award, unpaid 'extras' and jobs quietly swapped"
+  },
+  {
+   "id": "bronwyn",
+   "name": "Bronwyn",
+   "role": "Resident who cannot work",
+   "viewpoint": "Help is a right. It should not feel like charity or like a wage",
+   "watches_for": "Any screen, form or kind word that makes a person without credits feel smaller"
+  },
+  {
+   "id": "leila",
+   "name": "Leila",
+   "role": "Finance officer for a public body",
+   "viewpoint": "A bill paid in credits is money the town did not get. Say so and set a limit",
+   "watches_for": "Open-ended promises, and rates income treated as free"
+  },
+  {
+   "id": "kiet",
+   "name": "Kiet",
+   "role": "Bookkeeper",
+   "viewpoint": "If the sum does not close tonight it does not close",
+   "watches_for": "Budgets with a missing line"
+  },
+  {
+   "id": "moana",
+   "name": "Moana",
+   "role": "Welfare rights and debt adviser",
+   "viewpoint": "One wrong letter can cost a family its rent",
+   "watches_for": "Income tests, tax, debts, and pressure at home over money"
+  },
+  {
+   "id": "douglas",
+   "name": "Douglas",
+   "role": "Electrician, out of work, has slept in a car",
+   "viewpoint": "Wants the bed first, then the work, then to be paid properly",
+   "watches_for": "Proof and paperwork a person without an address cannot give"
+  }
+ ]
+}

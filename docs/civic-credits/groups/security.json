@@ -1,0 +1,85 @@
+{
+ "id": "security",
+ "name": "Security",
+ "remit": "Work out how people could cheat, break or misuse the practice Civic Credits system, what stops them, what is still left open, and what to do when something goes wrong. Defence only.",
+ "bodies": [
+  {
+   "name": "Red-Team Consortium",
+   "source": "Chapter 5, 5.29"
+  },
+  {
+   "name": "Security Operations Center",
+   "source": "Chapter 5, 5.34"
+  },
+  {
+   "name": "Independent Integrity Commission",
+   "source": "Chapter 5, 5.29"
+  },
+  {
+   "name": "LifeLink National Security Operations Center",
+   "source": "Chapter 7, 7.8"
+  },
+  {
+   "name": "LifeLink Ethics and Integrity Board, as buyer of yearly red team tests",
+   "source": "Chapter 8, 8.5"
+  }
+ ],
+ "members": [
+  {
+   "id": "marnie",
+   "name": "Marnie",
+   "role": "Sceptic. Led the clean-up after a card payments breach",
+   "viewpoint": "Thinks most security plans are written for the reader, not for the bad day. Doubts that a new payment system should exist at all.",
+   "watches_for": "Promises nobody is paid to keep, and back-ups nobody has tried"
+  },
+  {
+   "id": "tevita",
+   "name": "Tevita",
+   "role": "Runs servers for a group of small public offices",
+   "viewpoint": "Two people and a phone roster can do a lot if the system is simple.",
+   "watches_for": "Tools that need a team the town does not have"
+  },
+  {
+   "id": "ilse",
+   "name": "Ilse",
+   "role": "Engineer who has run key-signing days",
+   "viewpoint": "Trusts procedures that still work when the clever person is away.",
+   "watches_for": "One person quietly holding all the power"
+  },
+  {
+   "id": "corinne",
+   "name": "Corinne",
+   "role": "Family violence and money abuse worker",
+   "viewpoint": "The attacker often has a key to the front door.",
+   "watches_for": "Messages and features that put someone in danger at home"
+  },
+  {
+   "id": "barry",
+   "name": "Barry",
+   "role": "Owns a hardware shop, lost money to a false invoice once",
+   "viewpoint": "Will take credits only if fraud is not his bill.",
+   "watches_for": "Costs and delays pushed on to shops"
+  },
+  {
+   "id": "nadira",
+   "name": "Nadira",
+   "role": "Home care worker who shares a phone with a sister",
+   "viewpoint": "Wants to be paid on time and not treated as a suspect.",
+   "watches_for": "Rules that assume everyone has a new phone and spare time"
+  },
+  {
+   "id": "osric",
+   "name": "Osric",
+   "role": "Investigator of false claims at an insurer",
+   "viewpoint": "Most fraud is small, dull and done by people who know each other.",
+   "watches_for": "Clever signals used as proof"
+  },
+  {
+   "id": "wen",
+   "name": "Wen",
+   "role": "Retired bus driver who runs a phone help table for older people",
+   "viewpoint": "If the safe way is slow, people use the unsafe way.",
+   "watches_for": "Words and steps that lose people"
+  }
+ ]
+}

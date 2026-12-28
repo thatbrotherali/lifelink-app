@@ -1,0 +1,79 @@
+{
+ "id": "rates",
+ "name": "Jobs and rates",
+ "simulated": true,
+ "remit": "Lists the jobs that can earn credits, works out what an hour of each is worth, and says how a job is added, changed or moved to credits. Leads on C9, C10 and C11.",
+ "bodies": [
+  {
+   "name": "Role Standards Board",
+   "source": "Ending Poverty by 2050, Part IV"
+  },
+  {
+   "name": "SVB Review Committee",
+   "source": "Chapter 5, 5.13"
+  },
+  {
+   "name": "Civic Payroll Board",
+   "source": "Chapter 5, 5.13"
+  },
+  {
+   "name": "Civic Value Audit oversight board",
+   "source": "Chapter 5, 5.9"
+  },
+  {
+   "name": "Citizen Review Panels",
+   "source": "Chapter 5, 5.9"
+  }
+ ],
+ "members": [
+  {
+   "id": "teuila",
+   "name": "Teuila",
+   "role": "Hospital cleaner and workplace delegate",
+   "viewpoint": "Low paid work is skilled work. The rate must show in the hand, not in a speech.",
+   "watches_for": "Hours taken from paid cleaners"
+  },
+  {
+   "id": "dougal",
+   "name": "Dougal",
+   "role": "Electrician with a small firm",
+   "viewpoint": "A charge-out price pays for a van, insurance and unpaid quoting time.",
+   "watches_for": "Free credit work that undercuts local firms"
+  },
+  {
+   "id": "nirmala",
+   "name": "Nirmala",
+   "role": "Nurse in aged care",
+   "viewpoint": "Care must be safe before it is plentiful.",
+   "watches_for": "Untrained people doing licensed work"
+  },
+  {
+   "id": "costa",
+   "name": "Costa",
+   "role": "Retired council finance officer, the convinced sceptic",
+   "viewpoint": "A credit wage is a cost that someone meets in money later. Calling it value does not pay for it.",
+   "watches_for": "Promises with no payer named"
+  },
+  {
+   "id": "odette",
+   "name": "Odette",
+   "role": "Full-time carer for an adult child",
+   "viewpoint": "Family care is work, and nobody should have to film it to prove it.",
+   "watches_for": "Checks that reach into the home"
+  },
+  {
+   "id": "haruto",
+   "name": "Haruto",
+   "role": "Labour statistician",
+   "viewpoint": "Use figures that can be opened and checked. Say what they do not cover.",
+   "watches_for": "Averages used as if they were facts about one job"
+  },
+  {
+   "id": "wendell",
+   "name": "Wendell",
+   "role": "Recycling worker who has been homeless",
+   "viewpoint": "People at the start need a real wage and no strings on a bed.",
+   "watches_for": "Help that turns into a test"
+  }
+ ]
+}

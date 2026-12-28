@@ -1,0 +1,82 @@
+{
+ "id": "evidence",
+ "name": "Evidence and economics",
+ "simulated": true,
+ "remit": "Checks what the plan says has been shown, runs a practice model of the credit loop, records what other places tried, and says how a pilot would be judged. Members are invented. No real person or organisation took part.",
+ "bodies": [
+  {
+   "name": "Economic modelling team (Economic Model Technical Annex, Peer-Review Dataset)",
+   "source": "Chapter 5, 5.26"
+  },
+  {
+   "name": "Comparative research team (Global Precedent Report, Comparative Case Matrix)",
+   "source": "Chapter 5, 5.43"
+  },
+  {
+   "name": "Independent evaluation team",
+   "source": "Appendix C"
+  },
+  {
+   "name": "Data scientists who repeat the calculations each year",
+   "source": "Appendix E"
+  }
+ ],
+ "members": [
+  {
+   "id": "evidence-m1",
+   "name": "Teodora",
+   "role": "Chair. Survey statistician",
+   "viewpoint": "A number without its working is a wish.",
+   "watches_for": "Targets written down as if they were results."
+  },
+  {
+   "id": "evidence-m2",
+   "name": "Anselm",
+   "role": "Economist who has refereed papers on local currencies. Convinced sceptic",
+   "viewpoint": "Most local currencies stay tiny or fade. I want to know who pays, and what would make you stop.",
+   "watches_for": "Gains counted twice, comparisons with nothing, and small schemes quoted as if they were large."
+  },
+  {
+   "id": "evidence-m3",
+   "name": "Yusra",
+   "role": "Programmer who builds simulations",
+   "viewpoint": "A model is a careful 'what if'. It cannot tell you what people will do.",
+   "watches_for": "Results that were really typed in as assumptions."
+  },
+  {
+   "id": "evidence-m4",
+   "name": "Dell",
+   "role": "Night cleaner on casual shifts, would like civic work",
+   "viewpoint": "If a rule stops the shifts, tell me a month before, not the night before.",
+   "watches_for": "Safety rules that keep the books tidy by taking work from people."
+  },
+  {
+   "id": "evidence-m5",
+   "name": "Kavita",
+   "role": "Economic historian",
+   "viewpoint": "Old schemes failed in ordinary ways: too many notes, too few goods, or a court order.",
+   "watches_for": "Success stories told without their endings."
+  },
+  {
+   "id": "evidence-m6",
+   "name": "Ruairi",
+   "role": "Owns a hardware shop",
+   "viewpoint": "I will take part in a test if you can tell me when my money comes and what happens if it does not.",
+   "watches_for": "Sums that forget wages, rent and suppliers."
+  },
+  {
+   "id": "evidence-m7",
+   "name": "Linnea",
+   "role": "Council finance officer",
+   "viewpoint": "Every credit I accept for a rates bill is a dollar I do not get.",
+   "watches_for": "'Debt-free' used where 'cost-free' would be untrue."
+  },
+  {
+   "id": "evidence-m8",
+   "name": "Joaquim",
+   "role": "Retired, on a pension, will never earn a credit",
+   "viewpoint": "I shop in the same town. If prices move, I pay too.",
+   "watches_for": "Tests that measure only the people who joined."
+  }
+ ]
+}

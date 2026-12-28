@@ -1,0 +1,425 @@
+[
+ {
+  "id": "two-confirmers",
+  "name": "Two different people confirm",
+  "plain": "Two people, neither of them the worker, each say the work was done. The system compares the three names and refuses the record if any two match.",
+  "stage": "work check",
+  "owner": "Verification team",
+  "evidence": "A weekly count of records refused because two names matched",
+  "when": "before pilot"
+ },
+ {
+  "id": "random-checks",
+  "name": "Random checks",
+  "plain": "A random draw picks 5% of shifts for a separate look after pay. A draw never holds up pay. Nobody at the work site knows which until after the shift.",
+  "stage": "work check",
+  "owner": "Independent auditor",
+  "evidence": "The saved draw and the result of each check",
+  "when": "before pilot"
+ },
+ {
+  "id": "confirmer-rotation",
+  "name": "Change of confirmers",
+  "plain": "The same two people may confirm the same worker 8 times in 28 days. The ninth time needs at least one different person.",
+  "stage": "work check",
+  "owner": "Verification team",
+  "evidence": "A monthly list of repeated pairs, seen by staff only",
+  "when": "before pilot"
+ },
+ {
+  "id": "booked-first",
+  "name": "Work is booked first",
+  "plain": "A job card is made before the shift, with the task, the likely hours and the names of both confirmers. In an emergency it can be made up to 24 hours after the start.",
+  "stage": "work check",
+  "owner": "Work coordinators",
+  "evidence": "Share of records with an earlier booking",
+  "when": "before pilot"
+ },
+ {
+  "id": "hours-limit",
+  "name": "Limit on hours",
+  "plain": "Over 12 hours in a day or 38 in a week, the record waits for a person to look. The hours are never cut by the system, and hours really worked are still owed.",
+  "stage": "work check",
+  "owner": "Verification team",
+  "evidence": "Records sent to a person, with the outcome",
+  "when": "before pilot"
+ },
+ {
+  "id": "late-entry-limit",
+  "name": "Late entries close",
+  "plain": "A shift entered more than 7 days late cannot go through the normal route. Someone at the desk, outside that site, asks why and checks it.",
+  "stage": "work check",
+  "owner": "Verification team",
+  "evidence": "Number of late records and who approved them",
+  "when": "before pilot"
+ },
+ {
+  "id": "one-account",
+  "name": "One person, one account",
+  "plain": "A helper checks at sign-up that a person has no account already, using papers or a trusted person who knows them. No face, finger or voice scan.",
+  "stage": "sign-up",
+  "owner": "Sign-up desk",
+  "evidence": "Number of suspected doubles and how each was settled",
+  "when": "before pilot"
+ },
+ {
+  "id": "phone-key",
+  "name": "A key that lives in the phone",
+  "plain": "The phone makes a secret that cannot be copied out. Each payment is signed with it. A stolen password alone cannot pay.",
+  "stage": "sign-up",
+  "owner": "App team",
+  "evidence": "Outside test of the app and server",
+  "when": "before pilot"
+ },
+ {
+  "id": "app-pin",
+  "name": "PIN for the app",
+  "plain": "Six digits, with a growing wait after wrong tries. It is separate from the phone's own lock, so a shared phone is not a shared wallet.",
+  "stage": "sign-up",
+  "owner": "App team",
+  "evidence": "Test that guessing is slowed and then stopped",
+  "when": "before pilot"
+ },
+ {
+  "id": "no-sms-codes",
+  "name": "No codes by text message",
+  "plain": "A phone number never opens an account. Text messages carry notices only.",
+  "stage": "sign-up",
+  "owner": "App team",
+  "evidence": "A test that a changed phone number gives no access",
+  "when": "before pilot"
+ },
+ {
+  "id": "careful-recovery",
+  "name": "Careful recovery",
+  "plain": "The old phone is shut out at once. A new key needs a visit, two trained checkers and the trusted person named at sign-up, or a second check if there is none.",
+  "stage": "sign-up",
+  "owner": "Help desk",
+  "evidence": "Each recovery record names two staff",
+  "when": "before pilot"
+ },
+ {
+  "id": "recovery-wait",
+  "name": "A slow period after recovery",
+  "plain": "For 2 days after recovery the person can spend up to 100 credits a day. Swaps and larger payments wait. Food, bed, care and SOS never wait.",
+  "stage": "sign-up",
+  "owner": "Help desk",
+  "evidence": "Rule test, and complaints about the wait",
+  "when": "before pilot"
+ },
+ {
+  "id": "device-off",
+  "name": "Shut out a lost phone",
+  "plain": "One call, one visit or one tap on another device shuts out the lost phone. Credits are in the ledger, so they are not lost with it.",
+  "stage": "devices",
+  "owner": "Help desk",
+  "evidence": "Time from call to shut-out, measured in drills",
+  "when": "before pilot"
+ },
+ {
+  "id": "safe-contact",
+  "name": "Safe ways to contact a person",
+  "plain": "The person says which contact is safe and which is not. Notices and call-backs go only there.",
+  "stage": "people",
+  "owner": "Help desk",
+  "evidence": "Yearly check that the setting is asked about in private",
+  "when": "before pilot"
+ },
+ {
+  "id": "private-talk",
+  "name": "A talk alone",
+  "plain": "Any person can ask for a private talk. Staff ask to speak alone when someone else is doing the answering.",
+  "stage": "people",
+  "owner": "Help desk",
+  "evidence": "Staff training record, not a list of people",
+  "when": "before pilot"
+ },
+ {
+  "id": "quiet-pause",
+  "name": "A quiet pause",
+  "plain": "A person can stop money leaving their account, sign out every device and change the safe contact, without a message to the usual phone.",
+  "stage": "people",
+  "owner": "Help desk",
+  "evidence": "Drill with a helper from a family violence service",
+  "when": "before pilot"
+ },
+ {
+  "id": "no-credit-debts",
+  "name": "No taking credits as wages back",
+  "plain": "An employer, landlord or lender may not demand credits, a PIN or a wallet as a condition. Contracts say so.",
+  "stage": "people",
+  "owner": "Civic Credit Authority",
+  "evidence": "Signed agreements and complaints",
+  "when": "before pilot"
+ },
+ {
+  "id": "trusted-helper",
+  "name": "A helper with limits",
+  "plain": "An older or ill person can name a helper who may see or pay set bills only. The helper has their own login and it can be ended in one step.",
+  "stage": "people",
+  "owner": "Help desk",
+  "evidence": "List of helper limits that the person can see",
+  "when": "before pilot"
+ },
+ {
+  "id": "we-never-ask",
+  "name": "We never ask",
+  "plain": "Staff never phone to ask for a PIN, a code or a payment. The app and posters say so. The person hangs up and calls the printed number.",
+  "stage": "people",
+  "owner": "Help desk",
+  "evidence": "Practice calls to volunteers who agreed",
+  "when": "before pilot"
+ },
+ {
+  "id": "no-person-to-person",
+  "name": "No sending between people",
+  "plain": "In the pilot a wallet can pay only registered shops and public bills. A scam caller has no wallet to send the money to. If sending between people is ever added, a large first payment should wait a day.",
+  "stage": "shops",
+  "owner": "Clearinghouse",
+  "evidence": "Test that a payment to a person is refused",
+  "when": "before pilot"
+ },
+ {
+  "id": "shop-register",
+  "name": "Shop register",
+  "plain": "A shop is visited and its owner checked before it can take credits for swap. Its display code shows the shop's name on the buyer's phone.",
+  "stage": "shops",
+  "owner": "Shop team",
+  "evidence": "Visit record and yearly re-check",
+  "when": "before pilot"
+ },
+ {
+  "id": "circle-check",
+  "name": "Check for circles",
+  "plain": "The system looks for credits that go round the same few accounts and come back. A person then asks for goods or receipts.",
+  "stage": "shops",
+  "owner": "Integrity officer",
+  "evidence": "Cases opened, cleared and proved",
+  "when": "before pilot"
+ },
+ {
+  "id": "swap-limit",
+  "name": "Swap limits",
+  "plain": "Nobody can swap more than they hold. A shop swap over 2,000 credits in a day, or one over 500 by a person (not counting pay over the wallet cap), gets a look before the cash run. The credits leave the wallet at once. Only the cash waits. The bank account must be in the holder's own name.",
+  "stage": "swap",
+  "owner": "Treasury team",
+  "evidence": "Swaps held and released, with times",
+  "when": "before pilot"
+ },
+ {
+  "id": "swap-new-wait",
+  "name": "Bank detail changes wait",
+  "plain": "A changed bank account waits 2 days and is confirmed by a call to the number already on file, or a visit.",
+  "stage": "swap",
+  "owner": "Treasury team",
+  "evidence": "Log of call-backs",
+  "when": "before pilot"
+ },
+ {
+  "id": "town-only",
+  "name": "Town only",
+  "plain": "Credits can be spent only at registered shops and on public bills in the town. They cannot be sent to an outside account.",
+  "stage": "swap",
+  "owner": "Clearinghouse",
+  "evidence": "Test that an outside account is refused",
+  "when": "before pilot"
+ },
+ {
+  "id": "server-check",
+  "name": "The server decides",
+  "plain": "The phone asks and the server decides. A changed app cannot create, confirm or spend beyond what the server's record allows.",
+  "stage": "ledger",
+  "owner": "App team",
+  "evidence": "Outside test using a changed app",
+  "when": "before pilot"
+ },
+ {
+  "id": "spend-once",
+  "name": "Each credit is spent once",
+  "plain": "The server takes from one balance and adds to another in one step, or does neither. Each payment has a number that works once.",
+  "stage": "ledger",
+  "owner": "Clearinghouse",
+  "evidence": "Test that sends the same payment twice",
+  "when": "before pilot"
+ },
+ {
+  "id": "offline-limit",
+  "name": "Small limits without internet",
+  "plain": "Without internet a person can spend credits set aside first: up to 20 a payment and 50 in all, for 24 hours. If the shop kept to the limits, the scheme carries any loss.",
+  "stage": "ledger",
+  "owner": "Clearinghouse",
+  "evidence": "Loss from offline payments each month",
+  "when": "before pilot"
+ },
+ {
+  "id": "work-only",
+  "name": "No work record, no credits",
+  "plain": "There is only one route that makes credits. Every new credit points to one confirmed work record. There is no emergency route.",
+  "stage": "ledger",
+  "owner": "Clearinghouse",
+  "evidence": "A daily one-to-one match of records and new credits",
+  "when": "before pilot"
+ },
+ {
+  "id": "two-keys",
+  "name": "Two keys to create",
+  "plain": "A night's new credits need approval from two of three key holders, each from a different organisation: the clearinghouse, the integrity office and the citizens' council.",
+  "stage": "ledger",
+  "owner": "Civic Credit Authority",
+  "evidence": "Two different signatures on every batch",
+  "when": "before pilot"
+ },
+ {
+  "id": "night-ceiling",
+  "name": "A ceiling for each night",
+  "plain": "Even with two keys, the signing service refuses more than a set amount: 2,000 credits a night with 20 workers, 8,000 with 100, and 20,000 with 250.",
+  "stage": "ledger",
+  "owner": "Independent auditor",
+  "evidence": "Refusal test before start",
+  "when": "before pilot"
+ },
+ {
+  "id": "separate-recount",
+  "name": "A separate recount",
+  "plain": "A second program, looked after by the auditor, works out the night's total from the same records. If the two totals differ, nothing is created.",
+  "stage": "ledger",
+  "owner": "Independent auditor",
+  "evidence": "Both totals kept each night",
+  "when": "before pilot"
+ },
+ {
+  "id": "chained-log",
+  "name": "A log where changes show",
+  "plain": "Each line carries a short check number made from the line before. Change an old line and every later check number is wrong.",
+  "stage": "ledger",
+  "owner": "Clearinghouse",
+  "evidence": "Nightly re-check of the whole chain",
+  "when": "before pilot"
+ },
+ {
+  "id": "outside-copies",
+  "name": "Check numbers kept outside",
+  "plain": "Each day the last check number is signed by three keepers (clearinghouse, auditor, citizens' council) and put on a public page. The operator cannot call those copies back.",
+  "stage": "ledger",
+  "owner": "Independent auditor",
+  "evidence": "Weekly comparison by someone outside the operator",
+  "when": "before pilot"
+ },
+ {
+  "id": "least-access",
+  "name": "Small powers, watched",
+  "plain": "Each worker can do only their own job. Admin rights last for one task and are recorded in a log they cannot change.",
+  "stage": "people",
+  "owner": "Server team",
+  "evidence": "Monthly list of who holds which power",
+  "when": "before pilot"
+ },
+ {
+  "id": "no-self-power",
+  "name": "Nobody approves their own",
+  "plain": "Founder, manager or clerk: no person approves their own work, own change, own swap or own access.",
+  "stage": "people",
+  "owner": "Civic Credit Authority",
+  "evidence": "Refusal tests with each role",
+  "when": "before pilot"
+ },
+ {
+  "id": "strong-staff-login",
+  "name": "Strong staff login",
+  "plain": "Staff sign in with a physical security key or passkey. A fake website cannot use it.",
+  "stage": "people",
+  "owner": "Server team",
+  "evidence": "No staff account without one",
+  "when": "before pilot"
+ },
+ {
+  "id": "signed-updates",
+  "name": "Two people release an update",
+  "plain": "A second person reads each change. The release is signed, tried on a few devices first and can be rolled back.",
+  "stage": "devices",
+  "owner": "App team",
+  "evidence": "Release record with two names and a list of parts",
+  "when": "before pilot"
+ },
+ {
+  "id": "fast-fixes",
+  "name": "Fast fixes",
+  "plain": "Serious holes are fixed within 48 hours, others within two weeks. Old unsafe versions can look but not pay after notice.",
+  "stage": "devices",
+  "owner": "App team",
+  "evidence": "Days from notice to fix",
+  "when": "before pilot"
+ },
+ {
+  "id": "tested-backups",
+  "name": "Back-ups that have been tried",
+  "plain": "Three copies, one of which the usual administrators cannot delete. A full restore is practised every month.",
+  "stage": "always",
+  "owner": "Server team",
+  "evidence": "Date and time taken for the last restore",
+  "when": "before pilot"
+ },
+ {
+  "id": "paper-route",
+  "name": "A way to work without the system",
+  "plain": "Bookings, work slips and small shop slips on numbered paper. Checks catch up later. Nothing is created faster because of an outage.",
+  "stage": "always",
+  "owner": "Verification team",
+  "evidence": "Drill twice a year",
+  "when": "before pilot"
+ },
+ {
+  "id": "backup-pay",
+  "name": "Backup pay",
+  "plain": "If credits for confirmed work are held up, ordinary money from the running budget covers it by noon next working day. No extra credits are made.",
+  "stage": "always",
+  "owner": "Civic Credit Authority",
+  "evidence": "Time taken in a drill",
+  "when": "before pilot"
+ },
+ {
+  "id": "person-decides",
+  "name": "A person decides",
+  "plain": "A signal opens a question. It does not mark a person as bad. A named person decides, writes why, and can be appealed to.",
+  "stage": "always",
+  "owner": "Integrity officer",
+  "evidence": "Share of flags that were wrong, published",
+  "when": "before pilot"
+ },
+ {
+  "id": "see-who-looked",
+  "name": "See who looked",
+  "plain": "A person can see which role opened their record, when and why. Staff who browse without reason lose access.",
+  "stage": "always",
+  "owner": "Privacy officer",
+  "evidence": "Sample of 20 views checked each month",
+  "when": "before pilot"
+ },
+ {
+  "id": "exit-plan",
+  "name": "A supplier can be left",
+  "plain": "Written right to a full copy in an open format, and a practised move to another host.",
+  "stage": "always",
+  "owner": "Civic Credit Authority",
+  "evidence": "A restore at a second supplier",
+  "when": "before pilot"
+ },
+ {
+  "id": "outside-test",
+  "name": "Outside test",
+  "plain": "An independent tester attacks a practice copy under signed rules, and tests again after repairs.",
+  "stage": "always",
+  "owner": "Civic Credit Authority",
+  "evidence": "Report, repairs and retest",
+  "when": "before pilot"
+ },
+ {
+  "id": "new-signatures",
+  "name": "Quantum-ready codes",
+  "plain": "A list of every place that uses locks and signatures, so that each can move to the new NIST standards without rebuilding.",
+  "stage": "devices",
+  "owner": "Key keeper",
+  "evidence": "The list, checked each year",
+  "when": "later"
+ }
+]

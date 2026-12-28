@@ -1,0 +1,522 @@
+[
+ {
+  "id": "J1",
+  "event": "Sponsor pays money in",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Reserve bank account",
+    "debit": 1000,
+    "credit": 0
+   },
+   {
+    "account": "Held for future civic work",
+    "debit": 0,
+    "credit": 1000
+   }
+  ],
+  "plain": "A sponsor puts 1,000 dollars in the reserve account. No credit exists yet. The money is held for work to come."
+ },
+ {
+  "id": "J2",
+  "event": "Sponsor pays for running costs",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Running costs bank account",
+    "debit": 100,
+    "credit": 0
+   },
+   {
+    "account": "Running costs fund",
+    "debit": 0,
+    "credit": 100
+   }
+  ],
+  "plain": "A separate 100 dollars for running costs and mistakes. It never mixes with the reserve."
+ },
+ {
+  "id": "J3",
+  "event": "Work created: 6 hours at 46.90",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Held for future civic work",
+    "debit": 281.4,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to workers",
+    "debit": 0,
+    "credit": 281.4
+   }
+  ],
+  "plain": "Six hours are confirmed by two people. 281.40 credits are created. 281.40 dollars stop being held for the future and are now owed to the worker."
+ },
+ {
+  "id": "J4",
+  "event": "Spend at a shop",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 80,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to shops",
+    "debit": 0,
+    "credit": 80
+   }
+  ],
+  "plain": "The worker buys 80 of groceries. Nothing is created or ended. The same 80 is now owed to the shop."
+ },
+ {
+  "id": "J5",
+  "event": "Shop swaps credits for cash",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Credits owed to shops",
+    "debit": 80,
+    "credit": 0
+   },
+   {
+    "account": "Reserve bank account",
+    "debit": 0,
+    "credit": 80
+   }
+  ],
+  "plain": "The shop gets 80 dollars in its bank. The 80 credits end that day and are not kept for later use."
+ },
+ {
+  "id": "J6",
+  "event": "Resident pays a council bill with credits: the Authority",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 50,
+    "credit": 0
+   },
+   {
+    "account": "Held for future civic work",
+    "debit": 0,
+    "credit": 50
+   }
+  ],
+  "plain": "50 credits end. The 50 dollars that stood behind them are free, and are held for more work or returned at the end."
+ },
+ {
+  "id": "J7",
+  "event": "Resident pays a council bill with credits: the council",
+  "books": "council",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Council share of civic work (cost)",
+    "debit": 50,
+    "credit": 0
+   },
+   {
+    "account": "Rates owed by residents",
+    "debit": 0,
+    "credit": 50
+   }
+  ],
+  "plain": "The bill is settled but no cash came in. The council has paid 50 toward the work and shows it as a cost."
+ },
+ {
+  "id": "J8",
+  "event": "Resource income comes in",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Reserve bank account",
+    "debit": 600,
+    "credit": 0
+   },
+   {
+    "account": "Upkeep bank account",
+    "debit": 200,
+    "credit": 0
+   },
+   {
+    "account": "Dividend bank account",
+    "debit": 200,
+    "credit": 0
+   },
+   {
+    "account": "Held for future civic work",
+    "debit": 0,
+    "credit": 600
+   },
+   {
+    "account": "Upkeep fund",
+    "debit": 0,
+    "credit": 200
+   },
+   {
+    "account": "Dividend fund",
+    "debit": 0,
+    "credit": 200
+   }
+  ],
+  "plain": "1,000 dollars of net resource income arrive and are split 60/20/20. No credits are created by this."
+ },
+ {
+  "id": "J9",
+  "event": "Work recorded twice by mistake: 2 hours",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Held for future civic work",
+    "debit": 93.8,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to workers",
+    "debit": 0,
+    "credit": 93.8
+   }
+  ],
+  "plain": "A shift was entered a second time. 93.80 credits were created that should not have been."
+ },
+ {
+  "id": "J10",
+  "event": "Mistake reversed before it was spent",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 93.8,
+    "credit": 0
+   },
+   {
+    "account": "Held for future civic work",
+    "debit": 0,
+    "credit": 93.8
+   }
+  ],
+  "plain": "The first entry stays in the books. A second, opposite entry puts it right. The worker is told and may dispute it."
+ },
+ {
+  "id": "J11",
+  "event": "Another mistake: 1 hour too many",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Held for future civic work",
+    "debit": 46.9,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to workers",
+    "debit": 0,
+    "credit": 46.9
+   }
+  ],
+  "plain": "46.90 credits too many were created."
+ },
+ {
+  "id": "J12",
+  "event": "The extra credits are spent",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 46.9,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to shops",
+    "debit": 0,
+    "credit": 46.9
+   }
+  ],
+  "plain": "The worker, in good faith, spends them. The shop gave real goods, so its credits are good."
+ },
+ {
+  "id": "J13",
+  "event": "Mistake found after it was spent",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Running costs fund",
+    "debit": 46.9,
+    "credit": 0
+   },
+   {
+    "account": "Held for future civic work",
+    "debit": 0,
+    "credit": 46.9
+   },
+   {
+    "account": "Reserve bank account",
+    "debit": 46.9,
+    "credit": 0
+   },
+   {
+    "account": "Running costs bank account",
+    "debit": 0,
+    "credit": 46.9
+   }
+  ],
+  "plain": "The shop keeps its credits. The running costs fund bears the 46.90 and moves 46.90 dollars to the reserve."
+ },
+ {
+  "id": "J14",
+  "event": "Wind-down: every credit left is swapped",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 151.4,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to shops",
+    "debit": 46.9,
+    "credit": 0
+   },
+   {
+    "account": "Reserve bank account",
+    "debit": 0,
+    "credit": 198.3
+   }
+  ],
+  "plain": "The end date comes. 151.40 dollars go to the worker and 46.90 to the shop, by day 45 at the latest. Money for anyone not found stays with the trustee."
+ },
+ {
+  "id": "J15",
+  "event": "Wind-down: what is left goes back",
+  "books": "authority",
+  "stage": "pilot",
+  "entries": [
+   {
+    "account": "Held for future civic work",
+    "debit": 1368.6,
+    "credit": 0
+   },
+   {
+    "account": "Reserve bank account",
+    "debit": 0,
+    "credit": 1368.6
+   }
+  ],
+  "plain": "With every credit paid, 1,368.60 dollars remain. They go back to those who paid in, as the agreements say."
+ },
+ {
+  "id": "J16",
+  "event": "Council orders 1,000 of work: the Authority",
+  "books": "authority",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Reserve bank account",
+    "debit": 250,
+    "credit": 0
+   },
+   {
+    "account": "Signed promises owed by the council",
+    "debit": 750,
+    "credit": 0
+   },
+   {
+    "account": "Held for future civic work",
+    "debit": 0,
+    "credit": 1000
+   }
+  ],
+  "plain": "The council pays 250 dollars now and signs a 750 promise: to accept credits for bills, or pay cash for what is not used in 12 months."
+ },
+ {
+  "id": "J17",
+  "event": "Council orders 1,000 of work: the council",
+  "books": "council",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Civic work ordered, not yet done",
+    "debit": 1000,
+    "credit": 0
+   },
+   {
+    "account": "Council bank account",
+    "debit": 0,
+    "credit": 250
+   },
+   {
+    "account": "Owed to the Authority under the promise",
+    "debit": 0,
+    "credit": 750
+   }
+  ],
+  "plain": "The council shows the 750 as something it owes. It is not hidden."
+ },
+ {
+  "id": "J18",
+  "event": "The work is done: the Authority",
+  "books": "authority",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Held for future civic work",
+    "debit": 1000,
+    "credit": 0
+   },
+   {
+    "account": "Credits owed to workers",
+    "debit": 0,
+    "credit": 1000
+   }
+  ],
+  "plain": "1,000 credits are created for the workers."
+ },
+ {
+  "id": "J19",
+  "event": "The work is done: the council",
+  "books": "council",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Cost of civic work",
+    "debit": 1000,
+    "credit": 0
+   },
+   {
+    "account": "Civic work ordered, not yet done",
+    "debit": 0,
+    "credit": 1000
+   }
+  ],
+  "plain": "The council has received the work, so it is now a cost."
+ },
+ {
+  "id": "J20",
+  "event": "Shops receive and swap 250",
+  "books": "authority",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 250,
+    "credit": 0
+   },
+   {
+    "account": "Reserve bank account",
+    "debit": 0,
+    "credit": 250
+   }
+  ],
+  "plain": "Spending and swapping shown in one step. The cash in the reserve is now used up."
+ },
+ {
+  "id": "J21",
+  "event": "Residents pay 500 of bills with credits: the Authority",
+  "books": "authority",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 500,
+    "credit": 0
+   },
+   {
+    "account": "Signed promises owed by the council",
+    "debit": 0,
+    "credit": 500
+   }
+  ],
+  "plain": "500 credits end, and 500 of the promise is used."
+ },
+ {
+  "id": "J22",
+  "event": "Residents pay 500 of bills with credits: the council",
+  "books": "council",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Owed to the Authority under the promise",
+    "debit": 500,
+    "credit": 0
+   },
+   {
+    "account": "Rates owed by residents",
+    "debit": 0,
+    "credit": 500
+   }
+  ],
+  "plain": "The council owes 500 less, and residents owe 500 less."
+ },
+ {
+  "id": "J23",
+  "event": "The unused 250 of the promise is paid in cash: the Authority",
+  "books": "authority",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Reserve bank account",
+    "debit": 250,
+    "credit": 0
+   },
+   {
+    "account": "Signed promises owed by the council",
+    "debit": 0,
+    "credit": 250
+   }
+  ],
+  "plain": "This is how the reserve is refilled. The last 250 credits can be swapped."
+ },
+ {
+  "id": "J24",
+  "event": "The unused 250 of the promise is paid in cash: the council",
+  "books": "council",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Owed to the Authority under the promise",
+    "debit": 250,
+    "credit": 0
+   },
+   {
+    "account": "Council bank account",
+    "debit": 0,
+    "credit": 250
+   }
+  ],
+  "plain": "The council has now paid 500 in cash and given up 500 of bills: 1,000 for 1,000 of work."
+ },
+ {
+  "id": "J25",
+  "event": "The last 250 credits are swapped",
+  "books": "authority",
+  "stage": "later",
+  "entries": [
+   {
+    "account": "Credits owed to workers",
+    "debit": 250,
+    "credit": 0
+   },
+   {
+    "account": "Reserve bank account",
+    "debit": 0,
+    "credit": 250
+   }
+  ],
+  "plain": "Every account of the Authority is back to zero."
+ }
+]

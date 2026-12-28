@@ -1,0 +1,302 @@
+[
+ {
+  "name": "WIR",
+  "country": "Switzerland",
+  "years": "1934 to now",
+  "what": "A cooperative, now a bank, where firms pay each other in WIR francs (CHW). Credits appear when a member is lent them and disappear when the loan is repaid.",
+  "how_backed": "Each WIR credit has an equal debt owed by another member. A firm that owes WIR must sell goods to members to get WIR back. That need is what makes others accept it. It is not backed by Swiss francs.",
+  "result": "In 2005 there were 74,732 members; client firms had turnover of about 1.61 billion. Use rises when ordinary money is short. In 2025 customers held 352 million CHW, down from 385.5 million a year before, inside a bank with a balance sheet of 6.7 billion francs.",
+  "checked_with": [
+   {
+    "source": "Stodder and Lietaer 2016, annotated copy",
+    "url": "https://bernard-lietaer.org/wp-content/uploads/2022/07/2016-The-Macro-Stability-of-Swiss-WIR-Bank-Credits-Balance-Velocity-and-Leverage-Stodder-Lietaer-annotated.pdf",
+    "opened": "2026-12-29",
+    "read": "document"
+   },
+   {
+    "source": "Bank WIR annual report 2025 (German), first 100,000 characters",
+    "url": "https://gb.wir.ch/de/file/170/7a371eb2/wir-gb-2025.pdf",
+    "opened": "2026-12-29",
+    "read": "part of document"
+   }
+  ],
+  "strength": "good",
+  "lesson": "Helps the case that a second money can cushion a slump. Does not help the case for money without debt: WIR is made by lending. No reserve ratio of 20 to 25% was found.",
+  "plan_says": "1.5% of Swiss GDP; stable with 20 to 25% reserves; speed 1.04"
+ },
+ {
+  "name": "Sardex",
+  "country": "Italy (Sardinia)",
+  "years": "2009 to now",
+  "what": "Firms, and some workers and customers, trade on a shared account in units meant to equal one euro.",
+  "how_backed": "Mutual credit: one member's plus is another member's minus. What stands behind it is each member's duty to sell to others.",
+  "result": "Active users: 14,649 in 2022, 22,657 in 2023, 13,704 in 2024. Yearly volume 55.7 to 61.7 million euro. About 60% of 2023 users were gone by 2024, mostly small users, and the part of the network where money goes round in circles shrank.",
+  "checked_with": [
+   {
+    "source": "Study of Sardex networks 2022 to 2024, arXiv 2507.02678",
+    "url": "https://arxiv.org/html/2507.02678v1",
+    "opened": "2026-12-29",
+    "read": "part of document"
+   }
+  ],
+  "strength": "good",
+  "lesson": "Counting sign-ups is not enough. Measure how many are still active, and whether credits go round or go straight out."
+ },
+ {
+  "name": "BerkShares",
+  "country": "United States (Berkshires, Massachusetts)",
+  "years": "2006 to now",
+  "what": "Paper notes, and later a digital form, bought with dollars at local banks and spent in local shops.",
+  "how_backed": "Dollars. Every note was bought with dollars, and a shop can hand notes in for dollars with a small loss: 95 cents in 2015, a 1.5% fee today.",
+  "result": "In 2015 about 125,000 dollars' worth was in use and about 400 firms accepted it. It could not be used for property tax.",
+  "checked_with": [
+   {
+    "source": "Federal Reserve Bank of Boston, Communities and Banking, 2015",
+    "url": "https://www.bostonfed.org/publications/communities-and-banking/2015/summer/locking-in-the-promise-to-buy-local.aspx",
+    "opened": "2026-12-29",
+    "read": "page"
+   },
+   {
+    "source": "BerkShares, About",
+    "url": "https://berkshares.org/about/",
+    "opened": "2026-12-29",
+    "read": "page"
+   }
+  ],
+  "strength": "good",
+  "lesson": "Full cash backing works and is trusted. It also stays small, and it adds no new spending power by itself. It is a model for the pilot, not proof about 8 to 12% of a country's money.",
+  "plan_says": "Stable when issue is under 8 to 12% of M1"
+ },
+ {
+  "name": "Chiemgauer",
+  "country": "Germany (Bavaria)",
+  "years": "2003 to now",
+  "what": "Regional money, one for one with the euro, with a share of its income going to clubs and projects.",
+  "how_backed": "Euros. People buy Chiemgauer with euros.",
+  "result": "The organisers report about 5 million a year in regional turnover, over 4,800 members, about 400 places that accept it, and that each one is used about three times before it goes back to euros. These are the scheme's own figures.",
+  "checked_with": [
+   {
+    "source": "Chiemgauer press release, 2024 (German)",
+    "url": "https://www.chiemgauer.info/fileadmin/Website-2022/Abschnitt-Verein/Vorstand/Pressemitteilung_Chiemgauer_MV_2024_neu.pdf",
+    "opened": "2026-12-29",
+    "read": "document"
+   }
+  ],
+  "strength": "own figures only",
+  "lesson": "Two decades of steady running is possible. 'Used about three times before it leaves' is a fair benchmark for a pilot."
+ },
+ {
+  "name": "Trueque clubs (Redes de Trueque)",
+  "country": "Argentina",
+  "years": "1995 to about 2004 at scale",
+  "what": "Neighbours swapped goods and services using printed notes called creditos. It grew very fast in the crisis of 2001 and 2002.",
+  "how_backed": "Trust and other members' goods. A new member often got 50 creditos for joining. No cash stood behind them.",
+  "result": "One study puts the peak at up to 5,800 places and about 2.5 million households. By 2004 about 250,000 households were left. Forged notes, rising prices in creditos, too few goods, organisers who no longer kept records of who joined, and the recovery of the ordinary economy all played a part.",
+  "checked_with": [
+   {
+    "source": "Gomez 2016, conference paper",
+    "url": "https://repub.eur.nl/pub/97961/Gomez-2016-paper-money-lyon-pp1-17.pdf",
+    "opened": "2026-12-29",
+    "read": "document"
+   },
+   {
+    "source": "Working paper 357, Institute of Social Studies, January 2002",
+    "url": "https://repub.eur.nl/pub/19101/wp357.pdf",
+    "opened": "2026-12-29",
+    "read": "part of document"
+   }
+  ],
+  "strength": "good",
+  "lesson": "The most useful warning we have. Never give credits for joining, limit the total, keep the books public, and do not grow faster than the goods in the shops."
+ },
+ {
+  "name": "Worgl",
+  "country": "Austria",
+  "years": "1932 to 1933",
+  "what": "A town council paid part of its public works with its own notes, which lost 1% a month unless a stamp was bought.",
+  "how_backed": "Money set aside in schillings, and the council taking the notes for local tax. Accounts of how large the cash part was do not agree.",
+  "result": "32,000 schillings were first printed; about 8,000 were in use at one time. One paper says unemployment in the town fell 25% while it rose 19% in Austria, and that back taxes were paid. There was no comparison town. The national bank had it stopped in 1933 and the court agreed.",
+  "checked_with": [
+   {
+    "source": "Article on Worgl, International Journal of Community Currency Research",
+    "url": "https://www.ijccr.net/article/download/9551/9197/26316",
+    "opened": "2026-12-29",
+    "read": "document"
+   },
+   {
+    "source": "Federal Reserve Bank of Cleveland, Stamp Scrip, 2008",
+    "url": "https://www.clevelandfed.org/publications/economic-commentary/2008/ec-20080401-stamp-scrip-money-people-paid-to-use",
+    "opened": "2026-12-29",
+    "read": "page"
+   }
+  ],
+  "strength": "story, not a test",
+  "lesson": "Accepting the notes for tax is what gave them use. The law ended it, not the economics. Get the legal answer first. The two sources give different months for the end."
+ },
+ {
+  "name": "Time banks",
+  "country": "Britain, United States and others",
+  "years": "1980s to now",
+  "what": "One hour of help earns one hour of help, whatever the work.",
+  "how_backed": "The help other members have promised. No cash.",
+  "result": "A review for Nesta found many reports of friendship, confidence and better wellbeing, some signs about work, and a lack of strong tests.",
+  "checked_with": [
+   {
+    "source": "Nesta, More Than Money: literature review",
+    "url": "https://media.nesta.org.uk/documents/more_than_money_literature_review.pdf",
+    "opened": "2026-12-29",
+    "read": "document"
+   }
+  ],
+  "strength": "weak tests",
+  "lesson": "Fits LifeLink's own 'one hour is one hour' credits. It supports claims about company and confidence, not claims about poverty or GDP.",
+  "plan_says": "EU pilots: re-employment up 15 to 25%"
+ },
+ {
+  "name": "Local Exchange Trading Schemes (LETS)",
+  "country": "Britain and others",
+  "years": "1980s to now",
+  "what": "Members trade with each other on a shared local account.",
+  "how_backed": "Members' promises to trade.",
+  "result": "The summary of a study of LETS and work says they help people become more employable, and work better as a seedbed for self-employment and mutual help than as a road into jobs.",
+  "checked_with": [
+   {
+    "source": "Williams and others, White Rose record 93780",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/93780/",
+    "opened": "2026-12-29",
+    "read": "summary only, full text closed"
+   }
+  ],
+  "strength": "summary only",
+  "lesson": "Do not promise jobs outside the scheme. Do ask people whether it helped them start something."
+ },
+ {
+  "name": "Depression scrip",
+  "country": "United States",
+  "years": "1930s",
+  "what": "Towns and business groups printed notes that needed a stamp each time or each week.",
+  "how_backed": "The stamps people bought were meant to pay for the notes in the end.",
+  "result": "A study of the time counted 95 issues, most between 300 and 500 dollars. None above 2,000 dollars succeeded, and the largest town issue, 120,688 dollars in Polk County, Iowa, failed. Workers and shops often refused notes that felt like a tax.",
+  "checked_with": [
+   {
+    "source": "Federal Reserve Bank of Cleveland, Stamp Scrip, 2008",
+    "url": "https://www.clevelandfed.org/publications/economic-commentary/2008/ec-20080401-stamp-scrip-money-people-paid-to-use",
+    "opened": "2026-12-29",
+    "read": "page"
+   }
+  ],
+  "strength": "good",
+  "lesson": "A fee for holding or spending kills acceptance. The plan is right not to have one. Growing past what shops want breaks a scheme."
+ },
+ {
+  "name": "Banco Palmas",
+  "country": "Brazil (Fortaleza)",
+  "years": "Bank 1998, currency 2000",
+  "what": "A neighbourhood bank with its own money for local shops, and small loans.",
+  "how_backed": "Reais, one for one.",
+  "result": "In 2010 about 42,000 palmas were in use and 240 firms accepted them.",
+  "checked_with": [
+   {
+    "source": "Wikipedia, Banco Palmas. The page itself is marked as needing better sources",
+    "url": "https://en.wikipedia.org/wiki/Banco_Palmas",
+    "opened": "2026-12-29",
+    "read": "page, weak source"
+   }
+  ],
+  "strength": "weak source",
+  "lesson": "Used only as background until someone reads the bank's own reports."
+ },
+ {
+  "name": "Marica basic income and the Mumbuca",
+  "country": "Brazil (Marica)",
+  "years": "2015 to now",
+  "what": "The town pays residents a monthly benefit in a digital local money that can only be spent in the town.",
+  "how_backed": "Reais, one for one, paid for by the town's oil royalties.",
+  "result": "About 93,000 people receive it. In a study of 2021 and 2022, homes that received it had about 9% more income. Income from work was about 17% lower, and personal spending did not rise. Companion studies found more formal jobs than in similar towns.",
+  "checked_with": [
+   {
+    "source": "Jain Family Institute, policy brief on Marica",
+    "url": "https://jfiresearch.org/wp-content/uploads/2025/01/Policy-brief_EN-marica-jfi.pdf",
+    "opened": "2026-12-29",
+    "read": "document"
+   }
+  ],
+  "strength": "good, one town",
+  "lesson": "The closest thing to the plan's idea of resource income paying for a local money, and it runs today. Two differences: it is a benefit, not pay for work, and every unit has a real behind it. The plan does not mention it. It should."
+ },
+ {
+  "name": "Alaska Permanent Fund Dividend",
+  "country": "United States (Alaska)",
+  "years": "1982 to now",
+  "what": "A yearly cash payment to residents from a fund built on oil money.",
+  "how_backed": "An investment fund. Paid in dollars.",
+  "result": "University of Alaska researchers estimate it lifted about 25,000 people out of poverty in 2015, about a third of the poverty there would have been, and that poverty is 2.5 to 4 points lower in a year because of it.",
+  "checked_with": [
+   {
+    "source": "University of Alaska Anchorage, on the ISER report",
+    "url": "https://www.uaa.alaska.edu/news/archive/2017/01/iser-research-matters-how-pfds-reduce-poverty-alaska.cshtml",
+    "opened": "2026-12-29",
+    "read": "page"
+   }
+  ],
+  "strength": "good",
+  "lesson": "Resource income can reach everyone, with no work test. The effect is a lower level each year, not a fall that adds up year after year.",
+  "plan_says": "Poverty down 20%; about 2 points per year"
+ },
+ {
+  "name": "Bolsa Familia",
+  "country": "Brazil",
+  "years": "2003 to now",
+  "what": "Monthly cash to poor families, with school and health conditions.",
+  "how_backed": "The national budget. Paid in reais.",
+  "result": "A public research institute found that in 2017 there were about 15% fewer poor and over 25% fewer extremely poor people than without it. It explains nearly 10% of the fall in inequality from 2001 to 2015. It cost under 0.5% of GDP.",
+  "checked_with": [
+   {
+    "source": "IPEA study of 2001 to 2017, IPC summary OP429 (Portuguese)",
+    "url": "https://ipcid.org/sites/default/files/pub/pt-br/OP429PT_Os_efeitos_do_programa_Bolsa_Familia_sobre_a_pobreza_e_a_desigualdade.pdf",
+    "opened": "2026-12-29",
+    "read": "document"
+   }
+  ],
+  "strength": "good",
+  "lesson": "Strong proof that small, steady money cuts deep poverty cheaply. It is cash and it is not pay for work, so it supports the plan's aim, not its method. It also needs a check on LifeLink's rule that help is never conditional.",
+  "plan_says": "Poverty down 55%; Gini 0.58 to 0.51"
+ },
+ {
+  "name": "Rural employment guarantee, 2005 Act, and its replacement",
+  "country": "India",
+  "years": "2006 to now",
+  "what": "The right of each rural household to ask for paid public work.",
+  "how_backed": "National and state budgets. Paid in rupees.",
+  "result": "In December 2025 both houses passed a new law to replace the 2005 Act: 125 days instead of 100, a 60:40 split of cost between the centre and most states, a yearly limit for each state with anything above it paid by the state, and up to 60 days a year with no works in the farming season. People not given work within 15 days are owed an allowance.",
+  "checked_with": [
+   {
+    "source": "PRS Legislative Research, bill page",
+    "url": "https://prsindia.org/billtrack/the-viksit-bharat-–-guarantee-for-rozgar-and-ajeevika-mission-gramin-vb-–-g-ram-g-bill-2025",
+    "opened": "2026-12-29",
+    "read": "page"
+   }
+  ],
+  "strength": "good for the law, date of start not checked",
+  "lesson": "The nearest large example of public work on request. It shows the hard part is who pays when more people come than the budget expected. Write that rule before opening."
+ },
+ {
+  "name": "M-Pesa",
+  "country": "Kenya",
+  "years": "2007 to now",
+  "what": "Money sent by phone, with small shops as cash points.",
+  "how_backed": "Shillings. People pay cash in and get the same amount on the phone. We did not check how the company holds that money.",
+  "result": "Researchers estimate it lifted about 194,000 homes, 2% of the total, out of extreme poverty, with the largest gains where a woman heads the home. About 185,000 women moved from farming to business or shop work.",
+  "checked_with": [
+   {
+    "source": "MIT News on Suri and Jack, Science, 2016",
+    "url": "https://news.mit.edu/2016/mobile-money-kenyans-out-poverty-1208",
+    "opened": "2026-12-29",
+    "read": "page"
+   }
+  ],
+  "strength": "good",
+  "lesson": "Easy payment itself helps poor people. It creates no money. It supports the wallet part of the plan, not the credit part.",
+  "plan_says": "96% of households; 50% of GDP; female-led business +11%"
+ }
+]
