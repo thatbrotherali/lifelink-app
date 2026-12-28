@@ -5,7 +5,7 @@ import { formatDate, useT, useVaultStatus } from '@/core';
 import { Banner, Button, Card, PageHeader, useToast } from '@/ui';
 import { RecordGate } from '../../parts/RecordGate';
 import { dayKey } from '../../store';
-import { answerBy, DUES, kept, lastDay, OWN, ownDue, REVIEW, reviewBy, type Due, type DueState } from '../dues';
+import { answerBy, DUES, kept, lastDay, OWN, ownDue, reviewBy, type Due, type DueState } from '../dues';
 import { Details } from '../Details';
 import { useStand } from '../useStand';
 import '../../record.css';
@@ -52,12 +52,12 @@ function Item({ due: d }: { due: Due }) {
       {last && !state && <Banner tone={late ? 'warn' : 'info'} title={t(late ? 'record.due.was' : 'record.due.by', { date: day(last) })}>{late ? d.late : d.limit!.text}</Banner>}
       {state === 'asked' && <Banner tone={by! < dayKey() ? 'warn' : 'info'} title={t('record.due.askedOn', { date: day(mark!.day) })}>{t(by! < dayKey() ? 'record.due.chase' : mark!.stage === 'needs' ? 'record.due.needs' : d.answer || mark!.by ? 'record.due.answerBy' : 'record.due.askAgain', { date: day(by!) })} {d.answer?.text}</Banner>}
       {state === 'came' && <Banner tone="ok" title={t('record.due.cameOn', { date: day(mark!.day) })}>{t('record.due.came.body')}</Banner>}
-      {state === 'no' && <Banner tone="info" title={t('record.due.no')}>{again ? t('record.due.review', { date: day(again) }) : t('record.due.no.body')}</Banner>}
+      {state === 'no' && <Banner tone="info" title={t('record.due.no')}>{again ? t(d.id.startsWith('us-') ? 'record.due.review.firm' : 'record.due.review', { date: day(again) }) : t('record.due.no.body')}</Banner>}
       {d.about && <p>{d.about}</p>}
       <p><strong>{t('record.due.owner')}</strong> {d.owner}</p>
       {!own && <div className="ll-row">
         {call && <a className="ll-button ll-button--primary" href={`tel:${d.phone!.replace(/\s/g, '')}`}><Phone size={20} aria-hidden />{t('record.due.call', { number: d.phone! })}</a>}
-        {state === 'no' && again ? page(!call, REVIEW.url, t('record.due.reviewPage')) : page(!call && state !== 'came' && state !== 'notMine')}
+        {state === 'no' && again ? page(!call, d.review!.url, t('record.due.reviewPage')) : page(!call && state !== 'came' && state !== 'notMine')}
       </div>}
       {!state && d.limit && !last && <p>{d.limit.text}</p>}
       {mark && state !== 'notMine' && <Details id={d.id} mark={mark} />}

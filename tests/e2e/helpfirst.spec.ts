@@ -24,7 +24,7 @@ test('help comes before a name', async ({ page }) => {
   await clean(page, 'help without a name');
   await main(page).getByRole('link', { name: 'Food', exact: true }).click();
   await expect(main(page).getByRole('heading', { level: 1, name: 'Food' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to setting up' }).click();
+  await page.getByRole('link', { name: 'Start page' }).click();
   await expect(page.getByRole('button', { name: 'Get started' })).toBeVisible();
 });
 

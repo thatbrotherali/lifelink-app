@@ -71,7 +71,7 @@ function Mine() {
             </ul>
             <p className="ll-muted">{t('record.stand.set', { date: formatDate(me.at) })}</p>
           </section>
-          <Levels me={me} country={country} />
+          <Levels me={me} country={country} iso={where?.country} />
           <div className="ll-row"><ButtonLink icon={FileText} to="/record/stand/paper">{t('record.paper')}</ButtonLink><ButtonLink variant="quiet" to="/record/stand/tell">{t('record.stand.again')}</ButtonLink></div>
         </>
       )}

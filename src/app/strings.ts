@@ -39,6 +39,7 @@ export const appStrings: StringTable = {
     'app.welcome.prototype': 'This is an early test version. Parts still being built say so.',
     'app.welcome.start': 'Get started',
     'app.welcome.help': 'I need help now',
+    'app.welcome.plan': 'What LifeLink is part of',
     'app.welcome.nameTitle': 'What should we call you?',
     'app.welcome.name': 'Your name',
     'app.welcome.nameHint': 'A first name or nickname is fine. No email or phone number is needed. You can change this later.',
@@ -50,6 +51,6 @@ export const appStrings: StringTable = {
     'app.welcome.passSet': 'Set passcode and finish',
     'app.welcome.skip': 'Skip for now',
     'app.welcome.unavailable': 'Go to Home',
-    'app.welcome.return': 'Back to setting up',
+    'app.welcome.return': 'Start page',
   },
 };

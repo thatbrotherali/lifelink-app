@@ -21,3 +21,5 @@
   .welcome__body h1 { font-size: var(--text-3xl); }
   .welcome__main-action { justify-self: start; min-width: 12rem; }
 }
+
+.welcome__plan { justify-self: start; margin-inline-start: -1.125rem; }

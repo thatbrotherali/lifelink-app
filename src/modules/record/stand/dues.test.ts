@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { strings } from '../strings';
-import { addDays, DUES, EMPTY, FACTS, answerBy, focusOf, lastDay, mayBeDue, PARTS, reviewBy, SITUATION, sorted, WHO, type Stand } from './dues';
+import openAU from '@/modules/services/data/dues/AU.json';
+import openUS from '@/modules/services/data/dues/US.json';
+import { addDays, DUES, LISTS, factsFor, EMPTY, FACTS, answerBy, focusOf, lastDay, mayBeDue, PARTS, reviewBy, SITUATION, sorted, WHO, type Stand } from './dues';
 
+const TX = { country: 'US', region: 'US-TX' };
 const QLD = { country: 'AU', region: 'AU-QLD' };
 const en = strings.en as Record<string, string>;
 const me = (s: Partial<Stand>): Stand => ({ ...EMPTY, who: 'citizen', age: 'mid', ...s });
@@ -39,6 +42,39 @@ describe('the list of what someone may be due', () => {
     expect(ids(me({ age: 'old', parts }))).toContain('pension');
     expect(ids(me({ parts, has: ['rent'] }), { country: 'AU', region: 'AU-NSW' })).not.toContain('tenancy');
     expect(ids(me({ parts }), { country: 'KE', region: '' })).toEqual([]);
+  });
+});
+describe('the American list', () => {
+  it('puts a bed and food first, for anyone, and never something from another country', () => {
+    const hard = { home: 'none', food: 'low', money: 'none' };
+    for (const who of [...WHO, undefined]) expect(ids(me({ who, parts: hard }), TX).slice(0, 2)).toEqual(['us-211', 'us-food-now']);
+    expect(ids(me({ parts: hard }), TX).every((id) => id.startsWith('us-'))).toBe(true);
+    expect(ids(me({ parts: hard })).some((id) => id.startsWith('us-'))).toBe(false);
+  });
+  it('follows the rules since 2025: a refugee without a green card gets refugee help and not SNAP or Medicaid', () => {
+    const parts = { food: 'low', money: 'low', health: 'need' };
+    expect(ids(me({ who: 'refugee', parts }), TX)).toEqual(expect.arrayContaining(['us-rca', 'us-greencard', 'us-clinic', 'us-emergency']));
+    for (const id of ['us-snap', 'us-medicaid']) {
+      expect(ids(me({ who: 'refugee', parts }), TX)).not.toContain(id);
+      expect(ids(me({ who: 'resident', parts }), TX)).toContain(id);
+      expect(ids(me({ parts }), TX)).toContain(id);
+    }
+    expect(ids(me({ who: 'other', parts }), TX)).toEqual(expect.arrayContaining(['us-food-now', 'us-clinic', 'us-emergency']));
+  });
+  it('knows its last days, and asks nothing about an Australian card', () => {
+    const s = me({ parts: { money: 'low' }, days: { ended: '2026-12-01' }, has: ['dismissed'] });
+    expect(sorted(s, TX, {}, '2026-12-28').open[0]!.id).toBe('us-eeoc');
+    expect(lastDay(DUES.find((d) => d.id === 'us-eeoc')!, s)).toBe('2027-05-30');
+    expect(reviewBy(DUES.find((d) => d.id === 'us-snap')!, { state: 'no', day: '2026-12-28' })).toBe('2027-03-28');
+    expect(factsFor('US')).not.toContain('card');
+    expect(factsFor('AU')).toContain('card');
+  });
+  it('is the same list as the open page in Get help, and points to papers that exist', () => {
+    for (const [l, open] of [[LISTS[0]!, openAU], [LISTS[1]!, openUS]] as const) {
+      expect(open.dues.map((d) => [d.id, d.about])).toEqual(l.dues.map((d) => [d.id, d.about]));
+      expect(open.checked).toBe(l.checked);
+      expect(l.dues.some((d) => d.id === l.identity)).toBe(true);
+    }
   });
 });
 describe('days', () => {

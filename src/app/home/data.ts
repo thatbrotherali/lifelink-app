@@ -14,6 +14,7 @@ export const homeStrings: StringTable = {
     'home.ring': 'What you are linked to',
     'home.ring.services': 'Get help',
     'home.help': 'I need help today',
+    'home.plan': 'The plan that LifeLink is part of',
     'home.wish': 'What do you feel like?',
     'home.wish.enjoy': 'Something to enjoy',
     'home.wish.contact': 'Contact someone',

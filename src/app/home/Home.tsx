@@ -50,6 +50,7 @@ export default function Home() {
           </section>
         )}
         <SetupCard />
+        <div><Link to="/plan" className="home__plan">{t('home.plan')}</Link></div>
         <div><Button variant="quiet" onClick={() => { settings.set({ home: 'simple' }); window.scrollTo(0, 0); }}>{t('home.simple')}</Button></div>
       </div>
     </div>

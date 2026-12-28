@@ -298,3 +298,17 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 - **Any request can be tracked** (`own-` keys in the `dues` store): what, whom, since when, the office's own case number, who said what, when they will answer. LifeLink gives out no number of its own, because no office would know it.
 - **Someone is helping me** (`record/helper`): who, from where, what with. A note, not a key: helpers get no access. Finishing locks the private space. This one list is not encrypted, so that it works before there is a passcode; the page says so.
 - **Left for partners or later:** centres, appointments and queue tickets; one case across app, phone and paper; verified messages from offices; recovery of a lost device; guardians; published response times; a second language, translated by people; offline downloads with their size, in the media stage.
+
+## 23. The plan, open to everyone (owner, 28 Dec 2026)
+"A portal for those trying to understand the overarching goal and mechanisms, so they can also see what is not built and what is needed."
+- `src/modules/plan`, at `/plan`: open before a name, from the welcome, Home and Find. The documents stay on peopleoftheworld.net (`documents.json`).
+- `progress.ts` is the one list of what works, what can only be tried and what is not built. **Change it in the same commit as the thing itself.** What runs on made-up places is never called working.
+- LifeLink stands on its own evidence: the first page says that nobody has to agree with the plan to use LifeLink or to be a partner.
+- Open questions are named by us first. Where this version is stricter than the plan (no fingerprints or faces, no shared record, health never earns, help never depends on work) the page says so.
+- No organisation is named as a place or partner before it has agreed.
+
+## 24. Countries side by side (owner, 28 Dec 2026)
+- `/services/in/<country>` is one page for a country, without a name, that can be sent to anyone: help, what people may be due, laws, and what is missing. Nothing is remembered until a button is pressed.
+- Lists of what people may be due are written in `scripts/dues/<ISO>.json` and copied with `node scripts/dues/build.mjs` into My record and Get help. A new country needs only a file there, its line in `dues.ts`, and its texts `record.due.region.<ISO>` and `.resident.<ISO>`.
+- **United States** (24 entries, checked 28 Dec 2026): national programs only. State programs, amounts and names are not in it. Since 2025 and 2026 most refugees cannot get SNAP or Medicaid without a green card, so their list differs. Work rules for SNAP and Medicaid are named. Not reviewed by a legal aid lawyer or a benefits worker.
+- Check again at least every three months. In the US rules changed in January, July and October.

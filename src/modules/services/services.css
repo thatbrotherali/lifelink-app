@@ -13,6 +13,8 @@
 .services-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--s3); }
 .services-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
 .services-card__text { display: grid; gap: 4px; flex: 1; align-content: start; justify-items: start; }
+.services-points { display: grid; gap: var(--s2); padding-inline-start: 1.2rem; list-style: disc; margin-block-end: var(--s3); }
+.services-card h4 { font-size: 1.1rem; }
 .services-card h3 { font-size: 1.1rem; }
 .services-card__do { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .services-kept svg { fill: currentColor; }

@@ -1,14 +1,15 @@
 import { Check, LockKeyhole } from 'lucide-react';
 import { useT } from '@/core';
 import { ButtonLink } from '@/ui';
-import type { Stand } from './dues';
+import { listFor, type Stand } from './dues';
 
 /**
  * The way in, in four steps. Help is on the second, before any proof, and stays there. The last one is not LifeLink's to
  * give: only a government that takes part can confirm a citizen, so nothing here ever shows it as reached.
  */
-export function Levels({ me, country }: { me: Stand; country?: string }) {
+export function Levels({ me, country, iso }: { me: Stand; country?: string; iso?: string }) {
   const t = useT();
+  const list = listFor(iso);
   const papers = me.parts.papers;
   const steps = [
     { id: 'look', open: true }, { id: 'help', open: true },
@@ -24,7 +25,7 @@ export function Levels({ me, country }: { me: Stand; country?: string }) {
             <div>
               <strong>{t(`record.level.${s.id}`)}</strong>
               <p>{t(s.id === 'prove' && s.open ? 'record.level.prove.have' : `record.level.${s.id}.body`, { country: country ?? '' })}</p>
-              {s.next && <ButtonLink to={me.who === 'other' || !me.who ? '/services/topic/documents' : '/record/due/identity'}>{t('record.level.prove.go')}</ButtonLink>}
+              {s.next && <ButtonLink to={me.who === 'other' || !me.who || !list ? '/services/topic/documents' : `/record/due/${list.identity}`}>{t('record.level.prove.go')}</ButtonLink>}
             </div>
           </li>
         ))}

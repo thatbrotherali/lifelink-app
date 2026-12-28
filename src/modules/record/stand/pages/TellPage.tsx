@@ -1,11 +1,11 @@
 import { ChevronLeft } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { useStore, useT } from '@/core';
+import { memberPlace, useStore, useT } from '@/core';
 import { Banner, Button, ButtonLink, Checkbox, PageHeader, TextField } from '@/ui';
 import { RecordGate } from '../../parts/RecordGate';
 import { dayKey } from '../../store';
-import { AGES, DAYS, EMPTY, FACTS, PARTS, SITUATION, stand, WHO, type DayFact, type Part, type Stand } from '../dues';
+import { AGES, DAYS, EMPTY, factsFor, PARTS, SITUATION, stand, WHO, type DayFact, type Part, type Stand } from '../dues';
 import '../../record.css';
 
 const QUESTIONS = ['who', 'safe', ...PARTS, 'age', 'has', 'days'] as const;
@@ -32,6 +32,7 @@ function Ask({ list, old }: { list: readonly Question[]; old: Stand }) {
   const [at, setAt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [unsafe, setUnsafe] = useState(false);
+  const country = useStore(memberPlace).entries.find((e) => e.key === 'now')?.value.country;
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const busy = useRef(false);
@@ -83,7 +84,7 @@ function Ask({ list, old }: { list: readonly Question[]; old: Stand }) {
         <h2 ref={heading} tabIndex={-1} className="record-question stand-question" id="record-question">{t(`record.tell.${q}`)}</h2>
         {(q === 'who' || q === 'safe' || several) && <p>{t(`record.tell.${q}.why`)}</p>}
       </div>
-      {q === 'has' ? <div role="group" aria-labelledby="record-question">{FACTS.map((f) => <Checkbox key={f} label={t(`record.has.${f}`)} checked={me.has.includes(f)} onChange={(yes) => void save({ has: yes ? [...latest.current.has, f] : latest.current.has.filter((x) => x !== f) }, false)} />)}</div>
+      {q === 'has' ? <div role="group" aria-labelledby="record-question">{factsFor(country).map((f) => <Checkbox key={f} label={t(`record.has.${f}`)} checked={me.has.includes(f)} onChange={(yes) => void save({ has: yes ? [...latest.current.has, f] : latest.current.has.filter((x) => x !== f) }, false)} />)}</div>
         : q === 'days' ? <div role="group" aria-labelledby="record-question" className="ll-stack-s">{DAYS.map((d: DayFact) => <TextField key={d} type="date" optional max={dayKey()} label={t(`record.days.${d}`)} value={me.days[d] ?? ''} onChange={(e) => void save({ days: { ...latest.current.days, [d]: e.target.value || undefined } }, false)} />)}</div>
           : (
             <div role="group" aria-labelledby="record-question" className="record-replies">

@@ -53,3 +53,5 @@
 .home__help span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .home__help svg { flex: none; }
 .home__help:hover span { text-decoration: underline; }
+
+.home__plan { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 650; }

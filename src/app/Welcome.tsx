@@ -53,6 +53,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
             </Button>
             <Button className="welcome__main-action" onClick={() => void navigate('/services')}>{t('app.welcome.help')}</Button>
             <p className="ll-muted">{t('app.welcome.promise')} {t('app.welcome.prototype')}</p>
+            <Button variant="quiet" className="welcome__plan" onClick={() => void navigate('/plan')}>{t('app.welcome.plan')}</Button>
           </>
         )}
         {step === 'name' && <NameStep onNamed={setNamed} onNext={() => setStep('passcode')} />}

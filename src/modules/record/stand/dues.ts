@@ -1,6 +1,7 @@
 import { getStore, type Where } from '@/core';
 import { dayKey } from '../store';
-import list from './dues.json';
+import AU from './lists/AU.json';
+import US from './lists/US.json';
 
 /**
  * Standing is who someone is here, and never changes with how life goes. Situation is how life goes, in the member's own
@@ -16,6 +17,8 @@ export const SITUATION = {
 export type Part = keyof typeof SITUATION;
 export const PARTS = Object.keys(SITUATION) as Part[];
 export const AGES = ['young', 'mid', 'old'] as const;
+/** The card is an Australian one, so it is asked about only there. */
+export const factsFor = (country?: string) => FACTS.filter((f) => f !== 'card' || country !== 'US');
 export const FACTS = ['child', 'rent', 'loans', 'bills', 'card', 'dismissed'] as const;
 /** Things that happened on a day, from which a limit runs. */
 export const DAYS = ['left', 'ended', 'arrived'] as const;
@@ -31,7 +34,10 @@ export interface Due {
   id: string; area: string; rank: number; title: string; about: string; owner: string; url: string; phone?: string; region?: string;
   who: string[]; when: string[][]; papers: string[]; wait?: string; late?: string;
   limit?: { from: string; days: number; text: string }; answer?: { days: number; text: string };
+  /** Asking for another look at a no: until when, and the page that says how. */
+  review?: { days: number; url: string };
 }
+interface DueList { country: string; checked: string; /** Where missing papers are put right. */ identity: string; dues: Due[] }
 export type DueState = 'asked' | 'came' | 'no' | 'notMine';
 /** How far a request is, as the office told the member. */
 export const STAGES = ['sent', 'checking', 'needs'] as const;
@@ -48,8 +54,10 @@ export const ownDue = (id: string, k: Kept | undefined): Due | undefined =>
 
 export const stand = getStore<Stand>('record', 'stand');
 export const kept = getStore<Kept>('record', 'dues');
-export const DUES = list.dues as Due[];
-export const { checked: CHECKED, country: COUNTRY, review: REVIEW } = list;
+/** Written in scripts/dues, and copied here by build.mjs. */
+export const LISTS = [AU, US] as DueList[];
+export const listFor = (country: string | undefined): DueList | undefined => LISTS.find((l) => l.country === country);
+export const DUES = LISTS.flatMap((l) => l.dues);
 export const EMPTY: Stand = { parts: {}, has: [], days: {}, at: '' };
 
 const says = (s: Stand, word: string): boolean => {
@@ -65,8 +73,8 @@ const says = (s: Stand, word: string): boolean => {
 };
 /** Someone who did not say who they are is shown what is open to everyone, and nothing that could turn out not to be. */
 export const mayBeDue = (s: Stand, where: Where | undefined): Due[] =>
-  where?.country !== COUNTRY ? [] : DUES
-    .filter((d) => (!d.region || d.region === where.region) && d.who.includes(s.who ?? 'other') && d.when.some((all) => all.every((w) => says(s, w))))
+  (listFor(where?.country)?.dues ?? [])
+    .filter((d) => (!d.region || d.region === where?.region) && d.who.includes(s.who ?? 'other') && d.when.some((all) => all.every((w) => says(s, w))))
     .sort((a, b) => a.rank - b.rank);
 
 export const addDays = (day: string, n: number): string => { const d = new Date(`${day}T12:00:00`); d.setDate(d.getDate() + n); return dayKey(d); };
@@ -78,7 +86,7 @@ export const lastDay = (d: Due, s: Stand): string | undefined => {
 /** No office says so: two weeks is when LifeLink suggests asking again. */
 export const ASK_AGAIN = 14;
 export const answerBy = (d: Due, k: Kept): string => k.by || addDays(k.day, d.answer?.days ?? ASK_AGAIN);
-export const reviewBy = (d: Due, k: Kept): string | undefined => (d.owner === REVIEW.owner ? addDays(k.day, REVIEW.days) : undefined);
+export const reviewBy = (d: Due, k: Kept): string | undefined => (d.review && addDays(k.day, d.review.days));
 
 export interface Sorted { open: Due[]; asked: Due[]; came: Due[]; no: Due[]; apart: Due[] }
 /** Open ones with a day that is near come first, then what matters most. What was asked for stays, even if the situation has changed. */

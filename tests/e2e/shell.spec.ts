@@ -30,7 +30,7 @@ test('SOS opens during the welcome without losing what was typed', async ({ page
   await page.getByLabel('Your name').fill('Half typed');
   await page.getByRole('link', { name: 'SOS' }).click();
   await expect(page.getByText('SOS is not set up yet')).toBeVisible();
-  await page.getByRole('link', { name: 'Back to setting up' }).click();
+  await page.getByRole('link', { name: 'Start page' }).click();
   await expect(page.getByLabel('Your name')).toHaveValue('Half typed');
 });
 
