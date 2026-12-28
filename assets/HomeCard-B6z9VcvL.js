@@ -1,0 +1,1 @@
+import{Dr as e,Er as t,Sn as a,nn as r,rn as i}from"./index-ySrmi6v7.js";import{n}from"./store-BGvSILzC.js";var o=a();function s(){let a=e(),s=t(n).entries.find(e=>!e.value.end);return s?o.jsx(i,{title:a(`record.helper.now`,{name:s.value.name}),children:o.jsx(r,{to:`/record/helper`,children:a(`record.helper.open`)})}):null}export{s as default};

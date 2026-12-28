@@ -1,0 +1,1 @@
+import{Sn as e,ei as t}from"./index-ySrmi6v7.js";var n=e();function r(){return n.jsx(t,{to:`/find`,replace:!0})}export{r as default};

@@ -1,0 +1,1 @@
+var e={repository:`https://github.com/thatbrotherali/lifelink-app/blob/main/`,sources:`https://github.com/thatbrotherali/lifelink-app/tree/main/docs/civic-credits`};export{e as t};

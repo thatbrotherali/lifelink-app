@@ -1,0 +1,1 @@
+import{t}from"./library-BKxIY1mt.js";import{a}from"./progress-BsgNP7xB.js";var n=t(`learn`,`/learn/file`,t=>a.delete(`imported:${t}`)),{books:r,pages:i,pictures:e,removeBook:o,removeUnfinished:s}=n;export{o as i,n,i as r,r as t};

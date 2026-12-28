@@ -1,0 +1,65 @@
+var e=`
+## In short
+- The pool has three parts: work (60%), upkeep (20%) and everyone's share (20%).
+- It pays only what it has. It cannot go below zero, and it cannot make a credit to fill a hole.
+- A credit enters once, when something everyone owns has been paid for. After that it only moves.
+- When you pay your power bill in credits, the pool fills again. That is the circle.
+- It is practice. No real pool exists, and nobody has agreed to fill one.
+
+## Two ways to keep the same books
+
+| | Cash reserve (T1, T2) | Common pool (this paper) |
+|---|---|---|
+| What makes a credit | A confirmed hour of work | Income from what everyone owns |
+| What work does | Creates the credit | Receives the credit from the pool |
+| What gives it worth | Dollars in the reserve, and signed promises | Power, water and other things the public supplies for it, and the dollars from outside buyers |
+| Main danger | The reserve runs low | The income falls |
+
+**Never both for the same dollar.** If a tonne of coal creates 10 credits and the shift paid from it creates 10 more, there are 20 credits and one 10-dollar sale. That is the double counting that section 5.8 risks.
+
+They can work side by side. Our advice: start from the pool, and let work create more only up to what public bodies have signed for.
+
+## The rules
+1. **In, from outside.** When a buyer has paid the public for something everyone owns, the same number of credits is created in the pool. Not before the payment, and not for a forecast. The dollars go to the public account and stay there, one for each credit.
+2. **In, from inside.** A bill for public power, water, fares or rates paid in credits goes to the pool. Nothing is created.
+3. **Split.** Both are split 60/20/20 on the day.
+4. **Work.** A shift is booked only if the work part holds its full pay. The pay is set aside at once. When two people have confirmed the shift, it goes to the person. The pool shrinks by that much and the wallet grows by it.
+5. **Everyone's share.** Once a month the share part is divided equally among all who may join. Each can take, leave or give. No answer means that it waits for 12 months, and then it stays in the pool. It never turns into someone else's debt.
+6. **Left and given.** What is left or given goes to extra hours of care. **Care that an assessor has approved is paid from the work part first**, so nobody's care depends on a stranger's kindness.
+7. **Upkeep** pays people and shops who look after what earns the income.
+8. **Out of the system.** If a person or shop needs dollars, they swap, and the dollars from rule 1 pay it. The credit then ends. The practice pool does not show this step, because it is about payments in credits.
+9. **Good years and bad.** Promise work for the year ahead on three quarters of the income of the last five years' average. The rest waits in the pool for a bad year.
+10. **Open.** Totals are published each week. Who left or gave is known to nobody but the person and the machine that counts.
+
+## A worked month in Wattlemere
+Income is 67.7 million a year, so about 5.6 million a month. A person called Bea is offered her share: 13,547,978 / 30,000 / 12 = **37.63**.
+
+| Step | Pool | Bea | Shop |
+|---|---|---|---|
+| The month's income arrives | +5,644,991 | | |
+| Bea takes her share | -37.63 | +37.63 | |
+| Bea does 4 hours as a cook at 51.45 | -205.80 | +205.80 | |
+| Bea buys a basket for 85.00 | | -85.00 | +85.00 |
+| The shop pays its power bill with them | +85.00 | | -85.00 |
+| Bea pays 60.00 of her power bill | +60.00 | -60.00 | |
+
+At the end Bea has 98.43 (37.63 + 205.80 - 85.00 - 60.00). The pool gave 243.43 and got 145.00 back. No credit was made or lost on the way.
+
+## What it cannot do
+- It does not make the town richer by itself. It decides who receives income that exists.
+- It cannot buy what the public does not supply, such as imported medicine, unless a shop takes credits and swaps them.
+- With only this income, a town gets about 496 full-time jobs. That is a great deal, and it is not work for everyone who wants it.
+
+## Where the group disagreed
+- **Sol** wanted everyone's share to be larger than the part for work: "I own the coal without lifting a finger, and so does she." The plan's 60/20/20 stayed.
+- **Kerrin** wanted unclaimed shares to go to work at once. The group kept 12 months, because the people who miss a message are often the ones who need the credits.
+
+## What a real expert must check
+- Whether a pool like this is a bank, a payment service or a public fund in law.
+- Rule 9: whether three quarters of a five-year average is safe. It is our guess.
+- How a share is held for a child, and by whom.
+- Whether the share counts as income for tax and for payments from Services Australia.
+
+## Sources
+- The plan, sections named above. Every figure is from T7 or worked out here.
+`,t={text:e};export{t as default,e as text};

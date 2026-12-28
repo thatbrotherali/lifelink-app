@@ -1,0 +1,1 @@
+import{Er as e}from"./index-ySrmi6v7.js";import{l as t}from"./state-CelnDO6k.js";function n(){let{status:n,entries:r}=e(t);return{ready:n!==`loading`,state:r[0]?.value}}export{n as t};
