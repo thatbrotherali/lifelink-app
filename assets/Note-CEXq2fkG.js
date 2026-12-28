@@ -1,0 +1,1 @@
+import{Sn as e,Tr as t,Vr as n}from"./index-BrtX0-8z.js";var r=e();function i({checked:e}){let i=t();return r.jsxs(`p`,{className:`ll-muted ll-small ll-measure`,children:[e?i(`services.note.checked`,{date:n(e)}):i(`services.note.new`),` `,i(`services.note`)]})}export{i as t};
