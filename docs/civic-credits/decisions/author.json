@@ -91,5 +91,28 @@
    "Paper L1, section 15"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-6",
+  "question": "What keeps the system safe when every business must accept credits?",
+  "options": [
+   "Swaps for shops only",
+   "Swaps for anyone",
+   "Swaps for anyone, and pay in credits"
+  ],
+  "decided": "Two safety valves. Anyone can swap credits they accepted for cash. And staff can be paid in credits: services that create credits put paying their staff in credits first, and businesses can pay their staff with credits they took. One credit is always worth one dollar.",
+  "why": "The first valve lets credits out, the second keeps them moving. Both work only at one for one: a swap at less would make every wage and every sale in credits worth less than it says.",
+  "dissent": [
+   {
+    "member": "costa",
+    "text": "Pay in credits is fair only while the worker can turn it into money on pay day, for nothing. Take that away and it is the old company shop."
+   }
+  ],
+  "sources": [
+   "The author, 29 December 2026",
+   "Paper L1, sections 14 to 18",
+   "Paper T8"
+  ],
+  "status": "settled"
  }
 ]

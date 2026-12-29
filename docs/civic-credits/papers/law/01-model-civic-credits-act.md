@@ -56,18 +56,18 @@ These are drafting instructions in the shape of a law. They are for the **nation
 **14.** A holder may ask for a swap at any time. It is paid at 1 for 1, free, by the next business day. If the reserve cannot do that, section 32 applies.
 
 **15.** (1) Every registered business **must accept** credits for goods and services that it sells to people in the country. It may not charge more to a person who pays with credits.
-(2) This duty starts only when the business can use the credits. From the same day it must be able to (a) pay public bills and taxes with them, (b) pay any other registered business with them, and (c) swap the rest for money under section 14, at full value and within one business day.
+(2) This duty starts only when the business can use the credits. From the same day it must be able to (a) pay public bills and taxes with them, (b) pay any other registered business, and its own staff under sections 16 and 17, with them, and (c) swap the rest for money under section 14, at full value and within one business day.
 (3) If a swap is late, the duty stops for that business until it has been paid.
 (4) A business may ask for an exemption when it cannot pass credits on, for example because it buys nearly everything abroad.
 (5) In a pilot, before this Act applies, shops join by choice and may leave with 14 days' notice.
 
 ### Part 4. Pay
 
-**16.** Whatever the Fair Work Act says about paying in money, an employer may meet part of a wage in credits **only** if all of section 17 is true. Otherwise the wage is unpaid and still owed.
+**16.** Whatever the Fair Work Act says about paying in money, an employer may pay wages in credits **only** if all of section 17 is true. Otherwise the wage is unpaid and still owed. A service that creates credits pays its staff in credits first. A business may pay its staff with credits it has taken.
 
-**17.** (a) The minimum or award amount for the hours is paid in money. (b) The worker asked in writing, freely. (c) The worker can change the choice for any later pay day. (d) The payslip shows both. (e) The worker can swap to money the next business day at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
+**17.** (a) One credit counts as one dollar, and the pay is never less than the minimum or award amount. (b) The worker can say once, "swap my pay", and from then on receives money on every pay day. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
 
-**18.** Parliament may allow wages wholly in credits later. It may do so only after an independent review shows that for 24 months in a row every swap was paid on time. The worker's free choice stays.
+**18.** Pay in credits starts after an independent review shows that for 24 months in a row every swap was paid on time. It stops for new pay days if a swap is late, and wages are paid in money until that is put right. (The 24 months are the group's advice. The author has not decided them.)
 
 **19.** If the system stops, confirmed work is paid in money by the usual pay day. The worker never carries the fault.
 
@@ -127,7 +127,7 @@ A job's legal minimum is 33 an hour and the agreed rate is 40. A worker does 10 
 |---|---|---|
 | Credits as legal tender; all businesses must accept | All registered businesses must accept, and must be able to use or swap what they take | Follows the plan, as the author decided (author-5). Parts (2) to (4) of section 15 are the group's additions |
 | "Do not create liabilities" | A credit is a debt the Authority owes | Changes the wording, helps the argument. A promise nobody owes is worth nothing |
-| Essential wages paid fully in credits from year 3 | Only after 24 months of paid swaps and a new vote | Changes the timetable |
+| Essential wages paid fully in credits from year 3 | After 24 months of paid swaps, with money on pay day for anyone who wants it (author-6) | Changes the timetable |
 | Constitutional right "through the Civic Credit and LifeLink systems" (H.6) | Rights stand alone (section 3) | A repair. If the app fails, the right must not |
 | Chair confirmed by "both houses" (H.2) | Works for the national Parliament | Queensland has one house. A slip only if a State copies it |
 

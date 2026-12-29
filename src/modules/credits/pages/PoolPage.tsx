@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { formatNumber, useT } from '@/core';
 import { Button, Card, SegmentedControl } from '@/ui';
 import funding from '../content/funding.json';
-import { FREE, freeInPool, inPool, inWallets, year, type PoolCommand, type PoolRefusal } from '../engine/pool';
+import { cover, FREE, freeInPool, inPool, inWallets, year, type PoolCommand, type PoolRefusal } from '../engine/pool';
 import { amount, Header, PaperLink } from '../parts';
 import { PAY, poolAct, poolAgain, SHARE, split, usePool } from '../poolStore';
 import { cents, jobById } from '../town';
@@ -16,6 +16,7 @@ const CARE_RATE = jobById('family-carer')!.casual_rate;
 const CARE = Math.round(CARE_RATE * 400);
 const FOOD = cents(85);
 const POWER = cents(60);
+const SHIFT = cents(funding.rate);
 const BOOKS = cents(2_000);
 const AFTER = [1, 5, 10] as const;
 
@@ -98,11 +99,29 @@ export default function PoolPage() {
             {step('work', t('credits.pool.work'), t('credits.pool.work.body', { amount: amount(COOK) }), [{ label: t('credits.pool.work'), c: { do: 'work', amount: COOK } }])}
             {step('care', t('credits.pool.care'), t('credits.pool.care.body', { amount: amount(CARE) }), [{ label: t('credits.pool.care'), c: { do: 'care', amount: CARE } }])}
             {step('buy', t('credits.pool.buy'), t('credits.pool.buy.body', { amount: amount(FOOD) }), [{ label: t('credits.pool.buy'), c: { do: 'buy', amount: FOOD } }])}
+            {step('shop_pays', t('credits.pool.shoppays'), t('credits.pool.shoppays.body', { amount: amount(SHIFT) }), [{ label: t('credits.pool.shoppays'), c: { do: 'shop_pays', amount: SHIFT } }])}
             {step('shop_bill', t('credits.pool.shopbill'), pool.wallets.shop ? t('credits.pool.shopbill.body', { amount: amount(pool.wallets.shop) }) : t('credits.pool.shopbill.none'), [{ label: t('credits.pool.shopbill'), c: { do: 'shop_bill' } }])}
             {step('bill', t('credits.pool.bill'), t('credits.pool.bill.body', { amount: amount(POWER) }), [{ label: t('credits.pool.bill'), c: { do: 'bill', amount: POWER } }])}
+            {step('swap', t('credits.pool.swap'), t('credits.pool.swap.body'), [{ label: t('credits.pool.swap.you'), c: { do: 'swap', who: 'you' } }, { label: t('credits.pool.swap.shop'), c: { do: 'swap', who: 'shop' } }])}
           </ol>
-          {pool.last.length > 1 && <p className="credits-ok">{t('credits.pool.check', { created: amount(pool.created), held: amount(inPool(pool) + inWallets(pool)) })}</p>}
+          {pool.last.length > 1 && <p className="credits-ok">{t('credits.pool.check', { created: amount(pool.created), held: amount(inPool(pool) + inWallets(pool)), ended: amount(pool.ended) })}</p>}
           {pool.last.length > 1 && <div><Button variant="quiet" onClick={() => { poolAgain(); setOn(''); setRefused(undefined); }}>{t('credits.pool.again')}</Button></div>}
+        </section>
+
+        <section className="ll-stack-s ll-measure" aria-labelledby="pool-valves">
+          <h2 id="pool-valves">{t('credits.pool.valves')}</h2>
+          <p>{t('credits.pool.valves.body')}</p>
+          <ol className="credits-steps">
+            <li><h3>{t('credits.pool.valve.swap')}</h3><p>{t('credits.pool.valve.swap.body')}</p></li>
+            <li><h3>{t('credits.pool.valve.pay')}</h3><p>{t('credits.pool.valve.pay.body')}</p></li>
+          </ol>
+          <Card>
+            <dl className="credits-sum">
+              <div><dt>{t('credits.pool.dollars')}<span>{t('credits.pool.dollars.body')}</span></dt><dd>{amount(pool.dollars)}</dd></div>
+              <div><dt>{t('credits.pool.cover')}</dt><dd>{t('credits.pool.cover.of', { n: Math.floor(cover(pool) * 100) })}</dd></div>
+            </dl>
+            <p>{t('credits.pool.cover.note')}</p>
+          </Card>
         </section>
 
         <section className="ll-stack-s ll-measure" aria-labelledby="pool-sources">

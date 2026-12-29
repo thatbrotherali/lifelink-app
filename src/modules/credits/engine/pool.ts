@@ -12,6 +12,10 @@ export type Part = (typeof PARTS)[number];
 export interface Split { work: number; upkeep: number }
 export interface Pool {
   created: Cents;
+  /** Credits that ended because somebody swapped them. */
+  ended: Cents;
+  /** Dollars kept behind the credits: what buyers paid for common resources, and wages that were paid in credits instead. */
+  dollars: Cents;
   parts: Record<Part, Cents>;
   wallets: Record<string, Cents>;
   /** This month's share, waiting for an answer from the member. */
@@ -21,7 +25,7 @@ export interface Pool {
   given: Cents;
   last: Step[];
 }
-export type StepKind = 'filled' | 'month' | 'paid_staff' | 'project' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
+export type StepKind = 'filled' | 'month' | 'paid_staff' | 'project' | 'shop_pays' | 'swapped' | 'shop_swapped' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
 export interface Step { kind: StepKind; amount: Cents }
 export type PoolCommand =
   /** A year's credits from all three sources. `share` is what each person is offered a month. */
@@ -32,11 +36,14 @@ export type PoolCommand =
   | { do: 'take' | 'leave' | 'give' }
   | { do: 'work' | 'care'; amount: Cents }
   | { do: 'buy'; amount: Cents }
+  /** The shop pays its own worker (you) out of the credits it took. */
+  | { do: 'shop_pays'; amount: Cents }
+  | { do: 'swap'; who: 'you' | 'shop' }
   | { do: 'shop_bill' }
   | { do: 'bill'; amount: Cents };
-export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount' | 'year_over' | 'staff_paid';
+export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount' | 'year_over' | 'staff_paid' | 'shop_low' | 'nothing' | 'no_dollars';
 
-export const emptyPool = (): Pool => ({ created: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, shop: 0, staff: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
+export const emptyPool = (): Pool => ({ created: 0, ended: 0, dollars: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, shop: 0, staff: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
 const whole = (n: number) => Number.isSafeInteger(n) && n > 0;
 
 /** Rounding goes to everyone's share, so that no part of a credit is lost. */
@@ -61,7 +68,7 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
       const sum = c.resources + c.benefit + c.staff;
       const parts = pour(p, c.resources, split);
       // The three never mix: pay goes to the staff who earned it, the benefit to the town, and only common income is split.
-      return done('filled', sum, { created: p.created + sum, parts: { ...parts, community: parts.community + c.benefit, staff: parts.staff + c.staff }, offer: Math.min(c.share, parts.share), month: 1 });
+      return done('filled', sum, { created: p.created + sum, dollars: p.dollars + c.resources + c.staff, parts: { ...parts, community: parts.community + c.benefit, staff: parts.staff + c.staff }, offer: Math.min(c.share, parts.share), month: 1 });
     }
     case 'month':
       if (!whole(c.share)) return { refused: 'amount' };
@@ -93,6 +100,16 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
     case 'buy':
       if (you < c.amount) return { refused: 'wallet_low' };
       return done('bought', c.amount, { wallets: { ...p.wallets, you: you - c.amount, shop: shop + c.amount } });
+    case 'shop_pays':
+      if (shop < c.amount) return { refused: 'shop_low' };
+      return done('shop_pays', c.amount, { wallets: { ...p.wallets, shop: shop - c.amount, you: you + c.amount } });
+    case 'swap': {
+      // One for one, for anyone, with no reason asked. The credit ends as the dollar goes out.
+      const held = c.who === 'you' ? you : shop;
+      if (held <= 0) return { refused: 'nothing' };
+      if (p.dollars < held) return { refused: 'no_dollars' };
+      return done(c.who === 'you' ? 'swapped' : 'shop_swapped', held, { wallets: { ...p.wallets, [c.who]: 0 }, ended: p.ended + held, dollars: p.dollars - held });
+    }
     case 'shop_bill':
       if (shop <= 0) return { refused: 'shop_empty' };
       return done('shop_bill', shop, { wallets: { ...p.wallets, shop: 0 }, parts: pour(p, shop, split) });
@@ -104,7 +121,9 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
 export const inPool = (p: Pool): Cents => PARTS.reduce((n, k) => n + p.parts[k], 0);
 export const freeInPool = (p: Pool): Cents => FREE.reduce((n, k) => n + p.parts[k], 0);
 export const inWallets = (p: Pool): Cents => Object.values(p.wallets).reduce((a, b) => a + b, 0);
-export const poolAddsUp = (p: Pool) => p.created === inPool(p) + inWallets(p) && [...Object.values(p.parts), ...Object.values(p.wallets)].every((n) => Number.isSafeInteger(n) && n >= 0);
+/** How much of all credits could be swapped at once. 1 means every one. */
+export const cover = (p: Pool) => { const live = inPool(p) + inWallets(p); return live === 0 ? 1 : p.dollars / live; };
+export const poolAddsUp = (p: Pool) => p.created === inPool(p) + inWallets(p) + p.ended && [...Object.values(p.parts), ...Object.values(p.wallets)].every((n) => Number.isSafeInteger(n) && n >= 0);
 
 export interface YearIn { total: number; staff: number; benefit: number; people: number; split: Split; leaveRate: number; giverRate: number; giftShare: number; rate: number; careRate: number; publicBills: number }
 /** One year in broad figures, in whole credits. An example, not a forecast. */

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import funding from '../../../../docs/civic-credits/data/funding.json';
-import { emptyPool, freeInPool, inPool, poolAddsUp, poolStep, year, type Pool, type PoolCommand } from './pool';
+import { cover, emptyPool, freeInPool, inPool, inWallets, poolAddsUp, poolStep, year, type Pool, type PoolCommand } from './pool';
 
 const split = { work: 0.6, upkeep: 0.2 };
 const run = (p: Pool, ...cs: PoolCommand[]) => cs.reduce((x, c) => { const r = poolStep(x, c, split); if ('refused' in r) throw new Error(`${c.do}: ${r.refused}`); expect(poolAddsUp(r.pool)).toBe(true); return r.pool; }, p);
@@ -51,4 +51,18 @@ it('gives the same broad figures as the script behind papers T7 and T9', () => {
   expect([y.work, y.share, y.hours, y.over]).toEqual([f.split.work, f.split.share, f.work_hours, f.gap_all]);
   expect(Math.abs(y.left - f.leaving.left)).toBeLessThan(2);
   expect(Math.abs(y.given - f.leaving.given)).toBeLessThan(100);
+});
+it('swaps for anyone at one for one, and never pays a dollar that is not there', () => {
+  const p = run(full(), { do: 'take' }, { do: 'work', amount: 20_580 }, { do: 'buy', amount: 8_500 }, { do: 'shop_pays', amount: 4_690 });
+  expect(p.wallets).toEqual({ you: 20_533, shop: 3_810, staff: 0 });
+  expect(refusal(p, { do: 'shop_pays', amount: 3_811 })).toBe('shop_low');
+  const s = run(p, { do: 'swap', who: 'you' }, { do: 'swap', who: 'shop' });
+  expect([p.dollars - s.dollars, s.ended, inWallets(s)]).toEqual([24_343, 24_343, 0]);
+  expect(refusal(s, { do: 'swap', who: 'you' })).toBe('nothing');
+  expect(refusal({ ...p, dollars: 100 }, { do: 'swap', who: 'you' })).toBe('no_dollars');
+});
+it('is almost fully covered when both kinds of dollar are kept, and a little over half with wages alone', () => {
+  const p = full();
+  expect(cover(p)).toBeCloseTo(0.974, 3);
+  expect((funding.staff_town * 100) / p.created).toBeCloseTo(0.547, 3);
 });

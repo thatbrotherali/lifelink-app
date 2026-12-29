@@ -40,7 +40,8 @@ They can work side by side. Our advice: start from the pool, and let work create
 5. **Everyone's share.** Once a month the share part is divided equally among all who may join. Each can take, leave or give. No answer means that it waits for 12 months, and then it stays in the pool. It never turns into someone else's debt.
 6. **Left and given.** What is left or given goes to extra hours of care. **Care that an assessor has approved is paid from the work part first**, so nobody's care depends on a stranger's kindness.
 7. **Upkeep** pays people and shops who look after what earns the income.
-8. **Out of the system.** If a person or shop needs dollars, they swap, and the dollars from rule 1 pay it. The credit then ends. The practice pool does not show this step, because it is about payments in credits.
+8. **Safety valve one: swap.** Anyone, person or business, can swap credits for dollars at any time, one for one. The credit then ends.
+8a. **Safety valve two: pay.** Hospitals and schools pay their staff in credits first. A business can pay its staff with credits it took. Staff can have their pay swapped on pay day (L1, section 17).
 9. **Good years and bad.** Promise work for the year ahead on three quarters of the income of the last five years' average. The rest waits in the pool for a bad year.
 10. **Open.** Totals are published each week. Who left or gave is known to nobody but the person and the machine that counts.
 
@@ -56,6 +57,20 @@ The year starts with 158,600,708 in the pool: 86,724,668 owed to staff, 4,136,15
 | Bea pays 60.00 of her power bill | +60.00 | -60.00 | |
 
 At the end Bea has 98.43 (37.63 + 205.80 - 85.00 - 60.00). The pool gave 243.43 and got 145.00 back. No credit was made or lost on the way.
+
+## Why one for one
+The two valves do different work. A swap takes a credit **out**. Pay only moves it to the next person, so it keeps credits useful but does not make them fewer. If swaps stop, pay in credits passes the problem to the worker. So the first valve carries the weight, and one for one lasts exactly as long as the dollars for it do.
+
+**Where the dollars are.** When a nurse is paid in credits, the wage dollars that would have gone to her are not spent. They are kept behind her credits. So are the dollars that buyers paid for coal and gas.
+
+| Dollars kept in the example town | Amount | Part of all 158.6 million credits |
+|---|---|---|
+| Wages of hospital and school staff only | 86.7 million | 54.7% |
+| Those wages and all common income | 154.5 million | 97.4% |
+
+What is missing at the top is the benefit over time (4.1 million). It has no dollars behind it.
+
+**The catch.** Today common income already helps to pay for services, wages among them. If those dollars are kept, the services need another source. If they are not kept, cover is nearer to half. In both cases it holds only if the wage dollars are really set aside, by law, and not used to save on the budget.
 
 ## What it cannot do
 - It does not make the town richer by itself. It decides who receives income that exists.
