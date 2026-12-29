@@ -85,7 +85,7 @@ export const strings: StringTable = {
     'me.settings.install': 'Install LifeLink',
     'me.settings.install.installed': 'LifeLink is installed on this device.',
     'me.settings.install.ready': 'Adds LifeLink next to your other apps.',
-    'me.settings.install.manual-ios': 'In Safari, tap the Share button, then “Add to Home Screen”.',
+    'me.settings.install.manual-ios': 'In Safari, tap the three dots (…), then Share, then “Add to Home Screen”. On an older iPhone, tap the Share button first. Leave “Open as Web App” on. The installed app starts empty, because Safari keeps its own copy of what you entered.',
     'me.settings.install.manual': 'Open your browser’s menu and look for “Install” or “Add to home screen”. Not every browser offers it.',
     'me.settings.install.insecure': 'Installing needs an address that starts with https.',
     'me.settings.install.action': 'Install',

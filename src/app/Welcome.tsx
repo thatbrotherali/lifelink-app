@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type Ref } from 'react';
 import { useNavigate } from 'react-router';
 import { session, useT, useVaultStatus, type AvatarColour } from '@/core';
-import { platform } from '@/platform';
+import { platform, useInstallState } from '@/platform';
 import { Banner, Button, ColourPicker, Listen, PasscodeForm, readableParts, RingsMark, TextField, useDocumentTitle } from '@/ui';
 import { SosLink } from './Shell';
 import './welcome.css';
@@ -12,6 +12,7 @@ type Step = 'intro' | 'name' | 'passcode';
 export function Welcome({ onDone }: { onDone: () => void }) {
   const t = useT();
   const navigate = useNavigate();
+  const onIphone = useInstallState() === 'manual-ios';
   const [step, setStep] = useState<Step>('intro');
   const [named, setNamed] = useState(false);
   const body = useRef<HTMLElement>(null);
@@ -53,6 +54,12 @@ export function Welcome({ onDone }: { onDone: () => void }) {
             </Button>
             <Button className="welcome__main-action" onClick={() => void navigate('/services')}>{t('app.welcome.help')}</Button>
             <p className="ll-muted">{t('app.welcome.promise')} {t('app.welcome.prototype')}</p>
+            {onIphone && (
+              <Banner tone="info" title={t('app.welcome.iphone.title')}>
+                <ol>{[1, 2, 3].map((n) => <li key={n}>{t(`app.welcome.iphone.${n}`)}</li>)}</ol>
+                <p>{t('app.welcome.iphone.why')}</p>
+              </Banner>
+            )}
             <Button variant="quiet" className="welcome__plan" onClick={() => void navigate('/plan')}>{t('app.welcome.plan')}</Button>
           </>
         )}
