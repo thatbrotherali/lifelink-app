@@ -1,6 +1,7 @@
+import { Handshake } from 'lucide-react';
 import { useState } from 'react';
 import { formatNumber, useT } from '@/core';
-import { Button, Card, SegmentedControl } from '@/ui';
+import { Button, Card, SegmentedControl, Switch } from '@/ui';
 import funding from '../content/funding.json';
 import { billed, billFor, type Bill } from '../engine/bill';
 import { cover, FREE, freeInPool, inPool, inWallets, year, type PoolCommand, type PoolRefusal } from '../engine/pool';
@@ -17,6 +18,7 @@ const CARE = billFor(cents(jobById('family-carer')!.rate), 4);
 const FOOD = cents(85);
 const POWER = cents(60);
 const SHIFT = cents(funding.hour.now);
+const THANKS = cents(50);
 const BOOKS = cents(2_000);
 const AFTER = [1, 5, 10] as const;
 
@@ -117,6 +119,22 @@ export default function PoolPage() {
           <WholePrice bill={{ now: cents(funding.bill.now), later: cents(funding.bill.later), support: cents(funding.bill.support) }} />
           <p className="credits-small">{t('credits.price.official')} <a href={funding.sources.ndia.url} target="_blank" rel="noreferrer">{funding.sources.ndia.name}</a></p>
           <PaperLink id="R3" />
+        </section>
+
+        <section className="ll-stack-s ll-measure" aria-labelledby="pool-fore">
+          <h2 id="pool-fore">{t('credits.fore')}</h2>
+          <p>{t('credits.fore.body')}</p>
+          {!pool.forerunner && <div><Button onClick={() => run('join', { do: 'join', amount: THANKS })}>{t('credits.fore.join')}</Button></div>}
+          {answer('join')}
+          {pool.forerunner && (
+            <Card>
+              <p className="credits-fore"><Handshake aria-hidden /><strong>{t('credits.fore.mark')}</strong></p>
+              <p>{t(pool.named ? 'credits.fore.shown' : 'credits.fore.private')}</p>
+              <Switch label={t('credits.fore.roll')} checked={pool.named} onChange={(on) => run('roll', { do: 'roll', on })} />
+            </Card>
+          )}
+          <ul className="credits-points">{(['same', 'voice', 'backed', 'swap'] as const).map((k) => <li key={k}>{t(`credits.fore.${k}`)}</li>)}</ul>
+          <PaperLink id="E4" />
         </section>
 
         <section className="ll-stack-s ll-measure" aria-labelledby="pool-valves">

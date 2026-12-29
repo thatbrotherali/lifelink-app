@@ -116,6 +116,10 @@ test('the common pool starts full, keeps staff pay apart, and pays in credits', 
   await expect(main.getByText('You have 117.10 in dollars now', { exact: false })).toBeVisible();
   await main.getByRole('button', { name: 'Swap mine' }).click();
   await expect(main.getByText('There are no credits to swap', { exact: false })).toBeVisible();
+  await main.getByRole('button', { name: 'Choose pay in credits' }).click();
+  await expect(main.getByText('Only you can see this mark.')).toBeVisible();
+  await main.getByRole('switch', { name: "Put my name on the founders' roll" }).click();
+  await expect(main.getByText('You can take it off at any time', { exact: false })).toBeVisible();
   await main.getByRole('radio', { name: 'Australia' }).check({ force: true });
   await expect(main.getByText('28,788.0 million')).toBeVisible();
   await main.getByRole('radio', { name: '10 years' }).check({ force: true });

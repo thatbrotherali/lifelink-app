@@ -148,5 +148,27 @@
    "NDIA cost model 2026-27, level 2"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-9",
+  "question": "How are the forerunners thanked?",
+  "options": [
+   "A large bonus",
+   "A small bonus and recognition",
+   "Nothing"
+  ],
+  "decided": "A small bonus, 50 credits once, and recognition: the same forerunner mark for everyone, a founders' roll for those who want to be named, a voice in how the system grows, and credits that are fully backed by dollars from the first day.",
+  "why": "They help the move to credits by offering full faith. Money is a weak thank-you for trust, and a large bonus would suggest that credits need sweetening.",
+  "dissent": [
+   {
+    "member": "tobias",
+    "text": "A mark for those who joined can become a question for those who did not. Keep it private unless the person says otherwise."
+   }
+  ],
+  "sources": [
+   "The author, 29 December 2026",
+   "Paper E4, rules 28 to 35"
+  ],
+  "status": "settled"
  }
 ]

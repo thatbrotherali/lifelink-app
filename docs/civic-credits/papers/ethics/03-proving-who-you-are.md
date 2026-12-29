@@ -91,7 +91,7 @@ plan: Chapter 5, sections 5.4.1, 5.14 and 5.31 A; Chapter 7, LifeLink ID lifecyc
 | All | 250 | | **1.38, so one or two** |
 
 34. What can a double account do? It cannot make credits by itself, because only confirmed work does. It can get past a limit on hours or wallet size, vote twice if voting used it, and, worst, let a person confirm their own work.
-35. So: confirmers are checked in person by someone who knows their job. Votes use the public electoral roll or a separate check. And there is **no joining bonus and no bonus for bringing others in**, though 9.1 and the training guide offer them. A bonus for signing up is the one thing that would pay for false accounts.
+35. So: confirmers are checked in person by someone who knows their job. Votes use the public electoral roll or a separate check. And there is **no bonus for signing up and none for bringing others in**, though 9.1 and the training guide offer them. (The one thank-you for forerunners comes only after confirmed work: E4, rule 28.) A bonus for signing up is the one thing that would pay for false accounts.
 36. Every sign-up is counted by way used and by result. Each month the enrolment lead looks again at 5% of sign-ups and all of way 4.
 37. Cost in time: 250 meetings x 0.5 hour x 2 checkers = 250 staff hours, before travel and help with papers.
 

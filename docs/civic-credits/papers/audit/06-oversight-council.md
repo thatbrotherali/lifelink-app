@@ -27,6 +27,7 @@ plan: Chapter 5, 5.6, 5.29 and 5.35; Appendix J.7; Chapter 6 (citizen juries)
 ## 2. Pay and help
 2.1 Members are paid for meeting and reading time. They choose ordinary money or credits.
 2.2 Travel, child care, an interpreter and easy-to-read papers are paid for.
+2.2a **Forerunners.** While credits are being phased in, two of the twelve seats are drawn by lot from forerunners who want one (author-9, E4 rule 32). The other ten are drawn as before.
 2.3 **Example cost:** 12 members x 5 hours a month x 12 months = 720 hours. At 46.90 dollars an hour that is 33,768 dollars, before 2.2 and a note-taker. The pilot budget (paper B8) has a line for it, with a note-taker and travel.
 2.4 The money is set aside before the pilot begins. Nobody the council watches can cut it.
 2.5 Attendance is confirmed by the note-taker and the auditor's office. Members do not confirm each other.

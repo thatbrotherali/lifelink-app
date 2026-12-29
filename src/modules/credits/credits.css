@@ -100,3 +100,5 @@
 .credits-price > div[style] { flex-wrap: wrap; row-gap: var(--s2); }
 .credits-price > div[style] dt { flex: 1 1 0; }
 .credits-price > div[style]::after { content: ''; flex: 0 0 100%; block-size: 8px; border-radius: 4px; background: linear-gradient(var(--help), var(--help)) 0 0 / calc(var(--part) * 100%) 100% no-repeat, var(--line); }
+.credits-fore { display: flex; align-items: center; gap: var(--s3); font-size: 1.125rem; }
+.credits-fore svg { flex: none; inline-size: 1.75rem; block-size: 1.75rem; }

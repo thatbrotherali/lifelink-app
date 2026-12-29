@@ -22,16 +22,23 @@ export interface Pool {
   /** This month's share, waiting for an answer from the member. */
   offer: Cents;
   month: number;
+  /** Chose pay in credits while the system was new. A later swap never takes this away. */
+  forerunner: boolean;
+  /** Wants to be named on the founders' roll. */
+  named: boolean;
   left: Cents;
   given: Cents;
   last: Step[];
 }
-export type StepKind = 'filled' | 'month' | 'paid_staff' | 'project' | 'shop_pays' | 'swapped' | 'shop_swapped' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
+export type StepKind = 'joined' | 'named' | 'unnamed' | 'filled' | 'month' | 'paid_staff' | 'project' | 'shop_pays' | 'swapped' | 'shop_swapped' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
 export interface Step { kind: StepKind; amount: Cents; bill?: Bill }
 export type PoolCommand =
   /** A year's credits from all three sources. `share` is what each person is offered a month. */
   | { do: 'fill'; resources: Cents; benefit: Cents; staff: Cents; share: Cents }
   | { do: 'month'; share: Cents }
+  /** One thank-you for a forerunner, after the first confirmed work, so that no account is made for the bonus alone. */
+  | { do: 'join'; amount: Cents }
+  | { do: 'roll'; on: boolean }
   | { do: 'pay_staff'; amount: Cents }
   | { do: 'project'; amount: Cents }
   | { do: 'take' | 'leave' | 'give' }
@@ -43,9 +50,9 @@ export type PoolCommand =
   | { do: 'swap'; who: 'you' | 'shop' }
   | { do: 'shop_bill' }
   | { do: 'bill'; amount: Cents };
-export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount' | 'year_over' | 'staff_paid' | 'shop_low' | 'nothing' | 'no_dollars';
+export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount' | 'year_over' | 'staff_paid' | 'shop_low' | 'nothing' | 'no_dollars' | 'no_work' | 'joined_already' | 'not_joined';
 
-export const emptyPool = (): Pool => ({ created: 0, ended: 0, dollars: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, later: 0, support: 0, shop: 0, staff: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
+export const emptyPool = (): Pool => ({ created: 0, ended: 0, dollars: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, later: 0, support: 0, shop: 0, staff: 0 }, offer: 0, month: 0, forerunner: false, named: false, left: 0, given: 0, last: [] });
 const whole = (n: number) => Number.isSafeInteger(n) && n > 0;
 
 /** Rounding goes to everyone's share, so that no part of a credit is lost. */
@@ -77,6 +84,14 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
       if (p.month >= 12) return { refused: 'year_over' };
       // A share that was not answered simply stays in the pool.
       return done('month', c.share, { offer: Math.min(c.share, p.parts.share), month: p.month + 1 });
+    case 'join':
+      if (p.forerunner) return { refused: 'joined_already' };
+      if (!p.wallets.later) return { refused: 'no_work' };
+      if (p.parts.community < c.amount) return { refused: 'pool_low' };
+      return done('joined', c.amount, { forerunner: true, parts: { ...p.parts, community: p.parts.community - c.amount }, wallets: { ...p.wallets, you: you + c.amount } });
+    case 'roll':
+      if (!p.forerunner) return { refused: 'not_joined' };
+      return done(c.on ? 'named' : 'unnamed', 0, { named: c.on });
     case 'pay_staff':
       if (p.parts.staff < c.amount) return { refused: 'staff_paid' };
       return done('paid_staff', c.amount, { parts: { ...p.parts, staff: p.parts.staff - c.amount }, wallets: { ...p.wallets, staff: (p.wallets.staff ?? 0) + c.amount } });
@@ -113,7 +128,9 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
       // One for one, for anyone, with no reason asked. The credit ends as the dollar goes out.
       const held = c.who === 'you' ? you : shop;
       if (held <= 0) return { refused: 'nothing' };
-      if (p.dollars < held) return { refused: 'no_dollars' };
+      // A forerunner's dollars are kept first. Nobody else's swap can use them.
+      const kept = c.who !== 'you' && p.forerunner ? you + (p.wallets.later ?? 0) : 0;
+      if (p.dollars - kept < held) return { refused: 'no_dollars' };
       return done(c.who === 'you' ? 'swapped' : 'shop_swapped', held, { wallets: { ...p.wallets, [c.who]: 0 }, ended: p.ended + held, dollars: p.dollars - held });
     }
     case 'shop_bill':

@@ -69,6 +69,8 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **17.** (a) One credit counts as one dollar. The worker's part follows the whole price. It should always be above the legal minimum, which stays in force as a backstop. (b) The worker has chosen credits. Without that choice, pay stays in money. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
 
+**17A.** Until a date set in advance, a worker who chooses credits is a **forerunner**. The dollars behind a forerunner's credits, the whole billed price, are set aside before any others and may not be used for anything else. A forerunner who later swaps or returns to money keeps every protection for the credits already earned.
+
 **18.** Pay in credits starts after an independent review shows that for 24 months in a row every swap was paid on time. It stops for new pay days if a swap is late, and wages are paid in money until that is put right. (The 24 months are the group's advice. The author has not decided them.)
 
 **19.** If the system stops, confirmed work is paid in money by the usual pay day. The worker never carries the fault.

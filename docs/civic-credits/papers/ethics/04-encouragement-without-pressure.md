@@ -66,8 +66,22 @@ plan: Chapter 5, section 5.14 (behavioural interface) and 5.15; Chapter 6, dashb
 ### Thanks in public
 25. A community may hold a thank-you event. Ask each person first, in private. Everyone who took part is invited, including those who earned nothing. No amounts, no order of merit.
 
+## Forerunners (author-9)
+People who choose pay in credits while the system is new help everyone who comes later. The author wants them thanked with a small bonus and with recognition.
+
+28. **One thank-you of 50 credits.** It is the same for everyone and comes once, with the first confirmed pay in credits. An account without confirmed work earns nothing, so there is no reason to make a false one.
+29. **Who pays.** It comes from the town's part of the pool, which hospitals and schools earned over time (T9). No credit is created for it. If all of the example town's 1,058 or so hospital and school staff joined, it would cost 52,900 credits, or 1.3% of one year of that part.
+30. **One mark.** "Forerunner" and the year. No levels. Only the person sees it, unless they choose otherwise.
+31. **A founders' roll.** People and businesses who want to be named are listed by the alphabet, with no amounts and no order of joining. Anyone can come off it at any time.
+32. **A voice.** Forerunners are asked first what works and what does not. While credits are being phased in, two of the twelve seats on the citizens' council are drawn by lot from forerunners who want one.
+33. **Backed first.** The dollars behind a forerunner's credits are set aside before any others, all of them, from the first day (L1, section 17A).
+34. **Swapping changes nothing.** A person who swaps some credits, or goes back to pay in money, stays a forerunner. Needing cash is not a loss of faith.
+35. **No mark for waiting.** Nobody is asked why they have not joined. No screen, employer or office may treat them differently. The offer has an end date that is known from the start, and after it pay in credits is simply normal.
+
+These rules are an exception to rule 14 only in this way: they say what someone did, and never how well.
+
 ## Five questions for each screen
-26. A tester who did not design it answers. One "no" sends it back.
+36. A tester who did not design it answers. One "no" sends it back.
    1. Would this be fine for someone who was in hospital all month?
    2. Can the person say no in one tap, with no reason?
    3. Is every number one that the person asked for or needs?
@@ -75,7 +89,7 @@ plan: Chapter 5, section 5.14 (behavioural interface) and 5.15; Chapter 6, dashb
    5. Does it still make sense with no colour, no sound and at double text size?
 
 ### Example
-27. Draft: "Great work, Sam! 4-week streak! You are in the top 20% of Wattlemere. Do 2 more hours to reach Silver." It fails questions 1, 3 and 4, and rules 13, 14, 17, 18 and 19. New text: "Confirmed: 2 hours, footpath repair, Tuesday. 83.20 credits arrive tonight. Something wrong? Tell us." (2 x 41.60 = 83.20.)
+37. Draft: "Great work, Sam! 4-week streak! You are in the top 20% of Wattlemere. Do 2 more hours to reach Silver." It fails questions 1, 3 and 4, and rules 13, 14, 17, 18 and 19. New text: "Confirmed: 2 hours, footpath repair, Tuesday. 83.20 credits arrive tonight. Something wrong? Tell us." (2 x 41.60 = 83.20.)
 
 ## Where the group disagreed
 - Rule 24 passed 5 to 3. Yusuf: "It is my pay. I am not ashamed of it, and I do not want to tap for it." This is why the person can switch it.

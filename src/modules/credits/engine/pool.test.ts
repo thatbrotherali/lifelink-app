@@ -79,3 +79,20 @@ it('shares out the whole price of an hour, with nothing left over (author-8)', (
   expect(p.last.at(-1)).toEqual({ kind: 'worked', amount: 31_512, bill: cook });
   expect(refusal(full(), { do: 'work', bill: { ...cook, support: NaN } })).toBe('amount');
 });
+it('thanks a forerunner once, keeps their dollars first, and never takes the mark away', () => {
+  const join: PoolCommand = { do: 'join', amount: 5_000 };
+  expect(refusal(full(), join)).toBe('no_work');
+  expect(refusal(full(), { do: 'roll', on: true })).toBe('not_joined');
+  const before = run(full(), { do: 'work', bill: cook });
+  const p = run(before, join);
+  expect([p.created, p.parts.community, p.wallets.you]).toEqual([before.created, before.parts.community - 5_000, before.wallets.you! + 5_000]);
+  expect(refusal(p, join)).toBe('joined_already');
+  expect(run(p, { do: 'roll', on: true }).named).toBe(true);
+  expect(run(p, { do: 'roll', on: true }, { do: 'roll', on: false }).named).toBe(false);
+  expect(run(p, { do: 'swap', who: 'you' }).forerunner).toBe(true);
+  // With few dollars left, the shop's swap must wait and the forerunner's goes through.
+  const b = run(p, { do: 'buy', amount: 8_500 });
+  const few = { ...b, dollars: b.wallets.you! + b.wallets.later! + 100 };
+  expect(refusal(few, { do: 'swap', who: 'shop' })).toBe('no_dollars');
+  expect(refusal(few, { do: 'swap', who: 'you' })).toBe('ok');
+});
