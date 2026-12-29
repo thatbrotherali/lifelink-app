@@ -1,8 +1,9 @@
-import { BriefcaseBusiness, CircleHelp, FileText, Landmark, ShieldAlert, ShoppingBasket, UsersRound, Waves, BadgeCheck } from 'lucide-react';
+import { BriefcaseBusiness, CircleHelp, FileText, Landmark, ShieldAlert, ShoppingBasket, Scale, UsersRound, Waves, BadgeCheck } from 'lucide-react';
 import { useT } from '@/core';
 import { ButtonLink, Card, ListRow } from '@/ui';
 import { decisions, groups, papers } from '../content';
 import { amount, Header, PaperLink } from '../parts';
+import changes from '../content/changes.json';
 import { usePractice } from '../practice';
 import { jobs, ME, mine } from '../town';
 
@@ -37,6 +38,7 @@ export default function FrontPage() {
             <ListRow icon={ShieldAlert} tint="enjoy-soft" title={t('credits.cheat')} detail={t('credits.cheat.row')} to="/credits/cheat" />
             <ListRow icon={FileText} tint="learn-soft" title={t('credits.papers')} detail={t('credits.papers.row', { count: papers.length })} to="/credits/papers" />
             <ListRow icon={UsersRound} tint="news-soft" title={t('credits.groups')} detail={t('credits.groups.row', { count: groups.length })} to="/credits/groups" />
+            <ListRow icon={Scale} tint="works-soft" title={t('credits.changes')} detail={t('credits.changes.row', { count: changes.length })} to="/credits/changes" />
             <ListRow icon={CircleHelp} tint="health-soft" title={t('credits.open')} detail={t('credits.open.row', { count: open })} to="/credits/open" />
           </ul>
         </Card>

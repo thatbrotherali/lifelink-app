@@ -315,7 +315,7 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 
 ## 25. Civic Credits, in practice (owner, 29 Dec 2026)
 "Identify the working groups, simulate the members, create the foundational prototype documents, and slot a prototype module into LifeLink."
-- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 67 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
+- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 68 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
 - `src/modules/credits`, at `/credits`, open before a name. It reads the groups' own data through `scripts/credits/build.mjs`: change a number in a paper's data and the practice town changes.
 - `engine/` is pure rules. `decide` never changes anything and gives a reason from `RULES` for every no; `apply` works out all balances from entries. `faults` must be empty after every entry (tested with 20,000 random attempts). `chain.ts` seals entries with fingerprints and signatures.
 - The rules that matter most: the money is set aside before work starts; hours that were worked are never cut, a person looks instead; pay over the wallet limit goes on as cash; two confirmations and two keys; nobody goes below zero; a credit ends when it is swapped or pays a public bill.
@@ -329,5 +329,10 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 - `src/modules/skills` (tab in Learn): six tests on the device, 26 official certificates with the way to each, the member's own list. Data: `docs/civic-credits/data/{qualifications,skill-tests}.json`, copied by `scripts/credits/build.mjs`, which stops if a job asks for something that is not on the list.
 - `src/core/ready.ts` joins certificates (`skills`) and the weekly answer (`skills/fit`, opened from Health) for whoever books work. It holds no reason, mark, card number or failed test.
 - Civic Credits: the jobs page opens with work the member may do; "All jobs" says what is missing. `book` refuses with `not_certified`. Neither door touches a shift that has begun. Help never depends on either.
-- "Fit" means fit for this task this week. Whether it should be stricter is for the owner (author-12).
+- "Fit" means fit for this task this week (author-12, confirmed 29 Dec 2026).
 
+## 27. Changes to discuss with government (owner, 29 Dec 2026)
+- One running list of every place where the plan and the law meet: `docs/civic-credits/data/tools/changes.py` writes `register/changes.json` and paper L7. Shown at `/credits/changes`.
+- Each entry: aim, law today, gap, at least two ways across, best practice, what can be done now, office, question to ask, source. Kinds from easiest to hardest: letter, agreement, policy, rule, act. Always try the easiest first.
+- Stages: found, advised, checked (by a real lawyer), discussed, settled. Never skip "checked". Offices are named, never people, because ministers change.
+- **Every new paper or feature asks: does this meet a law? If so, add an entry.** Australia only so far.

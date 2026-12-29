@@ -63,6 +63,14 @@ const { covers: _, ...list } = quals;
 write('../../skills/content/qualifications.json', list);
 write('../../skills/content/tests.json', tests);
 write('qualifications.json', quals.qualifications.map(({ id, name, kind }) => ({ id, name, kind })));
+// Where the plan and the law meet. Every entry needs at least two ways across, and papers that exist.
+const changes = json('register/changes.json');
+for (const c of changes) {
+  need(c.options.length > 1, `${c.id}: needs two ways across`);
+  need(['found', 'advised', 'checked', 'discussed', 'settled'].includes(c.stage), `${c.id}: stage "${c.stage}"`);
+  for (const p of c.papers) need(papers.some((x) => x.id === p), `${c.id}: no paper ${p}`);
+}
+write('changes.json', changes);
 for (const f of ['parameters', 'pilot', 'verification', 'funding']) write(`${f}.json`, json(`data/${f}.json`));
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log(`${papers.length} papers, ${papers.reduce((n, p) => n + p.words, 0)} words, ${groups.length} groups, ${groups.reduce((n, g) => n + g.members.length, 0)} members, ${decisions.length} decisions`);

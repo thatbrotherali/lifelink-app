@@ -44,6 +44,7 @@ Draft the law the full plan would need, say who may decide what, and say honestl
 | L4 | [What today's law allows in Australia and the United States](papers/law/04-what-todays-law-allows.md) | Wages cannot be paid in credits under today's general wage law. On our reading, a pilot could run if every wage is paid in money first and the worker then chooses to swap some for credits. A lawyer and the regulators must say so first. |
 | L5 | [Agreements: worker, shop, public body](papers/law/05-agreements.md) | Three short model agreements for a pilot that could run under today's law, where wages are paid in money and credits are a free choice. |
 | L6 | [Common resources: the clause and the licence](papers/law/06-common-resources.md) | A clause any country could adopt saying that nature's gifts are held for everyone, and a model licence that turns private use of them into money for the reserve. |
+| L7 | [Changes to discuss with government](papers/law/07-changes-to-discuss-with-government.md) | The running list of every place where the plan and today's law meet. For each one it names the gap, the ways across, the best practice we advise, and the office to talk to. |
 
 [Members](groups/law.json), [minutes](minutes/law.md), [17 decisions](decisions/law.json)
 
