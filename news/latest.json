@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-29T07:20:28.587Z",
+ "collectedAt": "2026-12-29T17:22:46.303Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -19,6 +19,105 @@
  ],
  "stories": [
   {
+   "id": "mongabay-as-argentina-deepens-parana-waterway-fishers-fear-losing-their-livelihoods",
+   "title": "As Argentina deepens Paraná waterway, fishers fear losing their livelihoods",
+   "url": "https://news.mongabay.com/2026/12/as-argentina-deepens-parana-waterway-fishers-fear-losing-their-livelihoods/",
+   "source": "Mongabay",
+   "author": "Ella Fernández",
+   "published": "2026-12-29T16:44:17.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-us-firms-copper-ambitions-put-zambian-farmers-in-the-path-of-a-major-new-mine",
+   "title": "US firm’s copper ambitions put Zambian farmers in the path of a major new mine",
+   "url": "https://news.mongabay.com/2026/12/us-firms-copper-ambitions-put-zambian-farmers-in-the-path-of-a-major-new-mine/",
+   "source": "Mongabay",
+   "author": "Victoria Schneider",
+   "published": "2026-12-29T15:15:12.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclea",
+   "title": "Europe is closing its doors to deforestation. Whether the world can catch up remains unclear",
+   "url": "https://news.mongabay.com/2026/12/europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclear/",
+   "source": "Mongabay",
+   "author": "Andrew W. LehrenElisângela Mendonça",
+   "published": "2026-12-29T14:27:34.000Z",
+   "regions": [
+    "europe"
+   ]
+  },
+  {
+   "id": "mongabay-cambodias-fishing-cats-are-in-critical-condition-but-not-all-hope-is-lost",
+   "title": "Cambodia’s fishing cats are in critical condition but ‘not all hope is lost’",
+   "url": "https://news.mongabay.com/2026/12/cambodias-fishing-cats-are-in-critical-condition-but-not-all-hope-is-lost/",
+   "source": "Mongabay",
+   "author": "Sean Mowbray",
+   "published": "2026-12-29T13:08:51.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-brazils-offshore-wind-push-raises-concerns-for-traditional-fishing-communities",
+   "title": "Brazil’s offshore wind push raises concerns for traditional fishing communities",
+   "url": "https://news.mongabay.com/2026/12/brazils-offshore-wind-push-raises-concerns-for-traditional-fishing-communities/",
+   "source": "Mongabay",
+   "author": "Lobato Felizola",
+   "published": "2026-12-29T12:06:25.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-an-ai-listening-network-could-reveal-how-climate-change-is-affecting-pantanal-wildlife",
+   "title": "An AI listening network could reveal how climate change is affecting Pantanal wildlife",
+   "url": "https://news.mongabay.com/2026/12/an-ai-listening-network-could-reveal-how-climate-change-is-affecting-pantanal-wildlife/",
+   "source": "Mongabay",
+   "author": "Maxwell Radwin",
+   "published": "2026-12-29T10:58:53.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-mongabays-most-read-southeast-asia-stories-of-2026",
+   "title": "Mongabay’s most-read Southeast Asia stories of 2026",
+   "url": "https://news.mongabay.com/2026/12/mongabays-most-read-southeast-asia-stories-of-2026/",
+   "source": "Mongabay",
+   "author": "Basten Gokkon",
+   "published": "2026-12-29T09:12:42.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "globalvoices-in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-e",
+   "title": "In Nigeria’s repressed civic space, online organizing offers both refuge and risk ahead of elections",
+   "url": "https://globalvoices.org/2026/12/29/in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-elections/",
+   "source": "Global Voices",
+   "author": "Pamela Ephraim",
+   "published": "2026-12-29T08:46:36.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-watch-mongabays-top-videos-of-2026",
+   "title": "Watch Mongabay’s top videos of 2026",
+   "url": "https://news.mongabay.com/2026/12/watch-mongabays-top-videos-of-2026/",
+   "source": "Mongabay",
+   "author": "",
+   "published": "2026-12-29T08:30:31.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
    "id": "mongabay-sacred-forests-are-often-rich-in-biodiversity-but-many-are-shrinking",
    "title": "Sacred forests are often rich in biodiversity. But many are shrinking",
    "url": "https://news.mongabay.com/short-article/2026/12/sacred-forests-are-often-rich-in-biodiversity-but-many-are-shrinking/",
@@ -36,61 +135,6 @@
    "source": "Mongabay",
    "author": "Naina Rao",
    "published": "2026-12-29T05:12:19.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-mongabay-mercury-contamination-series-wins-top-brazilian-journalism-award",
-   "title": "Mongabay mercury contamination series wins top Brazilian journalism award",
-   "url": "https://news.mongabay.com/short-article/2026/12/mongabay-mercury-contamination-series-wins-top-brazilian-journalism-award/",
-   "source": "Mongabay",
-   "author": "Mongabay.com",
-   "published": "2026-12-29T04:59:48.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-bali-community-leaders-renew-opposition-to-planned-offshore-lng-terminal",
-   "title": "Bali community leaders renew opposition to planned offshore LNG terminal",
-   "url": "https://news.mongabay.com/short-article/2026/12/bali-community-leaders-renew-opposition-to-planned-offshore-lng-terminal/",
-   "source": "Mongabay",
-   "author": "Naina Rao",
-   "published": "2026-12-29T03:42:27.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-study-in-rwanda-and-tanzania-develops-a-more-equitable-way-to-count-trees",
-   "title": "Study in Rwanda and Tanzania develops a ‘more equitable’ way to count trees",
-   "url": "https://news.mongabay.com/2026/12/study-in-rwanda-and-tanzania-develops-a-more-equitable-way-to-count-trees/",
-   "source": "Mongabay",
-   "author": "Claudia Geib",
-   "published": "2026-12-29T02:53:44.000Z",
-   "regions": [
-    "africa"
-   ]
-  },
-  {
-   "id": "mongabay-from-ex-poachers-to-fishers-local-communities-led-southeast-asias-conservation-wins-in-202",
-   "title": "From ex-poachers to fishers, local communities led Southeast Asia’s conservation wins in 2026",
-   "url": "https://news.mongabay.com/2026/12/from-ex-poachers-to-fishers-local-communities-led-southeast-asias-conservation-wins-in-2026/",
-   "source": "Mongabay",
-   "author": "Carolyn Cowan",
-   "published": "2026-12-29T01:41:18.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-mongabays-10-most-read-stories-of-2026",
-   "title": "Mongabay’s 10 most-read stories of 2026",
-   "url": "https://news.mongabay.com/2026/12/mongabays-10-most-read-stories-of-2026/",
-   "source": "Mongabay",
-   "author": "Mongabay.com",
-   "published": "2026-12-29T00:02:21.000Z",
    "regions": [
     "world"
    ]
@@ -159,39 +203,6 @@
    "published": "2026-12-28T18:42:40.000Z",
    "regions": [
     "oceania"
-   ]
-  },
-  {
-   "id": "mongabay-four-stories-of-elephants-in-2026-and-their-conservation-challenges",
-   "title": "Four stories of elephants in 2026 and their conservation challenges",
-   "url": "https://news.mongabay.com/short-article/2026/12/four-stories-of-elephants-in-2026-and-their-conservation-challenges/",
-   "source": "Mongabay",
-   "author": "David Brown",
-   "published": "2026-12-28T16:10:56.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-women-farmers-in-india-revive-threatened-himalayan-medicinal-plants",
-   "title": "Women farmers in India revive threatened Himalayan medicinal plants",
-   "url": "https://news.mongabay.com/short-article/2026/12/women-farmers-in-india-revive-threatened-himalayan-medicinal-plants/",
-   "source": "Mongabay",
-   "author": "Naina Rao",
-   "published": "2026-12-28T13:51:10.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-adidas-zara-and-other-major-fashion-brands-linked-to-indonesian-deforestation-through-popu",
-   "title": "Adidas, Zara and other major fashion brands linked to Indonesian deforestation through popular textile fabric",
-   "url": "https://news.mongabay.com/2026/12/adidas-zara-and-other-major-fashion-brands-linked-to-indonesian-deforestation-through-popular-textile-fabric/",
-   "source": "Mongabay",
-   "author": "Elizabeth Schell",
-   "published": "2026-12-28T13:30:36.000Z",
-   "regions": [
-    "asia"
    ]
   },
   {
@@ -379,19 +390,6 @@
    "published": "2026-12-19T20:12:25.000Z",
    "regions": [
     "americas"
-   ]
-  },
-  {
-   "id": "globalvoices-inside-the-little-known-nonprofit-taking-its-anti-lgbtq-agenda-worldwide",
-   "title": "Inside the little-known nonprofit taking its anti-LGBTQ+ agenda worldwide",
-   "url": "https://globalvoices.org/2026/12/19/inside-the-little-known-nonprofit-taking-its-anti-lgbtq-agenda-worldwide/",
-   "source": "Global Voices",
-   "author": "Uncloseted Media",
-   "published": "2026-12-19T08:46:08.000Z",
-   "regions": [
-    "africa",
-    "americas",
-    "europe"
    ]
   }
  ]
