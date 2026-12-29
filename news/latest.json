@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-29T17:22:46.303Z",
+ "collectedAt": "2026-12-29T23:45:30.182Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,83 @@
   }
  ],
  "stories": [
+  {
+   "id": "globalvoices-how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change",
+   "title": "How romance author Kit Rocha turned a fandom into a force for change",
+   "url": "https://globalvoices.org/2026/12/29/how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change/",
+   "source": "Global Voices",
+   "author": "Malka Older",
+   "published": "2026-12-29T20:21:35.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "conversation-can-a-bellbird-really-kill-a-gum-tree-amazingly-the-answer-is-yes-with-some-help-291463",
+   "title": "Can a bellbird really kill a gum tree? Amazingly, the answer is yes (with some help)",
+   "url": "https://theconversation.com/can-a-bellbird-really-kill-a-gum-tree-amazingly-the-answer-is-yes-with-some-help-291463",
+   "source": "The Conversation",
+   "author": "Kate Buchanan",
+   "published": "2026-12-29T18:39:20.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-a-century-ago-keynes-was-fascinated-by-ancient-currencies-but-he-never-published-287582",
+   "title": "A century ago, Keynes was fascinated by ancient currencies. But he never published",
+   "url": "https://theconversation.com/a-century-ago-keynes-was-fascinated-by-ancient-currencies-but-he-never-published-287582",
+   "source": "The Conversation",
+   "author": "John Hawkins",
+   "published": "2026-12-29T18:38:49.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-what-will-you-read-on-the-beach-this-summer-6-expert-readers-share-their-book-piles-297821",
+   "title": "What will you read on the beach this summer? 6 expert readers share their book piles",
+   "url": "https://theconversation.com/what-will-you-read-on-the-beach-this-summer-6-expert-readers-share-their-book-piles-297821",
+   "source": "The Conversation",
+   "author": "Jo Case",
+   "published": "2026-12-29T18:38:29.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-is-ai-good-for-our-mental-health-or-making-it-worse-292233",
+   "title": "Is AI good for our mental health or making it worse?",
+   "url": "https://theconversation.com/is-ai-good-for-our-mental-health-or-making-it-worse-292233",
+   "source": "The Conversation",
+   "author": "Julian Koplin and others",
+   "published": "2026-12-29T18:38:14.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "mongabay-the-eudr-is-set-to-commence-heres-what-it-will-do",
+   "title": "The EUDR is set to commence. Here’s what it will do.",
+   "url": "https://news.mongabay.com/podcast/2026/12/the-eudr-is-set-to-commence-heres-what-it-will-do/",
+   "source": "Mongabay",
+   "author": "Mike DiGirolamo",
+   "published": "2026-12-29T17:55:17.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-the-amazon-in-2027-rainforest-dodges-right-wing-sweep-but-el-nino-and-mining-loom",
+   "title": "The Amazon in 2027: Rainforest dodges right-wing sweep, but El Niño and mining loom",
+   "url": "https://news.mongabay.com/2026/12/the-amazon-in-2027-rainforest-dodges-right-wing-sweep-but-el-nino-and-mining-loom/",
+   "source": "Mongabay",
+   "author": "Alexandre de SantiLucas Berti",
+   "published": "2026-12-29T17:25:59.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
   {
    "id": "mongabay-as-argentina-deepens-parana-waterway-fishers-fear-losing-their-livelihoods",
    "title": "As Argentina deepens Paraná waterway, fishers fear losing their livelihoods",
@@ -118,28 +195,6 @@
    ]
   },
   {
-   "id": "mongabay-sacred-forests-are-often-rich-in-biodiversity-but-many-are-shrinking",
-   "title": "Sacred forests are often rich in biodiversity. But many are shrinking",
-   "url": "https://news.mongabay.com/short-article/2026/12/sacred-forests-are-often-rich-in-biodiversity-but-many-are-shrinking/",
-   "source": "Mongabay",
-   "author": "Rhett Ayers Butler",
-   "published": "2026-12-29T06:17:55.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-climate-change-amplified-most-extreme-weather-events-studied-in-2026",
-   "title": "Climate change amplified most extreme weather events studied in 2026",
-   "url": "https://news.mongabay.com/short-article/2026/12/climate-change-amplified-most-extreme-weather-events-studied-in-2026/",
-   "source": "Mongabay",
-   "author": "Naina Rao",
-   "published": "2026-12-29T05:12:19.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
    "id": "conversation-cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america-299657",
    "title": "Cuba strikes underline a Trump return to quasi-feudal imperialism in Latin America",
    "url": "https://theconversation.com/cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america-299657",
@@ -159,50 +214,6 @@
    "published": "2026-12-28T21:12:17.000Z",
    "regions": [
     "americas"
-   ]
-  },
-  {
-   "id": "conversation-what-makes-the-perfect-plane-movie-296284",
-   "title": "What makes the perfect plane movie?",
-   "url": "https://theconversation.com/what-makes-the-perfect-plane-movie-296284",
-   "source": "The Conversation",
-   "author": "Panizza Allmark",
-   "published": "2026-12-28T18:44:45.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-im-booorrrred-how-parents-can-approach-this-big-feeling-during-school-holidays-298238",
-   "title": "‘I’m booorrrred!’ How parents can approach this big feeling during school holidays",
-   "url": "https://theconversation.com/im-booorrrred-how-parents-can-approach-this-big-feeling-during-school-holidays-298238",
-   "source": "The Conversation",
-   "author": "Tianyi Ma",
-   "published": "2026-12-28T18:44:27.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-trauma-can-transform-some-people-for-the-better-but-we-shouldnt-idealise-post-traumatic-gr",
-   "title": "Trauma can transform some people for the better. But we shouldn’t idealise post-traumatic growth",
-   "url": "https://theconversation.com/trauma-can-transform-some-people-for-the-better-but-we-shouldnt-idealise-post-traumatic-growth-297159",
-   "source": "The Conversation",
-   "author": "Bronwyn Milkins and Jeneva Ohan",
-   "published": "2026-12-28T18:42:58.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-bots-are-writing-5-star-reviews-heres-how-to-spot-the-fakes-297637",
-   "title": "Bots are writing 5-star reviews. Here’s how to spot the fakes",
-   "url": "https://theconversation.com/bots-are-writing-5-star-reviews-heres-how-to-spot-the-fakes-297637",
-   "source": "The Conversation",
-   "author": "Nitika Garg",
-   "published": "2026-12-28T18:42:40.000Z",
-   "regions": [
-    "oceania"
    ]
   },
   {
@@ -377,17 +388,6 @@
    "source": "Global Voices",
    "author": "Carlos E. Flores",
    "published": "2026-12-20T04:45:53.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "globalvoices-a-project-that-turns-women-into-grassroots-paralegals-in-brazil",
-   "title": "A community project trains women to become grassroots paralegals in Brazil",
-   "url": "https://globalvoices.org/2026/12/19/a-project-that-turns-women-into-grassroots-paralegals-in-brazil/",
-   "source": "Global Voices",
-   "author": "Fernanda Canofre",
-   "published": "2026-12-19T20:12:25.000Z",
    "regions": [
     "americas"
    ]
