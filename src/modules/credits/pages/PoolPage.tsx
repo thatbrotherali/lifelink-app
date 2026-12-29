@@ -133,7 +133,7 @@ export default function PoolPage() {
               <Switch label={t('credits.fore.roll')} checked={pool.named} onChange={(on) => run('roll', { do: 'roll', on })} />
             </Card>
           )}
-          <ul className="credits-points">{(['same', 'voice', 'backed', 'swap'] as const).map((k) => <li key={k}>{t(`credits.fore.${k}`)}</li>)}</ul>
+          <ul className="credits-points">{(['same', 'voice', 'backed', 'until', 'swap'] as const).map((k) => <li key={k}>{t(`credits.fore.${k}`)}</li>)}</ul>
           <PaperLink id="E4" />
         </section>
 

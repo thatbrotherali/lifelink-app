@@ -336,6 +336,7 @@ export const strings: StringTable = {
     'credits.fore.same': 'Every forerunner gets the same mark and the same 50 credits. There are no levels.',
     'credits.fore.voice': 'Forerunners are asked first what works and what does not. Two of the twelve seats on the citizens\' council are drawn from them while credits are new.',
     'credits.fore.backed': 'The dollars behind a forerunner\'s credits are kept first, all of them, from the first day.',
+    'credits.fore.until': 'Forerunners go first for two years, and their swaps are the test. If every swap is paid on time, pay in credits then opens to everyone.',
     'credits.fore.swap': 'If you swap some credits for dollars, you stay a forerunner. People who want to wait lose nothing.',
     'credits.pool.did.joined': 'Thank you. {amount} went from the town\'s part of the pool to you. No new credit was created.',
     'credits.pool.did.named': 'Your name is on the roll.',

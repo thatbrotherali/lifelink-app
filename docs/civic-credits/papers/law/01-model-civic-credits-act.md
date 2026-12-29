@@ -69,9 +69,9 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **17.** (a) One credit counts as one dollar. The worker's part follows the whole price. It should always be above the legal minimum, which stays in force as a backstop. (b) The worker has chosen credits. Without that choice, pay stays in money. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
 
-**17A.** Until a date set in advance, a worker who chooses credits is a **forerunner**. The dollars behind a forerunner's credits, the whole billed price, are set aside before any others and may not be used for anything else. A forerunner who later swaps or returns to money keeps every protection for the credits already earned.
+**17A.** For the first 24 months of a real rollout, a worker who chooses credits is a **forerunner**, and may be paid in credits from the first day. The closing date is published before the start. The dollars behind a forerunner's credits, the whole billed price, are set aside before any others and may not be used for anything else. A forerunner who later swaps or returns to money keeps every protection for the credits already earned.
 
-**18.** Pay in credits starts after an independent review shows that for 24 months in a row every swap was paid on time. It stops for new pay days if a swap is late, and wages are paid in money until that is put right. (The 24 months are the group's advice. The author has not decided them.)
+**18.** For everyone else, pay in credits opens after an independent review shows that for 24 months in a row every swap was paid on time. The forerunners' swaps are the test. If one is late, the 24 months start again, and the date in section 17A moves with them. It stops for new pay days if a swap is late, and wages are paid in money until that is put right. (Decided by the author: author-10.)
 
 **19.** If the system stops, confirmed work is paid in money by the usual pay day. The worker never carries the fault.
 
@@ -132,7 +132,7 @@ The legal minimum for this hour is 40.01, so the worker's part is above it. If t
 |---|---|---|
 | Credits as legal tender; all businesses must accept | All registered businesses must accept, and must be able to use or swap what they take | Follows the plan, as the author decided (author-5). Parts (2) to (4) of section 15 are the group's additions |
 | "Do not create liabilities" | A credit is a debt the Authority owes | Changes the wording, helps the argument. A promise nobody owes is worth nothing |
-| Essential wages paid fully in credits from year 3 | After 24 months of paid swaps, with money on pay day for anyone who wants it (author-6) | Changes the timetable |
+| Essential wages paid fully in credits from year 3 | Forerunners from the start, fully backed. Everyone else after 24 months of paid swaps (author-10) | Changes the timetable |
 | Constitutional right "through the Civic Credit and LifeLink systems" (H.6) | Rights stand alone (section 3) | A repair. If the app fails, the right must not |
 | Chair confirmed by "both houses" (H.2) | Works for the national Parliament | Queensland has one house. A slip only if a State copies it |
 

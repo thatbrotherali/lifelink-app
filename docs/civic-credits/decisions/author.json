@@ -170,5 +170,21 @@
    "Paper E4, rules 28 to 35"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-10",
+  "question": "When does pay in credits open, and when does the forerunner period end?",
+  "options": [
+   "Everyone waits until swaps have worked for 24 months",
+   "Forerunners start at once, everyone else after 24 months"
+  ],
+  "decided": "Forerunners are paid in credits from the start of a real rollout, fully backed by dollars. Their period lasts 24 months. When every swap has been paid on time for those 24 months, pay in credits opens to everyone.",
+  "why": "If all wages had to wait two years, there would be no forerunners in those two years. The people who offer to go first are the test, and they are the best protected.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Paper L1, sections 17A and 18"
+  ],
+  "status": "settled"
  }
 ]

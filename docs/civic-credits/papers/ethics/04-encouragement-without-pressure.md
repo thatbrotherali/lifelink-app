@@ -74,9 +74,9 @@ People who choose pay in credits while the system is new help everyone who comes
 30. **One mark.** "Forerunner" and the year. No levels. Only the person sees it, unless they choose otherwise.
 31. **A founders' roll.** People and businesses who want to be named are listed by the alphabet, with no amounts and no order of joining. Anyone can come off it at any time.
 32. **A voice.** Forerunners are asked first what works and what does not. While credits are being phased in, two of the twelve seats on the citizens' council are drawn by lot from forerunners who want one.
-33. **Backed first.** The dollars behind a forerunner's credits are set aside before any others, all of them, from the first day (L1, section 17A).
+33. **Backed first.** The dollars behind a forerunner's credits are set aside before any others, all of them, from the first day (L1, section 17A). **Nobody may be offered this before those dollars are really there.**
 34. **Swapping changes nothing.** A person who swaps some credits, or goes back to pay in money, stays a forerunner. Needing cash is not a loss of faith.
-35. **No mark for waiting.** Nobody is asked why they have not joined. No screen, employer or office may treat them differently. The offer has an end date that is known from the start, and after it pay in credits is simply normal.
+35. **No mark for waiting.** Nobody is asked why they have not joined. No screen, employer or office may treat them differently. The offer closes 24 months after a real rollout starts, on a date that is known from the start (author-10). After that, and once every swap has been paid on time, pay in credits opens to everyone and is simply normal.
 
 These rules are an exception to rule 14 only in this way: they say what someone did, and never how well.
 
