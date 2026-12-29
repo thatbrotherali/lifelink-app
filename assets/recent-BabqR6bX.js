@@ -1,0 +1,1 @@
+import{zr as e}from"./index-C6Y2WpdA.js";var t=e(`create`,`recent`);export{t};

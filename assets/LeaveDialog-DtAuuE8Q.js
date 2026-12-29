@@ -1,0 +1,1 @@
+import{Sn as e,en as t,zt as r}from"./index-C6Y2WpdA.js";import{n}from"./hooks-QNx_XXPA.js";var i=e(),a=[];function o({notices:e=a,...o}){return i.jsx(r,{...o,children:n(e).map(e=>i.jsx(t,{tone:`warn`,children:e.text},e.id))})}export{o as t};

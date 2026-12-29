@@ -1,0 +1,1 @@
+import{Sn as e,ei as t}from"./index-C6Y2WpdA.js";var n=e();function r(){return n.jsx(t,{to:`/find`,replace:!0})}export{r as default};
