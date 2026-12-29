@@ -23,7 +23,7 @@ here is legal, tax or money advice.**
   honoured (paper T3, which has a paragraph for the plan).
 - The common pool (papers T7 to T9) has three sources, kept apart: hours in hospitals and schools, what those places do for the town over
   time, and income from what everyone owns. The jobs that common income pays for do not create more credits; those workers
-  receives them. `decisions/author.json` holds what the author has decided himself.
+  receive them. `decisions/author.json` holds what the author has decided himself.
 - A pilot backed fully by cash tests the machinery. It does not test the plan's main claim (council-8).
 
 ## Correct something
