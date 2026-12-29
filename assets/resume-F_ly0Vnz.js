@@ -1,0 +1,1 @@
+import{$r as e,J as t}from"./index-DQnECnFQ.js";async function n(){let n=t.get();return n?[[`requests`,n.requests],[`unread`,n.unread]].flatMap(([t,n])=>n>0?[{title:e(`messages.home.${t}`,{count:n}),detail:e(`messages.home.open`),to:`/messages`,why:`waiting`}]:[]):[]}export{n as resume};

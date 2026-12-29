@@ -1,0 +1,1 @@
+import{Pr as e,Sn as t,Xr as n}from"./index-DQnECnFQ.js";var r=t();function i({checked:t}){let i=e();return r.jsxs(`p`,{className:`ll-muted ll-small ll-measure`,children:[t?i(`services.note.checked`,{date:n(t)}):i(`services.note.new`),` `,i(`services.note`)]})}export{i as t};

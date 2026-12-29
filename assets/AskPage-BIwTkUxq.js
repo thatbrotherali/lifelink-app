@@ -1,0 +1,1 @@
+import{Sn as e,si as t}from"./index-DQnECnFQ.js";var n=e();function r(){return n.jsx(t,{to:`/find`,replace:!0})}export{r as default};
