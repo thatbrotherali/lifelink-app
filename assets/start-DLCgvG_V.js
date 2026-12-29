@@ -1,0 +1,1 @@
+import{Er as e}from"./index-CyGhiCFO.js";import{l as t}from"./state-B3j9BkYQ.js";function n(){let{status:n,entries:r}=e(t);return{ready:n!==`loading`,state:r[0]?.value}}export{n as t};

@@ -1,0 +1,1 @@
+import{zr as e}from"./index-CyGhiCFO.js";import{t}from"./library-DCjpGw-Y.js";var n=e(`create`,`places`),r=t(`create`,`/create/book`,e=>n.delete(e)),{books:i}=r;export{r as n,n as r,i as t};
