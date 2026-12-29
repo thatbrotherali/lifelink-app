@@ -5,7 +5,7 @@
   "level": "National",
   "office": "ASIC, and the Treasury (payments)",
   "goal": "Credits work in real shops, for a small group.",
-  "today": "Credits that people pay with look like a payment facility. Relief exists for small ones. The earlier version allowed 1,000 dollars a person and 10 million in all. New licensing rules were released as a draft in March 2026.",
+  "today": "Credits that people pay with look like a payment facility. Relief exists for small ones: at most 1,000 dollars a person at any time and 10 million in all, with clear terms and a way to complain. New licensing rules were released as a draft in March 2026.",
   "gap": "We do not know for sure that a pilot fits the relief, or when the new rules start.",
   "options": [
    "Fit inside the relief for small facilities",
@@ -19,8 +19,8 @@
    "L4"
   ],
   "source": {
-   "name": "ASIC, relief for non-cash payment facilities, 2 April 2026",
-   "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/asic-remakes-non-cash-payment-facilities-instrument"
+   "name": "ASIC Corporations (Non-cash Payment Facilities) Instrument 2026/167",
+   "url": "https://www.legislation.gov.au/F2026L00318/latest"
   },
   "precedent": null,
   "stage": "advised",
@@ -299,13 +299,13 @@
   "office": "Department of Social Services, and Services Australia",
   "goal": "Nobody loses a payment because they joined.",
   "today": "Credits from an exchange scheme count as income, unless the scheme is approved. It must be local, not for profit, and mainly help people keep their work skills.",
-  "gap": "Most credits would reduce a payment.",
+  "gap": "Most credits would reduce a payment. Cash always counts as income, even in an approved scheme, so our swap for dollars may not fit. A company run for profit cannot run an approved scheme.",
   "options": [
    "Ask for approval as an exchange scheme",
    "A time-limited exemption for a pilot",
    "A change in the Act"
   ],
-  "best": "Ask for approval first. The door exists already. A pilot of training and work is close to what it is for.",
+  "best": "Ask for approval first. The door exists already. Form a not-for-profit association to run it, and ask openly about the swap.",
   "now": "No one on a payment joins with real credits yet.",
   "ask": "Can a local pilot be approved under Social Security Guide 4.3.2.31, and what must we change to fit?",
   "papers": [

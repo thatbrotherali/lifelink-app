@@ -42,7 +42,7 @@ plan: Chapter 5, 5.29; National Integration 1 to 5; Chapter 9; Appendices B and 
 | 9 | Asking the issuer if a certificate is valid | An agreement | Student Identifiers Registrar, Ahpra, Blue Card Services, Transport and Main Roads | Start with what the person can share today. Then sign one agreement at a time, the busiest first. |
 | 10 | Paying council and public bills in credits | An agreement | Councils, and public power and water companies | One small bill, one year, with a signed limit. |
 | 11 | Everyone sees the whole price of an hour | An agreement | Government buyers, then the Minister for Employment and Workplace Relations | Start with public contracts. Government is the customer there and can ask for it today. |
-| 12 | Credits and Centrelink | A decision by an office | Department of Social Services, and Services Australia | Ask for approval first. The door exists already. A pilot of training and work is close to what it is for. |
+| 12 | Credits and Centrelink | A decision by an office | Department of Social Services, and Services Australia | Ask for approval first. The door exists already. Form a not-for-profit association to run it, and ask openly about the swap. |
 | 13 | Care for a relative | A decision by an office | Minister for Social Services, the disability scheme and aged care | A pilot with a few families, and a promise that nobody is worse off. |
 | 14 | Counting what a hospital or school does over time | A decision by an office | Queensland Treasury, Queensland Health and the Department of Education | One town, a starting point written down first, and an independent body that measures. |
 | 15 | Every registered business accepts credits | A rule or code | The Treasury (competition and payments) | Shops join by choice in a pilot. Then a code, first for large grocery and fuel businesses, starting on the day when they can use or swap every credit. |
@@ -98,7 +98,7 @@ An entry never skips "Checked". A minister's time is short, and one wrong claim 
 ## Sources
 - Fair Work Act 2009, section 323: <https://www5.austlii.edu.au/au/legis/cth/num_act/fwa2009114/s323.html>
 - Competition and Consumer (Industry Codes, Cash Acceptance) Regulations 2025: <https://www.legislation.gov.au/F2025L01580>
-- ASIC, relief for non-cash payment facilities, 2 April 2026: <https://www.asic.gov.au/about-asic/news-centre/news-items/asic-remakes-non-cash-payment-facilities-instrument>
+- ASIC Corporations (Non-cash Payment Facilities) Instrument 2026/167: <https://www.legislation.gov.au/F2026L00318/latest>
 - The Treasury, payments licensing reforms: <https://treasury.gov.au/policy-topics/banking-and-finance/payments-licensing-reforms>
 - AUSTRAC, about the reforms: <https://www.austrac.gov.au/amlctf-reform/about-reforms>
 - Social Security Guide 4.3.2.31: <https://guides.dss.gov.au/social-security-guide/4/3/2/31>
