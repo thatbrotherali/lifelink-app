@@ -1,0 +1,1 @@
+import{Kr as e}from"./index-DnbDdHmu.js";var t=e(`record`,`helpers`),n={settings:`/me/settings`,place:`/services/place`,sos:`/safety`,stand:`/record/stand`,due:`/record/due`,papers:`/services/topic/documents`};export{t as n,n as t};
