@@ -35,7 +35,7 @@ export default function TownPage() {
       let rule: Rule | undefined;
       const day = Math.floor(world.now / DAY) + 1;
       while (!rule) {
-        const next = step(copy, bookFor(`try-${n}`, `extra-${n}`, 'community-cook', day, 8, at));
+        const next = step(copy, bookFor(`try-${n}`, `extra-${n}`, 'tree-planter', day, 8, at, ['tools']));
         if (next.result.ok) { copy = next.world; n++; } else rule = next.result.rule;
       }
       setSaid({ what, text: t('credits.try.toomuch.done', { count: n }), rule });

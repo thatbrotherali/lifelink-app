@@ -1,0 +1,12 @@
+.skills-facts { display: grid; gap: var(--s4); margin: 0; }
+.skills-facts dt { font-weight: 700; }
+.skills-facts dd { margin: 0; }
+.skills-links { list-style: none; padding: 0; display: grid; gap: var(--s2); }
+.skills-know { display: grid; gap: var(--s3); padding-inline-start: 1.25em; }
+.skills progress { inline-size: 100%; block-size: 8px; accent-color: var(--help); }
+.skills-options { display: grid; gap: var(--s3); }
+.skills-option { display: flex; align-items: center; gap: var(--s3); min-block-size: 56px; padding: var(--s3) var(--s4); border: 2px solid var(--line-strong, var(--line)); border-radius: var(--r-control); cursor: pointer; }
+.skills-option input { flex: none; inline-size: 24px; block-size: 24px; }
+.skills-option:has(input:checked) { border-color: currentColor; background: var(--ice); color: var(--on-ice); }
+.skills-option:has(input:focus-visible) { outline: 3px solid var(--focus, currentColor); outline-offset: 2px; }
+.skills-missing { font-weight: 700; }

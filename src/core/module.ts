@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { StringTable } from './i18n';
 import type { StoreDeclarations } from './storage';
 import type { RecordFact } from './record';
+import type { Ready } from './ready';
 import type { Resume } from './resume';
 import type { Need } from './needs';
 import type { Tool } from './tools';
@@ -65,6 +66,8 @@ export interface LifeLinkModule {
   tools?: () => Promise<Tool[]>;
   /** Plain facts for "My record", read on this device only while that page is open. See src/core/record.ts. */
   record?: () => Promise<RecordFact[]>;
+  /** Certificates held, or the weekly answer about being fit for work. Read when work is chosen. See src/core/ready.ts. */
+  ready?: () => Promise<Ready>;
   /** Shown above everything on Home. Only for something that cannot wait, such as an open alert. */
   HomeCard?: ComponentType;
   /**

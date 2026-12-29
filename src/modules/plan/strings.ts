@@ -79,6 +79,7 @@ export const strings: StringTable = {
     'plan.item.demo': 'Earning, pledging and spending credits, with made-up places and no value',
     'plan.item.ledger': 'An open ledger that shows that every credit came from an hour of work',
     'plan.item.practice': 'The whole system in an invented town: jobs and rates, two confirmations, a reserve, and rules that hold against cheating',
+    'plan.item.certificates': 'Certificates: six tests on the device, the way to 26 official ones, and work that opens only when you are trained for it. No real issuer is connected yet',
     'plan.item.papers': 'Draft papers on law, pay, security, privacy and audit, written by simulated groups. No real expert has checked them',
     'plan.credits.try': 'Try it in an invented town',
     'plan.item.law': 'A law, or permission for a trial, so that credits may be used as pay',

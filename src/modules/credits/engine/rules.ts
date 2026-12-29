@@ -7,12 +7,12 @@ export const dayOf = (at: number) => Math.floor(at / DAY);
 export const RULES = [
   'needs_work', 'needs_confirming', 'not_yourself', 'different_people', 'each_other', 'already_confirmed', 'already_paid', 'too_long', 'too_many_hours',
   'overlaps', 'in_future', 'not_booked', 'same_pair', 'too_many_confirms', 'town_cap', 'cover', 'balance', 'amount', 'swap_look',
-  'two_keys', 'stopped', 'wrong_role', 'unknown', 'refund_limit', 'promise', 'time', 'started', 'booked_late',
+  'two_keys', 'stopped', 'wrong_role', 'unknown', 'refund_limit', 'promise', 'time', 'started', 'booked_late', 'not_certified',
 ] as const;
 export type Rule = (typeof RULES)[number];
 
 export type Command =
-  | { do: 'book'; at: number; by: Actor; id: string; worker: string; job: string; rate: Cents; start: number; end: number; breakMinutes: number }
+  | { do: 'book'; at: number; by: Actor; id: string; worker: string; job: string; rate: Cents; start: number; end: number; breakMinutes: number; holds?: string[] }
   | { do: 'unbook'; at: number; by: Actor; shift: string }
   | { do: 'record'; at: number; by: Actor; shift: string; start: number; end: number; breakMinutes: number }
   | { do: 'confirm'; at: number; by: Actor; shift: string }
@@ -104,6 +104,8 @@ export function decide(s: State, c: Command): Result {
       if (!role('site')) return no('wrong_role');
       if (s.shifts[c.id]) return no('already_paid');
       if (c.worker === c.by.id) return no('not_yourself');
+      // Trained and certified first. The site looks it up before it books, so nobody finds out on the day.
+      if ((k.requires?.[c.job] ?? []).some((any) => !any.some((id) => c.holds?.includes(id)))) return no('not_certified');
       const minutes = paidMinutes(c);
       if (!goodTimes(c) || !whole(c.rate)) return no('amount');
       if (c.at > c.start + k.lateCardHours * 60) return no('booked_late');

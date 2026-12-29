@@ -186,5 +186,38 @@
    "Paper L1, sections 17A and 18"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-11",
+  "question": "Which work may a person choose?",
+  "options": [
+   "Any job, and training comes later",
+   "Only work they are trained and certified for"
+  ],
+  "decided": "Only tasks that the person is trained and certified for. Certification stands at the front of what LifeLink certifies and validates. Training and tests are as reachable as possible on the device, and all relevant certificates are shown.",
+  "why": "It protects the person who does the work and the people who rely on it. It also makes learning the way into work.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Chapter 7, 7.3",
+   "Paper V6"
+  ],
+  "status": "settled"
+ },
+ {
+  "id": "author-12",
+  "question": "What does \"healthy\" mean for paid work?",
+  "options": [
+   "Healthy people only",
+   "Fit for this task, this week"
+  ],
+  "decided": "The author asked that work be for healthy people, and that Health be used and updated regularly. The practice version asks once a week, \"Am I fit for work?\", and means fit for this task, with a change if needed. The author has still to confirm these narrower words.",
+  "why": "A general health rule would shut out people with a disability or a long illness who can do the job well, and is likely to be unlawful in Australia. A rule about the task keeps people safe without that.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Paper V6, \"Why not healthy people only\""
+  ],
+  "status": "owner"
  }
 ]

@@ -12,7 +12,7 @@ test('anyone can read the plan without a name, and see what is not built and wha
   await main(page).getByRole('link', { name: 'What is built, and what is not' }).click();
   await expect(main(page).getByText('Offices that answer inside LifeLink', { exact: false })).toBeVisible();
   // Nothing here leads to a place that needs a name.
-  for (const a of await main(page).getByRole('link', { name: /^See it/ }).all()) expect(await a.getAttribute('href')).toMatch(/#\/(services|plan|credits|safety)/);
+  for (const a of await main(page).getByRole('link', { name: /^See it/ }).all()) expect(await a.getAttribute('href')).toMatch(/#\/(services|plan|credits|skills|safety)/);
   await main(page).getByRole('link', { name: 'What is needed, and from whom' }).click();
   await expect(main(page).getByRole('link', { name: 'Write an email' })).toHaveAttribute('href', /^mailto:/);
   await page.goto('./#/plan/part/centers');

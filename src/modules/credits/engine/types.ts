@@ -59,6 +59,8 @@ export interface Shift {
 export type Look = 'no_job_card' | 'more_than_booked' | 'other_day' | 'long_day' | 'long_week' | 'late';
 
 export interface Config {
+  /** For each job, groups of certificates. Any one of a group is enough. */
+  requires?: Record<string, string[][]>;
   /** Share of credits held and work booked that must be there in cash. 1 = all of it. */
   cashCoverMin: number;
   /** The same, counting signed promises to accept credits for bills. */

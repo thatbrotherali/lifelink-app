@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, CircleHelp, FileText, Landmark, ShieldAlert, ShoppingBasket, UsersRound, Waves } from 'lucide-react';
+import { BriefcaseBusiness, CircleHelp, FileText, Landmark, ShieldAlert, ShoppingBasket, UsersRound, Waves, BadgeCheck } from 'lucide-react';
 import { useT } from '@/core';
 import { ButtonLink, Card, ListRow } from '@/ui';
 import { decisions, groups, papers } from '../content';
@@ -31,6 +31,7 @@ export default function FrontPage() {
         <Card flush>
           <ul className="ll-list">
             <ListRow icon={BriefcaseBusiness} tint="works-soft" title={t('credits.jobs')} detail={t('credits.jobs.row', { count: jobs.length })} to="/credits/jobs" />
+            <ListRow icon={BadgeCheck} tint="learn-soft" title={t('credits.skills')} detail={t('credits.skills.row')} to="/skills" />
             <ListRow icon={Waves} tint="help-soft" title={t('credits.pool')} detail={t('credits.pool.row')} to="/credits/pool" />
             <ListRow icon={Landmark} tint="people-soft" title={t('credits.town')} detail={t('credits.town.row')} to="/credits/town" />
             <ListRow icon={ShieldAlert} tint="enjoy-soft" title={t('credits.cheat')} detail={t('credits.cheat.row')} to="/credits/cheat" />

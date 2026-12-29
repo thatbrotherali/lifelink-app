@@ -8,6 +8,7 @@ export const strings: StringTable = {
     ...startStrings,
     'learn.record.goOn': 'Go on with it',
     'learn.record.lessons': 'Lessons finished: {titles}',
+    'learn.tab': 'Lessons',
     'learn.name': 'Learn',
     'learn.description': 'Free lessons, some without a connection',
     'learn.intro': 'Free lessons for something you want to do.',

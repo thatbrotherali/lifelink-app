@@ -315,7 +315,7 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 
 ## 25. Civic Credits, in practice (owner, 29 Dec 2026)
 "Identify the working groups, simulate the members, create the foundational prototype documents, and slot a prototype module into LifeLink."
-- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 66 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
+- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 67 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
 - `src/modules/credits`, at `/credits`, open before a name. It reads the groups' own data through `scripts/credits/build.mjs`: change a number in a paper's data and the practice town changes.
 - `engine/` is pure rules. `decide` never changes anything and gives a reason from `RULES` for every no; `apply` works out all balances from entries. `faults` must be empty after every entry (tested with 20,000 random attempts). `chain.ts` seals entries with fingerprints and signatures.
 - The rules that matter most: the money is set aside before work starts; hours that were worked are never cut, a person looks instead; pay over the wallet limit goes on as cash; two confirmations and two keys; nobody goes below zero; a credit ends when it is swapped or pays a public bill.
@@ -324,3 +324,10 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 - Rates are not checked by a pay expert. Nobody may be booked at them for real. Check pay sources again each 1 July.
 - **Who may join** (owner, 29 Dec 2026): citizens of a country that has adopted Civic Credits, people lawfully moving between two such countries, and refugees whose protection has been granted. Help never depends on it. **Care for a relative** earns when an authorised assessor says that it is needed and the carer is qualified.
 - **The common pool** (`/credits/pool`, `engine/pool.ts`, papers T7 to T9): pays in credits only and starts full with one year. Three sources, never mixed (paper T9): hours in hospitals and schools, owed to the staff; the measured benefit of those places over time, for the town; income from what everyone owns, split 60/20/20. Broad figures come from `docs/civic-credits/data/funding.json`, made by `data/tools/funding.py` from public budgets. The page always says that this income already pays for hospitals and schools.
+
+## 26. Certificates and fit for work (owner, 29 Dec 2026)
+- `src/modules/skills` (tab in Learn): six tests on the device, 26 official certificates with the way to each, the member's own list. Data: `docs/civic-credits/data/{qualifications,skill-tests}.json`, copied by `scripts/credits/build.mjs`, which stops if a job asks for something that is not on the list.
+- `src/core/ready.ts` joins certificates (`skills`) and the weekly answer (`skills/fit`, opened from Health) for whoever books work. It holds no reason, mark, card number or failed test.
+- Civic Credits: the jobs page opens with work the member may do; "All jobs" says what is missing. `book` refuses with `not_certified`. Neither door touches a shift that has begun. Help never depends on either.
+- "Fit" means fit for this task this week. Whether it should be stricter is for the owner (author-12).
+

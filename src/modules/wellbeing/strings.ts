@@ -200,6 +200,8 @@ export const strings: StringTable = {
     'wellbeing.summary.notes': 'Notes',
     'wellbeing.summary.medicines': 'Medicines, as written down by the person',
     'wellbeing.summary.nothing': 'Nothing written down.',
+    'wellbeing.fit': 'Am I fit for work this week?',
+    'wellbeing.fit.row': 'A private check, once a week. It opens Civic Credits work',
 
     'wellbeing.about': 'About this place',
     'wellbeing.about.row': 'Privacy, and what LifeLink does not do',

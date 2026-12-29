@@ -9,6 +9,7 @@ const module: LifeLinkModule = {
   descriptionKey: 'learn.description',
   icon: BookOpen,
   area: 'learn',
+  tabKey: 'learn.tab',
   order: 40,
   status: 'ready',
   routes: [

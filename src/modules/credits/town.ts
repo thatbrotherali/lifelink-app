@@ -1,5 +1,6 @@
 import parameters from './content/parameters.json';
 import pilot from './content/pilot.json';
+import qualifications from './content/qualifications.json';
 import rolesData from './content/roles.json';
 import verification from './content/verification.json';
 import { apply, DAY, decide, emptyState, outstanding, held, type Command, type Result } from './engine/rules';
@@ -7,7 +8,7 @@ import type { Actor, Cents, Config, Entry, State } from './engine/types';
 
 /** Wattlemere: the invented town, set up from the working groups' own numbers. Changing a paper's number changes the practice. */
 export interface Job {
-  id: string; name: string; domain: string; plain: string; does: string[]; needs: string[]; rate: number; casual_rate: number; working: string; level: string;
+  id: string; name: string; domain: string; plain: string; does: string[]; needs: string[]; requires: string[][]; rate: number; casual_rate: number; working: string; level: string;
   proofs: string[]; replaces_paid_job_check: string; status: string; floor_is_general?: boolean;
   legal_floor: { amount: number; source_name: string; source_url: string; date: string };
   market: { pay: number; source_name: string; source_url: string; date: string } | null;
@@ -23,7 +24,10 @@ export const people = pilot.people;
 
 export const cents = (n: number): Cents => Math.round(n * 100);
 const { limits, more_limits: more } = verification;
+const names = new Map(qualifications.map((q) => [q.id, q]));
+export const certificate = (id: string) => names.get(id)!;
 export const config: Config = {
+  requires: Object.fromEntries(jobs.map((j) => [j.id, j.requires])),
   cashCoverMin: parameters.cash_cover_min.pilot.value,
   fullCoverMin: parameters.full_cover_min.value,
   walletCap: cents(parameters.wallet_cap.person.value),
@@ -66,12 +70,13 @@ export function play(w: World, commands: Command[]): World {
 
 const rateOf = (job: string) => cents(jobById(job)!.casual_rate);
 export const shiftTimes = (day: number, hours: number) => ({ start: day * DAY + 8 * H, end: day * DAY + 8 * H + hours * H + (hours > 5 ? 30 : 0), breakMinutes: hours > 5 ? 30 : 0 });
-export const bookFor = (id: string, worker: string, job: string, day: number, hours: number, at: number): Command =>
-  ({ do: 'book', at, by: actor('site', SITE), id, worker, job, rate: rateOf(job), ...shiftTimes(day, hours) });
+export const bookFor = (id: string, worker: string, job: string, day: number, hours: number, at: number, holds?: string[]): Command =>
+  ({ do: 'book', at, by: actor('site', SITE), id, worker, job, rate: rateOf(job), holds, ...shiftTimes(day, hours) });
 const whole = (id: string, worker: string, job: string, day: number, hours: number): Command[] => {
   const t = shiftTimes(day, hours);
   return [
-    bookFor(id, worker, job, day, hours, day * DAY),
+    // The invented people hold what their job asks for.
+    bookFor(id, worker, job, day, hours, day * DAY, jobById(job)!.requires.flat()),
     { do: 'record', at: t.end + 5, by: actor('worker', worker), shift: id, ...t },
     { do: 'confirm', at: t.end + 10, by: actor('confirmer', FIRST), shift: id },
     { do: 'confirm', at: t.end + 20, by: actor('confirmer', SECOND), shift: id },

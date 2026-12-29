@@ -1,9 +1,31 @@
 import { expect, test } from './helpers';
 
+import tests from '../../docs/civic-credits/data/skill-tests.json' with { type: 'json' };
+import type { Page } from '@playwright/test';
+
+/** Learns, passes the test and says "I am fit": what everyone needs before the first shift. */
+async function getReady(page: Page, id: keyof typeof tests) {
+  const main = page.getByRole('main');
+  await page.goto(`./#/skills/${id}/test`);
+  await main.getByRole('button', { name: 'Start the questions' }).click();
+  for (const q of tests[id].questions) {
+    await expect(main.getByRole('heading', { name: q.q, exact: true })).toBeVisible();
+    await main.getByRole('radio', { name: q.options.find((o) => o.right)!.text, exact: true }).check();
+    await main.getByRole('button', { name: /^(Next|See how it went)$/ }).click();
+  }
+  await expect(main.getByRole('heading', { name: /^You passed/ })).toBeFocused();
+  await page.goto('./#/skills/fit');
+  const fit = main.getByRole('button', { name: 'I am fit for work', exact: true });
+  await expect(fit.or(main.getByText('You are ready for this week'))).toBeVisible();
+  if (await fit.isVisible()) await fit.click();
+  await expect(main.getByText('You are ready for this week')).toBeVisible();
+}
+
 test.use({ viewport: { width: 390, height: 844 } });
 
 test('anyone can earn, spend and end a practice credit, and it is there after a restart', async ({ page }) => {
   const main = page.getByRole('main');
+  await getReady(page, 'tools');
   await page.goto('./#/plan/part/credits');
   await main.getByRole('link', { name: 'Try it in an invented town' }).click();
   await expect(main.getByText('Demo').first()).toBeVisible();
@@ -58,6 +80,7 @@ test('a paper says who wrote it and that nobody has checked it', async ({ page }
 test('many shifts in a row never get stuck, and pay over the limit goes to the bank', async ({ page }) => {
   test.setTimeout(90_000);
   const main = page.getByRole('main');
+  await getReady(page, 'tools');
   await page.goto('./#/credits/shift');
   for (let n = 1; n <= 14; n++) {
     await main.getByRole('radio', { name: '8 hours' }).check({ force: true });
@@ -75,7 +98,7 @@ test('many shifts in a row never get stuck, and pay over the limit goes to the b
     }
     for (const name of ['I have done the work', 'Yes, this was done', 'Yes, I agree', 'Turn both keys']) await main.getByRole('button', { name }).click();
     await expect(main.getByRole('heading', { name: /practice credits arrived/ })).toBeVisible();
-    if (n === 3) await expect(main.getByText('went to your bank as cash', { exact: false })).toBeVisible();
+    if (n === 4) await expect(main.getByText('went to your bank as cash', { exact: false })).toBeVisible();
     await main.getByRole('button', { name: 'Do another shift' }).click();
   }
   await page.goto('./#/credits/town');
@@ -84,6 +107,7 @@ test('many shifts in a row never get stuck, and pay over the limit goes to the b
 
 test('when new credits are stopped, finished work is paid in dollars', async ({ page }) => {
   const main = page.getByRole('main');
+  await getReady(page, 'tools');
   await page.goto('./#/credits/shift');
   for (const name of ['Book this shift', 'I have done the work', 'Yes, this was done', 'Yes, I agree']) await main.getByRole('button', { name }).click();
   await page.goto('./#/credits/town');
@@ -92,7 +116,7 @@ test('when new credits are stopped, finished work is paid in dollars', async ({ 
   await main.getByRole('button', { name: 'Turn both keys' }).click();
   await expect(main.getByRole('alert')).toContainText('stopped');
   await main.getByRole('button', { name: 'Pay it in dollars' }).click();
-  await expect(main.getByRole('heading', { name: '205.80 paid in dollars' })).toBeVisible();
+  await expect(main.getByRole('heading', { name: '166.40 paid in dollars' })).toBeVisible();
 });
 
 test('the common pool starts full, keeps staff pay apart, and pays in credits', async ({ page }) => {
@@ -124,4 +148,50 @@ test('the common pool starts full, keeps staff pay apart, and pays in credits', 
   await expect(main.getByText('28,788.0 million')).toBeVisible();
   await main.getByRole('radio', { name: '10 years' }).check({ force: true });
   await expect(main.getByText('41.4 million')).toBeVisible();
+});
+
+test('no certificate, no work: learn it, pass it, and the job opens', async ({ page }) => {
+  const main = page.getByRole('main');
+  await page.goto('./#/credits/jobs');
+  await expect(main.getByText('2 jobs')).toBeVisible();
+  await main.getByRole('radio', { name: 'All jobs' }).check({ force: true });
+  await main.getByRole('link', { name: /^Community kitchen hand/ }).click();
+  await expect(main.getByRole('link', { name: 'Try a shift' })).toHaveCount(0);
+  await main.getByRole('link', { name: 'Food safety' }).click();
+  await main.getByRole('link', { name: 'Learn and take the test' }).click();
+  // Wrong answers close nothing and are not kept.
+  await main.getByRole('button', { name: 'Start the questions' }).click();
+  await main.getByRole('button', { name: 'Next' }).click();
+  await expect(main.getByRole('alert')).toHaveText('Choose an answer first.');
+  for (const q of tests.food.questions) {
+    await expect(main.getByRole('heading', { name: q.q, exact: true })).toBeVisible();
+    await main.getByRole('radio', { name: q.options.find((o) => !o.right)!.text, exact: true }).check();
+    await main.getByRole('button', { name: /^(Next|See how it went)$/ }).click();
+  }
+  await expect(main.getByRole('heading', { name: 'Not yet' })).toBeVisible();
+  await page.goto('./#/skills');
+  await expect(main.getByText('Nothing yet', { exact: false })).toBeVisible();
+  await getReady(page, 'food');
+  await main.getByRole('link', { name: 'See what work is open to you' }).click();
+  await expect(main.getByRole('link', { name: /^Community kitchen hand/ })).toBeVisible();
+  await expect(main.getByRole('link', { name: /^Tree planting/ })).toHaveCount(0);
+  // Someone who needs rest is told so kindly, and can answer again.
+  await page.goto('./#/skills/fit');
+  await main.getByRole('button', { name: 'Answer again' }).click();
+  await main.getByRole('checkbox', { name: 'Fever, or something I could pass on' }).check();
+  await expect(main.getByText('Rest first.', { exact: false })).toBeVisible();
+  await main.getByRole('button', { name: 'I need to rest' }).click();
+  await page.goto('./#/credits/shift');
+  await expect(main.getByRole('heading', { name: 'You said that you need to rest' })).toBeVisible();
+});
+
+test('a licence from someone else opens work only after the issuer said yes', async ({ page }) => {
+  const main = page.getByRole('main');
+  await page.goto('./#/skills/police-check');
+  await main.getByRole('button', { name: 'I have this' }).click();
+  await expect(main.getByText('Not checked with the issuer yet')).toBeVisible();
+  await main.getByRole('button', { name: 'Ask the issuer' }).click();
+  await expect(main.getByText('nobody was really asked', { exact: false })).toBeVisible();
+  await main.getByRole('button', { name: 'Take it off my list' }).click();
+  await expect(main.getByRole('button', { name: 'I have this' })).toBeVisible();
 });

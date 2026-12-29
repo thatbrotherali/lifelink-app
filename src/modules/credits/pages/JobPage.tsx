@@ -1,14 +1,17 @@
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { formatDate, useT } from '@/core';
 import { ButtonLink, Card, PageHeader } from '@/ui';
 import { amount, Header, PaperLink, WholePrice } from '../parts';
 import { billFor } from '../engine/bill';
+import { bodyNote, missingFor, nameOf, useReady } from '../ready';
 import { jobById, proofs } from '../town';
 
 export default function JobPage() {
   const t = useT();
   const job = jobById(useParams().id);
+  const now = useReady();
   if (!job) return <PageHeader title={t('credits.job.unknown')} back={{ to: '/credits/jobs', label: t('credits.jobs') }} />;
+  const missing = now ? missingFor(job, now) : [];
   const from = (x: { source_name: string; source_url: string; date: string }) => <a href={x.source_url} target="_blank" rel="noreferrer">{x.source_name}, {formatDate(new Date(`${x.date}T00:00`), { dateStyle: 'medium' })}</a>;
   const cents = (n: number) => amount(Math.round(n * 100));
   return (
@@ -16,7 +19,11 @@ export default function JobPage() {
       <Header title={job.name} intro={job.plain} />
       <div className="ll-stack credits ll-measure">
         <section className="credits-wallet" aria-labelledby="job-rate"><h2 id="job-rate">{t('credits.job.rate')}</h2><p className="credits-big">{cents(job.rate)}</p><p>{t('credits.job.casual', { amount: cents(job.casual_rate) })}</p>
-          <div><ButtonLink variant="primary" to={`/credits/shift?job=${job.id}`}>{t('credits.job.try')}</ButtonLink></div></section>
+          {now && !missing.length && <div><ButtonLink variant="primary" to={`/credits/shift?job=${job.id}`}>{t('credits.job.try')}</ButtonLink></div>}</section>
+        <Card title={t(missing.length ? 'credits.job.train' : 'credits.job.ready')}>
+          {now && (missing.length > 0 ? <><p>{t('credits.job.train.body')}</p><ul className="credits-points">{missing.map((g) => <li key={g.join()}>{g.map((id, i) => <span key={id}>{i > 0 && ` ${t('credits.or')} `}<Link to={`/skills/${id}`}>{nameOf([id], '')}</Link></span>)}</li>)}</ul></> : <p>{t('credits.job.ready.body')}</p>)}
+          <p>{t(`credits.body.${bodyNote(job)}`)}</p>
+        </Card>
         <Card title={t('credits.job.working')}>
           <p>{job.working}</p>
           <dl className="credits-sum">

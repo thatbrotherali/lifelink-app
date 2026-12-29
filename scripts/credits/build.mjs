@@ -49,6 +49,20 @@ need(new Set(decisions.map((d) => d.id)).size === decisions.length, 'two decisio
 write('papers.json', papers);
 write('groups.json', groups);
 write('decisions.json', decisions);
-for (const f of ['parameters', 'pilot', 'roles', 'verification', 'funding']) write(`${f}.json`, json(`data/${f}.json`));
+// Certificates: what each job needs is written in words by the rates group, and matched here to the list. A word that is not on the list stops the build.
+const quals = json('data/qualifications.json');
+const tests = json('data/skill-tests.json');
+const known = new Set(quals.qualifications.map((q) => q.id));
+for (const [words, groups] of Object.entries(quals.covers)) for (const id of groups.flat()) need(known.has(id), `"${words}": no certificate "${id}"`);
+for (const q of quals.qualifications) need((q.kind === 'test') === (q.id in tests), `${q.id}: a test and its questions belong together`);
+for (const [id, x] of Object.entries(tests)) for (const y of x.questions) need(y.options.filter((o) => o.right).length === 1, `${id}: "${y.q}" needs one right answer`);
+const roles = json('data/roles.json');
+for (const r of roles.roles) r.requires = r.needs.flatMap((n) => (need(n in quals.covers, `${r.id}: "${n}" is not in qualifications.json`) ? quals.covers[n] : []));
+write('roles.json', roles);
+const { covers: _, ...list } = quals;
+write('../../skills/content/qualifications.json', list);
+write('../../skills/content/tests.json', tests);
+write('qualifications.json', quals.qualifications.map(({ id, name, kind }) => ({ id, name, kind })));
+for (const f of ['parameters', 'pilot', 'verification', 'funding']) write(`${f}.json`, json(`data/${f}.json`));
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log(`${papers.length} papers, ${papers.reduce((n, p) => n + p.words, 0)} words, ${groups.length} groups, ${groups.reduce((n, g) => n + g.members.length, 0)} members, ${decisions.length} decisions`);

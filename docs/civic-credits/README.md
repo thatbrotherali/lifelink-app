@@ -73,6 +73,7 @@ Decides how a shift is confirmed at the time of work, what is kept about it, and
 | V3 | [Supervisor's handbook](papers/verification/03-supervisors-handbook.md) | What a person who confirms shifts does before, during and after the work, in about three minutes a shift. |
 | V4 | [When work cannot be confirmed, or is disputed](papers/verification/04-not-confirmed-or-disputed.md) | Says who does what, and by when, if nobody answers, someone says no, or a proof is missing, so that a worker is not left without pay. |
 | V5 | [Matching people to work without forcing anyone](papers/verification/05-matching-without-forcing.md) | How people find work, how a place is given fairly, and how the system keeps a "no, thank you" free of any cost. |
+| V6 | [Trained, certified and fit: who may do which job](papers/verification/06-trained-certified-and-fit.md) | Two doors stand before every paid job. The person is trained and certified for the task, and fit for it that week. LifeLink teaches, tests, keeps the certificates and asks the issuer. |
 
 [Members](groups/verification.json), [minutes](minutes/verification.md), [12 decisions](decisions/verification.json)
 

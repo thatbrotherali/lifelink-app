@@ -2,6 +2,7 @@ import { registerModuleData } from '@/core/data';
 import { registerStrings } from '@/core/i18n';
 import type { AreaName, LifeLinkModule } from '@/core/module';
 import { registerRecord } from '@/core/record';
+import { registerReady } from '@/core/ready';
 import { registerResume } from '@/core/resume';
 import { registerAbilities } from '@/core/tools';
 import ask from '@/modules/ask';
@@ -18,12 +19,13 @@ import record from '@/modules/record';
 import safety from '@/modules/safety';
 import services from '@/modules/services';
 import wellbeing from '@/modules/wellbeing';
+import skills from '@/modules/skills';
 import works from '@/modules/works';
 import { homeStores, homeStrings } from './home/data';
 import { appStrings } from './strings';
 
 /** The one list of modules. Adding a module means adding it here. */
-export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, news, community, me, market, safety, services, ask, works, record, plan, credits].sort(
+export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, news, community, me, market, safety, services, ask, works, record, plan, credits, skills].sort(
   (a, b) => a.order - b.order,
 );
 
@@ -60,6 +62,7 @@ for (const m of modules) {
   registerAbilities(m.id, m.tools, m.find);
   registerRecord(m.id, m.record);
   registerResume(m.id, m.resume);
+  registerReady(m.id, m.ready);
 }
 
 /** Runs each module's `start`. One that fails does not stop the others. */

@@ -87,6 +87,6 @@ Publishing (25 Dec 2026)
 - Some US facts come from official pages as shown in search results, because the pages themselves could not be opened: unemployment, wages, SSI, Lifeline, Medicaid's 45 days. A person should open each once.
 
 ## Stage 10: Civic Credits, in practice (published 29 Dec 2026)
-- Ten simulated working groups, 66 draft papers, 152 decisions; the common pool with broad public figures; practice town with jobs, two confirmations, reserve, book and eleven ways to cheat.
+- Ten simulated working groups, 67 draft papers, 154 decisions; the common pool with broad public figures; practice town with jobs, two confirmations, reserve, book and eleven ways to cheat.
 - Checked at the source by us: Fair Work Act s 323 (wages in money); the BIS working papers 943 and 972 that chapter 8 cites are not about local currencies.
 - Not checked by any real lawyer, accountant, economist, payroll officer or security tester. Most award pages would not open, so 47 of 55 jobs rest on the national minimum wage and broad market pay.

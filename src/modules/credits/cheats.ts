@@ -1,6 +1,6 @@
 import { firstBroken, practiceKeys, seal, type Sealed } from './engine/chain';
 import { circles, DAY, type Command, type Rule } from './engine/rules';
-import { actor, bookFor, cents, FIRST, ME, newTown, SECOND, shiftTimes, START_DAY, step, type World } from './town';
+import { actor, bookFor, cents, FIRST, ME, newTown, SECOND, shiftTimes, START_DAY, step, type World, jobById } from './town';
 
 /** Ways to cheat that the security group listed, tried on a copy of the practice town. Nothing here is saved. */
 export const CHEATS = [
@@ -14,7 +14,8 @@ const D = START_DAY;
 const at = D * DAY;
 const JOB = 'community-cook';
 const t = shiftTimes(D, 4);
-const book = bookFor('x', ME, JOB, D, 4, at);
+const HOLDS = jobById(JOB)!.requires.flat();
+const book = bookFor('x', ME, JOB, D, 4, at, HOLDS);
 const record: Command = { do: 'record', at: t.end + 1, by: actor('worker', ME), shift: 'x', ...t };
 const confirm = (who: string): Command => ({ do: 'confirm', at: t.end + 300, by: actor('confirmer', who), shift: 'x' });
 const pay: Command = { do: 'pay', at: at + DAY, by: actor('clearinghouse', 'clearinghouse'), second: 'council', shift: 'x' };
@@ -37,7 +38,7 @@ export async function tryCheat(cheat: Cheat): Promise<Outcome> {
     case 'create_without_work': return refused([], pay);
     case 'self_confirm': return refused([book, record], confirm(ME));
     case 'same_person_twice': return refused([book, record, confirm(FIRST)], confirm(FIRST));
-    case 'too_many_hours': return refused([], bookFor('x', ME, JOB, D, 14, at));
+    case 'too_many_hours': return refused([], bookFor('x', ME, JOB, D, 14, at, HOLDS));
     case 'late_padding': {
       const longer: Command = { ...record, at: t.end + 200, end: t.end + 180 } as Command;
       const { world, rule } = attempt([book, longer, confirm(FIRST), confirm(SECOND)], pay);
