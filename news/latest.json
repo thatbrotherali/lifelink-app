@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-28T22:38:11.726Z",
+ "collectedAt": "2026-12-29T07:20:28.587Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,105 @@
   }
  ],
  "stories": [
+  {
+   "id": "mongabay-sacred-forests-are-often-rich-in-biodiversity-but-many-are-shrinking",
+   "title": "Sacred forests are often rich in biodiversity. But many are shrinking",
+   "url": "https://news.mongabay.com/short-article/2026/12/sacred-forests-are-often-rich-in-biodiversity-but-many-are-shrinking/",
+   "source": "Mongabay",
+   "author": "Rhett Ayers Butler",
+   "published": "2026-12-29T06:17:55.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-climate-change-amplified-most-extreme-weather-events-studied-in-2026",
+   "title": "Climate change amplified most extreme weather events studied in 2026",
+   "url": "https://news.mongabay.com/short-article/2026/12/climate-change-amplified-most-extreme-weather-events-studied-in-2026/",
+   "source": "Mongabay",
+   "author": "Naina Rao",
+   "published": "2026-12-29T05:12:19.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-mongabay-mercury-contamination-series-wins-top-brazilian-journalism-award",
+   "title": "Mongabay mercury contamination series wins top Brazilian journalism award",
+   "url": "https://news.mongabay.com/short-article/2026/12/mongabay-mercury-contamination-series-wins-top-brazilian-journalism-award/",
+   "source": "Mongabay",
+   "author": "Mongabay.com",
+   "published": "2026-12-29T04:59:48.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-bali-community-leaders-renew-opposition-to-planned-offshore-lng-terminal",
+   "title": "Bali community leaders renew opposition to planned offshore LNG terminal",
+   "url": "https://news.mongabay.com/short-article/2026/12/bali-community-leaders-renew-opposition-to-planned-offshore-lng-terminal/",
+   "source": "Mongabay",
+   "author": "Naina Rao",
+   "published": "2026-12-29T03:42:27.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-study-in-rwanda-and-tanzania-develops-a-more-equitable-way-to-count-trees",
+   "title": "Study in Rwanda and Tanzania develops a ‘more equitable’ way to count trees",
+   "url": "https://news.mongabay.com/2026/12/study-in-rwanda-and-tanzania-develops-a-more-equitable-way-to-count-trees/",
+   "source": "Mongabay",
+   "author": "Claudia Geib",
+   "published": "2026-12-29T02:53:44.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-from-ex-poachers-to-fishers-local-communities-led-southeast-asias-conservation-wins-in-202",
+   "title": "From ex-poachers to fishers, local communities led Southeast Asia’s conservation wins in 2026",
+   "url": "https://news.mongabay.com/2026/12/from-ex-poachers-to-fishers-local-communities-led-southeast-asias-conservation-wins-in-2026/",
+   "source": "Mongabay",
+   "author": "Carolyn Cowan",
+   "published": "2026-12-29T01:41:18.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-mongabays-10-most-read-stories-of-2026",
+   "title": "Mongabay’s 10 most-read stories of 2026",
+   "url": "https://news.mongabay.com/2026/12/mongabays-10-most-read-stories-of-2026/",
+   "source": "Mongabay",
+   "author": "Mongabay.com",
+   "published": "2026-12-29T00:02:21.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "conversation-cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america-299657",
+   "title": "Cuba strikes underline a Trump return to quasi-feudal imperialism in Latin America",
+   "url": "https://theconversation.com/cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america-299657",
+   "source": "The Conversation",
+   "author": "Alan McPherson",
+   "published": "2026-12-28T23:34:29.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "conversation-is-cuba-a-threat-to-the-us-why-yesterdays-menace-is-not-todays-danger-299655",
+   "title": "Is Cuba a threat to the US? Why yesterday’s menace is not today’s danger",
+   "url": "https://theconversation.com/is-cuba-a-threat-to-the-us-why-yesterdays-menace-is-not-todays-danger-299655",
+   "source": "The Conversation",
+   "author": "Jason M. Blazakis",
+   "published": "2026-12-28T21:12:17.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
   {
    "id": "conversation-what-makes-the-perfect-plane-movie-296284",
    "title": "What makes the perfect plane movie?",
@@ -96,51 +195,6 @@
    ]
   },
   {
-   "id": "mongabay-anglo-american-avoids-class-action-over-alleged-lead-poisoning-at-zambian-mine",
-   "title": "Anglo American avoids class action over alleged lead poisoning at Zambian mine",
-   "url": "https://news.mongabay.com/short-article/2026/12/anglo-american-avoids-class-action-over-alleged-lead-poisoning-at-zambian-mine/",
-   "source": "Mongabay",
-   "author": "Victoria Schneider",
-   "published": "2026-12-28T13:20:28.000Z",
-   "regions": [
-    "africa",
-    "americas"
-   ]
-  },
-  {
-   "id": "conversation-trump-has-attacked-cuba-what-does-this-mean-for-the-us-and-its-neighbour-299639",
-   "title": "Trump has attacked Cuba – what does this mean for the US and its neighbour?",
-   "url": "https://theconversation.com/trump-has-attacked-cuba-what-does-this-mean-for-the-us-and-its-neighbour-299639",
-   "source": "The Conversation",
-   "author": "James Trapani",
-   "published": "2026-12-28T12:47:10.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-bolivias-lithium-gamble-faces-fresh-questions-over-technology-and-community-consent",
-   "title": "Bolivia’s lithium gamble faces fresh questions over technology and community consent",
-   "url": "https://news.mongabay.com/2026/12/bolivias-lithium-gamble-faces-fresh-questions-over-technology-and-community-consent/",
-   "source": "Mongabay",
-   "author": "Anastasia Austin",
-   "published": "2026-12-28T11:37:31.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-bug-splats-show-large-scale-insect-decline-in-the-uk",
-   "title": "Bug splats show large-scale insect decline in the UK",
-   "url": "https://news.mongabay.com/2026/12/bug-splats-show-large-scale-insect-decline-in-the-uk/",
-   "source": "Mongabay",
-   "author": "Jeremy Hance",
-   "published": "2026-12-28T11:16:37.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
    "id": "conversation-why-has-the-us-attacked-cuba-and-what-could-happen-next-299638",
    "title": "Why has the US attacked Cuba and what could happen next?",
    "url": "https://theconversation.com/why-has-the-us-attacked-cuba-and-what-could-happen-next-299638",
@@ -185,17 +239,6 @@
    ]
   },
   {
-   "id": "mongabay-fungi-show-low-cost-eco-friendly-potential-to-boost-tigernut-yields",
-   "title": "Fungi show low-cost, eco-friendly potential to boost tigernut yields",
-   "url": "https://news.mongabay.com/2026/12/fungi-show-low-cost-eco-friendly-potential-to-boost-tigernut-yields/",
-   "source": "Mongabay",
-   "author": "Amir Sadiq",
-   "published": "2026-12-28T04:37:16.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
    "id": "globalvoices-ai-race-and-a-new-alternative-for-democracy-a-serbian-story",
    "title": "AI race and a new alternative for democracy: A Serbian story",
    "url": "https://globalvoices.org/2026/12/27/ai-race-and-a-new-alternative-for-democracy-a-serbian-story/",
@@ -215,39 +258,6 @@
    "published": "2026-12-26T08:23:49.000Z",
    "regions": [
     "africa"
-   ]
-  },
-  {
-   "id": "mongabay-australian-state-to-phase-out-native-forest-logging-by-2030-as-market-ecological-risks-ali",
-   "title": "Australian state to phase out native forest logging by 2030 as market, ecological risks align",
-   "url": "https://news.mongabay.com/short-article/2026/12/australian-state-to-phase-out-native-forest-logging-by-2030-as-market-ecological-risks-align/",
-   "source": "Mongabay",
-   "author": "Naina Rao",
-   "published": "2026-12-25T14:50:45.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "mongabay-latest-mining-waste-spill-in-zambia-raises-concerns-over-environmental-oversight",
-   "title": "Latest mining waste spill in Zambia raises concerns over environmental oversight",
-   "url": "https://news.mongabay.com/short-article/2026/12/latest-mining-waste-spill-in-zambia-raises-concerns-over-environmental-oversight/",
-   "source": "Mongabay",
-   "author": "Victoria Schneider",
-   "published": "2026-12-25T14:43:02.000Z",
-   "regions": [
-    "africa"
-   ]
-  },
-  {
-   "id": "mongabay-in-2026-tigers-grab-headlines-among-big-cats-in-nepal",
-   "title": "In 2026, tigers grab headlines among big cats in Nepal",
-   "url": "https://news.mongabay.com/2026/12/in-2026-tigers-grab-headlines-among-big-cats-in-nepal/",
-   "source": "Mongabay",
-   "author": "Abhaya Raj Joshi",
-   "published": "2026-12-25T11:25:47.000Z",
-   "regions": [
-    "asia"
    ]
   },
   {
@@ -312,17 +322,6 @@
    "source": "The Conversation",
    "author": "Gemma Ware",
    "published": "2026-12-23T16:05:31.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "conversation-dinosaurs-the-best-of-2026-research-299109",
-   "title": "Dinosaurs: the best of 2026 research",
-   "url": "https://theconversation.com/dinosaurs-the-best-of-2026-research-299109",
-   "source": "The Conversation",
-   "author": "Richard Butler",
-   "published": "2026-12-23T12:25:47.000Z",
    "regions": [
     "world"
    ]
