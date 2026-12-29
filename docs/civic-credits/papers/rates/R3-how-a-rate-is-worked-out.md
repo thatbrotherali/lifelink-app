@@ -13,7 +13,7 @@ plan: Chapter 5, 5.7 and 5.9 (formulas 5.6 to 5.10) and 5.13; Ending Poverty by 
 ## In short
 - Rate = the higher of legal floor and market pay, plus 3.9%, rounded up to the next 0.05.
 - The 3.9% is the profit in one official price, handed to the worker.
-- The full billed price is shown beside the rate, split so that everyone can see who gets what.
+- **The whole billed price is paid out in credits, part by part, and everyone sees who gets what** (author-8). The rate is the worker's part for now.
 - One rate for the whole country. A place top-up is separate and never negative.
 - The plan's five-part benchmark becomes a check on the price of a service. It does not set a person's pay.
 
@@ -31,9 +31,18 @@ Part V of the 2050 paper says the worker should get the full 40 and that the res
 
 The plan is right about the size of the gap: pay is about half of the price. It is wrong about the reason, at least here. The worker's part is about 69% when leave and super are counted. Running costs are about 29%. Profit is about 2%.
 
-Now pay the full 79.60 as a wage. Someone must still buy the insurance and pay the supervisor. That adds 23.02, so the hour costs at least 102.62. No customer pays that price, so it is not the "true market charge".
+If the worker alone received the full 79.60, someone would still have to buy the insurance and pay the supervisor. That adds 23.02, so the hour would cost at least 102.62, and no customer pays that price.
 
-This changes the argument. The strongest true version is: **show every part of the price, give the profit to the worker, and raise the pay where like work is paid less.**
+**The author has chosen (author-8):** the hour creates credits for its whole price, and each part goes to whoever did or carries it.
+
+| Who receives credits for this hour | Credits |
+|---|---|
+| The worker, now: pay, and the profit (one cent of rounding is here) | 41.58 |
+| The worker, later: leave, super and allowances | 15.00 |
+| The people and costs behind the work | 23.02 |
+| **Everything that was billed** | **79.60** |
+
+So the worker has 56.58 of 79.60, or 71%. This keeps the aim of Part V, that nobody keeps a hidden part. Its example of 20 out of 40 needs one more line: who was paid from the other 20.
 
 ## The method
 1. **Find the legal floor.** Use the award or agreement for the job, at the adult full-time hourly figure. If you cannot open it, use the national minimum wage, mark the floor as general, and lock the job.
@@ -44,11 +53,12 @@ This changes the argument. The strongest true version is: **show every part of t
 6. **Check.** The rate may not be below the legal floor. If it is, stop.
 7. **Write the sum in words** in the job entry, so that anyone can repeat it.
 8. **Show the billed price** if an official one exists. Split it into the worker's part and running costs. If none exists, leave it empty. Do not estimate it.
+8a. **For broad sums only,** where no official price exists, borrow the parts of the one above: for each 41.58 of rate, add 15.00 and 23.02. The middle rate of 37.50 becomes 37.50 + 13.53 + 20.76 = 71.79. LifeLink marks this as an example. It is not a price for any job.
 
 ## Who hands over what
-9. The worker gives an hour. Two people confirm it. The worker gets the rate in credits.
-10. The host body, such as a council or charity, meets leave, super, insurance and tools **in money**. An insurer cannot be made to take credits.
-11. So an hour paid in credits still costs money. For the example above it is about 38.02 (15.00 + 23.02). The host must show where that money comes from before the job opens.
+9. The worker gives an hour. Two people confirm it. The worker gets the rate in credits, and the other parts of the price are credited to the people and accounts they belong to.
+10. **In a pilot**, the host body, such as a council or charity, meets leave, super, insurance and tools **in money**. No law makes an insurer take credits yet. Once every registered business must accept them (author-5), these parts are paid in credits too.
+11. So in a pilot an hour paid in credits still costs money. For the example above it is about 38.02 (15.00 + 23.02). The host must show where that money comes from before the job opens.
 
 ## Market pay in this version
 12. We used three kinds of official figure:

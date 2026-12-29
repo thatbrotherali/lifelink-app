@@ -12,7 +12,7 @@ plan: Chapter 5 (Civic Value Audit); chapter 6, 6.3 and the metrics table ("Publ
 ## In short
 - The author's rule: **a hospital or school generates credits separately from its workers.** The benefit to the community over time is worked out apart from one task, such as teaching one student or caring for one patient.
 - **Hours** belong to the person who did them. **Benefit over time** belongs to the town.
-- For a town of 30,000, hours come to about **86.7 million** credits a year, and one year's measured benefit to about **4.1 million**. After ten years the benefit is about 41.4 million a year, because earlier years go on working.
+- For a town of 30,000, hours come to about **94.4 million** credits a year, and one year's measured benefit to about **4.1 million**. After ten years the benefit is about 41.4 million a year, because earlier years go on working.
 - Only what somebody has measured is counted. Most of what a good school or hospital does is not in the figure yet.
 - The benefit is real, but it is not a pile of goods. More credits help only if there are more things to use them for.
 
@@ -51,7 +51,7 @@ We left out their own higher pay. It is a benefit, but they already receive it.
 | 10 years | 22.7 million | 18.6 million | 41.4 million |
 
 ## The hours
-Queensland Health and its hospital services have 121,477 full-time jobs, and the Department of Education 79,944. For the town that is about 638 and 420. At 38 hours for 46 weeks and our practice rate of 46.90, that is 52.3 and 34.4 million credits. Office staff are in these numbers. Real pay is different from the practice rate.
+Queensland Health and its hospital services have 121,477 full-time jobs, and the Department of Education 79,944. For the town that is about 638 and 420. At 38 hours for 46 weeks that is 56.9 and 37.5 million credits. We use 51.03 an hour: 37.50 now, and 13.53 for leave and super (R3). Supervisors and office staff are in these job numbers, so we do not add the 20.76 that stands for the people behind the work. That would count them twice. Insurance and buildings are therefore not in the figure. Real pay is different from the practice rate.
 
 ## Rules
 1. **Never the same thing twice.** The hour is paid once, to the worker. The benefit counts only the result, and never what the hour cost.
@@ -64,7 +64,7 @@ Queensland Health and its hospital services have 121,477 full-time jobs, and the
 8. **Totals only.** No list of patients or students, and no result for a group so small that someone could be recognised.
 
 ## What it cannot do yet
-- **Things to buy.** Hours, benefit and common income together are about 158.6 million a year, and the town's public bills are about 60.6 million. The other 98.0 million has to be spent with businesses. This is why the author decided that every registered business must accept credits (author-5). The duty gets credits into the till. The business must then be able to pay suppliers, staff and taxes with them, or swap them.
+- **Things to buy.** Hours, benefit and common income together are about 166.2 million a year, and the town's public bills are about 60.6 million. The other 105.7 million has to be spent with businesses. This is why the author decided that every registered business must accept credits (author-5). The duty gets credits into the till. The business must then be able to pay suppliers, staff and taxes with them, or swap them.
 - **Who caused it.** Families, jobs and new medicines also help people finish school and live longer. Some of the health gain was made by companies that invent drugs. We cannot yet say which part is the hospital's or the school's.
 - **Dollars behind it.** The school figure is money that the public really saves or receives. The health figure is mostly the value of longer lives. It is worth a great deal, and nobody can pay a bill with it.
 

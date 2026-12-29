@@ -11,7 +11,7 @@ export const SHARE = Math.round((funding.split.share * 100) / funding.population
 
 const saved = getStore<{ commands: PoolCommand[] }>('credits', 'pool');
 const FULL: PoolCommand = { do: 'fill', resources: funding.town_total * 100, benefit: funding.benefit_town * 100, staff: funding.staff_town * 100, share: SHARE };
-const KEY = 'year2';
+const KEY = 'year3';
 let commands: PoolCommand[] = [];
 let asked = false;
 const listeners = new Set<() => void>();

@@ -1,7 +1,8 @@
 import { useParams } from 'react-router';
 import { formatDate, useT } from '@/core';
 import { ButtonLink, Card, PageHeader } from '@/ui';
-import { amount, Header, PaperLink } from '../parts';
+import { amount, Header, PaperLink, WholePrice } from '../parts';
+import { billFor } from '../engine/bill';
 import { jobById, proofs } from '../town';
 
 export default function JobPage() {
@@ -24,6 +25,7 @@ export default function JobPage() {
           </dl>
           <p className="credits-small">{t('credits.job.unchecked')}</p>
         </Card>
+        <Card title={t('credits.price')}><p>{t('credits.price.body')}</p><WholePrice bill={billFor(Math.round(job.rate * 100))} /><p className="credits-small">{t('credits.price.example')}</p><PaperLink id="R3" /></Card>
         <Card title={t('credits.job.does')}><ul className="credits-points">{job.does.map((d) => <li key={d}>{d}</li>)}</ul></Card>
         {job.needs.length > 0 && <Card title={t('credits.job.needs')}><ul className="credits-points">{job.needs.map((d) => <li key={d}>{d}</li>)}</ul></Card>}
         <Card title={t('credits.job.proof')}><dl className="credits-proof">{proofs.filter((p) => job.proofs.includes(p.id)).map((p) => <div key={p.id}><dt>{p.name}</dt><dd>{p.plain}</dd><dd><strong>{t('credits.job.never')}</strong> {p.never_keeps}</dd></div>)}</dl></Card>

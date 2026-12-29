@@ -8,7 +8,7 @@
    "The weighted benchmark in 5.9",
    "The median hour of the country"
   ],
-  "decided": "The higher of the legal floor and market pay, plus the profit share. The full billed price is shown beside it, split into parts.",
+  "decided": "The higher of the legal floor and market pay, plus the profit share. The full billed price is shown beside it, split into parts. The author has since decided that the whole billed price is paid out in credits, part by part: see author-8. This rate is the worker's part for now.",
   "why": "The billed price also pays for leave, super, insurance, travel and office costs. If all of it were paid as wages, those costs would still be there, and the true price would pass the market price.",
   "votes": {
    "for": 6,
@@ -26,7 +26,7 @@
    "Ending Poverty by 2050, Part V",
    "Chapter 5, 5.9"
   ],
-  "status": "expert"
+  "status": "settled"
  },
  {
   "id": "rates-2",

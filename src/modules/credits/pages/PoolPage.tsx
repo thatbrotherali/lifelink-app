@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { formatNumber, useT } from '@/core';
 import { Button, Card, SegmentedControl } from '@/ui';
 import funding from '../content/funding.json';
+import { billed, billFor, type Bill } from '../engine/bill';
 import { cover, FREE, freeInPool, inPool, inWallets, year, type PoolCommand, type PoolRefusal } from '../engine/pool';
-import { amount, Header, PaperLink } from '../parts';
+import { amount, Header, PaperLink, WholePrice } from '../parts';
 import { PAY, poolAct, poolAgain, SHARE, split, usePool } from '../poolStore';
 import { cents, jobById } from '../town';
 
@@ -11,12 +12,11 @@ const SCOPES = ['town', 'qld', 'au'] as const;
 const LEAVE = [0, funding.leaving.left_rate, 0.25, 0.5] as const;
 /** What moves with the world's prices. Rent for land and the state's own businesses do not. */
 const PRICED = ['coal', 'gas', 'minerals', 'prrt'];
-const COOK = Math.round(jobById('community-cook')!.casual_rate * 400);
-const CARE_RATE = jobById('family-carer')!.casual_rate;
-const CARE = Math.round(CARE_RATE * 400);
+const COOK = billFor(cents(jobById('community-cook')!.rate), 4);
+const CARE = billFor(cents(jobById('family-carer')!.rate), 4);
 const FOOD = cents(85);
 const POWER = cents(60);
-const SHIFT = cents(funding.rate);
+const SHIFT = cents(funding.hour.now);
 const BOOKS = cents(2_000);
 const AFTER = [1, 5, 10] as const;
 
@@ -32,11 +32,12 @@ export default function PoolPage() {
   const whole = (n: number) => formatNumber(n, { maximumFractionDigits: 0 });
   const million = (n: number) => t('credits.pool.million', { n: formatNumber(n / 1e6, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) });
 
+  const parts = (b: Bill) => ({ now: amount(b.now), later: amount(b.later), support: amount(b.support) });
   const run = (id: string, c: PoolCommand) => { const why = poolAct(c); setRefused(why ? { on: id, why } : undefined); setOn(id); };
   const last = pool.last.at(-1);
   const answer = (id: string) => (
     <div role="status" className="credits-answer">
-      {on === id && (refused?.on === id ? <p className="credits-refused">{t(`credits.pool.no.${refused.why}`)}</p> : last && <p className="credits-ok">{t(`credits.pool.did.${last.kind}`, { amount: amount(last.amount) })}</p>)}
+      {on === id && (refused?.on === id ? <p className="credits-refused">{t(`credits.pool.no.${refused.why}`)}</p> : last && <p className="credits-ok">{t(`credits.pool.did.${last.kind}`, { amount: amount(last.amount), ...(last.bill && parts(last.bill)) })}</p>)}
     </div>
   );
   const step = (id: string, title: string, body: string, buttons: { label: string; c: PoolCommand; main?: boolean }[]) => (
@@ -55,7 +56,7 @@ export default function PoolPage() {
 
   const benefit = funding.benefit_town * after;
   const inYear = funding.income.reduce((n, x) => n + (prices === 'low' && PRICED.includes(x.id) ? Math.round((x.town * 2) / 3) : x.town), 0);
-  const y = year({ total: inYear, staff: funding.staff_town, benefit, people: funding.population.town, split, leaveRate: LEAVE[leave]!, giverRate: funding.leaving.giver_rate, giftShare: funding.leaving.gift_share, rate: funding.rate, careRate: CARE_RATE, publicBills: funding.use_total });
+  const y = year({ total: inYear, staff: funding.staff_town, benefit, people: funding.population.town, split, leaveRate: LEAVE[leave]!, giverRate: funding.leaving.giver_rate, giftShare: funding.leaving.gift_share, rate: funding.rate, careRate: funding.care_rate, publicBills: funding.use_total });
   return (
     <>
       <Header title={t('credits.pool')} intro={t('credits.pool.intro')} />
@@ -88,6 +89,8 @@ export default function PoolPage() {
           <dl className="credits-three" aria-live="polite">
             <div><dt>{t('credits.pool.inpool')}</dt><dd>{amount(inPool(pool))}</dd></div>
             <div><dt>{t('credits.pool.you')}</dt><dd>{amount(pool.wallets.you ?? 0)}</dd></div>
+            <div><dt>{t('credits.pool.later')}</dt><dd>{amount(pool.wallets.later ?? 0)}</dd></div>
+            <div><dt>{t('credits.pool.support')}</dt><dd>{amount(pool.wallets.support ?? 0)}</dd></div>
             <div><dt>{t('credits.pool.shop')}</dt><dd>{amount(pool.wallets.shop ?? 0)}</dd></div>
             <div><dt>{t('credits.pool.staff')}</dt><dd>{amount(pool.wallets.staff ?? 0)}</dd></div>
           </dl>
@@ -96,8 +99,8 @@ export default function PoolPage() {
               pool.offer === 0 ? [{ label: t('credits.pool.month'), c: { do: 'month', share: SHARE } }] : [{ label: t('credits.pool.take'), c: { do: 'take' }, main: true }, { label: t('credits.pool.leave'), c: { do: 'leave' } }, { label: t('credits.pool.give'), c: { do: 'give' } }])}
             {step('pay', t('credits.pool.pay'), t('credits.pool.pay.body', { amount: amount(PAY) }), [{ label: t('credits.pool.pay'), c: { do: 'pay_staff', amount: Math.min(PAY, pool.parts.staff) || PAY } }])}
             {step('project', t('credits.pool.project'), t('credits.pool.project.body', { amount: amount(BOOKS) }), [{ label: t('credits.pool.project'), c: { do: 'project', amount: BOOKS } }])}
-            {step('work', t('credits.pool.work'), t('credits.pool.work.body', { amount: amount(COOK) }), [{ label: t('credits.pool.work'), c: { do: 'work', amount: COOK } }])}
-            {step('care', t('credits.pool.care'), t('credits.pool.care.body', { amount: amount(CARE) }), [{ label: t('credits.pool.care'), c: { do: 'care', amount: CARE } }])}
+            {step('work', t('credits.pool.work'), t('credits.pool.work.body', { amount: amount(billed(COOK)), ...parts(COOK) }), [{ label: t('credits.pool.work'), c: { do: 'work', bill: COOK } }])}
+            {step('care', t('credits.pool.care'), t('credits.pool.care.body', { amount: amount(billed(CARE)), ...parts(CARE) }), [{ label: t('credits.pool.care'), c: { do: 'care', bill: CARE } }])}
             {step('buy', t('credits.pool.buy'), t('credits.pool.buy.body', { amount: amount(FOOD) }), [{ label: t('credits.pool.buy'), c: { do: 'buy', amount: FOOD } }])}
             {step('shop_pays', t('credits.pool.shoppays'), t('credits.pool.shoppays.body', { amount: amount(SHIFT) }), [{ label: t('credits.pool.shoppays'), c: { do: 'shop_pays', amount: SHIFT } }])}
             {step('shop_bill', t('credits.pool.shopbill'), pool.wallets.shop ? t('credits.pool.shopbill.body', { amount: amount(pool.wallets.shop) }) : t('credits.pool.shopbill.none'), [{ label: t('credits.pool.shopbill'), c: { do: 'shop_bill' } }])}
@@ -106,6 +109,14 @@ export default function PoolPage() {
           </ol>
           {pool.last.length > 1 && <p className="credits-ok">{t('credits.pool.check', { created: amount(pool.created), held: amount(inPool(pool) + inWallets(pool)), ended: amount(pool.ended) })}</p>}
           {pool.last.length > 1 && <div><Button variant="quiet" onClick={() => { poolAgain(); setOn(''); setRefused(undefined); }}>{t('credits.pool.again')}</Button></div>}
+        </section>
+
+        <section className="ll-stack-s ll-measure" aria-labelledby="pool-price">
+          <h2 id="pool-price">{t('credits.price')}</h2>
+          <p>{t('credits.price.body')}</p>
+          <WholePrice bill={{ now: cents(funding.bill.now), later: cents(funding.bill.later), support: cents(funding.bill.support) }} />
+          <p className="credits-small">{t('credits.price.official')} <a href={funding.sources.ndia.url} target="_blank" rel="noreferrer">{funding.sources.ndia.name}</a></p>
+          <PaperLink id="R3" />
         </section>
 
         <section className="ll-stack-s ll-measure" aria-labelledby="pool-valves">

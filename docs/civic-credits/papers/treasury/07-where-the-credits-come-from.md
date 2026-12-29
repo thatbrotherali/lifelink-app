@@ -11,7 +11,7 @@ plan: Chapter 5, 5.4 and 5.8; Funding and Operations, Part I; Civic Charter for 
 
 ## In short
 - New credits come from three things: work that was done, what a hospital or school does for the town over time, and income from what everyone owns. All other credits are ones that already exist and came back.
-- For a town of 30,000 that is about 86.7, 4.1 and 67.7 million a year: **158.6 million** in all.
+- For a town of 30,000 that is about 94.4, 4.1 and 67.7 million a year: **166.2 million** in all.
 - What Australians own together brings in about **28.8 billion dollars a year**, or about 1,029 for each person. That is from three public lists, and it leaves out what state businesses pay outside Queensland.
 - In Queensland it is about **1,887 a person**, plus 371 from the national lists. For a town of 30,000 that is about **67.7 million a year**.
 - **In the real budget, the dollars already have a job.** Today common income helps to pay for hospitals, schools and roads. In this design hospitals and schools bring in their own credits, so they do not live from the common income. Until that is agreed, the page must say that it is an example.
@@ -60,11 +60,11 @@ These figures move. In Queensland royalties were 6,579 million the year before a
 
 | Part | Credits a year | What it means |
 |---|---|---|
-| Work, 60% | 40.6 million | About 866,600 hours at 46.90, or about 496 full-time jobs |
+| Work, 60% | 40.6 million | About 566,000 hours at the whole price of 71.79 (R3), or about 324 full-time jobs. Leave, super, supervision and insurance are inside that price |
 | Upkeep, 20% | 13.5 million | Care of what earns the income: land, pipes, buildings |
 | Everyone's share, 20% | 13.5 million | About 452 for each person, if all 30,000 may join |
 
-**What could the town hand them in for?** With 12,000 homes (our guess), power, water and council rates come to about 60.6 million a year. That is 7.2 million **less** than the pool takes in. With staff hours and benefit it is 98.0 million less. So public bills alone cannot use up the whole pool. The rest has to go round in shops, or be swapped for the dollars that came in when the coal was sold.
+**What could the town hand them in for?** With 12,000 homes (our guess), power, water and council rates come to about 60.6 million a year. That is 7.2 million **less** than the pool takes in. With staff hours and benefit it is 105.7 million less. So public bills alone cannot use up the whole pool. The rest has to go round in shops, or be swapped for the dollars that came in when the coal was sold.
 
 ## People who do not need theirs
 Everyone who may join is offered the same share. Nobody is asked what they earn. Each person can **take** it, **leave** it or **give** it, and can change at any time.
@@ -73,7 +73,7 @@ How much might that be? Nobody knows. These two public facts help to choose an e
 - About 5.3% of people who lodged a tax return in 2022-23 had a taxable income over 180,000.
 - About 27.9% claimed a gift to charity in 2023-24 (4,625,076 of 16,584,287).
 
-*Example:* all of the first group leave their share, and 27.9% of the others give a tenth of theirs. That is 718,043 left and 357,805 given, together 1,075,848 credits a year. At 52.00 an hour it is about 20,700 more hours of care. It is a real help, and it is small beside the rest: about 1.6% of the pool. **So the pool must never depend on it.**
+*Example:* all of the first group leave their share, and 27.9% of the others give a tenth of theirs. That is 718,043 left and 357,805 given, together 1,075,848 credits a year. At the whole price of 79.64 an hour it is about 13,500 more hours of care. It is a real help, and it is small beside the rest: about 1.6% of the pool. **So the pool must never depend on it.**
 
 Leaving a share is private. No list of givers is published, no one is thanked in public, and nobody is asked why they took theirs.
 

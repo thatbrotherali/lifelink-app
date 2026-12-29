@@ -36,7 +36,7 @@ They can work side by side. Our advice: start from the pool, and let work create
 1. **In, from outside.** When a buyer has paid the public for something everyone owns, the same number of credits is created in the pool. Not before the payment, and not for a forecast. The dollars go to the public account and stay there, one for each credit.
 2. **In, from inside.** A bill for public power, water, fares or rates paid in credits goes to the pool. Nothing is created.
 3. **Split.** Both are split 60/20/20 on the day.
-4. **Work.** A shift is booked only if the work part holds its full pay. The pay is set aside at once. When two people have confirmed the shift, it goes to the person. The pool shrinks by that much and the wallet grows by it.
+4. **Work.** Each hour is paid out at its whole price, part by part: the worker now, the worker later, and the people and costs behind the work (R3, author-8). A shift is booked only if the work part holds that whole price. The pay is set aside at once. When two people have confirmed the shift, each part goes to whoever did or carries it. The pool shrinks by that much, and the wallets grow by it.
 5. **Everyone's share.** Once a month the share part is divided equally among all who may join. Each can take, leave or give. No answer means that it waits for 12 months, and then it stays in the pool. It never turns into someone else's debt.
 6. **Left and given.** What is left or given goes to extra hours of care. **Care that an assessor has approved is paid from the work part first**, so nobody's care depends on a stranger's kindness.
 7. **Upkeep** pays people and shops who look after what earns the income.
@@ -46,36 +46,36 @@ They can work side by side. Our advice: start from the pool, and let work create
 10. **Open.** Totals are published each week. Who left or gave is known to nobody but the person and the machine that counts.
 
 ## A worked month in Wattlemere
-The year starts with 158,600,708 in the pool: 86,724,668 owed to staff, 4,136,150 for the town and 67,739,890 from common income. A person called Bea is offered her share: 13,547,978 / 30,000 / 12 = **37.63**.
+The year starts with 166,237,657 in the pool: 94,361,617 owed to staff, 4,136,150 for the town and 67,739,890 from common income. A person called Bea is offered her share: 13,547,978 / 30,000 / 12 = **37.63**.
 
-| Step | Pool | Bea | Shop |
-|---|---|---|---|
-| Bea takes her share | -37.63 | +37.63 | |
-| Bea does 4 hours as a cook at 51.45 | -205.80 | +205.80 | |
-| Bea buys a basket for 85.00 | | -85.00 | +85.00 |
-| The shop pays its power bill with them | +85.00 | | -85.00 |
-| Bea pays 60.00 of her power bill | +60.00 | -60.00 | |
+| Step | Pool | Bea now | Kept for Bea's leave and super | People and costs behind the work | Shop |
+|---|---|---|---|---|---|
+| Bea takes her share | -37.63 | +37.63 | | | |
+| Bea does 4 hours as a cook. The whole price is 78.78 an hour | -315.12 | +164.60 | +59.36 | +91.16 | |
+| Bea buys a basket for 85.00 | | -85.00 | | | +85.00 |
+| The shop pays its power bill with them | +85.00 | | | | -85.00 |
+| Bea pays 60.00 of her power bill | +60.00 | -60.00 | | | |
 
-At the end Bea has 98.43 (37.63 + 205.80 - 85.00 - 60.00). The pool gave 243.43 and got 145.00 back. No credit was made or lost on the way.
+At the end Bea has 57.23 to spend (37.63 + 164.60 - 85.00 - 60.00) and 59.36 kept for her. The pool gave 352.75 and got 145.00 back. No credit was made or lost on the way.
 
 ## Why one for one
 The two valves do different work. A swap takes a credit **out**. Pay only moves it to the next person, so it keeps credits useful but does not make them fewer. If swaps stop, pay in credits passes the problem to the worker. So the first valve carries the weight, and one for one lasts exactly as long as the dollars for it do.
 
-**Where the dollars are.** When a nurse is paid in credits, the wage dollars that would have gone to her are not spent. They are kept behind her credits. So are the dollars that buyers paid for coal and gas.
+**Where the dollars are.** When a nurse is paid in credits, the dollars that would have been spent on her hour are not spent. They are kept behind the credits: **the whole price, and not only the old wage**. If only the wage were kept, some of the credits for the same hour would have no dollar. So are the dollars that buyers paid for coal and gas.
 
-| Dollars kept in the example town | Amount | Part of all 158.6 million credits |
+| Dollars kept in the example town | Amount | Part of all 166.2 million credits |
 |---|---|---|
-| Wages of hospital and school staff only | 86.7 million | 54.7% |
-| Those wages and all common income | 154.5 million | 97.4% |
+| Pay, leave and super of hospital and school staff only | 94.4 million | 56.8% |
+| Those, and all common income | 162.1 million | 97.5% |
 
 What is missing at the top is the benefit over time (4.1 million). It has no dollars behind it.
 
-**The catch.** Today common income already helps to pay for services, wages among them. If those dollars are kept, the services need another source. If they are not kept, cover is nearer to half. In both cases it holds only if the wage dollars are really set aside, by law, and not used to save on the budget.
+**The catch.** Today common income already helps to pay for services, wages among them. If those dollars are kept, the services need another source. If they are not kept, cover is nearer to half. In both cases it holds only if the dollars for the hours are really set aside, by law, and not used to save on the budget.
 
 ## What it cannot do
 - It does not make the town richer by itself. It decides who receives income that exists.
 - It cannot buy what the public does not supply, such as imported medicine, unless a shop takes credits and swaps them.
-- Common income pays for about 496 full-time jobs, beside the 1,060 or so in hospitals and schools. That is a great deal, and it is not work for everyone who wants it.
+- Common income pays for about 324 full-time jobs at the whole price, beside the 1,060 or so in hospitals and schools. That is a great deal, and it is not work for everyone who wants it.
 
 ## Where the group disagreed
 - **Sol** wanted everyone's share to be larger than the part for work: "I own the coal without lifting a finger, and so does she." The plan's 60/20/20 stayed.

@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+import { billed, type Bill } from './engine/bill';
 import { FileText, TriangleAlert } from 'lucide-react';
 import { Link } from 'react-router';
 import { formatNumber, useT } from '@/core';
@@ -20,4 +22,16 @@ export function PaperLink({ id }: { id: string }) {
 export function Refused({ rule }: { rule: Rule }) {
   const t = useT();
   return <p className="credits-refused" role="alert"><TriangleAlert size={20} aria-hidden /><span>{t(`credits.rule.${rule}`)}</span></p>;
+}
+
+/** Every part of what an hour costs, and who gets it. */
+export function WholePrice({ bill }: { bill: Bill }) {
+  const t = useT();
+  const all = billed(bill);
+  return (
+    <dl className="credits-sum credits-price">
+      {(['now', 'later', 'support'] as const).map((k) => <div key={k} style={{ '--part': bill[k] / all } as CSSProperties}><dt>{t(`credits.price.${k}`)}<span>{t(`credits.price.${k}.body`)}</span></dt><dd>{amount(bill[k])}</dd></div>)}
+      <div><dt><strong>{t('credits.price.all')}</strong></dt><dd><strong>{amount(all)}</strong></dd></div>
+    </dl>
+  );
 }

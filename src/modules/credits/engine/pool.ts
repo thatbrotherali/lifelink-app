@@ -1,3 +1,4 @@
+import { billed, type Bill } from './bill';
 import type { Cents } from './types';
 
 /**
@@ -26,7 +27,7 @@ export interface Pool {
   last: Step[];
 }
 export type StepKind = 'filled' | 'month' | 'paid_staff' | 'project' | 'shop_pays' | 'swapped' | 'shop_swapped' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
-export interface Step { kind: StepKind; amount: Cents }
+export interface Step { kind: StepKind; amount: Cents; bill?: Bill }
 export type PoolCommand =
   /** A year's credits from all three sources. `share` is what each person is offered a month. */
   | { do: 'fill'; resources: Cents; benefit: Cents; staff: Cents; share: Cents }
@@ -34,7 +35,8 @@ export type PoolCommand =
   | { do: 'pay_staff'; amount: Cents }
   | { do: 'project'; amount: Cents }
   | { do: 'take' | 'leave' | 'give' }
-  | { do: 'work' | 'care'; amount: Cents }
+  /** The whole price leaves the pool, and each part goes to whoever did or carries it. */
+  | { do: 'work' | 'care'; bill: Bill }
   | { do: 'buy'; amount: Cents }
   /** The shop pays its own worker (you) out of the credits it took. */
   | { do: 'shop_pays'; amount: Cents }
@@ -43,7 +45,7 @@ export type PoolCommand =
   | { do: 'bill'; amount: Cents };
 export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount' | 'year_over' | 'staff_paid' | 'shop_low' | 'nothing' | 'no_dollars';
 
-export const emptyPool = (): Pool => ({ created: 0, ended: 0, dollars: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, shop: 0, staff: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
+export const emptyPool = (): Pool => ({ created: 0, ended: 0, dollars: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, later: 0, support: 0, shop: 0, staff: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
 const whole = (n: number) => Number.isSafeInteger(n) && n > 0;
 
 /** Rounding goes to everyone's share, so that no part of a credit is lost. */
@@ -94,8 +96,12 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
     case 'work':
     case 'care': {
       // Approved care is paid from the work part first, so that nobody's care depends on what others gave.
-      if (p.parts.work < c.amount) return { refused: 'pool_low' };
-      return done(c.do === 'work' ? 'worked' : 'cared', c.amount, { parts: { ...p.parts, work: p.parts.work - c.amount }, wallets: { ...p.wallets, you: you + c.amount } });
+      const { now, later, support } = c.bill;
+      if (![now, later, support].every(whole)) return { refused: 'amount' };
+      const sum = billed(c.bill);
+      if (p.parts.work < sum) return { refused: 'pool_low' };
+      const { pool } = done(c.do === 'work' ? 'worked' : 'cared', sum, { parts: { ...p.parts, work: p.parts.work - sum }, wallets: { ...p.wallets, you: you + now, later: (p.wallets.later ?? 0) + later, support: (p.wallets.support ?? 0) + support } });
+      return { pool: { ...pool, last: [...pool.last.slice(0, -1), { kind: c.do === 'work' ? 'worked' : 'cared', amount: sum, bill: c.bill }] } };
     }
     case 'buy':
       if (you < c.amount) return { refused: 'wallet_low' };

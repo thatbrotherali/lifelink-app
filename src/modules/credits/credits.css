@@ -97,3 +97,6 @@
 .credits-bars strong { font-variant-numeric: tabular-nums; }
 .credits-bars i { grid-column: 1 / -1; block-size: 10px; border-radius: 5px; background: var(--help); }
 .credits-sum--plate dt span { color: inherit; }
+.credits-price > div[style] { flex-wrap: wrap; row-gap: var(--s2); }
+.credits-price > div[style] dt { flex: 1 1 0; }
+.credits-price > div[style]::after { content: ''; flex: 0 0 100%; block-size: 8px; border-radius: 4px; background: linear-gradient(var(--help), var(--help)) 0 0 / calc(var(--part) * 100%) 100% no-repeat, var(--line); }

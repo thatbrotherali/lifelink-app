@@ -12,8 +12,8 @@ plan: 5.5; 5.16; 5.29; 5.33; Appendices B, G, H.2 and H.6; Civic Credits System 
 ## In short
 
 1. A credit is a **promise the Authority owes you**: worth 1 unit of national money, good for public bills and swappable for cash.
-2. Nobody has to earn, take or accept one, except a public body that signed up.
-3. The legal minimum wage stays in money. Only pay above it can be in credits at first, and only if the worker asks.
+2. No person has to earn or take one. Every registered business must accept them, once it can use or swap what it takes (section 15).
+3. Pay in credits is the worker's choice. Work is credited at its whole billed price, and every part is shown.
 4. Help, votes and rights never depend on credits.
 5. If it fails, people are paid out first and in full.
 
@@ -65,7 +65,9 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **16.** Whatever the Fair Work Act says about paying in money, an employer may pay wages in credits **only** if all of section 17 is true. Otherwise the wage is unpaid and still owed. A service that creates credits offers its staff pay in credits first. A business may offer its staff pay in credits it has taken.
 
-**17.** (a) One credit counts as one dollar, and the pay is never less than the minimum or award amount. (b) The worker has chosen credits. Without that choice, pay stays in money. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
+**16A.** Work is credited at its whole billed price. Every part is shown to the worker and to whoever pays: (a) the worker's pay now, (b) the worker's leave, super and allowances, and (c) the people and costs behind the work. A part that belongs to nobody goes to the worker. An employer may not keep back a part that is not shown.
+
+**17.** (a) One credit counts as one dollar. The worker's part follows the whole price. It should always be above the legal minimum, which stays in force as a backstop. (b) The worker has chosen credits. Without that choice, pay stays in money. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
 
 **18.** Pay in credits starts after an independent review shows that for 24 months in a row every swap was paid on time. It stops for new pay days if a swap is late, and wages are paid in money until that is put right. (The 24 months are the group's advice. The author has not decided them.)
 
@@ -111,15 +113,16 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **35.** This Act ends 5 years after it starts unless Parliament votes to keep it after an independent review.
 
-## Worked example: section 17
+## Worked example: sections 16A and 17
 
-A job's legal minimum is 33 an hour and the agreed rate is 40. A worker does 10 hours.
+An hour of support is billed at 79.60. The worker has chosen credits. The figures are from paper R3.
 
-- Total pay: 10 x 40 = **400**
-- Must be money: 10 x 33 = **330**
-- Most that may be credits: 400 - 330 = **70**, if the worker asks
+- Worker, now: **41.58**
+- Worker, later (leave, super, allowances): **15.00**
+- The people and costs behind the work: **23.02**
+- Together: **79.60**, and nothing is hidden
 
-(33 is a round example. The Rates group's papers hold real rates.)
+The legal minimum for this hour is 40.01, so the worker's part is above it. If the worker had not chosen credits, pay would come in money.
 
 ## What we changed from the plan, and why it matters
 

@@ -99,7 +99,7 @@ test('the common pool starts full, keeps staff pay apart, and pays in credits', 
   const main = page.getByRole('main');
   await page.goto('./#/credits');
   await main.getByRole('link', { name: /^The common pool/ }).click();
-  await expect(main.locator('.credits-big')).toHaveText('158,600,708.00');
+  await expect(main.locator('.credits-big')).toHaveText('166,237,657.00');
   await main.getByRole('button', { name: 'Leave it' }).click();
   await expect(main.getByText('37.63 stayed in the pool', { exact: false })).toBeVisible();
   await main.getByRole('button', { name: 'Pay hospital and school staff' }).click();
@@ -108,12 +108,12 @@ test('the common pool starts full, keeps staff pay apart, and pays in credits', 
   await main.getByRole('button', { name: "Buy a week's food" }).click();
   await main.getByRole('button', { name: "The shop pays you for an hour's work" }).click();
   await main.getByRole('button', { name: 'The shop pays its power bill' }).click();
-  await expect(main.getByText('38.10 went from the shop back into the pool')).toBeVisible();
+  await expect(main.getByText('47.50 went from the shop back into the pool')).toBeVisible();
   await expect(main.getByText('The last two always add up to the first', { exact: false })).toBeVisible();
   await page.reload();
-  await expect(main.locator('.credits-three')).toContainText('167.70');
+  await expect(main.locator('.credits-three')).toContainText('117.10');
   await main.getByRole('button', { name: 'Swap mine' }).click();
-  await expect(main.getByText('You have 167.70 in dollars now', { exact: false })).toBeVisible();
+  await expect(main.getByText('You have 117.10 in dollars now', { exact: false })).toBeVisible();
   await main.getByRole('button', { name: 'Swap mine' }).click();
   await expect(main.getByText('There are no credits to swap', { exact: false })).toBeVisible();
   await main.getByRole('radio', { name: 'Australia' }).check({ force: true });
