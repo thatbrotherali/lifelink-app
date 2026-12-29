@@ -10,9 +10,11 @@ plan: Chapter 5, 5.3 and 5.8; Civic Charter for Resources, Article III; Funding 
 ---
 
 ## In short
-- The pool has three parts: work (60%), upkeep (20%) and everyone's share (20%).
+- Credits come in from three sources, kept apart: hours worked in hospitals and schools, what those places do for the town over time (T9), and income from what everyone owns.
+- Common income has three parts: jobs (60%), upkeep (20%) and everyone's share (20%). The benefit over time goes to the town's part. **Pay for hours is owed to the staff, so it is never counted as free to use.**
 - It pays only what it has. It cannot go below zero, and it cannot make a credit to fill a hole.
-- A credit enters once, when something everyone owns has been paid for. After that it only moves.
+- A credit enters once. After that it only moves.
+- The demo starts with a full year in the pool and nothing used.
 - When you pay your power bill in credits, the pool fills again. That is the circle.
 - It is practice. No real pool exists, and nobody has agreed to fill one.
 
@@ -20,8 +22,8 @@ plan: Chapter 5, 5.3 and 5.8; Civic Charter for Resources, Article III; Funding 
 
 | | Cash reserve (T1, T2) | Common pool (this paper) |
 |---|---|---|
-| What makes a credit | A confirmed hour of work | Income from what everyone owns |
-| What work does | Creates the credit | Receives the credit from the pool |
+| What makes a credit | A confirmed hour of work | Hours in hospitals and schools, their benefit over time, and income from what everyone owns |
+| What work does | Creates the credit | Hospital and school staff: creates it. Jobs paid from common income: receives it from the pool |
 | What gives it worth | Dollars in the reserve, and signed promises | Power, water and other things the public supplies for it, and the dollars from outside buyers |
 | Main danger | The reserve runs low | The income falls |
 
@@ -30,6 +32,7 @@ plan: Chapter 5, 5.3 and 5.8; Civic Charter for Resources, Article III; Funding 
 They can work side by side. Our advice: start from the pool, and let work create more only up to what public bodies have signed for.
 
 ## The rules
+0. **Three sources, never mixed.** Hours in hospitals and schools create credits for the people who worked them. The benefit over time creates credits for the town, once a year, after it has been measured. Common income creates credits as rule 1 says. No hour, result or tonne counts under two of them.
 1. **In, from outside.** When a buyer has paid the public for something everyone owns, the same number of credits is created in the pool. Not before the payment, and not for a forecast. The dollars go to the public account and stay there, one for each credit.
 2. **In, from inside.** A bill for public power, water, fares or rates paid in credits goes to the pool. Nothing is created.
 3. **Split.** Both are split 60/20/20 on the day.
@@ -42,11 +45,10 @@ They can work side by side. Our advice: start from the pool, and let work create
 10. **Open.** Totals are published each week. Who left or gave is known to nobody but the person and the machine that counts.
 
 ## A worked month in Wattlemere
-Income is 67.7 million a year, so about 5.6 million a month. A person called Bea is offered her share: 13,547,978 / 30,000 / 12 = **37.63**.
+The year starts with 158,600,708 in the pool: 86,724,668 owed to staff, 4,136,150 for the town and 67,739,890 from common income. A person called Bea is offered her share: 13,547,978 / 30,000 / 12 = **37.63**.
 
 | Step | Pool | Bea | Shop |
 |---|---|---|---|
-| The month's income arrives | +5,644,991 | | |
 | Bea takes her share | -37.63 | +37.63 | |
 | Bea does 4 hours as a cook at 51.45 | -205.80 | +205.80 | |
 | Bea buys a basket for 85.00 | | -85.00 | +85.00 |
@@ -58,7 +60,7 @@ At the end Bea has 98.43 (37.63 + 205.80 - 85.00 - 60.00). The pool gave 243.43 
 ## What it cannot do
 - It does not make the town richer by itself. It decides who receives income that exists.
 - It cannot buy what the public does not supply, such as imported medicine, unless a shop takes credits and swaps them.
-- With only this income, a town gets about 496 full-time jobs. That is a great deal, and it is not work for everyone who wants it.
+- Common income pays for about 496 full-time jobs, beside the 1,060 or so in hospitals and schools. That is a great deal, and it is not work for everyone who wants it.
 
 ## Where the group disagreed
 - **Sol** wanted everyone's share to be larger than the part for work: "I own the coal without lifting a finger, and so does she." The plan's 60/20/20 stayed.

@@ -11,6 +11,12 @@ src = {
  'ato': ['ATO, Taxation statistics 2023-24, individuals, table 6', 'https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-2023-24/statistics-in-taxation-statistics-2023-24/individuals-statistics-for-taxation-statistics-2023-24', '2026-06-17'],
  'ato2': ['ATO, Taxation statistics 2022-23, individuals, net tax by bracket', 'https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-previous-editions/taxation-statistics-2022-23/statistics/individuals-statistics', '2025-06-01'],
  'power': ['Australian Energy Regulator, Default Market Offer 2026-27, South East Queensland', 'https://www.aer.gov.au/system/files/2026-05/Information%20Kit%20-%20Default%20Market%20Offer%20-%202026-27_0.pdf', '2026-05-26'],
+ 'sds_health': ['Queensland Budget 2026-27, Service Delivery Statement, Queensland Health: 121,477 full-time jobs', 'https://budget.qld.gov.au/files/2026-27-budget-sds-queensland-health.pdf', '2026-06-23'],
+ 'sds_education': ['Queensland Budget 2026-27, Service Delivery Statement, Department of Education: 79,944 full-time jobs', 'https://budget.qld.gov.au/files/2026-27-budget-sds-department-of-education.pdf', '2026-06-23'],
+ 'health_budget': ['Queensland Government, health budget 2026-27: 35.5 billion', 'https://statements.qld.gov.au/statements/105392', '2026-06-23'],
+ 'pc': ['Productivity Commission, Advances in measuring healthcare productivity', 'https://www.pc.gov.au/inquiries-and-research/measuring-healthcare-productivity', '2024-04-23'],
+ 'mitchell': ['Mitchell Institute, Counting the costs of lost opportunity in Australian education', 'https://www.vu.edu.au/sites/default/files/counting-the-costs-of-lost-opportunity-in-Aus-education-mitchell-institute.pdf', '2017-06-15'],
+ 'births': ['Queensland Government Statistician, births 2024-25: 58,849', 'https://www.qgso.qld.gov.au/issues/3071/population-growth-highlights-trends-qld-2026-edn.pdf', '2026-01-01'],
 }
 M = 1_000_000
 qld = [
@@ -40,14 +46,29 @@ use = [
 ]
 for x in use: x['town'] = x['home'] * HOMES
 outlet = sum(x['town'] for x in use)
+# Hospitals and schools: two separate things. (1) Staff hours create credits for the staff. (2) What the service does for the town
+# over the years creates credits for the town. Only what somebody has measured is counted, and the hours are not in (2).
+YEAR_HOURS = 38 * 46
+staff = []
+for i, n, jobs, s in (('hospital', 'Hospital and ambulance staff', 121_477, 'sds_health'), ('school', 'School and education staff', 79_944, 'sds_education')):
+    staff.append(dict(id=i, name=n, year=round(jobs * YEAR_HOURS * RATE), jobs=jobs, town_jobs=round(jobs*TOWN/QLD), town=round(jobs*TOWN/QLD*YEAR_HOURS*RATE), source=s))
+health_q = 35_500*M * 0.03 / 3
+born = 58_849; finish = born * 7/8; school_q = finish * 8_400
+benefit = [
+ dict(id='hospital', name='Better health, over time', year=round(health_q), town=round(health_q*TOWN/QLD), source='pc',
+      how='Quality-adjusted results grew about 3% a year, measured for about a third of health spending. So 1% of the health budget is counted, and nothing for the part that nobody has measured.'),
+ dict(id='school', name='Finishing school, over time', year=round(school_q), town=round(school_q*TOWN/QLD), source='mitchell', town_finish=round(finish*TOWN/QLD), each=8_400,
+      how='Someone who finishes school costs the public about 8,400 dollars a year less than someone who does not (2014 prices): more tax, less spent on health, courts and support. Their own higher pay is not counted, because they already receive it.'),
+]
 r = dict(version='0.1', as_of='2026-12-29', currency='AUD', status='Practice. Real public figures, shared out as an example. Nobody has agreed to this use of them.',
  population=dict(australia=AUS, queensland=QLD, town=TOWN), sources={k: dict(name=a, url=b, date=c) for k, (a, b, c) in src.items()},
  income=rows, town_total=town,
+ staff=staff, staff_town=sum(x['town'] for x in staff), benefit=benefit, benefit_town=sum(x['town'] for x in benefit),
  totals=dict(queensland=sum(x['year'] for x in qld), queensland_per_person=round(sum(x['year'] for x in qld)/QLD, 2), national_extra=sum(x['year'] for x in nat), national_extra_per_person=round(sum(x['year'] for x in nat)/AUS, 2),
    australia=round(18_400*M + sum(x['year'] for x in nat)), australia_per_person=round((18_400*M + sum(x['year'] for x in nat))/AUS, 2), states_royalties=18_400*M),
  split=split, work_hours=round(split['work']/RATE), rate=RATE, full_time_jobs=round(split['work']/RATE/(38*46)), share_per_person=round(share, 2),
  leaving=dict(left_rate=LEFT, left_why='5.3% of people who lodged a tax return had a taxable income of 180,001 or more in 2022-23. The example supposes that all of them leave their share. Nobody has asked them.', left=round(left),
    giver_rate=round(GIVERS, 7), giver_why='4,625,076 of 16,584,287 people claimed a gift to charity in 2023-24.', gift_share=GIFT, gift_why='Chosen by us: each gives a tenth of the share.', given=round(given), extra_care_hours=round((left+given)/52.0)),
- homes=HOMES, homes_why='Chosen by us: 2.5 people to a home.', use=use, use_total=outlet, gap=town-outlet)
+ homes=HOMES, homes_why='Chosen by us: 2.5 people to a home.', use=use, use_total=outlet, gap=town-outlet, gap_all=town+sum(x['town'] for x in staff)+sum(x['town'] for x in benefit)-outlet)
 OUT.write_text(json.dumps(r, indent=1))
 print(json.dumps({k: r[k] for k in ('totals','town_total','split','work_hours','full_time_jobs','share_per_person','use_total','gap')}, indent=1)); print(r['leaving']['left'], r['leaving']['given'], r['leaving']['extra_care_hours']); print([(x['id'], x['town']) for x in rows])

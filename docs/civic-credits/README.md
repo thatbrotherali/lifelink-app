@@ -21,7 +21,8 @@ here is legal, tax or money advice.**
 - As the law group reads it, wages cannot be paid in credits under today's law in Australia or the United States (paper L4).
 - Work decides how many credits are created. Public bills, public money and income from common resources decide how many can be
   honoured (paper T3, which has a paragraph for the plan).
-- The common pool (papers T7 and T8) works the other way round: income from what everyone owns creates the credits, and work
+- The common pool (papers T7 to T9) has three sources, kept apart: hours in hospitals and schools, what those places do for the town over
+  time, and income from what everyone owns. The jobs that common income pays for do not create more credits; those workers
   receives them. `decisions/author.json` holds what the author has decided himself.
 - A pilot backed fully by cash tests the machinery. It does not test the plan's main claim (council-8).
 
@@ -89,6 +90,7 @@ Settles what a credit is, who owes what for it, how it is created and ended, wha
 | T6 | [The yearly limit and the stop rules](papers/treasury/06-yearly-limit-and-stop-rules.md) | How many credits may be promised, who decides, and what happens step by step when a limit is near or crossed. |
 | T7 | [Where the credits come from: every source, with broad figures](papers/treasury/07-where-the-credits-come-from.md) | Lists every way that credits can enter the common pool, says who hands over what each time, and gives broad public figures for Australia, Queensland and a town of 30,000. |
 | T8 | [The common pool: how it pays in credits](papers/treasury/08-the-common-pool.md) | Rules for a pool that takes in and pays out credits and nothing else, so that every payment can be followed from what everyone owns to a person's bread and back. |
+| T9 | [What a hospital or school does for the town over time](papers/treasury/09-what-a-hospital-or-school-does-over-time.md) | Separates the credits that staff earn by the hour from the credits that a hospital or school earns for the whole town over the years, and shows one careful way to count the second kind. |
 
 [Members](groups/treasury.json), [minutes](minutes/treasury.md), [16 decisions](decisions/treasury.json)
 

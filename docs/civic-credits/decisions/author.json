@@ -50,5 +50,22 @@
    "Papers T7 and T8"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-4",
+  "question": "Do hospitals and schools create credits apart from their workers?",
+  "options": [
+   "No, only the hours count",
+   "Yes, the benefit to the community over time counts too"
+  ],
+  "decided": "Yes. The benefit to the community over time is worked out separately from a specific task, such as teaching one student or caring for one patient. The demo pool starts full.",
+  "why": "An hour of teaching is over when the bell rings. A town where more people can read, work and stay well is better off for decades, and that belongs to everyone.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Chapter 6: public institutions generate credits in proportion to verified service output",
+   "Paper T9"
+  ],
+  "status": "settled"
  }
 ]

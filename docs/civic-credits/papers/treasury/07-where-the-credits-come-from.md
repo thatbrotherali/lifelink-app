@@ -10,10 +10,11 @@ plan: Chapter 5, 5.4 and 5.8; Funding and Operations, Part I; Civic Charter for 
 ---
 
 ## In short
-- A credit can come from three things only: something everyone owns was sold or rented, work was done that a public body has promised to honour, or a credit that already exists came back.
+- New credits come from three things: work that was done, what a hospital or school does for the town over time, and income from what everyone owns. All other credits are ones that already exist and came back.
+- For a town of 30,000 that is about 86.7, 4.1 and 67.7 million a year: **158.6 million** in all.
 - What Australians own together brings in about **28.8 billion dollars a year**, or about 1,029 for each person. That is from three public lists, and it leaves out what state businesses pay outside Queensland.
 - In Queensland it is about **1,887 a person**, plus 371 from the national lists. For a town of 30,000 that is about **67.7 million a year**.
-- **This money already has a job.** Today it helps to pay for hospitals, schools and roads. Moving it to a pool leaves a hole there, unless the pool pays for that same work.
+- **In the real budget, the dollars already have a job.** Today common income helps to pay for hospitals, schools and roads. In this design hospitals and schools bring in their own credits, so they do not live from the common income. Until that is agreed, the page must say that it is an example.
 - The figures show the size of the river. They do not show that anyone has agreed to turn it.
 
 ## The sources
@@ -27,6 +28,7 @@ plan: Chapter 5, 5.4 and 5.8; Funding and Operations, Part I; Civic Charter for 
 | 3 | **Rent and licences**: public land, radio waves, moorings, tolls | A user pays for the use, and gives the thing back | New, equal to the rent |
 | 4 | **Charges for harm**: carbon, waste, pollution | Whoever causes the harm pays the public that carries it | New, equal to the charge |
 | 5 | **Work that is honoured** | A person does an agreed hour. A public body has signed that it will take credits for its bills | New, up to what was signed (T1) |
+| 5a | **Benefit over time** (T9) | A year's results are measured for the whole town: more people finish school, fewer die early | New, equal to the measured benefit |
 | 6 | **Public bills paid in credits**: power, water, rates, fares | A person hands over credits, and gets electricity or water | Back. This is source 1 or 2 again, paid in credits |
 | 7 | **Business contributions**: a licence that asks for a share for the town | A company hands over credits it took in its shops | Back |
 | 8 | **Shares left**: people who do not need theirs | The person takes nothing. The share stays in the pool | Never left it |
@@ -62,7 +64,7 @@ These figures move. In Queensland royalties were 6,579 million the year before a
 | Upkeep, 20% | 13.5 million | Care of what earns the income: land, pipes, buildings |
 | Everyone's share, 20% | 13.5 million | About 452 for each person, if all 30,000 may join |
 
-**What could the town hand them in for?** With 12,000 homes (our guess), power, water and council rates come to about 60.6 million a year. That is 7.2 million **less** than the pool takes in. So public bills alone cannot use up the whole pool. The rest has to go round in shops, or be swapped for the dollars that came in when the coal was sold.
+**What could the town hand them in for?** With 12,000 homes (our guess), power, water and council rates come to about 60.6 million a year. That is 7.2 million **less** than the pool takes in. With staff hours and benefit it is 98.0 million less. So public bills alone cannot use up the whole pool. The rest has to go round in shops, or be swapped for the dollars that came in when the coal was sold.
 
 ## People who do not need theirs
 Everyone who may join is offered the same share. Nobody is asked what they earn. Each person can **take** it, **leave** it or **give** it, and can change at any time.

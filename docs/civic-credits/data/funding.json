@@ -48,6 +48,36 @@
    "name": "Australian Energy Regulator, Default Market Offer 2026-27, South East Queensland",
    "url": "https://www.aer.gov.au/system/files/2026-05/Information%20Kit%20-%20Default%20Market%20Offer%20-%202026-27_0.pdf",
    "date": "2026-05-26"
+  },
+  "sds_health": {
+   "name": "Queensland Budget 2026-27, Service Delivery Statement, Queensland Health: 121,477 full-time jobs",
+   "url": "https://budget.qld.gov.au/files/2026-27-budget-sds-queensland-health.pdf",
+   "date": "2026-06-23"
+  },
+  "sds_education": {
+   "name": "Queensland Budget 2026-27, Service Delivery Statement, Department of Education: 79,944 full-time jobs",
+   "url": "https://budget.qld.gov.au/files/2026-27-budget-sds-department-of-education.pdf",
+   "date": "2026-06-23"
+  },
+  "health_budget": {
+   "name": "Queensland Government, health budget 2026-27: 35.5 billion",
+   "url": "https://statements.qld.gov.au/statements/105392",
+   "date": "2026-06-23"
+  },
+  "pc": {
+   "name": "Productivity Commission, Advances in measuring healthcare productivity",
+   "url": "https://www.pc.gov.au/inquiries-and-research/measuring-healthcare-productivity",
+   "date": "2024-04-23"
+  },
+  "mitchell": {
+   "name": "Mitchell Institute, Counting the costs of lost opportunity in Australian education",
+   "url": "https://www.vu.edu.au/sites/default/files/counting-the-costs-of-lost-opportunity-in-Aus-education-mitchell-institute.pdf",
+   "date": "2017-06-15"
+  },
+  "births": {
+   "name": "Queensland Government Statistician, births 2024-25: 58,849",
+   "url": "https://www.qgso.qld.gov.au/issues/3071/population-growth-highlights-trends-qld-2026-edn.pdf",
+   "date": "2026-01-01"
   }
  },
  "income": [
@@ -116,6 +146,48 @@
   }
  ],
  "town_total": 67739890,
+ "staff": [
+  {
+   "id": "hospital",
+   "name": "Hospital and ambulance staff",
+   "year": 9958830232,
+   "jobs": 121477,
+   "town_jobs": 638,
+   "town": 52303645,
+   "source": "sds_health"
+  },
+  {
+   "id": "school",
+   "name": "School and education staff",
+   "year": 6553905053,
+   "jobs": 79944,
+   "town_jobs": 420,
+   "town": 34421023,
+   "source": "sds_education"
+  }
+ ],
+ "staff_town": 86724668,
+ "benefit": [
+  {
+   "id": "hospital",
+   "name": "Better health, over time",
+   "year": 355000000,
+   "town": 1864455,
+   "source": "pc",
+   "how": "Quality-adjusted results grew about 3% a year, measured for about a third of health spending. So 1% of the health budget is counted, and nothing for the part that nobody has measured."
+  },
+  {
+   "id": "school",
+   "name": "Finishing school, over time",
+   "year": 432540150,
+   "town": 2271695,
+   "source": "mitchell",
+   "town_finish": 270,
+   "each": 8400,
+   "how": "Someone who finishes school costs the public about 8,400 dollars a year less than someone who does not (2014 prices): more tax, less spent on health, courts and support. Their own higher pay is not counted, because they already receive it."
+  }
+ ],
+ "benefit_town": 4136150,
  "totals": {
   "queensland": 10778000000,
   "queensland_per_person": 1886.86,
@@ -174,5 +246,6 @@
   }
  ],
  "use_total": 60576000,
- "gap": 7163890
+ "gap": 7163890,
+ "gap_all": 98024708
 }

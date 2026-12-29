@@ -27,7 +27,8 @@ here is legal, tax or money advice.**
 - As the law group reads it, wages cannot be paid in credits under today's law in Australia or the United States (paper L4).
 - Work decides how many credits are created. Public bills, public money and income from common resources decide how many can be
   honoured (paper T3, which has a paragraph for the plan).
-- The common pool (papers T7 and T8) works the other way round: income from what everyone owns creates the credits, and work
+- The common pool (papers T7 to T9) has three sources, kept apart: hours in hospitals and schools, what those places do for the town over
+  time, and income from what everyone owns. The jobs that common income pays for do not create more credits; those workers
   receives them. `decisions/author.json` holds what the author has decided himself.
 - A pilot backed fully by cash tests the machinery. It does not test the plan's main claim (council-8).
 

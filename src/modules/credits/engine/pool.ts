@@ -1,10 +1,13 @@
 import type { Cents } from './types';
 
 /**
- * The common pool (paper T8). It takes in and pays out credits and nothing else. A credit enters once, when something that
- * everyone owns has been paid for. After that it only moves, so what was created is always what the pool and the wallets hold.
+ * The common pool (papers T8 and T9). It takes in and pays out credits and nothing else. Credits enter in three ways, kept apart:
+ * hours worked in hospitals and schools (owed to the staff), what those places do for the town over the years, and income from what
+ * everyone owns. After that a credit only moves, so what was created is always what the pool and the wallets hold.
  */
-export const PARTS = ['work', 'upkeep', 'share', 'extra'] as const;
+export const PARTS = ['work', 'upkeep', 'share', 'community', 'extra', 'staff'] as const;
+/** Everything but the pay that is owed to staff. */
+export const FREE = ['work', 'upkeep', 'share', 'community', 'extra'] as const;
 export type Part = (typeof PARTS)[number];
 export interface Split { work: number; upkeep: number }
 export interface Pool {
@@ -18,19 +21,22 @@ export interface Pool {
   given: Cents;
   last: Step[];
 }
-export type StepKind = 'income' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
+export type StepKind = 'filled' | 'month' | 'paid_staff' | 'project' | 'took' | 'left' | 'gave' | 'worked' | 'cared' | 'bought' | 'shop_bill' | 'bill';
 export interface Step { kind: StepKind; amount: Cents }
 export type PoolCommand =
-  /** A buyer paid the public for something everyone owns. `share` is what each person is offered of it. */
-  | { do: 'income'; amount: Cents; share: Cents }
+  /** A year's credits from all three sources. `share` is what each person is offered a month. */
+  | { do: 'fill'; resources: Cents; benefit: Cents; staff: Cents; share: Cents }
+  | { do: 'month'; share: Cents }
+  | { do: 'pay_staff'; amount: Cents }
+  | { do: 'project'; amount: Cents }
   | { do: 'take' | 'leave' | 'give' }
   | { do: 'work' | 'care'; amount: Cents }
   | { do: 'buy'; amount: Cents }
   | { do: 'shop_bill' }
   | { do: 'bill'; amount: Cents };
-export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount';
+export type PoolRefusal = 'no_offer' | 'pool_low' | 'wallet_low' | 'shop_empty' | 'amount' | 'year_over' | 'staff_paid';
 
-export const emptyPool = (): Pool => ({ created: 0, parts: { work: 0, upkeep: 0, share: 0, extra: 0 }, wallets: { you: 0, shop: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
+export const emptyPool = (): Pool => ({ created: 0, parts: { work: 0, upkeep: 0, share: 0, community: 0, extra: 0, staff: 0 }, wallets: { you: 0, shop: 0, staff: 0 }, offer: 0, month: 0, left: 0, given: 0, last: [] });
 const whole = (n: number) => Number.isSafeInteger(n) && n > 0;
 
 /** Rounding goes to everyone's share, so that no part of a credit is lost. */
@@ -50,12 +56,24 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
   const done = (kind: StepKind, amount: Cents, change: Partial<Pool>) => ({ pool: { ...p, ...change, last: [...p.last, { kind, amount }].slice(-40) } });
   if ('amount' in c && !whole(c.amount)) return { refused: 'amount' };
   switch (c.do) {
-    case 'income': {
-      const parts = pour(p, c.amount, split);
-      // A share that was not answered simply stays in the pool.
-      const offer = Math.min(c.share, parts.share);
-      return done('income', c.amount, { created: p.created + c.amount, parts, offer, month: p.month + 1 });
+    case 'fill': {
+      if (![c.resources, c.benefit, c.staff, c.share].every(whole)) return { refused: 'amount' };
+      const sum = c.resources + c.benefit + c.staff;
+      const parts = pour(p, c.resources, split);
+      // The three never mix: pay goes to the staff who earned it, the benefit to the town, and only common income is split.
+      return done('filled', sum, { created: p.created + sum, parts: { ...parts, community: parts.community + c.benefit, staff: parts.staff + c.staff }, offer: Math.min(c.share, parts.share), month: 1 });
     }
+    case 'month':
+      if (!whole(c.share)) return { refused: 'amount' };
+      if (p.month >= 12) return { refused: 'year_over' };
+      // A share that was not answered simply stays in the pool.
+      return done('month', c.share, { offer: Math.min(c.share, p.parts.share), month: p.month + 1 });
+    case 'pay_staff':
+      if (p.parts.staff < c.amount) return { refused: 'staff_paid' };
+      return done('paid_staff', c.amount, { parts: { ...p.parts, staff: p.parts.staff - c.amount }, wallets: { ...p.wallets, staff: (p.wallets.staff ?? 0) + c.amount } });
+    case 'project':
+      if (p.parts.community < c.amount) return { refused: 'pool_low' };
+      return done('project', c.amount, { parts: { ...p.parts, community: p.parts.community - c.amount }, wallets: { ...p.wallets, shop: shop + c.amount } });
     case 'take':
     case 'leave':
     case 'give': {
@@ -84,10 +102,11 @@ export function poolStep(p: Pool, c: PoolCommand, split: Split): { pool: Pool } 
   }
 }
 export const inPool = (p: Pool): Cents => PARTS.reduce((n, k) => n + p.parts[k], 0);
+export const freeInPool = (p: Pool): Cents => FREE.reduce((n, k) => n + p.parts[k], 0);
 export const inWallets = (p: Pool): Cents => Object.values(p.wallets).reduce((a, b) => a + b, 0);
 export const poolAddsUp = (p: Pool) => p.created === inPool(p) + inWallets(p) && [...Object.values(p.parts), ...Object.values(p.wallets)].every((n) => Number.isSafeInteger(n) && n >= 0);
 
-export interface YearIn { total: number; people: number; split: Split; leaveRate: number; giverRate: number; giftShare: number; rate: number; careRate: number; publicBills: number }
+export interface YearIn { total: number; staff: number; benefit: number; people: number; split: Split; leaveRate: number; giverRate: number; giftShare: number; rate: number; careRate: number; publicBills: number }
 /** One year in broad figures, in whole credits. An example, not a forecast. */
 export function year(y: YearIn) {
   const work = Math.round(y.total * y.split.work);
@@ -95,5 +114,5 @@ export function year(y: YearIn) {
   const share = y.total - work - upkeep;
   const left = Math.round(share * y.leaveRate);
   const given = Math.round((share - left) * y.giverRate * y.giftShare);
-  return { work, upkeep, share, left, given, each: share / y.people, hours: Math.round(work / y.rate), careHours: Math.round((left + given) / y.careRate), over: y.total - y.publicBills };
+  return { work, upkeep, share, left, given, each: share / y.people, hours: Math.round(work / y.rate), careHours: Math.round((left + given) / y.careRate), all: y.total + y.staff + y.benefit, over: y.total + y.staff + y.benefit - y.publicBills };
 }
