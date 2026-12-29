@@ -12,7 +12,7 @@ plan: White paper, Contracts and Enrollment; National Integration 1.2 and 2.2; C
 ## In short
 
 1. The worker's job contract stays normal. Pay is in money. Credits are a separate, free choice.
-2. A shop may join, set a limit, and leave.
+2. In a pilot, a shop may join, set a limit, and leave. Once a law applies, every registered business must accept (author-5).
 3. A public body signs for a fixed sum. That promise is binding.
 4. Everybody can stop. Nobody loses what they hold.
 5. These are models. A lawyer must rewrite them before anyone signs.

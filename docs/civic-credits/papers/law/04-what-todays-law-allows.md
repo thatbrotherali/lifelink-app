@@ -115,9 +115,11 @@ Trustee holds 65 dollars. Credits outstanding are 65. Cash cover is 65 / 65 = 10
 3. Taxes and national fees paid in credits.
 4. Holding the reserve and public promises under the Authority.
 5. Treating credits fairly in Centrelink and tax law.
-6. Any "legal tender" status. We advise against asking for it (C13, rule 7.1).
+6. A duty for businesses to accept credits (rule 7.1). It needs a law, and a pilot does not have one.
 
-**7.1 Must shops accept?** The plan says both yes and no. We say **no**. A forced shop raises prices, hides stock or leaves. A free shop is honest evidence. Public bodies that sign a promise must keep it.
+**7.1 Must businesses accept?** The author has decided **yes**, for every registered business, once a country adopts credits by law (author-5). In a pilot there is no such law, so shops join by choice.
+There is a recent Australian example of such a duty. Since 1 January 2026 most fuel and grocery retailers must accept cash for purchases in person of up to 500 dollars, between 7 am and 9 pm. Many small businesses are exempt. It was made as national industry codes, not as a State law. It covers national money, so it does not show that a duty for credits would be lawful. It shows how one can be written: which sales, up to what amount, who is exempt.
+The group's worry stays on record. A business that cannot use the credits raises prices, hides stock or leaves. So the duty and the ways to use credits must start on the same day (L1, section 15).
 
 ## Where the group disagreed
 
@@ -139,6 +141,7 @@ Everything in part 6, plus: the current text of the Fair Work Act and of Instrum
 - Appendix C (100 credits a person a month)
 
 **Public sources**
+- Cash acceptance codes, seen in search results on 29 December 2026: Competition and Consumer (Industry Codes, Cash Acceptance) Regulations 2025: https://www.legislation.gov.au/F2025L01580 ; Treasurer, 14 December 2025: https://ministers.treasury.gov.au/ministers/jim-chalmers-2022/media-releases/mandating-cash-acceptance
 - Fair Work Act 2009 s 323, as made: https://www5.austlii.edu.au/au/legis/cth/num_act/fwa2009114/s323.html . A lawyer must check it against the 7 July 2026 compilation, where we could open only the list of contents: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_2/document_2.html
 - Fair Work Ombudsman, Paying wages (no date shown): https://www.fairwork.gov.au/pay-and-wages/paying-wages
 - Currency Act 1965, compilation of 21 October 2016: https://www.legislation.gov.au/C1965A00095/2016-10-21/2016-10-21/text/original/epub/OEBPS/document_1/document_1.html

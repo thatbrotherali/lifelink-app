@@ -67,5 +67,29 @@
    "Paper T9"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-5",
+  "question": "Must businesses accept Civic Credits?",
+  "options": [
+   "Free choice",
+   "Every registered business must",
+   "Free for shops, binding for public bodies that sign"
+  ],
+  "decided": "Every registered business must accept Civic Credits once a country has adopted them by law.",
+  "why": "The system needs it. In the example town, hours, benefit and common income come to about 158.6 million credits a year, and public bills can use about 60.6 million. The rest needs businesses that take them.",
+  "dissent": [
+   {
+    "member": "owen",
+    "text": "A rule puts the credits in the till. Only suppliers, staff, taxes and swaps get them out again."
+   }
+  ],
+  "sources": [
+   "The author, 29 December 2026",
+   "National Integration 1.2",
+   "Civic Credits System Proposal",
+   "Paper L1, section 15"
+  ],
+  "status": "settled"
  }
 ]

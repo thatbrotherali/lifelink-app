@@ -64,7 +64,7 @@ Queensland Health and its hospital services have 121,477 full-time jobs, and the
 8. **Totals only.** No list of patients or students, and no result for a group so small that someone could be recognised.
 
 ## What it cannot do yet
-- **Things to buy.** Hours, benefit and common income together are about 158.6 million a year, and the town's public bills are about 60.6 million. The other 98.0 million needs shops, trades and local services that take credits. If they do not, prices rise or credits lie unused.
+- **Things to buy.** Hours, benefit and common income together are about 158.6 million a year, and the town's public bills are about 60.6 million. The other 98.0 million has to be spent with businesses. This is why the author decided that every registered business must accept credits (author-5). The duty gets credits into the till. The business must then be able to pay suppliers, staff and taxes with them, or swap them.
 - **Who caused it.** Families, jobs and new medicines also help people finish school and live longer. Some of the health gain was made by companies that invent drugs. We cannot yet say which part is the hospital's or the school's.
 - **Dollars behind it.** The school figure is money that the public really saves or receives. The health figure is mostly the value of longer lives. It is worth a great deal, and nobody can pay a bill with it.
 

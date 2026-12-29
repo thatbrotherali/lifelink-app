@@ -61,7 +61,7 @@ So $600 of income leaves this person $340.60 better off, before tax and travel. 
 
 **What if I cannot work at all?** Then you do not. You need no wallet, no reason and no doctor's letter for the pilot. You get the same meals, bed, care and SOS as anyone else.
 
-**What if a shop will not take credits?** Shops can say no. Swap the credits for dollars and pay that way.
+**What if a shop will not take credits?** In a pilot, shops can say no. Swap the credits for dollars and pay that way.
 
 **What if my shift is not confirmed?** Hours that everyone agrees on are paid on the usual day. Only the disputed part waits. If a confirmer is just late, you are paid within 5 working days at the latest. If someone says the work did not happen, a person tells you why, in words. You can show your own note, a photo of the finished job, or ask someone who was there. Two people who had no part in it decide within 5 working days and write down why. If they are late, you are paid for those hours in dollars. If you still disagree, you can appeal.
 

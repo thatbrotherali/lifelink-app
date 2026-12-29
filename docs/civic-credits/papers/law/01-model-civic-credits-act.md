@@ -55,7 +55,11 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 **14.** A holder may ask for a swap at any time. It is paid at 1 for 1, free, by the next business day. If the reserve cannot do that, section 32 applies.
 
-**15.** Credits are **not legal tender**. A shop may say no, may set a limit, and may leave with 14 days' notice. It may not charge more to a person who pays with credits.
+**15.** (1) Every registered business **must accept** credits for goods and services that it sells to people in the country. It may not charge more to a person who pays with credits.
+(2) This duty starts only when the business can use the credits. From the same day it must be able to (a) pay public bills and taxes with them, (b) pay any other registered business with them, and (c) swap the rest for money under section 14, at full value and within one business day.
+(3) If a swap is late, the duty stops for that business until it has been paid.
+(4) A business may ask for an exemption when it cannot pass credits on, for example because it buys nearly everything abroad.
+(5) In a pilot, before this Act applies, shops join by choice and may leave with 14 days' notice.
 
 ### Part 4. Pay
 
@@ -121,7 +125,7 @@ A job's legal minimum is 33 an hour and the agreed rate is 40. A worker does 10 
 
 | Plan | This draft | Kind of change |
 |---|---|---|
-| Credits as legal tender; all shops must accept | Free for shops, binding for public bodies that sign | Changes the plan. It already says "voluntary" elsewhere, so this picks one side |
+| Credits as legal tender; all businesses must accept | All registered businesses must accept, and must be able to use or swap what they take | Follows the plan, as the author decided (author-5). Parts (2) to (4) of section 15 are the group's additions |
 | "Do not create liabilities" | A credit is a debt the Authority owes | Changes the wording, helps the argument. A promise nobody owes is worth nothing |
 | Essential wages paid fully in credits from year 3 | Only after 24 months of paid swaps and a new vote | Changes the timetable |
 | Constitutional right "through the Civic Credit and LifeLink systems" (H.6) | Rights stand alone (section 3) | A repair. If the app fails, the right must not |

@@ -258,7 +258,7 @@ export const strings: StringTable = {
     'credits.pool.out.given': 'Given by others',
     'credits.pool.out.care': 'Extra hours of care from both',
     'credits.pool.out.bills': 'Public bills that could be paid with credits',
-    'credits.pool.out.over': 'Public bills can use a part of this. The other {amount} million has to be spent in shops and on local work. So the more shops and services take credits, the better this works.',
+    'credits.pool.out.over': 'Public bills can use a part of this. The other {amount} million has to be spent with businesses. That is why the plan says that every registered business must accept credits. They must also be able to pay suppliers and taxes with them, or swap them.',
     'credits.pool.free': 'Free to use',
     'credits.pool.free.body': 'For jobs, upkeep, everyone\'s share and the town',
     'credits.pool.free.title': 'What is free to use',
