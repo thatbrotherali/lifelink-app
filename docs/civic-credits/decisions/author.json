@@ -114,5 +114,21 @@
    "Paper T8"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-7",
+  "question": "How is pay in credits phased in?",
+  "options": [
+   "Credits first, and staff may ask for money",
+   "Money first, and staff may choose credits"
+  ],
+  "decided": "Money stays as it is, and each worker is asked who is willing to be paid in credits. It is voluntary. Forerunners may get a bonus. Swaps stay open to everyone, although nobody should need them once credits are taken everywhere.",
+  "why": "People who choose credits show that the system works. Doubt goes away by use, not by order.",
+  "dissent": [],
+  "sources": [
+   "The author, 29 December 2026",
+   "Paper L1, sections 16 to 18"
+  ],
+  "status": "settled"
  }
 ]

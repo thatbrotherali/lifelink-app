@@ -306,7 +306,7 @@ export const strings: StringTable = {
     'credits.pool.valves.body': 'One credit is worth one dollar because of these two. Nobody has to believe in it. They can test it.',
     'credits.pool.valve.swap': 'Anyone can swap credits for dollars',
     'credits.pool.valve.swap.body': 'This lets credits out. If too many are about, people swap them and they end.',
-    'credits.pool.valve.pay': 'Staff can be paid in credits',
+    'credits.pool.valve.pay': 'Staff can choose to be paid in credits',
     'credits.pool.valve.pay.body': 'This keeps credits moving. A hospital or school pays staff with credits it created. A shop pays staff with credits it took. Staff can swap their pay for dollars on pay day.',
     'credits.pool.dollars': 'Dollars kept behind the credits',
     'credits.pool.dollars.body': 'What buyers paid for coal and gas, and the wages that were paid in credits instead',

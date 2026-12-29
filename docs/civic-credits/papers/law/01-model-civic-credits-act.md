@@ -63,9 +63,9 @@ These are drafting instructions in the shape of a law. They are for the **nation
 
 ### Part 4. Pay
 
-**16.** Whatever the Fair Work Act says about paying in money, an employer may pay wages in credits **only** if all of section 17 is true. Otherwise the wage is unpaid and still owed. A service that creates credits pays its staff in credits first. A business may pay its staff with credits it has taken.
+**16.** Whatever the Fair Work Act says about paying in money, an employer may pay wages in credits **only** if all of section 17 is true. Otherwise the wage is unpaid and still owed. A service that creates credits offers its staff pay in credits first. A business may offer its staff pay in credits it has taken.
 
-**17.** (a) One credit counts as one dollar, and the pay is never less than the minimum or award amount. (b) The worker can say once, "swap my pay", and from then on receives money on every pay day. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
+**17.** (a) One credit counts as one dollar, and the pay is never less than the minimum or award amount. (b) The worker has chosen credits. Without that choice, pay stays in money. (c) The worker can change that for any later pay day, and nobody may treat a worker worse for it. (d) The payslip shows both. (e) The swap is paid on pay day itself, in full, at no cost. (f) Tax, super, leave and injury cover are worked out as if all of it were money.
 
 **18.** Pay in credits starts after an independent review shows that for 24 months in a row every swap was paid on time. It stops for new pay days if a swap is late, and wages are paid in money until that is put right. (The 24 months are the group's advice. The author has not decided them.)
 
