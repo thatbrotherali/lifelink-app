@@ -1,0 +1,1 @@
+import{Jr as e,vr as t}from"./index-wWedLZHO.js";var n=e(`skills`,`fit`),r=`week`,i=()=>n.get(r),a=e=>n.put(r,{day:t(),answer:e}),o=[`stomach`,`fever`,`tired`,`hurt`,`medicine`,`heavy`];export{i as lastFit,a as n,n as r,o as t};

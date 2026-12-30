@@ -1,0 +1,1 @@
+import{Fr as e}from"./index-wWedLZHO.js";import{l as t}from"./state-Dzro-1-s.js";function n(){let{status:n,entries:r}=e(t);return{ready:n!==`loading`,state:r[0]?.value}}export{n as t};

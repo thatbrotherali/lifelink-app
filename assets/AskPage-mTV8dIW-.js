@@ -1,0 +1,1 @@
+import{Sn as e,li as t}from"./index-wWedLZHO.js";var n=e();function r(){return n.jsx(t,{to:`/find`,replace:!0})}export{r as default};
