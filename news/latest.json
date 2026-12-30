@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-29T23:45:30.182Z",
+ "collectedAt": "2026-12-30T06:44:49.930Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,117 @@
   }
  ],
  "stories": [
+  {
+   "id": "mongabay-why-storm-is-japans-kanji-of-the-year",
+   "title": "Why ‘storm’ is Japan’s kanji of the year",
+   "url": "https://news.mongabay.com/short-article/2026/12/why-storm-is-japans-kanji-of-the-year/",
+   "source": "Mongabay",
+   "author": "Jonathan Vit",
+   "published": "2026-12-30T06:10:55.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada",
+   "title": "Millions of skate eggs reveal remarkable deep-sea nurseries off Canada",
+   "url": "https://news.mongabay.com/2026/12/millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada/",
+   "source": "Mongabay",
+   "author": "Ruth Kamnitzer",
+   "published": "2026-12-30T06:10:50.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-ancient-reef-off-canadas-coast-threatened-by-fishing-climate-change",
+   "title": "Unique, ancient reef off Canada’s coast threatened by fishing, climate change",
+   "url": "https://news.mongabay.com/2026/12/ancient-reef-off-canadas-coast-threatened-by-fishing-climate-change/",
+   "source": "Mongabay",
+   "author": "Ruth Kamnitzer",
+   "published": "2026-12-30T06:10:41.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-off-canadas-pacific-coast-scientists-and-indigenous-nations-uncover-the-secrets-of-the-dee",
+   "title": "Off Canada’s Pacific coast, scientists and Indigenous nations uncover the secrets of the deep",
+   "url": "https://news.mongabay.com/2026/12/off-canadas-pacific-coast-scientists-and-indigenous-nations-uncover-the-secrets-of-the-deep/",
+   "source": "Mongabay",
+   "author": "Ruth Kamnitzer",
+   "published": "2026-12-30T06:10:31.000Z",
+   "regions": [
+    "americas",
+    "oceania"
+   ]
+  },
+  {
+   "id": "mongabay-funai-warned-brazil-authorities-of-risk-over-a-year-before-invasion-of-ituna-itata-indigen",
+   "title": "Funai warned Brazil authorities of risk over a year before invasion of Ituna/Itatá Indigenous land",
+   "url": "https://news.mongabay.com/2026/12/funai-warned-brazil-authorities-of-risk-over-a-year-before-invasion-of-ituna-itata-indigenous-land/",
+   "source": "Mongabay",
+   "author": "Aimee Gabay",
+   "published": "2026-12-30T06:00:07.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-ocean-conservation-made-progress-in-2026-but-30-by-30-target-remains-off-track-experts-say",
+   "title": "Ocean conservation made progress in 2026 but 30 by 30 target remains off track, experts say",
+   "url": "https://news.mongabay.com/short-article/2026/12/ocean-conservation-made-progress-in-2026-but-30-by-30-target-remains-off-track-experts-say/",
+   "source": "Mongabay",
+   "author": "Bobby Bascomb",
+   "published": "2026-12-30T05:32:17.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-an-australian-lizard-finds-allies-in-indigenous-rangers",
+   "title": "An Australian lizard finds allies in Indigenous rangers",
+   "url": "https://news.mongabay.com/short-article/2026/12/an-australian-lizard-finds-allies-in-indigenous-rangers/",
+   "source": "Mongabay",
+   "author": "Rhett Ayers Butler",
+   "published": "2026-12-30T04:59:45.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "mongabay-giving-our-journalism-a-life-beyond-publication",
+   "title": "Giving our journalism a life beyond publication",
+   "url": "https://news.mongabay.com/short-article/2026/12/giving-our-journalism-a-life-beyond-publication/",
+   "source": "Mongabay",
+   "author": "Rhett Ayers Butler",
+   "published": "2026-12-30T04:28:04.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-eu-antideforestation-law-goes-into-effect-finally",
+   "title": "EU antideforestation law goes into effect — finally",
+   "url": "https://news.mongabay.com/short-article/2026/12/eu-antideforestation-law-goes-into-effect-finally/",
+   "source": "Mongabay",
+   "author": "Shanna Hanbury",
+   "published": "2026-12-30T04:12:21.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-mine-expansion-threatens-to-drown-out-marine-soundscape-for-whales-in-canadian-arctic-wwf-",
+   "title": "Mine expansion threatens to drown out marine soundscape for whales in Canadian Arctic, WWF warns",
+   "url": "https://news.mongabay.com/2026/12/mine-expansion-threatens-to-drown-out-marine-soundscape-for-whales-in-canadian-arctic-wwf-warns/",
+   "source": "Mongabay",
+   "author": "Ruth Kamnitzer",
+   "published": "2026-12-30T01:01:23.000Z",
+   "regions": [
+    "world"
+   ]
+  },
   {
    "id": "globalvoices-how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change",
    "title": "How romance author Kit Rocha turned a fandom into a force for change",
@@ -74,105 +185,6 @@
    ]
   },
   {
-   "id": "mongabay-the-eudr-is-set-to-commence-heres-what-it-will-do",
-   "title": "The EUDR is set to commence. Here’s what it will do.",
-   "url": "https://news.mongabay.com/podcast/2026/12/the-eudr-is-set-to-commence-heres-what-it-will-do/",
-   "source": "Mongabay",
-   "author": "Mike DiGirolamo",
-   "published": "2026-12-29T17:55:17.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-the-amazon-in-2027-rainforest-dodges-right-wing-sweep-but-el-nino-and-mining-loom",
-   "title": "The Amazon in 2027: Rainforest dodges right-wing sweep, but El Niño and mining loom",
-   "url": "https://news.mongabay.com/2026/12/the-amazon-in-2027-rainforest-dodges-right-wing-sweep-but-el-nino-and-mining-loom/",
-   "source": "Mongabay",
-   "author": "Alexandre de SantiLucas Berti",
-   "published": "2026-12-29T17:25:59.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-as-argentina-deepens-parana-waterway-fishers-fear-losing-their-livelihoods",
-   "title": "As Argentina deepens Paraná waterway, fishers fear losing their livelihoods",
-   "url": "https://news.mongabay.com/2026/12/as-argentina-deepens-parana-waterway-fishers-fear-losing-their-livelihoods/",
-   "source": "Mongabay",
-   "author": "Ella Fernández",
-   "published": "2026-12-29T16:44:17.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-us-firms-copper-ambitions-put-zambian-farmers-in-the-path-of-a-major-new-mine",
-   "title": "US firm’s copper ambitions put Zambian farmers in the path of a major new mine",
-   "url": "https://news.mongabay.com/2026/12/us-firms-copper-ambitions-put-zambian-farmers-in-the-path-of-a-major-new-mine/",
-   "source": "Mongabay",
-   "author": "Victoria Schneider",
-   "published": "2026-12-29T15:15:12.000Z",
-   "regions": [
-    "africa"
-   ]
-  },
-  {
-   "id": "mongabay-europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclea",
-   "title": "Europe is closing its doors to deforestation. Whether the world can catch up remains unclear",
-   "url": "https://news.mongabay.com/2026/12/europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclear/",
-   "source": "Mongabay",
-   "author": "Andrew W. LehrenElisângela Mendonça",
-   "published": "2026-12-29T14:27:34.000Z",
-   "regions": [
-    "europe"
-   ]
-  },
-  {
-   "id": "mongabay-cambodias-fishing-cats-are-in-critical-condition-but-not-all-hope-is-lost",
-   "title": "Cambodia’s fishing cats are in critical condition but ‘not all hope is lost’",
-   "url": "https://news.mongabay.com/2026/12/cambodias-fishing-cats-are-in-critical-condition-but-not-all-hope-is-lost/",
-   "source": "Mongabay",
-   "author": "Sean Mowbray",
-   "published": "2026-12-29T13:08:51.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-brazils-offshore-wind-push-raises-concerns-for-traditional-fishing-communities",
-   "title": "Brazil’s offshore wind push raises concerns for traditional fishing communities",
-   "url": "https://news.mongabay.com/2026/12/brazils-offshore-wind-push-raises-concerns-for-traditional-fishing-communities/",
-   "source": "Mongabay",
-   "author": "Lobato Felizola",
-   "published": "2026-12-29T12:06:25.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-an-ai-listening-network-could-reveal-how-climate-change-is-affecting-pantanal-wildlife",
-   "title": "An AI listening network could reveal how climate change is affecting Pantanal wildlife",
-   "url": "https://news.mongabay.com/2026/12/an-ai-listening-network-could-reveal-how-climate-change-is-affecting-pantanal-wildlife/",
-   "source": "Mongabay",
-   "author": "Maxwell Radwin",
-   "published": "2026-12-29T10:58:53.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-mongabays-most-read-southeast-asia-stories-of-2026",
-   "title": "Mongabay’s most-read Southeast Asia stories of 2026",
-   "url": "https://news.mongabay.com/2026/12/mongabays-most-read-southeast-asia-stories-of-2026/",
-   "source": "Mongabay",
-   "author": "Basten Gokkon",
-   "published": "2026-12-29T09:12:42.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
    "id": "globalvoices-in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-e",
    "title": "In Nigeria’s repressed civic space, online organizing offers both refuge and risk ahead of elections",
    "url": "https://globalvoices.org/2026/12/29/in-nigerias-repressed-civic-space-online-organizing-offers-both-refuge-and-risk-ahead-of-elections/",
@@ -181,17 +193,6 @@
    "published": "2026-12-29T08:46:36.000Z",
    "regions": [
     "africa"
-   ]
-  },
-  {
-   "id": "mongabay-watch-mongabays-top-videos-of-2026",
-   "title": "Watch Mongabay’s top videos of 2026",
-   "url": "https://news.mongabay.com/2026/12/watch-mongabays-top-videos-of-2026/",
-   "source": "Mongabay",
-   "author": "",
-   "published": "2026-12-29T08:30:31.000Z",
-   "regions": [
-    "world"
    ]
   },
   {
