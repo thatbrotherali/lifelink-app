@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-30T17:06:35.551Z",
+ "collectedAt": "2026-12-30T23:43:54.920Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,83 @@
   }
  ],
  "stories": [
+  {
+   "id": "mongabay-top-10-editors-picks-of-the-mongabay-newscast-for-2026",
+   "title": "Top 10 Editor’s picks of the Mongabay Newscast for 2026",
+   "url": "https://news.mongabay.com/2026/12/top-10-editors-picks-of-the-mongabay-newscast-for-2026/",
+   "source": "Mongabay",
+   "author": "Mike DiGirolamo",
+   "published": "2026-12-30T21:56:33.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-what-birds-teach-us-about-colombias-dry-forest-recovery-after-fire",
+   "title": "What birds teach us about Colombia’s dry forest recovery after fire",
+   "url": "https://news.mongabay.com/2026/12/what-birds-teach-us-about-colombias-dry-forest-recovery-after-fire/",
+   "source": "Mongabay",
+   "author": "Luis Bonza",
+   "published": "2026-12-30T20:46:45.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "conversation-how-creators-build-fantasy-worlds-that-feel-as-real-as-our-own-296591",
+   "title": "How creators build fantasy worlds that feel as real as our own",
+   "url": "https://theconversation.com/how-creators-build-fantasy-worlds-that-feel-as-real-as-our-own-296591",
+   "source": "The Conversation",
+   "author": "Helen Young",
+   "published": "2026-12-30T18:40:20.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-shared-paths-can-get-busy-in-summer-how-cyclists-and-pedestrians-can-safely-co-exist-29682",
+   "title": "Shared paths can get busy in summer. How cyclists and pedestrians can safely co-exist",
+   "url": "https://theconversation.com/shared-paths-can-get-busy-in-summer-how-cyclists-and-pedestrians-can-safely-co-exist-296827",
+   "source": "The Conversation",
+   "author": "Milad Haghani",
+   "published": "2026-12-30T18:40:01.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-when-should-you-ring-your-bike-bell-294481",
+   "title": "When should you ring your bike bell?",
+   "url": "https://theconversation.com/when-should-you-ring-your-bike-bell-294481",
+   "source": "The Conversation",
+   "author": "Terry Goldsworthy",
+   "published": "2026-12-30T18:39:33.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-australias-forgotten-jewish-pearl-traders-who-helped-transform-a-dusty-colonial-outpost-in",
+   "title": "Australia’s forgotten Jewish pearl traders who helped transform a dusty colonial outpost into a boomtown",
+   "url": "https://theconversation.com/australias-forgotten-jewish-pearl-traders-who-helped-transform-a-dusty-colonial-outpost-into-a-boomtown-297743",
+   "source": "The Conversation",
+   "author": "Ruth Balint and Julie Kalman",
+   "published": "2026-12-30T18:39:15.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "mongabay-cacti-the-plants-built-for-drought-are-running-out-of-ways-to-cope-with-climate-extremes",
+   "title": "Cacti, the plants built for drought, can’t cope with climate extremes",
+   "url": "https://news.mongabay.com/2026/12/cacti-the-plants-built-for-drought-are-running-out-of-ways-to-cope-with-climate-extremes/",
+   "source": "Mongabay",
+   "author": "Liz Kimbrough",
+   "published": "2026-12-30T17:56:23.000Z",
+   "regions": [
+    "world"
+   ]
+  },
   {
    "id": "mongabay-endangered-malayan-tapirs-fall-through-the-cracks-in-indonesias-conservation-planning",
    "title": "Endangered Malayan tapirs fall through the cracks in Indonesia’s conservation planning",
@@ -76,7 +153,7 @@
   },
   {
    "id": "mongabay-millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada",
-   "title": "Millions of skate eggs reveal remarkable deep-sea nurseries off Canada",
+   "title": "Millions of skate eggs reveal remarkable deep-sea nurseries off western Canada",
    "url": "https://news.mongabay.com/2026/12/millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada/",
    "source": "Mongabay",
    "author": "Ruth Kamnitzer",
@@ -120,39 +197,6 @@
    ]
   },
   {
-   "id": "mongabay-ocean-conservation-made-progress-in-2026-but-30-by-30-target-remains-off-track-experts-say",
-   "title": "Ocean conservation made progress in 2026 but 30 by 30 target remains off track, experts say",
-   "url": "https://news.mongabay.com/short-article/2026/12/ocean-conservation-made-progress-in-2026-but-30-by-30-target-remains-off-track-experts-say/",
-   "source": "Mongabay",
-   "author": "Bobby Bascomb",
-   "published": "2026-12-30T05:32:17.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-an-australian-lizard-finds-allies-in-indigenous-rangers",
-   "title": "An Australian lizard finds allies in Indigenous rangers",
-   "url": "https://news.mongabay.com/short-article/2026/12/an-australian-lizard-finds-allies-in-indigenous-rangers/",
-   "source": "Mongabay",
-   "author": "Rhett Ayers Butler",
-   "published": "2026-12-30T04:59:45.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "mongabay-giving-our-journalism-a-life-beyond-publication",
-   "title": "Giving our journalism a life beyond publication",
-   "url": "https://news.mongabay.com/short-article/2026/12/giving-our-journalism-a-life-beyond-publication/",
-   "source": "Mongabay",
-   "author": "Rhett Ayers Butler",
-   "published": "2026-12-30T04:28:04.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
    "id": "globalvoices-how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change",
    "title": "How romance author Kit Rocha turned a fandom into a force for change",
    "url": "https://globalvoices.org/2026/12/29/how-romance-author-kit-rocha-turned-a-fandom-into-a-force-for-change/",
@@ -161,50 +205,6 @@
    "published": "2026-12-29T20:21:35.000Z",
    "regions": [
     "americas"
-   ]
-  },
-  {
-   "id": "conversation-can-a-bellbird-really-kill-a-gum-tree-amazingly-the-answer-is-yes-with-some-help-291463",
-   "title": "Can a bellbird really kill a gum tree? Amazingly, the answer is yes (with some help)",
-   "url": "https://theconversation.com/can-a-bellbird-really-kill-a-gum-tree-amazingly-the-answer-is-yes-with-some-help-291463",
-   "source": "The Conversation",
-   "author": "Kate Buchanan",
-   "published": "2026-12-29T18:39:20.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-a-century-ago-keynes-was-fascinated-by-ancient-currencies-but-he-never-published-287582",
-   "title": "A century ago, Keynes was fascinated by ancient currencies. But he never published",
-   "url": "https://theconversation.com/a-century-ago-keynes-was-fascinated-by-ancient-currencies-but-he-never-published-287582",
-   "source": "The Conversation",
-   "author": "John Hawkins",
-   "published": "2026-12-29T18:38:49.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-what-will-you-read-on-the-beach-this-summer-6-expert-readers-share-their-book-piles-297821",
-   "title": "What will you read on the beach this summer? 6 expert readers share their book piles",
-   "url": "https://theconversation.com/what-will-you-read-on-the-beach-this-summer-6-expert-readers-share-their-book-piles-297821",
-   "source": "The Conversation",
-   "author": "Jo Case",
-   "published": "2026-12-29T18:38:29.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-is-ai-good-for-our-mental-health-or-making-it-worse-292233",
-   "title": "Is AI good for our mental health or making it worse?",
-   "url": "https://theconversation.com/is-ai-good-for-our-mental-health-or-making-it-worse-292233",
-   "source": "The Conversation",
-   "author": "Julian Koplin and others",
-   "published": "2026-12-29T18:38:14.000Z",
-   "regions": [
-    "oceania"
    ]
   },
   {
