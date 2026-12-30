@@ -5,7 +5,7 @@ import { expect, firstRun, PASSCODE, test } from './helpers';
 const PLACES: [name: string, says: string][] = [
   ['People', 'Chats and calls inside LifeLink'],
   ['News', 'That is all the news for now.'],
-  ['Enjoy', 'Plays what you choose and stops when it ends.'],
+  ['Enjoy', 'You choose, it plays, and it stops when it ends.'],
   ['Learn', 'Choose by need'],
   ['Health', 'LifeLink is not a medical service.'],
   ['Market', 'Ads and selling stay in here.'],

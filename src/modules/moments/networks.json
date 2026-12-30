@@ -1,0 +1,4 @@
+{
+  "bluesky": { "name": "Bluesky", "search": "https://public.api.bsky.app/xrpc/app.bsky.actor.searchActors", "posts": "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed", "page": "https://bsky.app/profile/", "pictures": "https://cdn.bsky.app/" },
+  "mastodon": { "lookup": "/api/v1/accounts/lookup", "account": "/api/v1/accounts/" }
+}

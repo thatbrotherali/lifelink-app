@@ -2,8 +2,9 @@ import type { StringTable } from '@/core';
 
 export const strings: StringTable = {
   en: {
-    'create.name': 'Enjoy',
-    'create.description': 'Music, radio, films, books and your own work',
+    'create.name': 'Yours',
+    'create.description': 'Your saved music, your own books and films, and what you make',
+    'create.tab': 'Yours',
     'create.intro': 'Plays what you choose and stops when it ends. No ads, and nothing to buy.',
     'create.albums': 'Albums',
     'create.listen': 'Listen',

@@ -12,7 +12,9 @@ import credits from '@/modules/credits';
 import learn from '@/modules/learn';
 import market from '@/modules/market';
 import me from '@/modules/me';
+import media from '@/modules/media';
 import messages from '@/modules/messages';
+import moments from '@/modules/moments';
 import news from '@/modules/news';
 import plan from '@/modules/plan';
 import record from '@/modules/record';
@@ -25,7 +27,7 @@ import { homeStores, homeStrings } from './home/data';
 import { appStrings } from './strings';
 
 /** The one list of modules. Adding a module means adding it here. */
-export const modules: LifeLinkModule[] = [messages, learn, wellbeing, create, news, community, me, market, safety, services, ask, works, record, plan, credits, skills].sort(
+export const modules: LifeLinkModule[] = [messages, learn, wellbeing, media, create, news, moments, community, me, market, safety, services, ask, works, record, plan, credits, skills].sort(
   (a, b) => a.order - b.order,
 );
 

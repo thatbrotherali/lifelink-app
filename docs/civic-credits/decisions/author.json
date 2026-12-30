@@ -235,5 +235,24 @@
    "Paper L7"
   ],
   "status": "settled"
+ },
+ {
+  "id": "author-14",
+  "question": "Should the common pool pay the makers of films, music and books by how much people use them?",
+  "options": [
+   "No media budget: pay makers only by the hour, like other work",
+   "An equal media amount for each person, shared by what they used",
+   "A fixed grant to chosen makers"
+  ],
+  "decided": "We advise an equal amount for each person, 60 credits a year in the example, shared by what they used. No price and no ad is shown.",
+  "why": "You said that media is paid for through Civic Credits, in the background, and given to every citizen. The pool pays by the hour today, so paying by use needs your word, and so does the amount.",
+  "dissent": [
+   "It would also pay for about 25,073 hours of other work in the example town."
+  ],
+  "sources": [
+   "The author, 30 December 2026: media paid through Civic Credits in the background",
+   "Paper M1"
+  ],
+  "status": "owner"
  }
 ]

@@ -11,7 +11,7 @@ plan: Chapter 5, 5.29; National Integration 1 to 5; Chapter 9; Appendices B and 
 
 ## In short
 - The author asked for one place that keeps track of where existing law and the aim of ending poverty meet, and of the mechanisms that have to be created. This is it.
-- There are 19 entries. **11 of them need only an answer or an agreement**: 7 need a written answer, and 4 an agreement. 3 can be decided by an office, 1 needs a rule or code, and 4 need an Act.
+- There are 23 entries. **13 of them need only an answer or an agreement**: 8 need a written answer, and 5 an agreement. 3 can be decided by an office, 1 needs a rule or code, and 6 need an Act.
 - So the first year is letters and agreements. The Acts come after a pilot has shown something.
 - **None of these has been discussed with government yet.** Naming an office here does not mean that it knows about us or agrees.
 
@@ -19,11 +19,11 @@ plan: Chapter 5, 5.29; National Integration 1 to 5; Chapter 9; Appendices B and 
 
 | Kind | Who can do it | How many |
 |---|---|---|
-| A written answer | An office tells us how today's law applies | 7 |
-| An agreement | We sign with a partner | 4 |
+| A written answer | An office tells us how today's law applies | 8 |
+| An agreement | We sign with a partner | 5 |
 | A decision by an office | A department or minister, inside today's law | 3 |
 | A rule or code | A minister makes it under an Act that exists | 1 |
-| A new law | Parliament | 4 |
+| A new law | Parliament | 6 |
 
 **Rule: always try the easiest kind first.** A change that needs no Parliament can start this year, and it gives the evidence that Parliament will ask for.
 
@@ -49,11 +49,15 @@ plan: Chapter 5, 5.29; National Integration 1 to 5; Chapter 9; Appendices B and 
 | 16 | Pay in credits | A new law | Minister for Employment and Workplace Relations | Swap afterwards now. Then a narrow exception for forerunners: by choice, fully backed, for 24 months, with an independent review. |
 | 17 | Dollars locked behind the credits | A new law | The Treasury | A trust for the pilot. A reserve under its own Act before any public wage moves. |
 | 18 | Resource income for the pool | A new law | Queensland Treasury, and the minister for resources | Only future increases, so that no hospital or school loses. First Nations people agree, and have a fair part, before any split. |
-| 19 | An Authority that nobody controls alone | A new law | Attorney-General, and the Treasury | Contracts first. Then a small body under its own Act, which ends after five years unless Parliament keeps it. |
+| 19 | One door to the library's media | An agreement | Council library, state library, and library suppliers | Search in LifeLink, play in the supplier's app. |
+| 20 | Music at home without a price | A written answer | APRA AMCOS, PPCA, and record companies | Local musicians first, then the trial. |
+| 21 | Lending right for music and film | A new law | Office for the Arts | A trial grant first, then the law. |
+| 22 | One licence for a national shelf | A new law | Attorney-General's Department | Use the 2026 scheme first, then seek the law. |
+| 23 | An Authority that nobody controls alone | A new law | Attorney-General, and the Treasury | Contracts first. Then a small body under its own Act, which ends after five years unless Parliament keeps it. |
 
 ## How an entry moves
 1. **Found.** Any working group writes down a place where a law and the plan meet. Every new paper must ask this question before it is finished.
-2. **Advised.** The law group reads the source, compares at least two ways across, and names the best practice. All 19 entries are here.
+2. **Advised.** The law group reads the source, compares at least two ways across, and names the best practice. All 23 entries are here.
 3. **Checked.** A real lawyer agrees or corrects us.
 4. **Discussed.** Someone has met the office. We write down the date, the answer, and what was promised, and nothing that was said in confidence.
 5. **Settled.** We have the written answer, the signature, or the law.
@@ -79,7 +83,11 @@ An entry never skips "Checked". A minister's time is short, and one wrong claim 
 16. **Minister for Employment and Workplace Relations.** Would you support a narrow, time-limited exception to section 323 for workers who choose it, if a pilot shows that every swap was paid?
 17. **The Treasury.** What is the strongest way to lock public money for one purpose, so that a later budget cannot take it?
 18. **Queensland Treasury, and the minister for resources.** Could part of any future rise in royalties go to a pool for one region, as a trial?
-19. **Attorney-General, and the Treasury.** Which body that exists today comes closest to this job, and what is missing?
+19. **Council library, state library, and library suppliers.** May we show your catalogue, and what would one more play a month for each member cost?
+20. **APRA AMCOS, PPCA, and record companies.** Could you license one town for a year at a fixed sum, with totals as the only report?
+21. **Office for the Arts.** Could a trial copy your split and sampling for local music and film?
+22. **Attorney-General's Department.** Would you study a licence for older works that covers all owners unless they leave?
+23. **Attorney-General, and the Treasury.** Which body that exists today comes closest to this job, and what is missing?
 
 ## Before any meeting
 - Check who holds the office on that day. Ministers change, so this list names offices and not people.
@@ -110,4 +118,6 @@ An entry never skips "Checked". A minister's time is short, and one wrong claim 
 - Queensland Budget 2026-27, Budget Paper 2: <https://budget.qld.gov.au/files/2026-27-budget-bp2-budget-strategy-outlook.pdf>
 - NDIA cost model 2026-27: <https://ndis.gov.au/media/8725/download>
 - Office of the Australian Information Commissioner: <https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/handling-personal-information/protecting-customers-personal-information>
+- Public Lending Right Committee, annual report 2024-25: <https://www.arts.gov.au/sites/default/files/documents/public-lending-right-committee-annual-report-2024-25.pdf>
+- Australian National University, on the Copyright Amendment Act 2026: <https://anulib.anu.edu.au/news-events/news/copyright-amendment-act-2026-what-changes-mean-anu>
 - Productivity Commission, measuring healthcare productivity: <https://www.pc.gov.au/inquiries-and-research/measuring-healthcare-productivity>

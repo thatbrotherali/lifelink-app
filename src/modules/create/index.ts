@@ -7,9 +7,11 @@ const module: LifeLinkModule = {
   id: 'create',
   nameKey: 'create.name',
   descriptionKey: 'create.description',
+  tabKey: 'create.tab',
   icon: Music,
   area: 'enjoy',
   order: 30,
+  placement: 'tab',
   status: 'ready',
   routes: [
     { path: '', load: () => import('./pages/FrontPage') },
@@ -30,8 +32,8 @@ const module: LifeLinkModule = {
   async find() {
     const [{ albums, albumPath, trackPath, artist }, { default: stations }, { all: films }] = await Promise.all([import('./music/catalogue'), import('./radio/stations.json'), import('./films/films')]);
     return [
-      { title: t('create.name'), detail: t('create.description'), to: '/create', words: 'bored boring fun funny laugh entertain entertainment something to do' },
-      ...(['listen', 'saved', 'read', 'watch', 'radio', 'make'] as const).map((p) => ({ title: t(`create.${p}`), detail: t('create.name'), to: `/create/${p}`, words: 'book film video write draw record offline' })),
+      { title: t('create.name'), detail: t('create.description'), to: '/create', words: 'my music books films make draw write' },
+      ...(['listen', 'saved', 'read', 'make'] as const).map((p) => ({ title: t(`create.${p}`), detail: t('create.name'), to: `/create/${p}`, words: 'own write draw record offline' })),
       ...stations.map((s) => ({ title: s.name, detail: t('create.radio'), to: '/create/radio', words: 'radio station live listen' })),
       ...films.map((f) => ({ title: f.title, detail: t('create.films'), to: `/create/watch/${f.id}`, words: 'film movie video watch' })),
       ...albums.map((a) => ({ title: a.title, detail: artist, to: albumPath(a), words: 'album music' })),

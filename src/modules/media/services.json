@@ -1,0 +1,18 @@
+[
+  { "id": "iview", "name": "ABC iview", "url": "https://iview.abc.net.au/", "way": "free", "country": "AU" },
+  { "id": "abclisten", "name": "ABC listen", "url": "https://www.abc.net.au/listen", "way": "free", "country": "AU" },
+  { "id": "nfsa", "name": "National Film and Sound Archive", "url": "https://www.nfsa.gov.au/", "way": "free", "country": "AU" },
+  { "id": "trove", "name": "Trove", "url": "https://trove.nla.gov.au/", "way": "free", "country": "AU" },
+  { "id": "kanopy", "name": "Kanopy", "url": "https://www.kanopy.com/", "way": "card", "country": "" },
+  { "id": "libby", "name": "Libby", "url": "https://libbyapp.com/", "way": "card", "country": "" },
+  { "id": "borrowbox", "name": "BorrowBox", "url": "https://www.borrowbox.com/", "way": "card", "country": "AU" },
+  { "id": "hoopla", "name": "hoopla", "url": "https://www.hoopladigital.com/", "way": "card", "country": "US" },
+  { "id": "sbs", "name": "SBS On Demand", "url": "https://www.sbs.com.au/ondemand/", "way": "ads", "country": "AU" },
+  { "id": "seven", "name": "7plus", "url": "https://7plus.com.au/", "way": "ads", "country": "AU" },
+  { "id": "nine", "name": "9Now", "url": "https://www.9now.com.au/", "way": "ads", "country": "AU" },
+  { "id": "ten", "name": "10", "url": "https://10.com.au/", "way": "ads", "country": "AU" },
+  { "id": "pbs", "name": "PBS", "url": "https://www.pbs.org/", "way": "free", "country": "US" },
+  { "id": "loc", "name": "Library of Congress", "url": "https://www.loc.gov/", "way": "free", "country": "US" },
+  { "id": "tubi", "name": "Tubi", "url": "https://tubitv.com/", "way": "ads", "country": "US" },
+  { "id": "youtube", "name": "YouTube", "url": "https://www.youtube.com/", "way": "ads", "country": "" }
+]

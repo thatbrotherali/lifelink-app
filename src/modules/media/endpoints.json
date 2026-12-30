@@ -1,0 +1,8 @@
+{
+  "archive": { "name": "Internet Archive", "site": "https://archive.org/", "search": "https://archive.org/advancedsearch.php", "item": "https://archive.org/metadata/", "file": "https://archive.org/download/", "page": "https://archive.org/details/", "image": "https://archive.org/services/img/" },
+  "podcasts": { "name": "Apple Podcasts directory", "site": "https://podcasts.apple.com/", "search": "https://itunes.apple.com/search", "item": "https://itunes.apple.com/lookup" },
+  "radio": { "name": "Radio Browser", "site": "https://www.radio-browser.info/", "search": "https://all.api.radio-browser.info/json/stations/search", "item": "https://all.api.radio-browser.info/json/stations/byuuid" },
+  "books": { "name": "Open Library", "site": "https://openlibrary.org/", "search": "https://openlibrary.org/search.json", "image": "https://covers.openlibrary.org/b/id/", "page": "https://openlibrary.org", "read": "https://archive.org/details/" },
+  "pictures": { "name": "Openverse", "site": "https://openverse.org/", "search": "https://api.openverse.org/v1/images/", "item": "https://api.openverse.org/v1/images/" },
+  "nasa": { "name": "NASA", "site": "https://images.nasa.gov/", "search": "https://images-api.nasa.gov/search", "item": "https://images-api.nasa.gov/asset/", "page": "https://images.nasa.gov/details/", "file": "https://images-assets.nasa.gov/" }
+}

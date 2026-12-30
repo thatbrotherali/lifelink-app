@@ -93,6 +93,7 @@ Settles what a credit is, who owes what for it, how it is created and ended, wha
 | T7 | [Where the credits come from: every source, with broad figures](papers/treasury/07-where-the-credits-come-from.md) | Lists every way that credits can enter the common pool, says who hands over what each time, and gives broad public figures for Australia, Queensland and a town of 30,000. |
 | T8 | [The common pool: how it pays in credits](papers/treasury/08-the-common-pool.md) | Rules for a pool that takes in and pays out credits and nothing else, so that every payment can be followed from what everyone owns to a person's bread and back. |
 | T9 | [What a hospital or school does for the town over time](papers/treasury/09-what-a-hospital-or-school-does-over-time.md) | Separates the credits that staff earn by the hour from the credits that a hospital or school earns for the whole town over the years, and shows one careful way to count the second kind. |
+| M1 | [Media for everyone, and fair pay for the people who make it](papers/treasury/10-media-for-everyone.md) | Lists the deals that open the most media soonest, and a rule that pays makers without prices, ads or tracking. |
 
 [Members](groups/treasury.json), [minutes](minutes/treasury.md), [16 decisions](decisions/treasury.json)
 

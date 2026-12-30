@@ -14,7 +14,7 @@ import './home.css';
 const cards = modules.filter((m) => m.HomeCard && m.status === 'ready');
 /** What a member may simply feel like. It stands beside what they need, not after it. */
 const WISHES = [
-  ['enjoy', Headphones, 'enjoy-soft', '/create'], ['contact', MessageCircle, 'people-soft', '/messages'],
+  ['enjoy', Headphones, 'enjoy-soft', '/media'], ['contact', MessageCircle, 'people-soft', '/messages'],
   ['buy', ShoppingBag, 'health-soft', '/market'], ['event', LifeBuoy, 'help-soft', '/services/events'],
 ] as const;
 /** Under "Pick up again", besides the one thing that comes next. */

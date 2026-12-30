@@ -1,0 +1,149 @@
+{
+  "film": [
+    {
+      "id": "classics",
+      "q": "collection:feature_films AND year:[1920 TO 1970] AND NOT subject:horror"
+    },
+    {
+      "id": "comedy",
+      "q": "collection:feature_films AND subject:comedy"
+    },
+    {
+      "id": "mystery",
+      "q": "collection:feature_films AND subject:(mystery OR noir OR detective)"
+    },
+    {
+      "id": "silent",
+      "q": "collection:silent_films"
+    },
+    {
+      "id": "everyday",
+      "q": "collection:prelinger"
+    }
+  ],
+  "space": [
+    {
+      "id": "space",
+      "source": "nasa",
+      "q": "earth from space"
+    },
+    {
+      "id": "moon",
+      "source": "nasa",
+      "q": "apollo moon"
+    },
+    {
+      "id": "mars",
+      "source": "nasa",
+      "q": "mars rover"
+    }
+  ],
+  "music": [
+    {
+      "id": "concerts",
+      "q": "collection:etree AND year:[2020 TO 2030]"
+    },
+    {
+      "id": "open-jazz",
+      "q": "collection:netlabels AND subject:jazz"
+    },
+    {
+      "id": "open-calm",
+      "q": "collection:netlabels AND subject:ambient"
+    },
+    {
+      "id": "open-folk",
+      "q": "collection:netlabels AND subject:(folk OR acoustic)"
+    }
+  ],
+  "radio": [
+    {
+      "id": "au",
+      "source": "radio",
+      "q": "",
+      "country": "AU",
+      "tag": "public radio"
+    },
+    {
+      "id": "us",
+      "source": "radio",
+      "q": "",
+      "country": "US",
+      "tag": "public radio"
+    }
+  ],
+  "podcast": [
+    {
+      "id": "news",
+      "source": "podcasts",
+      "q": "ABC News Australia"
+    },
+    {
+      "id": "science",
+      "source": "podcasts",
+      "q": "science"
+    },
+    {
+      "id": "history",
+      "source": "podcasts",
+      "q": "history"
+    },
+    {
+      "id": "stories",
+      "source": "podcasts",
+      "q": "storytelling"
+    }
+  ],
+  "audiobook": [
+    {
+      "id": "loved",
+      "q": "collection:librivoxaudio AND licenseurl:*creativecommons*"
+    },
+    {
+      "id": "children",
+      "q": "collection:librivoxaudio AND subject:children"
+    },
+    {
+      "id": "australian",
+      "q": "collection:librivoxaudio AND (title:australia OR title:(snowy river) OR creator:(Paterson OR Lawson))"
+    },
+    {
+      "id": "mysteries",
+      "q": "collection:librivoxaudio AND subject:(mystery OR detective)"
+    }
+  ],
+  "book": [
+    {
+      "id": "read-classics",
+      "source": "books",
+      "q": "subject:\"classic literature\""
+    },
+    {
+      "id": "read-australia",
+      "source": "books",
+      "q": "subject:australia fiction"
+    },
+    {
+      "id": "read-children",
+      "source": "books",
+      "q": "subject:\"children's stories\""
+    }
+  ],
+  "picture": [
+    {
+      "id": "animals",
+      "source": "pictures",
+      "q": "australian wildlife"
+    },
+    {
+      "id": "landscapes",
+      "source": "pictures",
+      "q": "landscape australia"
+    },
+    {
+      "id": "art",
+      "source": "pictures",
+      "q": "museum painting"
+    }
+  ]
+}

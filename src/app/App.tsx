@@ -18,8 +18,8 @@ export function App() {
   const [welcoming, setWelcoming] = useState(!profile);
   const onSos = sosModule !== undefined && pathname.startsWith(`/${sosModule.id}`);
 
-  // The plan is for anyone who wants to understand it. Help comes before a name: whoever needs food or a bed today should not have to introduce themselves first.
-  const outside = onSos || /^\/(services|plan|credits|skills)(\/|$)/.test(pathname);
+  // A friend's Moment opens for whoever taps the link. The plan is for anyone who wants to understand it. Help comes before a name: whoever needs food or a bed today should not have to introduce themselves first.
+  const outside = onSos || /^\/(services|plan|credits|skills|moments\/open)(\/|$)/.test(pathname);
 
   return (
     <>

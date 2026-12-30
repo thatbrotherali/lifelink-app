@@ -484,6 +484,105 @@
   "id": "change-18"
  },
  {
+  "title": "One door to the library's media",
+  "kind": "agreement",
+  "level": "Council, then state",
+  "office": "Council library, state library, and library suppliers",
+  "goal": "Everyone reaches library films and books from LifeLink.",
+  "today": "Each supplier has its own app and contract.",
+  "gap": "We have not read whether another app may show or play the works.",
+  "options": [
+   "A plain link",
+   "Search in LifeLink, play in the supplier's app",
+   "Play inside LifeLink"
+  ],
+  "best": "Search in LifeLink, play in the supplier's app.",
+  "now": "Plain links.",
+  "ask": "May we show your catalogue, and what would one more play a month for each member cost?",
+  "papers": [
+   "M1"
+  ],
+  "source": null,
+  "precedent": null,
+  "stage": "advised",
+  "id": "change-19"
+ },
+ {
+  "title": "Music at home without a price",
+  "kind": "letter",
+  "level": "National",
+  "office": "APRA AMCOS, PPCA, and record companies",
+  "goal": "A town listens on demand, and musicians are paid.",
+  "today": "Songs and recordings have separate rights.",
+  "gap": "We do not know who can license a free, ad-free service for homes, or the price.",
+  "options": [
+   "Local musicians sign directly",
+   "A trial licence for one town"
+  ],
+  "best": "Local musicians first, then the trial.",
+  "now": "Draft the one-page agreement.",
+  "ask": "Could you license one town for a year at a fixed sum, with totals as the only report?",
+  "papers": [
+   "M1"
+  ],
+  "source": null,
+  "precedent": null,
+  "stage": "advised",
+  "id": "change-20"
+ },
+ {
+  "title": "Lending right for music and film",
+  "kind": "act",
+  "level": "National",
+  "office": "Office for the Arts",
+  "goal": "All makers are paid when the public uses their work for free.",
+  "today": "Lending rights pay for books, ebooks and audiobooks.",
+  "gap": "We found no such payment for music or film.",
+  "options": [
+   "A trial grant",
+   "Widen the scheme by law"
+  ],
+  "best": "A trial grant first, then the law.",
+  "now": "Test the rule with practice credits.",
+  "ask": "Could a trial copy your split and sampling for local music and film?",
+  "papers": [
+   "M1"
+  ],
+  "source": {
+   "name": "Public Lending Right Committee, annual report 2024-25",
+   "url": "https://www.arts.gov.au/sites/default/files/documents/public-lending-right-committee-annual-report-2024-25.pdf"
+  },
+  "precedent": null,
+  "stage": "advised",
+  "id": "change-21"
+ },
+ {
+  "title": "One licence for a national shelf",
+  "kind": "act",
+  "level": "National",
+  "office": "Attorney-General's Department",
+  "goal": "Everyone can read and watch older works at home.",
+  "today": "The Copyright Amendment Act 2026 lets universities and cultural institutions use a work when a careful search finds no owner (source 11).",
+  "gap": "It does not cover large collections with known owners.",
+  "options": [
+   "Sign owner by owner",
+   "One licence for all owners by law, with a right to leave"
+  ],
+  "best": "Use the 2026 scheme first, then seek the law.",
+  "now": "List 100 local works nobody can buy.",
+  "ask": "Would you study a licence for older works that covers all owners unless they leave?",
+  "papers": [
+   "M1"
+  ],
+  "source": {
+   "name": "Australian National University, on the Copyright Amendment Act 2026",
+   "url": "https://anulib.anu.edu.au/news-events/news/copyright-amendment-act-2026-what-changes-mean-anu"
+  },
+  "precedent": null,
+  "stage": "advised",
+  "id": "change-22"
+ },
+ {
   "title": "An Authority that nobody controls alone",
   "kind": "act",
   "level": "National",
@@ -506,6 +605,6 @@
   "source": null,
   "precedent": null,
   "stage": "advised",
-  "id": "change-19"
+  "id": "change-23"
  }
 ]

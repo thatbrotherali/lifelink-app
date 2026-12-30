@@ -315,7 +315,7 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 
 ## 25. Civic Credits, in practice (owner, 29 Dec 2026)
 "Identify the working groups, simulate the members, create the foundational prototype documents, and slot a prototype module into LifeLink."
-- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 68 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
+- `docs/civic-credits/` holds the copied source documents, the contradictions found in them, and 69 draft papers by ten simulated groups. Its README explains the rest. Every member is invented and every page says so.
 - `src/modules/credits`, at `/credits`, open before a name. It reads the groups' own data through `scripts/credits/build.mjs`: change a number in a paper's data and the practice town changes.
 - `engine/` is pure rules. `decide` never changes anything and gives a reason from `RULES` for every no; `apply` works out all balances from entries. `faults` must be empty after every entry (tested with 20,000 random attempts). `chain.ts` seals entries with fingerprints and signatures.
 - The rules that matter most: the money is set aside before work starts; hours that were worked are never cut, a person looks instead; pay over the wallet limit goes on as cash; two confirmations and two keys; nobody goes below zero; a credit ends when it is swapped or pays a public bill.
@@ -336,3 +336,20 @@ Aid is directed at a person with a name, not at a problem. Part of My record (`s
 - Each entry: aim, law today, gap, at least two ways across, best practice, what can be done now, office, question to ask, source. Kinds from easiest to hardest: letter, agreement, policy, rule, act. Always try the easiest first.
 - Stages: found, advised, checked (by a real lawyer), discussed, settled. Never skip "checked". Offices are named, never people, because ministers change.
 - **Every new paper or feature asks: does this meet a law? If so, add an entry.** Australia only so far.
+
+## 28. Media: one door to the open libraries (owner, 30 Dec 2026)
+- `media` is the front of Enjoy ("Everything"); the older `create` is its second tab ("Yours"). One search asks six open libraries at once, straight from the browser: Internet Archive (with LibriVox), the Apple Podcasts directory, Radio Browser, Open Library, Openverse and NASA. No key, no account, no server of ours.
+- Asked once before the first contact, with every name. Nothing is contacted before that. Playing goes to whoever keeps the thing.
+- **Rights.** Anyone can upload to the Archive, so only kept collections are searched. Films and albums need an open licence that also allows commercial use. No Apple artwork, no station logos. "Public domain" follows United States law, and the page says so. Live concerts are free trading only: they never count towards pay.
+- This widens section 12 on purpose: radio search is an open directory, while the shelves hold public stations only. LifeLink adds no ads, but stations and podcast makers may have their own, and the pages say so.
+- Nothing starts by itself and nothing is put on next. Episodes play one at a time; chapters and tracks of one work follow each other.
+- **Makers are paid in the background** (paper M1, author-14): the member sees no price. `used` counts seconds by maker on the device only.
+- Before real use: written yes from the Internet Archive, Apple, Openverse and the broadcasters; a person looks at every shelf; no children's mode until each item is approved by hand. Sources and terms: docs/media/MEDIA_SOURCES.md.
+
+## 29. Moments: social without the selling (owner, 30 Dec 2026)
+- A tab in People. Small news, asks, offers and things found, for people the member chooses. No ads, no selling, no strangers, no counts, no suggestions, no feed that goes on. Design and evidence: docs/social/SOCIAL_DESIGN.md.
+- **A Moment travels inside a link**, after the "#", so it never reaches a server of ours. With a photo it is a file. LifeLink never says "sent". A link opens for anyone, also without a profile.
+- **Follow openly**: public posts from Bluesky and Mastodon voices the member picked. One page a day, 30 posts at most, in order of time, no refresh. For people who say they are 16 or over. Contacted only after a yes, by name.
+- **Australian minimum age rules:** an endless feed (also one that grows on refresh), a recommender, public counts or posts that disappear would each bring LifeLink closer to being an age-restricted platform. Do not add any of them. A lawyer must look at the whole app before a public launch.
+- We must not claim that Moments improves mental health.
+
