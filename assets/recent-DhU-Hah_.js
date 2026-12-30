@@ -1,0 +1,1 @@
+import{Jr as e}from"./index-DEl50_wr.js";var t=e(`create`,`recent`);export{t};

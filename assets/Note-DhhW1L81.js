@@ -1,0 +1,1 @@
+import{Ir as e,Qr as t,Sn as n}from"./index-DEl50_wr.js";var r=n();function i({checked:n}){let i=e();return r.jsxs(`p`,{className:`ll-muted ll-small ll-measure`,children:[n?i(`services.note.checked`,{date:t(n)}):i(`services.note.new`),` `,i(`services.note`)]})}export{i as t};

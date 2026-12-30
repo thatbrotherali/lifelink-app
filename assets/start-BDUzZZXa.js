@@ -1,0 +1,1 @@
+import{Fr as e}from"./index-DEl50_wr.js";import{l as t}from"./state-Y_Paw9Bz.js";function n(){let{status:n,entries:r}=e(t);return{ready:n!==`loading`,state:r[0]?.value}}export{n as t};
