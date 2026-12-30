@@ -70,7 +70,7 @@ function View({ opened }: { opened: Opened }) {
         </div>
         <Card title={t('media.credit')}>
           <div className="ll-stack-s">
-            <p>{item.maker ? t('media.credit.maker', { maker: item.maker }) : t('media.credit.noMaker')}</p>
+            {item.kind !== 'radio' && <p>{item.maker ? t('media.credit.maker', { maker: item.maker }) : t('media.credit.noMaker')}</p>}
             <p>{item.licence ? t(item.licence.name === 'public' ? 'media.licence.public' : 'media.licence.cc', { licence: item.licence.name }) : t(`media.licence.none.${item.kind}`)}</p>
             <p>{t('media.credit.from', { name })}</p>
             {(item.kind === 'film' || item.kind === 'music' || item.kind === 'podcast') && <p>{t('media.unrated')}</p>}

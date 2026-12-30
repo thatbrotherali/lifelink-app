@@ -62,6 +62,7 @@ test('an ABC station says why it opens in ABC listen, and asks the ABC for nothi
   await page.getByRole('button', { name: 'Open the libraries' }).click();
   await page.getByRole('link', { name: /ABC Jazz.*Opens in ABC listen/ }).first().click();
   await expect(page.getByText('We have asked the ABC')).toBeVisible();
+  await expect(page.getByText('By Australia')).toHaveCount(0);
   await clean(page);
   await page.getByRole('button', { name: 'Listen in ABC listen' }).click();
   await expect(page.getByRole('dialog')).toContainText('ABC listen');
