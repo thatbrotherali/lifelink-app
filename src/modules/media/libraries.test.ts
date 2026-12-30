@@ -22,6 +22,20 @@ describe('open libraries', () => {
     expect(got.map((i) => i.title)).toEqual(['Clean']);
     expect(got[0]!.image).toBeUndefined();
   });
+  it('opens ABC stations in ABC listen, and never plays them', async () => {
+    const abc = { stationuuid: 'j', name: 'ABC Jazz HLS', country: 'Australia', countrycode: 'AU', homepage: 'https://www.abc.net.au/listen/live/jazz', url_resolved: 'https://streaming.abc-cdn.net.au/jazz.m3u8', hls: 1 };
+    reply([abc, { ...abc, stationuuid: 'k', name: 'ABC Jazz 20220701', homepage: '' }, { stationuuid: 'd', name: 'Double J', countrycode: 'AU', homepage: 'http://www.abc.net.au/old', url_resolved: 'https://relay.example/x' }, { stationuuid: 'u', name: 'ABC Lounge', countrycode: 'US', url_resolved: 'https://lounge.example/x' }]);
+    const got = await search('radio', 'jazz');
+    expect(got.map((i) => [i.title, i.opens?.name, i.page])).toEqual([
+      ['ABC Jazz', 'ABC listen', 'https://www.abc.net.au/listen/live/jazz'],
+      ['Double J', 'ABC listen', 'https://www.abc.net.au/listen'],
+      ['ABC Lounge', undefined, 'https://www.radio-browser.info/'],
+    ]);
+    reply([abc]);
+    const one = await open('radio', 'j', 'radio');
+    expect([one?.play, one?.parts]).toEqual(['outside', []]);
+    expect(JSON.stringify(one)).not.toContain('abc-cdn');
+  });
   it('plays chapters in order, at the small size', async () => {
     reply({ metadata: { identifier: 'b', title: 'Book' }, files: [{ name: 'b_10_64kb.mp3', format: '64Kbps MP3' }, { name: 'b_2_64kb.mp3', format: '64Kbps MP3' }, { name: 'b_2.mp3', format: 'VBR MP3' }] });
     expect((await open('archive', 'b', 'audiobook'))?.parts.map((p) => p.url.split('/').at(-1))).toEqual(['b_2_64kb.mp3', 'b_10_64kb.mp3']);

@@ -75,7 +75,7 @@ function View({ opened }: { opened: Opened }) {
             <p>{t('media.credit.from', { name })}</p>
             {(item.kind === 'film' || item.kind === 'music' || item.kind === 'podcast') && <p>{t('media.unrated')}</p>}
             <div className="ll-row">
-              <GoOut url={item.page} name={name} label={t('media.itsPage')} />
+              {!item.opens && <GoOut url={item.page} name={name} label={t('media.itsPage')} />}
               {item.licence && <GoOut url={item.licence.url} name="Creative Commons" label={t('media.licence.go')} />}
             </div>
           </div>
@@ -91,8 +91,8 @@ function Outside({ item }: { item: Item }) {
     <div className="media-outside">
       <Cover item={item} />
       <div className="ll-stack-s">
-        <p>{t(item.kind === 'book' ? 'media.outside.book' : 'media.outside')}</p>
-        <div><GoOut primary url={item.page} name={nameOf(item.source)} label={t(item.kind === 'book' ? 'media.outside.read' : 'media.outside.go')} /></div>
+        <p>{item.opens ? t('media.outside.owner', item.opens) : t(item.kind === 'book' ? 'media.outside.book' : 'media.outside')}</p>
+        <div><GoOut primary url={item.page} name={item.opens?.name ?? nameOf(item.source)} label={item.opens ? t('media.outside.listen', { name: item.opens.name }) : t(item.kind === 'book' ? 'media.outside.read' : 'media.outside.go')} /></div>
       </div>
     </div>
   );

@@ -16,6 +16,8 @@ export interface Item {
   licence?: { name: string; url: string };
   /** Its own page, outside LifeLink. */
   page: string;
+  /** Its owner has not said yet that LifeLink may play it. So it opens in the owner's own service, by this name. */
+  opens?: { name: string; owner: string };
 }
 /** One file to play: a film, a chapter, an episode or a live station. */
 export interface Part {

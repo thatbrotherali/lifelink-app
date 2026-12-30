@@ -54,6 +54,20 @@ test('one search asks every library, after the member said yes, and one that fai
   await clean(page);
 });
 
+test('an ABC station says why it opens in ABC listen, and asks the ABC for nothing', async ({ page }) => {
+  const asked = await libraries(page);
+  await page.context().route(/radio-browser\.info/, (route) => route.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: [{ stationuuid: 'jazz', name: 'ABC Jazz', country: 'Australia', countrycode: 'AU', homepage: 'https://www.abc.net.au/listen/live/jazz', url_resolved: 'https://streaming.abc-cdn.net.au/jazz.m3u8', hls: 1 }] }));
+  await firstRun(page);
+  await page.goto('./#/media/radio');
+  await page.getByRole('button', { name: 'Open the libraries' }).click();
+  await page.getByRole('link', { name: /ABC Jazz.*Opens in ABC listen/ }).first().click();
+  await expect(page.getByText('We have asked the ABC')).toBeVisible();
+  await clean(page);
+  await page.getByRole('button', { name: 'Listen in ABC listen' }).click();
+  await expect(page.getByRole('dialog')).toContainText('ABC listen');
+  expect(asked.filter((a) => a.includes('abc'))).toEqual([]);
+});
+
 test('a book read aloud plays on while the member moves, and is there to carry on with', async ({ page }) => {
   await libraries(page);
   await firstRun(page);

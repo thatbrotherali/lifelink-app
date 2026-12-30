@@ -1,0 +1,11 @@
+[
+  {
+    "name": "ABC listen",
+    "owner": "ABC",
+    "country": "AU",
+    "home": "https://www.abc.net.au/listen",
+    "pages": "https://www.abc.net.au/listen/",
+    "hosts": ["abc.net.au", "abc-cdn.net.au", "abc.streamguys1.com", "mediaserviceslive.akamaized.net"],
+    "names": "^abc\\b|\\babc (radio|classic|jazz|news|country|sport|local)\\b|\\b(triple|double) ?j\\b"
+  }
+]

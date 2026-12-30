@@ -2,6 +2,7 @@
  * The open libraries LifeLink can search from the browser: no key, no account, no server in between.
  * Everything that comes back is untrusted: it is shown as plain text, and only https addresses are used.
  */
+import elsewhere from './elsewhere.json';
 import ends from './endpoints.json';
 import { type Item, type Kind, type Opened, type Part, type Shelf, type SourceId } from './types';
 
@@ -138,13 +139,28 @@ async function openPodcast(id: string, signal?: AbortSignal): Promise<Opened | u
 /** Logos would come from each station's own website, and show it the member's address before anything is played. So there are none. */
 /** Phones play this kind of stream by themselves; some computers do not. */
 const hls = () => document.createElement('audio').canPlayType('application/vnd.apple.mpegurl') !== '';
-const stationOf = (d: Raw): (Opened & { stream: string })[] => {
+/**
+ * Stations whose owner has not said yes yet (elsewhere.json). LifeLink lists them and opens the owner's own player.
+ * Their stream address goes no further than this function. To play them here again, take the owner out of the file.
+ */
+const ownerOf = (d: Raw) => {
+  const hosts = [d.homepage, d.url, d.url_resolved].flatMap((v) => { const s = text(v); return s && URL.canParse(s) ? [new URL(s).hostname] : []; });
+  return elsewhere.find((o) => o.hosts.some((h) => hosts.some((x) => x === h || x.endsWith(`.${h}`))) || (d.countrycode === o.country && new RegExp(o.names, 'i').test(text(d.name) ?? '')));
+};
+const stationOf = (d: Raw): Opened[] => {
   const id = text(d.stationuuid);
   const title = text(d.name);
+  const owner = ownerOf(d);
+  if (owner && id && title) {
+    const page = secure(d.homepage);
+    // The directory lists one station several times, by the kind of stream. That makes no difference here.
+    const item: Item = { source: 'radio', id, kind: 'radio', title: title.replace(/( (HLS|MP3|AAC\+?|\d{8}))+$/i, ''), maker: text(d.country), page: page?.startsWith(owner.pages) ? page : owner.home, opens: { name: owner.name, owner: owner.owner } };
+    return [{ item, play: 'outside', parts: [] }];
+  }
   const stream = text(d.url_resolved)?.startsWith('https:') ? secure(d.url_resolved) : undefined;
   if (!id || !title || !stream || (d.hls === 1 && !hls())) return [];
   const item: Item = { source: 'radio', id, kind: 'radio', title, maker: text(d.country), page: secure(d.homepage) ?? ends.radio.site };
-  return [{ item, stream, about: undefined, play: 'audio', parts: [{ title, url: stream, live: true }] }];
+  return [{ item, play: 'audio', parts: [{ title, url: stream, live: true }] }];
 };
 async function radio(q: string, count: number, signal?: AbortSignal, shelf?: Shelf): Promise<Item[]> {
   const found = await ask(ends.radio.search, {

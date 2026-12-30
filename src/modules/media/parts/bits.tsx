@@ -60,7 +60,7 @@ export function Tile({ item }: { item: Item }) {
       <Link to={pathOf(item)} className="media-tile">
         <Cover item={item} />
         <strong>{item.title || t(`media.kind.${item.kind}.one`)}</strong>
-        <span>{[item.maker, item.year].filter(Boolean).join(', ')}</span>
+        <span>{item.opens ? t('media.opensIn', { name: item.opens.name }) : [item.maker, item.year].filter(Boolean).join(', ')}</span>
       </Link>
     </li>
   );

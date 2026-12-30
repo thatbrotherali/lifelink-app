@@ -63,7 +63,7 @@ From its terms:
 
 1. It is an open directory, and anyone can add to it †. It does not clear rights: a listed stream is not permission.
 2. **Reasons not to use it openly:** commercial stations carry ads, and SPEC section 12 says radio is a short, hand-picked list, not an open directory. Use it to find a working address for stations that we have reviewed (keep a list of `stationuuid`), or change the SPEC on purpose.
-3. The BBC shelf should wait: the BBC limits who may carry its streams †. The ABC's terms are not confirmed either †.
+3. The BBC shelf should wait: the BBC limits who may carry its streams †. The ABC's terms are not confirmed either †. **Since 30 December 2026** LifeLink lists ABC stations but plays none: each opens in ABC listen until the ABC answers our letter of that day. The rule is in `src/modules/media/elsewhere.json`; take the owner out of it to play its stations again.
 4. The project asks apps to report each play †. SPEC forbids sending play counts, so do not.
 5. Station logos come from each station's own site, so loading a list shows the member's internet address to many senders. Leave them out.
 
