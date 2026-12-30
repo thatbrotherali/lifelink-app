@@ -69,7 +69,7 @@ export const strings: StringTable = {
     'media.shelf.news': 'Australian news podcasts',
     'media.shelf.science': 'Science',
     'media.shelf.history': 'History',
-    'media.shelf.stories': 'True stories',
+    'media.shelf.stories': 'Conversations about life',
     'media.shelf.loved': 'Books read aloud',
     'media.shelf.children': 'For children',
     'media.shelf.australian': 'Australian stories',
