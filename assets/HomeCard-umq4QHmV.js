@@ -1,0 +1,1 @@
+import{Fr as e,Ir as t,Sn as a,nn as r,rn as i}from"./index-BlpjszHa.js";import{n}from"./store-DAFb_6nm.js";var o=a();function s(){let a=t(),s=e(n).entries.find(e=>!e.value.end);return s?o.jsx(i,{title:a(`record.helper.now`,{name:s.value.name}),children:o.jsx(r,{to:`/record/helper`,children:a(`record.helper.open`)})}):null}export{s as default};

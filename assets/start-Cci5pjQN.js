@@ -1,0 +1,1 @@
+import{Fr as e}from"./index-BlpjszHa.js";import{l as t}from"./state-DG2EB0gu.js";function n(){let{status:n,entries:r}=e(t);return{ready:n!==`loading`,state:r[0]?.value}}export{n as t};

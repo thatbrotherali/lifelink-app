@@ -1,0 +1,1 @@
+import{Sn as e,Xn as t,mi as n,tn as r,yi as i,zt as a}from"./index-BlpjszHa.js";var o=i(n(),1),s=e();function c({url:e,label:n,name:i}){let[c,l]=o.useState(!1);return s.jsxs(s.Fragment,{children:[s.jsx(r,{icon:t,onClick:()=>l(!0),children:n}),c&&s.jsx(a,{url:e,provider:i,onClose:()=>l(!1)})]})}export{c as t};
