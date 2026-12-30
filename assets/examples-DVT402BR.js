@@ -1,0 +1,1 @@
+var e=e=>({key:``,from:`board`,signed:{kind:`work`,body:``,key:``,sig:``},work:{id:`example-garden`,title:e(`works.example.garden`),about:e(`works.example.garden.about`),org:e(`works.example.garden.org`),place:e(`works.example.place`),skills:[e(`works.example.garden.skills`)],at:`2026-01-01T00:00:00.000Z`,hours:3,people:8,terms:`voluntary`}});export{e as t};

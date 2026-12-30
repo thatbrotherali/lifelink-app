@@ -1,0 +1,1 @@
+import{_i as e}from"./index-BEI6ECVn.js";var t=e({KINDS:()=>n,keyOf:()=>r,pathOf:()=>i}),n=[`film`,`music`,`radio`,`podcast`,`audiobook`,`book`,`picture`,`space`],r=e=>`${e.source}:${e.id}`,i=e=>`/media/${e.kind}/${e.source}/${encodeURIComponent(e.id)}`;export{t as i,r as n,i as r,n as t};
