@@ -95,7 +95,7 @@ Take it from the **work part** of common income (T7), because making media is wo
 - T8, rule 9 allows a promise on only three quarters. Then it is 5.9%.
 - **It has a price.** It would also pay for about 25,073 hours of other work, or 14 full-time jobs.
 - Do not use the benefit over time (T9). It has no dollars behind it, and makers who live elsewhere will want dollars.
-- T8 pays by the hour. Paying by use needs a new line in its rules. The author must decide.
+- T8 pays by the hour. Paying by use needs a new line in its rules. The author decided on 30 December 2026 that media is paid this way, starting at 60 credits a person.
 
 **Compared with real money.** In 2026-27 the national budget gives ABC 1,287.7 million and SBS 367.3 million [9][10]. For 27.99 million people that is 46.01 and 13.12, together **59.13** each. That pays for making programs and for transmission. Our 60 comes on top, and must never be a reason to cut theirs.
 

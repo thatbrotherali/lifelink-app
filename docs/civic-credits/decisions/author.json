@@ -244,15 +244,15 @@
    "An equal media amount for each person, shared by what they used",
    "A fixed grant to chosen makers"
   ],
-  "decided": "We advise an equal amount for each person, 60 credits a year in the example, shared by what they used. No price and no ad is shown.",
-  "why": "You said that media is paid for through Civic Credits, in the background, and given to every citizen. The pool pays by the hour today, so paying by use needs your word, and so does the amount.",
+  "decided": "An equal amount for each person, shared by what they used. It starts at 60 credits a year. No price and no ad is shown.",
+  "why": "Media is paid for through Civic Credits, in the background, and given to every citizen. An equal amount treats everyone the same, and playing something in a loop cannot create more.",
   "dissent": [
    "It would also pay for about 25,073 hours of other work in the example town."
   ],
   "sources": [
-   "The author, 30 December 2026: media paid through Civic Credits in the background",
+   "The author, 30 December 2026: confirmed",
    "Paper M1"
   ],
-  "status": "owner"
+  "status": "settled"
  }
 ]
