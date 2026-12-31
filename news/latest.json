@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-31T17:19:06.210Z",
+ "collectedAt": "2026-12-31T23:42:31.756Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,61 @@
   }
  ],
  "stories": [
+  {
+   "id": "globalvoices-preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literat",
+   "title": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
+   "url": "https://globalvoices.org/2026/12/31/preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literature/",
+   "source": "Global Voices",
+   "author": "Sangita Swechcha",
+   "published": "2026-12-31T20:36:11.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "conversation-meet-kelvin-the-thousand-kilometre-wave-youve-never-heard-of-298362",
+   "title": "Meet Kelvin – the thousand-kilometre wave you’ve never heard of",
+   "url": "https://theconversation.com/meet-kelvin-the-thousand-kilometre-wave-youve-never-heard-of-298362",
+   "source": "The Conversation",
+   "author": "Navid Constantinou and Felicity McCormack",
+   "published": "2026-12-31T19:10:12.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-australias-first-bushranger-was-a-black-convict-why-isnt-he-part-of-the-legend-288395",
+   "title": "Australia’s first bushranger was a Black convict. Why isn’t he part of the legend?",
+   "url": "https://theconversation.com/australias-first-bushranger-was-a-black-convict-why-isnt-he-part-of-the-legend-288395",
+   "source": "The Conversation",
+   "author": "Tebeje Molla",
+   "published": "2026-12-31T19:09:51.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-what-is-time-a-philosopher-explains-296145",
+   "title": "What is time? A philosopher explains",
+   "url": "https://theconversation.com/what-is-time-a-philosopher-explains-296145",
+   "source": "The Conversation",
+   "author": "Sam Baron",
+   "published": "2026-12-31T19:09:32.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
+  {
+   "id": "conversation-new-year-new-business-why-2027s-best-opportunity-might-be-saving-a-local-venture-298355",
+   "title": "New year, new business? Why 2027’s best opportunity might be saving a local venture",
+   "url": "https://theconversation.com/new-year-new-business-why-2027s-best-opportunity-might-be-saving-a-local-venture-298355",
+   "source": "The Conversation",
+   "author": "Rod McNaughton",
+   "published": "2026-12-31T19:09:13.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
   {
    "id": "mongabay-nepals-high-tech-solutions-to-human-wildlife-conflict-struggled-to-scale-up-in-2026",
    "title": "Nepal’s high-tech solutions to human-wildlife conflict struggled to scale up in 2026",
@@ -148,50 +203,6 @@
    "published": "2026-12-30T20:13:00.000Z",
    "regions": [
     "europe"
-   ]
-  },
-  {
-   "id": "conversation-how-creators-build-fantasy-worlds-that-feel-as-real-as-our-own-296591",
-   "title": "How creators build fantasy worlds that feel as real as our own",
-   "url": "https://theconversation.com/how-creators-build-fantasy-worlds-that-feel-as-real-as-our-own-296591",
-   "source": "The Conversation",
-   "author": "Helen Young",
-   "published": "2026-12-30T18:40:20.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-shared-paths-can-get-busy-in-summer-how-cyclists-and-pedestrians-can-safely-co-exist-29682",
-   "title": "Shared paths can get busy in summer. How cyclists and pedestrians can safely co-exist",
-   "url": "https://theconversation.com/shared-paths-can-get-busy-in-summer-how-cyclists-and-pedestrians-can-safely-co-exist-296827",
-   "source": "The Conversation",
-   "author": "Milad Haghani",
-   "published": "2026-12-30T18:40:01.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-when-should-you-ring-your-bike-bell-294481",
-   "title": "When should you ring your bike bell?",
-   "url": "https://theconversation.com/when-should-you-ring-your-bike-bell-294481",
-   "source": "The Conversation",
-   "author": "Terry Goldsworthy",
-   "published": "2026-12-30T18:39:33.000Z",
-   "regions": [
-    "oceania"
-   ]
-  },
-  {
-   "id": "conversation-australias-forgotten-jewish-pearl-traders-who-helped-transform-a-dusty-colonial-outpost-in",
-   "title": "Australia’s forgotten Jewish pearl traders who helped transform a dusty colonial outpost into a boomtown",
-   "url": "https://theconversation.com/australias-forgotten-jewish-pearl-traders-who-helped-transform-a-dusty-colonial-outpost-into-a-boomtown-297743",
-   "source": "The Conversation",
-   "author": "Ruth Balint and Julie Kalman",
-   "published": "2026-12-30T18:39:15.000Z",
-   "regions": [
-    "oceania"
    ]
   },
   {
@@ -380,17 +391,6 @@
    "published": "2026-12-23T20:51:26.000Z",
    "regions": [
     "americas"
-   ]
-  },
-  {
-   "id": "globalvoices-from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online",
-   "title": "From Lagos to Abuja, Wikipedia volunteers are making Nigeria visible online",
-   "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online/",
-   "source": "Global Voices",
-   "author": "Guest Contributor",
-   "published": "2026-12-23T08:06:07.000Z",
-   "regions": [
-    "africa"
    ]
   }
  ]
