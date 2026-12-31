@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-30T23:43:54.920Z",
+ "collectedAt": "2026-12-31T06:42:13.835Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,83 @@
   }
  ],
  "stories": [
+  {
+   "id": "globalvoices-an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack",
+   "title": "An uneasy calm inside the Cuban city of Matanzas after US attack",
+   "url": "https://globalvoices.org/2026/12/31/an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack/",
+   "source": "Global Voices",
+   "author": "Periodismo de Barrio",
+   "published": "2026-12-31T06:09:33.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-satellites-are-getting-better-at-telling-forests-from-plantations",
+   "title": "Satellites are getting better at telling forests from plantations",
+   "url": "https://news.mongabay.com/short-article/2026/12/satellites-are-getting-better-at-telling-forests-from-plantations/",
+   "source": "Mongabay",
+   "author": "Rhett Ayers Butler",
+   "published": "2026-12-31T05:54:35.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-as-dal-lake-changes-kashmirs-lotus-harvesters-face-a-shrinking-livelihood",
+   "title": "As Dal Lake changes, Kashmir’s lotus harvesters face a shrinking livelihood",
+   "url": "https://news.mongabay.com/2026/12/as-dal-lake-changes-kashmirs-lotus-harvesters-face-a-shrinking-livelihood/",
+   "source": "Mongabay",
+   "author": "Hashim Quraishi",
+   "published": "2026-12-31T05:37:52.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-the-year-in-insects-new-species-described-and-emerging-conservation-challenges",
+   "title": "The year in insects: New species described and emerging conservation challenges",
+   "url": "https://news.mongabay.com/short-article/2026/12/the-year-in-insects-new-species-described-and-emerging-conservation-challenges/",
+   "source": "Mongabay",
+   "author": "David Brown",
+   "published": "2026-12-31T04:29:16.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-taiwans-wind-energy-ambition-collides-with-islands-endangered-white-dolphins",
+   "title": "Taiwan’s wind energy ambition collides with island’s endangered white dolphins",
+   "url": "https://news.mongabay.com/2026/12/taiwans-wind-energy-ambition-collides-with-islands-endangered-white-dolphins/",
+   "source": "Mongabay",
+   "author": "Aylin Ho",
+   "published": "2026-12-31T03:00:21.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-indonesia-court-rules-strategic-projects-cannot-override-environmental-community-protectio",
+   "title": "Indonesia court rules strategic projects cannot override environmental, community protections",
+   "url": "https://news.mongabay.com/2026/12/indonesia-court-rules-strategic-projects-cannot-override-environmental-community-protections/",
+   "source": "Mongabay",
+   "author": "Hans Nicholas Jong",
+   "published": "2026-12-31T01:30:52.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-environmental-crises-gripped-southeast-asias-air-water-and-wildlife-in-2026",
+   "title": "Environmental crises gripped Southeast Asia’s air, water and wildlife in 2026",
+   "url": "https://news.mongabay.com/2026/12/environmental-crises-gripped-southeast-asias-air-water-and-wildlife-in-2026/",
+   "source": "Mongabay",
+   "author": "Carolyn CowanGerald FlynnHans Nicholas Jong",
+   "published": "2026-12-30T22:00:18.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
   {
    "id": "mongabay-top-10-editors-picks-of-the-mongabay-newscast-for-2026",
    "title": "Top 10 Editor’s picks of the Mongabay Newscast for 2026",
@@ -38,6 +115,17 @@
    "published": "2026-12-30T20:46:45.000Z",
    "regions": [
     "americas"
+   ]
+  },
+  {
+   "id": "globalvoices-a-community-fighting-over-lithium-mining-in-portugal-is-using-social-media-to-gain-new-all",
+   "title": "A community fighting over lithium mining in Portugal is using social media to gain new allies",
+   "url": "https://globalvoices.org/2026/12/30/a-community-fighting-over-lithium-mining-in-portugal-is-using-social-media-to-gain-new-allies/",
+   "source": "Global Voices",
+   "author": "Fernanda Canofre",
+   "published": "2026-12-30T20:13:00.000Z",
+   "regions": [
+    "europe"
    ]
   },
   {
@@ -119,17 +207,6 @@
    ]
   },
   {
-   "id": "mongabay-polluted-soils-release-arsenic-into-water-at-old-mine-site-on-northern-canadas-indigenous-",
-   "title": "Polluted soils release arsenic into water at old mine site on Indigenous lands in Canada’s north",
-   "url": "https://news.mongabay.com/2026/12/polluted-soils-release-arsenic-into-water-at-old-mine-site-on-northern-canadas-indigenous-lands/",
-   "source": "Mongabay",
-   "author": "Aimee Gabay",
-   "published": "2026-12-30T07:00:18.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
    "id": "conversation-from-praise-singers-to-hypemen-how-nigeria-turned-flattery-into-a-business-297799",
    "title": "From praise-singers to hypemen: how Nigeria turned flattery into a business",
    "url": "https://theconversation.com/from-praise-singers-to-hypemen-how-nigeria-turned-flattery-into-a-business-297799",
@@ -138,62 +215,6 @@
    "published": "2026-12-30T06:32:31.000Z",
    "regions": [
     "africa"
-   ]
-  },
-  {
-   "id": "mongabay-why-storm-is-japans-kanji-of-the-year",
-   "title": "Why ‘storm’ is Japan’s kanji of the year",
-   "url": "https://news.mongabay.com/short-article/2026/12/why-storm-is-japans-kanji-of-the-year/",
-   "source": "Mongabay",
-   "author": "Jonathan Vit",
-   "published": "2026-12-30T06:10:55.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada",
-   "title": "Millions of skate eggs reveal remarkable deep-sea nurseries off western Canada",
-   "url": "https://news.mongabay.com/2026/12/millions-of-skate-eggs-reveal-remarkable-deep-sea-nurseries-off-canada/",
-   "source": "Mongabay",
-   "author": "Ruth Kamnitzer",
-   "published": "2026-12-30T06:10:50.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-ancient-reef-off-canadas-coast-threatened-by-fishing-climate-change",
-   "title": "Unique, ancient reef off Canada’s coast threatened by fishing, climate change",
-   "url": "https://news.mongabay.com/2026/12/ancient-reef-off-canadas-coast-threatened-by-fishing-climate-change/",
-   "source": "Mongabay",
-   "author": "Ruth Kamnitzer",
-   "published": "2026-12-30T06:10:41.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-off-canadas-pacific-coast-scientists-and-indigenous-nations-uncover-the-secrets-of-the-dee",
-   "title": "Off Canada’s Pacific coast, scientists and Indigenous nations uncover the secrets of the deep",
-   "url": "https://news.mongabay.com/2026/12/off-canadas-pacific-coast-scientists-and-indigenous-nations-uncover-the-secrets-of-the-deep/",
-   "source": "Mongabay",
-   "author": "Ruth Kamnitzer",
-   "published": "2026-12-30T06:10:31.000Z",
-   "regions": [
-    "americas",
-    "oceania"
-   ]
-  },
-  {
-   "id": "mongabay-funai-warned-brazil-authorities-of-risk-over-a-year-before-invasion-of-ituna-itata-indigen",
-   "title": "Funai warned Brazil authorities of risk over a year before invasion of Ituna/Itatá Indigenous land",
-   "url": "https://news.mongabay.com/2026/12/funai-warned-brazil-authorities-of-risk-over-a-year-before-invasion-of-ituna-itata-indigenous-land/",
-   "source": "Mongabay",
-   "author": "Aimee Gabay",
-   "published": "2026-12-30T06:00:07.000Z",
-   "regions": [
-    "americas"
    ]
   },
   {
@@ -370,28 +391,6 @@
    "published": "2026-12-23T08:06:07.000Z",
    "regions": [
     "africa"
-   ]
-  },
-  {
-   "id": "globalvoices-a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions",
-   "title": "A human resource specialist in China admits men are prioritized in hiring decisions",
-   "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions/",
-   "source": "Global Voices",
-   "author": "Lina Ma",
-   "published": "2026-12-22T08:19:18.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "globalvoices-ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazi",
-   "title": "Ultra-processed food industry turns to the courts to delay public health policies in Brazil",
-   "url": "https://globalvoices.org/2026/12/21/ultra-processed-food-industry-turns-to-the-courts-to-delay-public-health-policies-in-brazil/",
-   "source": "Global Voices",
-   "author": "O Joio E O Trigo",
-   "published": "2026-12-21T08:45:32.000Z",
-   "regions": [
-    "americas"
    ]
   }
  ]
