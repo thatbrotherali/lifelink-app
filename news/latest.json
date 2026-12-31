@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-31T06:42:13.835Z",
+ "collectedAt": "2026-12-31T17:19:06.210Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,83 @@
   }
  ],
  "stories": [
+  {
+   "id": "mongabay-nepals-high-tech-solutions-to-human-wildlife-conflict-struggled-to-scale-up-in-2026",
+   "title": "Nepal’s high-tech solutions to human-wildlife conflict struggled to scale up in 2026",
+   "url": "https://news.mongabay.com/2026/12/nepals-high-tech-solutions-to-human-wildlife-conflict-struggled-to-scale-up-in-2026/",
+   "source": "Mongabay",
+   "author": "Abhaya Raj Joshi",
+   "published": "2026-12-31T15:54:23.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-this-is-indigenous-sovereignty-at-work-a-new-model-for-conservation-in-canadas-north",
+   "title": "‘This is Indigenous sovereignty at work’: A new model for conservation in Canada’s North",
+   "url": "https://news.mongabay.com/2026/12/this-is-indigenous-sovereignty-at-work-a-new-model-for-conservation-in-canadas-north/",
+   "source": "Mongabay",
+   "author": "John Cannon",
+   "published": "2026-12-31T12:28:31.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-climate-change-puts-migratory-animals-ecosystems-and-local-economies-at-risk",
+   "title": "Climate change puts migratory animals, ecosystems and local economies at risk",
+   "url": "https://news.mongabay.com/2026/12/climate-change-puts-migratory-animals-ecosystems-and-local-economies-at-risk/",
+   "source": "Mongabay",
+   "author": "Nick Ruggia",
+   "published": "2026-12-31T11:23:42.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-nigerian-billionaire-dangotes-ambitious-refinery-plan-in-kenya-faces-land-rights-test",
+   "title": "Nigerian billionaire Dangote’s ambitious refinery plan in Kenya faces land rights test",
+   "url": "https://news.mongabay.com/2026/12/nigerian-billionaire-dangotes-ambitious-refinery-plan-in-kenya-faces-land-rights-test/",
+   "source": "Mongabay",
+   "author": "Elodie Toto",
+   "published": "2026-12-31T09:23:05.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-officially-declared-extinct-in-2026-a-look-back-at-some-of-the-species-we-lost",
+   "title": "Officially declared extinct in 2026: A look back at some of the species we lost",
+   "url": "https://news.mongabay.com/short-article/2026/12/officially-declared-extinct-in-2026-a-look-back-at-some-of-the-species-we-lost/",
+   "source": "Mongabay",
+   "author": "Shreya Dasgupta",
+   "published": "2026-12-31T07:46:24.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-the-local-costs-of-mining-in-2026",
+   "title": "The local costs of mining in 2026",
+   "url": "https://news.mongabay.com/short-article/2026/12/the-local-costs-of-mining-in-2026/",
+   "source": "Mongabay",
+   "author": "Bobby Bascomb",
+   "published": "2026-12-31T07:06:58.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-maasai-women-are-cleaning-up-a-kenyan-river-but-the-biggest-threats-lie-beyond-their-reach",
+   "title": "Maasai women are cleaning up a Kenyan river, but the biggest threats lie beyond their reach",
+   "url": "https://news.mongabay.com/2026/12/maasai-women-are-cleaning-up-a-kenyan-river-but-the-biggest-threats-lie-beyond-their-reach/",
+   "source": "Mongabay",
+   "author": "Lucas Kasosi",
+   "published": "2026-12-31T07:00:56.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
   {
    "id": "globalvoices-an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack",
    "title": "An uneasy calm inside the Cuban city of Matanzas after US attack",
@@ -60,61 +137,6 @@
    "published": "2026-12-31T04:29:16.000Z",
    "regions": [
     "world"
-   ]
-  },
-  {
-   "id": "mongabay-taiwans-wind-energy-ambition-collides-with-islands-endangered-white-dolphins",
-   "title": "Taiwan’s wind energy ambition collides with island’s endangered white dolphins",
-   "url": "https://news.mongabay.com/2026/12/taiwans-wind-energy-ambition-collides-with-islands-endangered-white-dolphins/",
-   "source": "Mongabay",
-   "author": "Aylin Ho",
-   "published": "2026-12-31T03:00:21.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-indonesia-court-rules-strategic-projects-cannot-override-environmental-community-protectio",
-   "title": "Indonesia court rules strategic projects cannot override environmental, community protections",
-   "url": "https://news.mongabay.com/2026/12/indonesia-court-rules-strategic-projects-cannot-override-environmental-community-protections/",
-   "source": "Mongabay",
-   "author": "Hans Nicholas Jong",
-   "published": "2026-12-31T01:30:52.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-environmental-crises-gripped-southeast-asias-air-water-and-wildlife-in-2026",
-   "title": "Environmental crises gripped Southeast Asia’s air, water and wildlife in 2026",
-   "url": "https://news.mongabay.com/2026/12/environmental-crises-gripped-southeast-asias-air-water-and-wildlife-in-2026/",
-   "source": "Mongabay",
-   "author": "Carolyn CowanGerald FlynnHans Nicholas Jong",
-   "published": "2026-12-30T22:00:18.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-top-10-editors-picks-of-the-mongabay-newscast-for-2026",
-   "title": "Top 10 Editor’s picks of the Mongabay Newscast for 2026",
-   "url": "https://news.mongabay.com/2026/12/top-10-editors-picks-of-the-mongabay-newscast-for-2026/",
-   "source": "Mongabay",
-   "author": "Mike DiGirolamo",
-   "published": "2026-12-30T21:56:33.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-what-birds-teach-us-about-colombias-dry-forest-recovery-after-fire",
-   "title": "What birds teach us about Colombia’s dry forest recovery after fire",
-   "url": "https://news.mongabay.com/2026/12/what-birds-teach-us-about-colombias-dry-forest-recovery-after-fire/",
-   "source": "Mongabay",
-   "author": "Luis Bonza",
-   "published": "2026-12-30T20:46:45.000Z",
-   "regions": [
-    "americas"
    ]
   },
   {
@@ -173,25 +195,25 @@
    ]
   },
   {
-   "id": "mongabay-cacti-the-plants-built-for-drought-are-running-out-of-ways-to-cope-with-climate-extremes",
-   "title": "Cacti, the plants built for drought, can’t cope with climate extremes",
-   "url": "https://news.mongabay.com/2026/12/cacti-the-plants-built-for-drought-are-running-out-of-ways-to-cope-with-climate-extremes/",
-   "source": "Mongabay",
-   "author": "Liz Kimbrough",
-   "published": "2026-12-30T17:56:23.000Z",
+   "id": "conversation-lifting-weights-may-offer-greater-benefits-than-aerobic-exercise-for-easing-depression-297",
+   "title": "Lifting weights may offer greater benefits than aerobic exercise for easing depression",
+   "url": "https://theconversation.com/lifting-weights-may-offer-greater-benefits-than-aerobic-exercise-for-easing-depression-297553",
+   "source": "The Conversation",
+   "author": "Darragh O'Sullivan",
+   "published": "2026-12-30T13:55:27.000Z",
    "regions": [
     "world"
    ]
   },
   {
-   "id": "mongabay-endangered-malayan-tapirs-fall-through-the-cracks-in-indonesias-conservation-planning",
-   "title": "Endangered Malayan tapirs fall through the cracks in Indonesia’s conservation planning",
-   "url": "https://news.mongabay.com/2026/12/endangered-malayan-tapirs-fall-through-the-cracks-in-indonesias-conservation-planning/",
-   "source": "Mongabay",
-   "author": "Fachri HamzahNuswantoro",
-   "published": "2026-12-30T08:43:35.000Z",
+   "id": "conversation-across-russia-and-ukraine-women-are-leading-efforts-to-bring-captured-family-members-home-",
+   "title": "Across Russia and Ukraine, women are leading efforts to bring captured family members home",
+   "url": "https://theconversation.com/across-russia-and-ukraine-women-are-leading-efforts-to-bring-captured-family-members-home-297111",
+   "source": "The Conversation",
+   "author": "Jennifer Mathers and others",
+   "published": "2026-12-30T13:55:25.000Z",
    "regions": [
-    "asia"
+    "europe"
    ]
   },
   {
@@ -237,17 +259,6 @@
    "published": "2026-12-29T08:46:36.000Z",
    "regions": [
     "africa"
-   ]
-  },
-  {
-   "id": "conversation-cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america-299657",
-   "title": "Cuba strikes underline a Trump return to quasi-feudal imperialism in Latin America",
-   "url": "https://theconversation.com/cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america-299657",
-   "source": "The Conversation",
-   "author": "Alan McPherson",
-   "published": "2026-12-28T23:34:29.000Z",
-   "regions": [
-    "americas"
    ]
   },
   {
@@ -369,17 +380,6 @@
    "published": "2026-12-23T20:51:26.000Z",
    "regions": [
     "americas"
-   ]
-  },
-  {
-   "id": "conversation-why-we-cant-get-enough-of-dystopian-stories-299351",
-   "title": "Why we can’t get enough of dystopian stories",
-   "url": "https://theconversation.com/why-we-cant-get-enough-of-dystopian-stories-299351",
-   "source": "The Conversation",
-   "author": "Gemma Ware",
-   "published": "2026-12-23T16:05:31.000Z",
-   "regions": [
-    "world"
    ]
   },
   {
