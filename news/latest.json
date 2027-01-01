@@ -1,5 +1,5 @@
 {
- "collectedAt": "2027-01-01T07:09:43.642Z",
+ "collectedAt": "2027-01-01T17:34:10.772Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,61 @@
   }
  ],
  "stories": [
+  {
+   "id": "mongabay-black-sea-sturgeon-win-protection-for-spawning-grounds-in-georgia-river",
+   "title": "Black Sea sturgeon win protection for spawning grounds in Georgia river",
+   "url": "https://news.mongabay.com/short-article/2027/01/black-sea-sturgeon-win-protection-for-spawning-grounds-in-georgia-river/",
+   "source": "Mongabay",
+   "author": "Shanna Hanbury",
+   "published": "2027-01-01T11:36:03.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-why-saving-south-asias-pangolins-requires-cross-border-action-interview-with-priyan-perera",
+   "title": "Why saving South Asia’s pangolins requires cross-border action: Interview with Priyan Perera",
+   "url": "https://news.mongabay.com/2027/01/why-saving-south-asias-pangolins-requires-cross-border-action-interview-with-priyan-perera/",
+   "source": "Mongabay",
+   "author": "Dilrukshi Handunnetti",
+   "published": "2027-01-01T08:02:59.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-eight-year-old-miss-little-environment-kenya-marren-akeyos-2027-new-years-wishes",
+   "title": "Eight-year-old Miss Little Environment Kenya Marren Akeyo’s 2027 New Year’s Wishes",
+   "url": "https://news.mongabay.com/2027/01/eight-year-old-miss-little-environment-kenya-marren-akeyos-2027-new-years-wishes/",
+   "source": "Mongabay",
+   "author": "Jahëna Louisin",
+   "published": "2027-01-01T08:00:59.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
+  {
+   "id": "mongabay-snapshots-of-hope-5-wildlife-sightings-that-researchers-celebrated-in-2026",
+   "title": "Snapshots of hope: 5 wildlife sightings that researchers celebrated in 2026",
+   "url": "https://news.mongabay.com/short-article/2027/01/snapshots-of-hope-5-wildlife-sightings-that-researchers-celebrated-in-2026/",
+   "source": "Mongabay",
+   "author": "Shreya Dasgupta",
+   "published": "2027-01-01T07:50:59.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "conversation-lagos-and-nairobi-are-emerging-fashion-cities-where-do-designers-find-their-inspiration-29",
+   "title": "Lagos and Nairobi are emerging fashion cities. Where do designers find their inspiration?",
+   "url": "https://theconversation.com/lagos-and-nairobi-are-emerging-fashion-cities-where-do-designers-find-their-inspiration-297807",
+   "source": "The Conversation",
+   "author": "Lauren England",
+   "published": "2027-01-01T06:51:10.000Z",
+   "regions": [
+    "africa"
+   ]
+  },
   {
    "id": "mongabay-from-tulips-to-giant-water-lilies-four-stories-of-threatened-plants-from-2026",
    "title": "From tulips to giant water lilies: four stories of threatened plants from 2026",
@@ -137,50 +192,6 @@
    "published": "2026-12-31T19:09:13.000Z",
    "regions": [
     "oceania"
-   ]
-  },
-  {
-   "id": "mongabay-nepals-high-tech-solutions-to-human-wildlife-conflict-struggled-to-scale-up-in-2026",
-   "title": "Nepal’s high-tech solutions to human-wildlife conflict struggled to scale up in 2026",
-   "url": "https://news.mongabay.com/2026/12/nepals-high-tech-solutions-to-human-wildlife-conflict-struggled-to-scale-up-in-2026/",
-   "source": "Mongabay",
-   "author": "Abhaya Raj Joshi",
-   "published": "2026-12-31T15:54:23.000Z",
-   "regions": [
-    "asia"
-   ]
-  },
-  {
-   "id": "mongabay-this-is-indigenous-sovereignty-at-work-a-new-model-for-conservation-in-canadas-north",
-   "title": "‘This is Indigenous sovereignty at work’: A new model for conservation in Canada’s North",
-   "url": "https://news.mongabay.com/2026/12/this-is-indigenous-sovereignty-at-work-a-new-model-for-conservation-in-canadas-north/",
-   "source": "Mongabay",
-   "author": "John Cannon",
-   "published": "2026-12-31T12:28:31.000Z",
-   "regions": [
-    "americas"
-   ]
-  },
-  {
-   "id": "mongabay-climate-change-puts-migratory-animals-ecosystems-and-local-economies-at-risk",
-   "title": "Climate change puts migratory animals, ecosystems and local economies at risk",
-   "url": "https://news.mongabay.com/2026/12/climate-change-puts-migratory-animals-ecosystems-and-local-economies-at-risk/",
-   "source": "Mongabay",
-   "author": "Nick Ruggia",
-   "published": "2026-12-31T11:23:42.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-nigerian-billionaire-dangotes-ambitious-refinery-plan-in-kenya-faces-land-rights-test",
-   "title": "Nigerian billionaire Dangote’s ambitious refinery plan in Kenya faces land rights test",
-   "url": "https://news.mongabay.com/2026/12/nigerian-billionaire-dangotes-ambitious-refinery-plan-in-kenya-faces-land-rights-test/",
-   "source": "Mongabay",
-   "author": "Elodie Toto",
-   "published": "2026-12-31T09:23:05.000Z",
-   "regions": [
-    "africa"
    ]
   },
   {
@@ -345,17 +356,6 @@
    "source": "Global Voices",
    "author": "Franca Umasoye Igwe",
    "published": "2026-12-26T08:23:49.000Z",
-   "regions": [
-    "africa"
-   ]
-  },
-  {
-   "id": "conversation-carnival-calabar-the-history-bands-and-politics-of-nigerias-christmas-festival-298512",
-   "title": "Carnival Calabar: the history, bands and politics of Nigeria’s Christmas festival",
-   "url": "https://theconversation.com/carnival-calabar-the-history-bands-and-politics-of-nigerias-christmas-festival-298512",
-   "source": "The Conversation",
-   "author": "Bassey Ekpenyong Bassey",
-   "published": "2026-12-25T04:45:04.000Z",
    "regions": [
     "africa"
    ]
