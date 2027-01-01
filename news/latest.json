@@ -1,5 +1,5 @@
 {
- "collectedAt": "2026-12-31T23:42:31.756Z",
+ "collectedAt": "2027-01-01T07:09:43.642Z",
  "sources": [
   {
    "name": "Global Voices",
@@ -18,6 +18,72 @@
   }
  ],
  "stories": [
+  {
+   "id": "mongabay-from-tulips-to-giant-water-lilies-four-stories-of-threatened-plants-from-2026",
+   "title": "From tulips to giant water lilies: four stories of threatened plants from 2026",
+   "url": "https://news.mongabay.com/short-article/2027/01/from-tulips-to-giant-water-lilies-four-stories-of-threatened-plants-from-2026/",
+   "source": "Mongabay",
+   "author": "David Brown",
+   "published": "2027-01-01T06:41:31.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-what-are-we-supposed-to-live-on-residents-of-chilean-town-react-to-rare-earth-mining-plans",
+   "title": "‘What are we supposed to live on?’ Residents of Chilean town react to rare-earth mining plans",
+   "url": "https://news.mongabay.com/short-article/2027/01/what-are-we-supposed-to-live-on-residents-of-chilean-town-react-to-rare-earth-mining-plans/",
+   "source": "Mongabay",
+   "author": "Shanna Hanbury",
+   "published": "2027-01-01T05:28:17.000Z",
+   "regions": [
+    "americas"
+   ]
+  },
+  {
+   "id": "mongabay-study-cites-deeply-concerning-shift-from-subsistence-to-commercial-wildlife-hunting-in-lao",
+   "title": "Study cites ‘deeply concerning’ shift from subsistence to commercial wildlife hunting in Laos",
+   "url": "https://news.mongabay.com/2027/01/study-cites-deeply-concerning-shift-from-subsistence-to-commercial-wildlife-hunting-in-laos/",
+   "source": "Mongabay",
+   "author": "Sean Mowbray",
+   "published": "2027-01-01T03:03:51.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-in-the-comoros-reforestation-takes-root-when-farmers-pick-the-trees",
+   "title": "In the Comoros, reforestation takes root when farmers pick the trees",
+   "url": "https://news.mongabay.com/2027/01/in-the-comoros-reforestation-takes-root-when-farmers-pick-the-trees/",
+   "source": "Mongabay",
+   "author": "Kelsey Nowakowski",
+   "published": "2027-01-01T01:56:32.000Z",
+   "regions": [
+    "world"
+   ]
+  },
+  {
+   "id": "mongabay-indonesias-new-packaging-waste-rules-could-boost-reuse-but-recycling-remains-the-priority",
+   "title": "Indonesia’s new packaging waste rules could boost reuse, but recycling remains the priority",
+   "url": "https://news.mongabay.com/2027/01/indonesias-new-packaging-waste-rules-could-boost-reuse-but-recycling-remains-the-priority/",
+   "source": "Mongabay",
+   "author": "Hans Nicholas Jong",
+   "published": "2027-01-01T01:37:52.000Z",
+   "regions": [
+    "asia"
+   ]
+  },
+  {
+   "id": "mongabay-mongabays-most-read-australia-stories-of-2026",
+   "title": "Mongabay’s most-read Australia stories of 2026",
+   "url": "https://news.mongabay.com/2027/01/mongabays-most-read-australia-stories-of-2026/",
+   "source": "Mongabay",
+   "author": "Yenni Kwok",
+   "published": "2027-01-01T00:30:06.000Z",
+   "regions": [
+    "oceania"
+   ]
+  },
   {
    "id": "globalvoices-preserving-the-past-shaping-the-future-narendra-raj-prasais-journey-through-nepali-literat",
    "title": "Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature",
@@ -118,39 +184,6 @@
    ]
   },
   {
-   "id": "mongabay-officially-declared-extinct-in-2026-a-look-back-at-some-of-the-species-we-lost",
-   "title": "Officially declared extinct in 2026: A look back at some of the species we lost",
-   "url": "https://news.mongabay.com/short-article/2026/12/officially-declared-extinct-in-2026-a-look-back-at-some-of-the-species-we-lost/",
-   "source": "Mongabay",
-   "author": "Shreya Dasgupta",
-   "published": "2026-12-31T07:46:24.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-the-local-costs-of-mining-in-2026",
-   "title": "The local costs of mining in 2026",
-   "url": "https://news.mongabay.com/short-article/2026/12/the-local-costs-of-mining-in-2026/",
-   "source": "Mongabay",
-   "author": "Bobby Bascomb",
-   "published": "2026-12-31T07:06:58.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-maasai-women-are-cleaning-up-a-kenyan-river-but-the-biggest-threats-lie-beyond-their-reach",
-   "title": "Maasai women are cleaning up a Kenyan river, but the biggest threats lie beyond their reach",
-   "url": "https://news.mongabay.com/2026/12/maasai-women-are-cleaning-up-a-kenyan-river-but-the-biggest-threats-lie-beyond-their-reach/",
-   "source": "Mongabay",
-   "author": "Lucas Kasosi",
-   "published": "2026-12-31T07:00:56.000Z",
-   "regions": [
-    "africa"
-   ]
-  },
-  {
    "id": "globalvoices-an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack",
    "title": "An uneasy calm inside the Cuban city of Matanzas after US attack",
    "url": "https://globalvoices.org/2026/12/31/an-uneasy-calm-inside-the-cuban-city-of-matanzas-after-us-attack/",
@@ -159,39 +192,6 @@
    "published": "2026-12-31T06:09:33.000Z",
    "regions": [
     "americas"
-   ]
-  },
-  {
-   "id": "mongabay-satellites-are-getting-better-at-telling-forests-from-plantations",
-   "title": "Satellites are getting better at telling forests from plantations",
-   "url": "https://news.mongabay.com/short-article/2026/12/satellites-are-getting-better-at-telling-forests-from-plantations/",
-   "source": "Mongabay",
-   "author": "Rhett Ayers Butler",
-   "published": "2026-12-31T05:54:35.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-as-dal-lake-changes-kashmirs-lotus-harvesters-face-a-shrinking-livelihood",
-   "title": "As Dal Lake changes, Kashmir’s lotus harvesters face a shrinking livelihood",
-   "url": "https://news.mongabay.com/2026/12/as-dal-lake-changes-kashmirs-lotus-harvesters-face-a-shrinking-livelihood/",
-   "source": "Mongabay",
-   "author": "Hashim Quraishi",
-   "published": "2026-12-31T05:37:52.000Z",
-   "regions": [
-    "world"
-   ]
-  },
-  {
-   "id": "mongabay-the-year-in-insects-new-species-described-and-emerging-conservation-challenges",
-   "title": "The year in insects: New species described and emerging conservation challenges",
-   "url": "https://news.mongabay.com/short-article/2026/12/the-year-in-insects-new-species-described-and-emerging-conservation-challenges/",
-   "source": "Mongabay",
-   "author": "David Brown",
-   "published": "2026-12-31T04:29:16.000Z",
-   "regions": [
-    "world"
    ]
   },
   {
